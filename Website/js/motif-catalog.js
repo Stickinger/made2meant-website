@@ -22,20 +22,18 @@ const MOTIF_CATALOG = [
   ['M4', 'Babydrache', 'klein'], ['M5', 'Drache mit Ei', 'gross'], ['M6', 'Burg', 'klein'],
   ['M7', 'Feuerdrache', 'gross'], ['M8', 'Prinzessin rosa', 'gross'], ['M9', 'Fliegender Drache', 'gross'],
   ['M10', 'Wappenschild', 'klein'], ['M11', 'Krone', 'klein'], ['M12', 'Gekreuzte Schwerter', 'klein'],
-  ['M13', 'Silberdrache', 'klein'], ['M14', 'Silberdrache mit Feuer', 'gross'],
 
   ['C1', 'Flugzeug', 'klein'], ['C2', 'Bagger', 'klein'], ['C3', 'Schiff', 'klein'], ['C4', 'Traktor', 'klein'],
   ['C5', 'Werkstattauto', 'klein'], ['C6', 'U-Boot', 'klein'], ['C7', 'Lokomotive', 'klein'], ['C8', 'Segelboot', 'klein'],
   ['C9', 'Hubschrauber', 'klein'], ['C10', 'Rakete', 'klein'], ['C11', 'Piratenschiff', 'klein'], ['C12', 'Monstertruck', 'klein'],
   ['C13', 'Polizeiauto', 'klein'], ['C14', 'Rettungsauto', 'klein'], ['C15', 'Feuerwehrauto', 'klein'], ['C16', 'Heißluftballon', 'klein'],
-  ['C17', 'Kleiner Bagger', 'klein'], ['C18', 'Rote Lok', 'klein'], ['C19', 'Kleine Rakete', 'klein'], ['C20', 'Roter Traktor', 'klein'],
 
   ['T1', 'Herbstzweig', 'gross'], ['T2', 'Rehkitz', 'klein'], ['T3', 'Blätterzweig', 'gross'], ['T4', 'Beerenzweig', 'gross'],
   ['T5', 'Hase', 'klein'], ['T6', 'Wolfswelpe', 'klein'], ['T7', 'Heulender Wolf', 'gross'], ['T8', 'Beerenzweiglein', 'klein'],
   ['T9', 'Fuchs', 'gross'], ['T11', 'Gans', 'klein'], ['T12', 'Vogel', 'klein'], ['T13', 'Hase sitzend', 'klein'],
   ['T14', 'Frosch', 'klein'], ['T15', 'Ente im Flug', 'klein'], ['T16', 'Bär', 'gross'], ['T17', 'Schnecke', 'klein'],
-  ['T18', 'Kleines Reh', 'klein'], ['T19', 'Schnecke gelb', 'klein'], ['T20', 'Schnecke blau', 'klein'], ['T21', 'Schnecke rot', 'klein'],
-  ['T22', 'Schnecke grün', 'klein'], ['T23', 'Schnecke lila', 'klein'], ['T24', 'Schlafender Fuchs', 'gross'], ['T25', 'Häschen', 'klein'],
+  ['T20', 'Schnecke blau', 'klein'], ['T21', 'Schnecke rot', 'klein'],
+  ['T22', 'Schnecke grün', 'klein'], ['T23', 'Schnecke lila', 'klein'],
   ['T26', 'Katze orange', 'klein'], ['T27', 'Katze grau', 'klein'], ['T28', 'Katze braun', 'klein'], ['T29', 'Katze gelb', 'klein'],
   ['T30', 'Katze schwarz', 'klein'], ['T31', 'Delfin', 'klein'], ['T32', 'Löwe', 'klein'], ['T33', 'Teddy mit Schleife', 'klein'],
   ['T34', 'Dackel mit Partyhut', 'klein'], ['T35', 'Wal', 'klein'], ['T36', 'Schildkröte', 'klein'], ['T37', 'Elefant', 'klein'],
@@ -43,11 +41,10 @@ const MOTIF_CATALOG = [
   ['D1', 'Ankylosaurus', 'klein'], ['D2', 'Spinosaurus', 'gross'], ['D3', 'Stegosaurus', 'klein'],
   ['D4', 'Brachiosaurus', 'gross'], ['D5', 'Triceratops', 'klein'], ['D6', 'Parasaurolophus', 'gross'],
   ['D7', 'T-Rex', 'gross'], ['D8', 'Flugsaurier', 'klein'], ['D9', 'Dino-Ei', 'klein'],
-  ['D10', 'Grüner T-Rex', 'gross'], ['D11', 'Grüner Dino im Ei', 'klein'],
 
   ['B1', 'Nelke', 'klein'], ['B2', 'Wildblumen', 'klein'], ['B3', 'Blütenstrauß', 'klein'], ['B4', 'Rose', 'klein'],
 
-  ['G1', 'Pferdekopf', 'gross'], ['G2', 'Bär auf Mond', 'gross'], ['G3', 'Teddy auf Mond', 'gross'],
+  ['G1', 'Pferdekopf', 'gross'], ['G2', 'Bär auf Mond', 'gross'],
 ].map(([code, name, size]) => ({
   code, name, size, group: code.replace(/\d+$/, ''),
   label: `${code} ${name}`,                       // so landet es in Bestellung & Mail
