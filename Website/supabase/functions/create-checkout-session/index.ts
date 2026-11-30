@@ -53,10 +53,13 @@ Deno.serve(async (req) => {
     const LINE2_PRICE = 5.90
     // Motiv-Katalog – identisch halten mit js/motif-catalog.js (Preisliste: klein +5,90 €, groß +9,90 €)
     const MOTIF_PRICES: Record<string, number> = { klein: 5.90, gross: 9.90 }
-    const GROSS = ['M1', 'M2', 'M3', 'M5', 'M7', 'M8', 'M9', 'T1', 'T3', 'T4', 'T7', 'T9', 'T16', 'D2', 'D4', 'D6', 'D7', 'G1', 'G2']
+    const GROSS = ['M1', 'M2', 'M3', 'M5', 'M7', 'M8', 'M9', 'T1', 'T3', 'T4', 'T7', 'T9', 'T16', 'D2', 'D4', 'D6', 'D7', 'G1', 'G2',
+      'M14', 'T24', 'D10', 'G3']
     const KLEIN = ['M4', 'M6', 'M10', 'M11', 'M12',
       'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16',
-      'T2', 'T5', 'T6', 'T8', 'T11', 'T12', 'T13', 'T14', 'T15', 'T17', 'D1', 'D3', 'D5', 'D8', 'D9', 'B1', 'B2', 'B3', 'B4']
+      'T2', 'T5', 'T6', 'T8', 'T11', 'T12', 'T13', 'T14', 'T15', 'T17', 'D1', 'D3', 'D5', 'D8', 'D9', 'B1', 'B2', 'B3', 'B4',
+      'M13', 'C17', 'C18', 'C19', 'C20', 'T18', 'T19', 'T20', 'T21', 'T22', 'T23', 'T25', 'T26', 'T27', 'T28', 'T29', 'T30',
+      'T31', 'T32', 'T33', 'T34', 'T35', 'T36', 'T37', 'D11']
     const MOTIF_CATALOG_SIZES: Record<string, string> = {}
     for (const c of GROSS) MOTIF_CATALOG_SIZES[c] = 'gross'
     for (const c of KLEIN) MOTIF_CATALOG_SIZES[c] = 'klein'
