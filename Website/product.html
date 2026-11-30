@@ -637,12 +637,9 @@
 
     // Schriftarten, die der Kunde wählen kann (recommended = unsere Empfehlung)
     const FONTS = [
-      { nr: 1, name: 'Lucida',      img: '/assets/schriften/lucida.webp',   sample: 'Noah',     recommended: true },
-      { nr: 2, name: 'Vladimir',    img: '/assets/schriften/vladimir.webp', sample: 'Lukas' },
-      { nr: 3, name: 'Times Roman', img: '/assets/schriften/times.webp',    sample: 'Leo' },
-      { nr: 4, name: 'Pyunji',      img: '/assets/schriften/pyunji.webp',   sample: 'Valerie' },
-      { nr: 5, name: 'Civic',       img: '/assets/schriften/civic.webp',    sample: 'Veronika' },
-      { nr: 6, name: 'Yet',         img: '/assets/schriften/yet.webp',      sample: 'Maria' },
+      { nr: 1, name: 'Schreibschrift', img: '/assets/schriften/schreibschrift.webp', sample: 'Leo', recommended: true },
+      { nr: 2, name: 'Kinderschrift',  img: '/assets/schriften/kinderschrift.webp',  sample: 'Leo' },
+      { nr: 3, name: 'Klassisch',      img: '/assets/schriften/klassisch.webp',      sample: 'Leo' },
     ];
 
     // Textgröße (Small / Large) – skaliert die im Admin festgelegte Größe
@@ -1087,7 +1084,7 @@ ${hasMotifs || POSITIONS.length > 1 ? `<div class="fld__hint">${POSITIONS.length
       const motifBlock = !hasMotifs ? '' : `
         <div class="fld" id="motif-field">
           <span class="fld__label">Motiv <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--color-muted)">— optional</span></span>
-          <div class="fld__hint">Motiv auf dem Foto antippen. ${(() => { const t = tierOf(POSITIONS.find(p => p.id === cfg.cur)); return t ? 'Jedes Motiv + ' + euro(MOTIF_TIER_PRICES[t]) + '.' : 'Klein + ' + euro(MOTIF_PRICES.klein) + ', groß + ' + euro(MOTIF_PRICES.gross) + '.'; })()}</div>
+          <div class="fld__hint">Motiv antippen. ${(() => { const t = tierOf(POSITIONS.find(p => p.id === cfg.cur)); return t ? 'Jedes Motiv + ' + euro(MOTIF_TIER_PRICES[t]) + '.' : 'Klein + ' + euro(MOTIF_PRICES.klein) + ', groß + ' + euro(MOTIF_PRICES.gross) + '.'; })()}</div>
           <input type="text" id="motif-codes" class="motif-codes" style="display:none" aria-hidden="true" tabindex="-1" oninput="setMotifCodes(this.value)">
           <div class="motif-chosen" id="motif-chosen"></div>
           <div class="motiftabs" id="motif-tabs"></div>
@@ -1740,13 +1737,13 @@ ${setColorBlockHtml(true)}</section>` : ''}
     // Im Admin pro Produkt pflegbar (settings.site_images.motif_recs[slug]); sonst diese Vorschläge.
     // img = Foto des fertig bestickten Stücks (folgt); ohne Foto zeigen wir die Motivbilder.
     const MOTIF_REC_DEFAULTS = [
-      { match: /strickdecke/,       recs: [{ title: 'Rehkitz & Wildblumen', codes: ['T2', 'B2'] }, { title: 'Bär auf dem Mond', codes: ['G2'] }] },
-      { match: /musselindecke/,     recs: [{ title: 'Herbstwald', codes: ['T1'] }, { title: 'Hase & Blumen', codes: ['T5', 'B2'] }] },
-      { match: /musselintuch/,      recs: [{ title: 'Kleine Gans', codes: ['T11'] }, { title: 'Beerenzweig', codes: ['T4'] }] },
-      { match: /kapuzenhandtuch/,   recs: [{ title: 'Rakete', codes: ['C10'] }, { title: 'Häschen', codes: ['T13'] }] },
-      { match: /rucksack/,          recs: [{ title: 'Feuerdrachen wie bei Paul', codes: ['M7'], img: '/assets/empfehlungen/rucksack-paul.webp' }, { title: 'Prinzessin wie bei Valerie', codes: ['M2'], img: '/assets/empfehlungen/rucksack-valerie.webp' }] },
-      { match: /laetzchen|lätzchen/, recs: [{ title: 'Babydrache wie bei Tim', codes: ['M4'], img: '/assets/empfehlungen/laetzchen-tim.webp' }, { title: 'Schnecke wie bei Nina', codes: ['T17'], img: '/assets/empfehlungen/laetzchen-nina.webp' }, { title: 'Piratenschiff wie bei Jakob', codes: ['C11'], img: '/assets/empfehlungen/laetzchen-jakob.webp' }, { title: 'Krone für Prinzessinnen', codes: ['M11'], img: '/assets/empfehlungen/laetzchen-princess.webp' }] },
-      { match: /kuscheltuch|gans/,  recs: [{ title: 'Häschen', codes: ['T13'] }, { title: 'Bär auf dem Mond', codes: ['G2'] }] },
+      { match: /strickdecke/,       recs: [{ title: 'Kleines Reh', codes: ['A1'] }, { title: 'Bär auf dem Mond', codes: ['A6'] }] },
+      { match: /musselindecke/,     recs: [{ title: 'Häschen', codes: ['A2'] }, { title: 'Schlafender Fuchs', codes: ['A4'] }] },
+      { match: /musselintuch/,      recs: [{ title: 'Kleine Ente', codes: ['A14'] }, { title: 'Schnecke', codes: ['A9'] }] },
+      { match: /kapuzenhandtuch/,   recs: [{ title: 'Rakete', codes: ['A23'] }, { title: 'Häschen', codes: ['A2'] }] },
+      { match: /rucksack/,          recs: [{ title: 'Drache mit Feuer', codes: ['A18'] }, { title: 'Lok', codes: ['A22'] }] },
+      { match: /laetzchen|lätzchen/, recs: [{ title: 'Kleiner Drache', codes: ['A16'] }, { title: 'Schnecke', codes: ['A9'] }, { title: 'Elefant', codes: ['A20'] }] },
+      { match: /kuscheltuch|gans/,  recs: [{ title: 'Häschen', codes: ['A2'] }, { title: 'Bär auf dem Mond', codes: ['A6'] }] },
     ];
     let MOTIF_RECS = [];
 
@@ -1931,12 +1928,9 @@ ${setColorBlockHtml(true)}</section>` : ''}
     // Koordinaten in % des Stickbereichs (Mitte des Elements), s = Größe (1 = Standard), r = Drehung in Grad
     // Vorschau-Schriften sind nur ähnlich – gestickt wird mit der gewählten Maschinenschrift.
     const FONT_PREVIEW = {
-      1: { family: "'Caveat', cursive", weight: 700, skew: 0 },
-      2: { family: "'Caveat', cursive", weight: 500, skew: -6 },
-      3: { family: "'Source Sans 3', sans-serif", weight: 900, skew: 0 },
-      4: { family: "'Caveat', cursive", weight: 600, skew: -10 },
-      5: { family: "'Courier New', Courier, monospace", weight: 700, skew: 0 },
-      6: { family: "'Nunito', sans-serif", weight: 900, skew: 0 },
+      1: { family: "'Caveat', cursive", weight: 700, skew: 0 },                                             // Schreibschrift
+      2: { family: "'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', 'Nunito', sans-serif", weight: 700, skew: 0 },   // Kinderschrift
+      3: { family: "Georgia, 'Times New Roman', Times, serif", weight: 700, skew: 0 },                      // Klassisch
     };
     // Freigestellte Motiv-Bilder (ohne Stoffhintergrund) – Ordner kann später durch bessere Dateien ersetzt werden
     function motifCutout(m) { return m.code ? `/assets/motive-frei/${m.code.toLowerCase()}.webp` : m.url; }
@@ -2651,7 +2645,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
           rec = ((data && data.value && data.value.recs) || []).find(r => r && r.id === q.get('rec')) || null;   // das Design gilt für jedes Textil
         } catch (_) {}
       }
-      const codes = (rec && Array.isArray(rec.motiv) ? rec.motiv : (q.get('motiv') || '').split(',')).map(c => String(c).trim().toUpperCase()).filter(Boolean);
+      const codes = (rec && Array.isArray(rec.motiv) ? rec.motiv : (q.get('motiv') || '').split(',')).map(c => (typeof motifCode === 'function' ? motifCode(c) : String(c).trim().toUpperCase())).filter(Boolean);
       const fontNr = parseInt(rec ? rec.schrift : q.get('schrift')), garn = rec ? rec.garn : q.get('garn');
       if (!design && !codes.length && !fontNr && !garn) { if (q.get('gestalten') === '1') openBuilder(); return; }
       if (rec && rec.farbe && capOption) { const hit = (capOption.values || []).find(v => String(v).toLowerCase() === String(rec.farbe).toLowerCase()); if (hit && hit !== cfg.capColor) selectCap(hit); }
@@ -2663,7 +2657,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
       // Gespeicherte Anordnung (Motive nach Code) übernehmen
       if (rec && rec.layout && rec.layout.name) {
         const items = {};
-        Object.keys(rec.layout.items || {}).forEach(c => { const m = MOTIFS.find(k => k.code === c); if (m && cfg.selectedMotifs[m.id]) items[m.id] = { ...rec.layout.items[c] }; });
+        Object.keys(rec.layout.items || {}).forEach(c => { const m = MOTIFS.find(k => k.code === (typeof motifCode === 'function' ? motifCode(c) : c)); if (m && cfg.selectedMotifs[m.id]) items[m.id] = { ...rec.layout.items[c] }; });
         cfg.layout = { name: { ...rec.layout.name }, items, custom: true };
       }
       if (design) {

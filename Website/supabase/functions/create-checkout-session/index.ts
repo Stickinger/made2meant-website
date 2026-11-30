@@ -59,7 +59,10 @@ Deno.serve(async (req) => {
       'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13', 'C14', 'C15', 'C16',
       'T2', 'T5', 'T6', 'T8', 'T11', 'T12', 'T13', 'T14', 'T15', 'T17', 'D1', 'D3', 'D5', 'D8', 'D9', 'B1', 'B2', 'B3', 'B4',
       'M13', 'C17', 'C18', 'C19', 'C20', 'T18', 'T19', 'T20', 'T21', 'T22', 'T23', 'T25', 'T26', 'T27', 'T28', 'T29', 'T30',
-      'T31', 'T32', 'T33', 'T34', 'T35', 'T36', 'T37', 'D11']
+      'T31', 'T32', 'T33', 'T34', 'T35', 'T36', 'T37', 'D11',
+      // neue Vorlage A1–A24 (die alten Nummern oben bleiben nur für ältere Warenkörbe gültig)
+      'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A16', 'A17', 'A18',
+      'A19', 'A20', 'A21', 'A22', 'A23', 'A24']
     const MOTIF_CATALOG_SIZES: Record<string, string> = {}
     for (const c of GROSS) MOTIF_CATALOG_SIZES[c] = 'gross'
     for (const c of KLEIN) MOTIF_CATALOG_SIZES[c] = 'klein'

@@ -1107,7 +1107,7 @@
         <div class="field form-full">
           <label>★ Unsere Motiv-Empfehlung <span style="font-weight:400;color:var(--color-muted)">— bis zu 4 Vorschläge, die der Kunde mit einem Klick übernimmt</span></label>
           <p style="font-size:0.82rem;color:var(--color-muted);margin:2px 0 12px">
-            Motiv-Nummern aus dem Katalog (z.B. <b>T2, B2</b>) und am besten ein Foto vom fertig bestickten Stück. Leer lassen = unsere Standard-Vorschläge.
+            Motiv-Nummern aus dem Katalog (z.B. <b>A1, A9</b>) und am besten ein Foto vom fertig bestickten Stück. Leer lassen = unsere Standard-Vorschläge.
           </p>
           <div id="p-recs"></div>
           <button type="button" class="btn-sm btn-sm--outline" style="margin-top:8px" onclick="addRec()">+ Empfehlung hinzufügen</button>
@@ -2563,7 +2563,7 @@ function renderRecs() {
         <input type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="handleRecPhoto(${i}, this.files[0]); this.value=''">
       </div>
       <input type="text" placeholder="Titel, z.B. Rehkitz & Wildblumen" value="${e(r.title)}" oninput="setRec(${i},'title',this.value)" style="flex:1;min-width:160px">
-      <input type="text" placeholder="Motiv-Nr., z.B. T2, B2" value="${e(r.codes)}" oninput="setRec(${i},'codes',this.value.toUpperCase())" style="width:150px;text-transform:uppercase">
+      <input type="text" placeholder="Motiv-Nr., z.B. A1, A9" value="${e(r.codes)}" oninput="setRec(${i},'codes',this.value.toUpperCase())" style="width:150px;text-transform:uppercase">
       ${r.img ? `<button type="button" class="btn-sm btn-sm--outline" onclick="recItems[${i}].img='';renderRecs()">Foto weg</button>` : ''}
       <button type="button" class="btn-sm btn-sm--outline" onclick="removeRec(${i})">✕</button>
     </div>`).join('') || '<p style="color:var(--color-muted);font-size:0.85rem;">Keine eigenen Empfehlungen – es werden unsere Standard-Vorschläge gezeigt.</p>';
@@ -4087,16 +4087,16 @@ async function saveSiteImages() {
 // EMPFEHLUNGEN (Startseite) – settings.site_images.recs = [{ product, farbe, motiv[], schrift, garn, img, titel, add }]
 // Die Startseite (index.html → renderRecs) liest diese Liste; ohne Eintrag zeigt sie ihre eingebaute Auswahl.
 // ══════════════════════════════════════════
-const HR_FONTS = [[1, 'Lucida'], [2, 'Vladimir'], [3, 'Times Roman'], [4, 'Pyunji'], [5, 'Civic'], [6, 'Yet']];
+const HR_FONTS = [[1, 'Schreibschrift'], [2, 'Kinderschrift'], [3, 'Klassisch']];
 const HR_THREADS = ['Schwarz', 'Creme', 'Caramel', 'Braun', 'Orange', 'Bronze', 'Rosé', 'Dunkelgrün', 'Dunkelblau', 'Babyblau', 'Bordeauxrot', 'Hellrosa', 'Grau', 'Pastelllila', 'Waldgrün'];
 // Gleiche Auswahl wie in index.html (RECS) – slug = Teil des Produkt-Links
 const HR_DEFAULTS = [
-  { slug: 'kapuzenhandtuch', farbe: 'Altrosa',      motiv: ['T2', 'T13'], schrift: 1, garn: 'Braun',       img: '/assets/textil/kapuzenhandtuch-beispiel-laura.webp',  titel: 'Rehkitz & Hase' },
+  { slug: 'kapuzenhandtuch', farbe: 'Altrosa',      motiv: ['A1', 'A2'],  schrift: 1, garn: 'Braun',       img: '/assets/textil/kapuzenhandtuch-beispiel-laura.webp',  titel: 'Rehkitz & Hase' },
   { slug: 'kapuzenhandtuch', farbe: 'Blaugrau',     motiv: ['T7'],        schrift: 1, garn: 'Creme',       img: '/assets/textil/kapuzenhandtuch-beispiel-fabian.webp', titel: 'Kleiner Wolf' },
   { slug: 'musselindecke',   farbe: 'Blättermotiv', motiv: ['M6'],        schrift: 1, garn: 'Dunkelblau',  img: '/assets/textil/musselindecke-beispiel-florian.webp',  titel: 'Ritterburg' },
-  { slug: 'rucksack',        farbe: 'Bär (Grau)',   motiv: ['C7'],        schrift: 1, garn: 'Dunkelblau',  img: '/assets/textil/rucksack-beispiel-noel.webp',          titel: 'Lokomotive' },
+  { slug: 'rucksack',        farbe: 'Bär (Grau)',   motiv: ['A22'],       schrift: 1, garn: 'Dunkelblau',  img: '/assets/textil/rucksack-beispiel-noel.webp',          titel: 'Lokomotive' },
   { slug: 'musselintuch',    farbe: 'Creme',        motiv: ['C11'],       schrift: 1, garn: 'Schwarz',     img: '/assets/textil/musselintuch-beispiel-liam.webp',      titel: 'Piratenschiff' },
-  { slug: 'laetzchen',       farbe: 'Creme',        motiv: ['M4'],        schrift: 1, garn: 'Bordeauxrot', img: '/assets/textil/laetzchen-beispiel-tim.webp',          titel: 'Babydrache' },
+  { slug: 'laetzchen',       farbe: 'Creme',        motiv: ['A16'],       schrift: 1, garn: 'Bordeauxrot', img: '/assets/textil/laetzchen-beispiel-tim.webp',          titel: 'Babydrache' },
 ];
 let homeRecs = [], hrProducts = [], hrDesignIdx = -1;
 function hrId() { return 'r' + Math.random().toString(36).slice(2, 9); }

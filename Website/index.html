@@ -621,6 +621,7 @@
   <script src="/js/auth.js"></script>
   <script src="/js/cart.js"></script>
   <script src="/js/catalog.js"></script>
+  <script src="/js/motif-catalog.js"></script>
   <script src="/js/products.js"></script>
   <script src="/js/track.js"></script>
   <script src="/js/reveal.js"></script>
@@ -924,12 +925,12 @@
     // Fertige Designs: Der Link öffnet das Produkt mit Farbe, Motiv, Schrift und Garn schon gewählt
     // (product.html → applyPresetFromLink). Motiv-Codes aus js/motif-catalog.js; Preise je Textil wie in product.html (motifTier): nur groß = 9,90, nur klein = 5,90.
     const RECS = [
-      { slug: 'kapuzenhandtuch',     farbe: 'Altrosa',     motiv: ['T2', 'T13'], schrift: 1, garn: 'Braun',       add: 19.80, img: 'kapuzenhandtuch-beispiel-laura',   titel: 'Rehkitz & Hase',  alt: 'Kapuzenhandtuch in Altrosa mit Rehkitz, Hase und Namen' },
+      { slug: 'kapuzenhandtuch',     farbe: 'Altrosa',     motiv: ['A1', 'A2'],  schrift: 1, garn: 'Braun',       add: 11.80, img: 'kapuzenhandtuch-beispiel-laura',   titel: 'Rehkitz & Hase',  alt: 'Kapuzenhandtuch in Altrosa mit Rehkitz, Hase und Namen' },
       { slug: 'kapuzenhandtuch',     farbe: 'Blaugrau',    motiv: ['T7'],        schrift: 1, garn: 'Creme',       add: 9.90,  img: 'kapuzenhandtuch-beispiel-fabian',  titel: 'Kleiner Wolf',    alt: 'Kapuzenhandtuch in Blaugrau mit Wolf und Namen' },
       { slug: 'musselindecke',       farbe: 'Blättermotiv', motiv: ['M6'],       schrift: 1, garn: 'Dunkelblau',  add: 9.90,  img: 'musselindecke-beispiel-florian',   titel: 'Ritterburg',      alt: 'Musselindecke mit Burg und Namen' },
-      { slug: 'rucksack',            farbe: 'Bär (Grau)',  motiv: ['C7'],        schrift: 1, garn: 'Dunkelblau',  add: 9.90,  img: 'rucksack-beispiel-noel',           titel: 'Lokomotive',      alt: 'Bären-Rucksack mit Lokomotive und Namen' },
+      { slug: 'rucksack',            farbe: 'Bär (Grau)',  motiv: ['A22'],       schrift: 1, garn: 'Dunkelblau',  add: 9.90,  img: 'rucksack-beispiel-noel',           titel: 'Lokomotive',      alt: 'Bären-Rucksack mit Lokomotive und Namen' },
       { slug: 'musselintuch',        farbe: 'Creme',       motiv: ['C11'],       schrift: 1, garn: 'Schwarz',     add: 5.90,  img: 'musselintuch-beispiel-liam',       titel: 'Piratenschiff',   alt: 'Musselintuch in Creme mit Piratenschiff und Namen' },
-      { slug: 'laetzchen',           farbe: 'Creme',       motiv: ['M4'],        schrift: 1, garn: 'Bordeauxrot', add: 5.90,  img: 'laetzchen-beispiel-tim',           titel: 'Babydrache',      alt: 'Lätzchen in Creme mit Babydrache und Namen' },
+      { slug: 'laetzchen',           farbe: 'Creme',       motiv: ['A16'],       schrift: 1, garn: 'Bordeauxrot', add: 5.90,  img: 'laetzchen-beispiel-tim',           titel: 'Babydrache',      alt: 'Lätzchen in Creme mit Babydrache und Namen' },
     ];
     // Im Admin gepflegte Empfehlungen (Reiter „Empfehlungen“ → settings.site_images.recs); ohne Eintrag gilt RECS oben.
     var SITE_RECS = null;
@@ -946,6 +947,8 @@
         const p = r.product ? products.find(x => x.slug === r.product)
           : (products.find(x => x.slug && x.slug.includes(r.slug) && !Array.isArray(x.bundle_items)) || products.find(x => x.slug && x.slug.includes(r.slug)));
         if (!p || !Array.isArray(r.motiv) || !r.img) return '';
+        // alte Motiv-Nummern auf die neue Vorlage (A1–A24) umsetzen; Empfehlungen mit Motiven, die es nicht mehr gibt, ausblenden
+        if (typeof MOTIF_CATALOG !== 'undefined') { r = { ...r, motiv: r.motiv.map(motifCode) }; if (!r.motiv.every(c => MOTIF_CATALOG.some(m => m.code === c))) return ''; }
         const tier = recTier(p.slug), add = tier != null ? tier * r.motiv.length : (Number(r.add) || 0);
         const img = /^(https?:|\/)/.test(r.img) ? r.img : '/assets/textil/' + r.img + '.webp';
         const alt = r.alt || (r.titel + ' – ' + p.name + ' mit Namen');
