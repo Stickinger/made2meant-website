@@ -446,6 +446,8 @@
     .bld--fixed .dz__el { cursor: default; outline-color: transparent !important; }
     .bld__fixednote { background: #F6EFE4; border: 1px solid var(--color-border); border-radius: 12px; padding: 10px 12px; font-size: 0.82rem; line-height: 1.45; color: var(--color-text); margin-bottom: 14px; }
     .bld__fixednote a { color: var(--color-muted); text-decoration: underline; white-space: nowrap; }
+    .bld__fixdrop { display: block; margin-top: 8px; padding: 7px 12px; border: 1.5px solid var(--color-text); border-radius: 99px; background: #fff; color: var(--color-text); font: inherit; font-weight: 700; cursor: pointer; }
+    .bld__fixdrop:hover { background: var(--color-text); color: #fff; }
     .bld .pos-list--single .pos-card__head input { display: none; }
     .bld__lead { font-size: 0.86rem; color: var(--color-muted); margin: 0 0 12px; }
     .bld__sum { list-style: none; margin: 0 0 12px; padding: 0; border: 1.5px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
@@ -1524,7 +1526,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
       if (bEl) { bEl.classList.toggle('bld--multi', isMulti()); bEl.classList.toggle('bld--curoff', isMulti() && !(cfg.cur in cfg.positions)); bEl.classList.toggle('bld--fixed', !!cfg.fixed); }
       if (cfg.fixed && !document.getElementById('bld-fixednote')) {
         const pan = document.getElementById('bld-panel');
-        if (pan) pan.insertAdjacentHTML('afterbegin', `<div class="bld__fixednote" id="bld-fixednote"><b>Design-Empfehlung${cfg.fixed.titel ? ' „' + escH(cfg.fixed.titel) + '“' : ''}.</b> Motiv, Schrift und Anordnung sind schon festgelegt. Du wählst Textil und Farbe und trägst den Namen ein. <a href="/product.html?slug=${encodeURIComponent(currentProduct.slug)}">Lieber selbst gestalten</a></div>`);
+        if (pan) pan.insertAdjacentHTML('afterbegin', `<div class="bld__fixednote" id="bld-fixednote"><b>Design-Empfehlung${cfg.fixed.titel ? ' „' + escH(cfg.fixed.titel) + '“' : ''}.</b> Motiv, Schrift und Anordnung sind schon festgelegt. Du wählst Textil und Farbe und trägst den Namen ein. <button type="button" class="bld__fixdrop" onclick="dropFixedDesign()">✕ Design abwählen – selbst gestalten</button></div>`);
       }
       if (cfg.recDesign && last && ok) label = 'Design übernehmen';
       if (isMulti()) {
@@ -2651,7 +2653,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
       }
       const codes = (rec && Array.isArray(rec.motiv) ? rec.motiv : (q.get('motiv') || '').split(',')).map(c => String(c).trim().toUpperCase()).filter(Boolean);
       const fontNr = parseInt(rec ? rec.schrift : q.get('schrift')), garn = rec ? rec.garn : q.get('garn');
-      if (!design && !codes.length && !fontNr && !garn) return;
+      if (!design && !codes.length && !fontNr && !garn) { if (q.get('gestalten') === '1') openBuilder(); return; }
       if (rec && rec.farbe && capOption) { const hit = (capOption.values || []).find(v => String(v).toLowerCase() === String(rec.farbe).toLowerCase()); if (hit && hit !== cfg.capColor) selectCap(hit); }
       const fi = FONTS.findIndex(f => f.nr === fontNr); if (fi >= 0) selectFont(fi);
       if (garn && THREAD_COLORS.some(t => t.name === garn)) selectThread(garn);
@@ -2687,6 +2689,14 @@ ${setColorBlockHtml(true)}</section>` : ''}
           fs.insertAdjacentHTML('afterbegin', '<div class="fld"><span class="fld__label">Textil</span><div class="fixtex" id="fixtex"></div></div>'); loadFixTextiles(); }
       }
       openBuilder(); builderToText();
+    }
+    // Design-Empfehlung abwählen: Seite ohne die Vorgaben neu laden (Textil und Farbe bleiben) und den Gestalter frei öffnen
+    function dropFixedDesign() {
+      const q = new URLSearchParams(location.search);
+      ['motiv', 'schrift', 'garn', 'fix', 'rec'].forEach(k => q.delete(k));
+      if (cfg.capColor) q.set('farbe', cfg.capColor);
+      q.set('gestalten', '1');
+      location.href = '/product.html?' + q.toString();
     }
     // Design-Empfehlung: andere Textilien anbieten – der Link öffnet das andere Produkt mit demselben Design
     async function loadFixTextiles() {
