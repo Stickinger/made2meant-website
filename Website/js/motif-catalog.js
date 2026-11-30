@@ -37,5 +37,5 @@ const MOTIF_ALIASES = {
 };
 function motifCode(code) { const c = String(code || '').trim().toUpperCase(); return MOTIF_ALIASES[c] || c; }
 
-// Früher: Fotos ganzer Paletten mit Klickflächen. Mit der neuen Vorlage zeigen wir die Motive als Karten.
-const MOTIF_PALETTES = {};
+// Unsere Vorlage als Bild (aus dem Stickprogramm) mit Klickfläche je Motiv: [links, oben, Breite, Höhe] in % des Bildes.
+const MOTIF_PALETTES = {"A":{"img":"/assets/motive-palette/a.webp","ratio":1.3073,"boxes":{"A1":[2.0,3.5,15.9,23.6],"A2":[17.4,3.5,15.9,23.6],"A3":[34.0,3.5,15.9,23.6],"A4":[50.3,3.5,15.9,23.6],"A5":[65.3,3.5,15.9,23.6],"A6":[81.6,3.5,15.9,23.6],"A7":[2.0,27.9,15.9,23.6],"A8":[17.4,27.9,15.9,23.6],"A9":[34.0,27.9,15.9,23.6],"A10":[50.3,27.9,15.9,23.6],"A11":[65.3,27.9,15.9,23.6],"A12":[81.6,27.9,15.9,23.6],"A13":[2.0,51.5,15.9,23.6],"A14":[17.4,51.5,15.9,23.6],"A15":[34.0,51.5,15.9,23.6],"A16":[50.3,51.5,15.9,23.6],"A17":[65.3,51.5,15.9,23.6],"A18":[81.6,51.5,15.9,23.6],"A19":[2.0,76.1,15.9,23.6],"A20":[17.4,76.1,15.9,23.6],"A21":[34.0,76.1,15.9,23.6],"A22":[50.3,76.1,15.9,23.6],"A23":[65.3,76.1,15.9,23.6],"A24":[81.6,76.1,15.9,23.6]}}};

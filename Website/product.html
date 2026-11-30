@@ -941,11 +941,11 @@
     }
 
     // Motivpreise je Textil: manche Textilien gibt es nur mit großen Motiven (alle 9,90 €), andere nur mit kleinen (alle 5,90 €).
-    // Alles andere (z. B. Strickdecke) rechnet nach Katalog (klein/groß). Identisch halten mit create-checkout-session (motifTier).
+    // Alles andere rechnet nach Katalog (klein/groß). Identisch halten mit create-checkout-session (motifTier).
     const MOTIF_TIER_PRICES = { klein: 5.90, gross: 9.90 };
     function motifTier(key) {
       const k = String(key || '').toLowerCase();
-      if (/kapuzenhandtuch|musselindecke|rucksack|kuscheltuch|schmusetuch/.test(k)) return 'gross';
+      if (/kapuzenhandtuch|musselindecke|strickdecke|rucksack|kuscheltuch|schmusetuch/.test(k)) return 'gross';
       if (/musselintuch|l(ä|ae|a)tzchen/.test(k)) return 'klein';
       return null;
     }

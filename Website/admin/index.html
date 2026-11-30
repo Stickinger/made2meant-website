@@ -4104,7 +4104,7 @@ function hrId() { return 'r' + Math.random().toString(36).slice(2, 9); }
 // Motivpreis je Textil – gleich wie product.html (motifTier) und die Bezahl-Funktion
 function hrTier(slug) {
   const k = String(slug || '').toLowerCase();
-  if (/kapuzenhandtuch|musselindecke|rucksack|kuscheltuch|schmusetuch/.test(k)) return 9.90;
+  if (/kapuzenhandtuch|musselindecke|strickdecke|rucksack|kuscheltuch|schmusetuch/.test(k)) return 9.90;
   if (/musselintuch|l(ä|ae|a)tzchen/.test(k)) return 5.90;
   return null;
 }

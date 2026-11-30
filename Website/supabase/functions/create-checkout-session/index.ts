@@ -71,7 +71,7 @@ Deno.serve(async (req) => {
     const MOTIF_TIER_PRICES: Record<string, number> = { klein: 5.90, gross: 9.90 }
     function motifTier(key: unknown): string | null {
       const k = String(key || '').toLowerCase()
-      if (/kapuzenhandtuch|musselindecke|rucksack|kuscheltuch|schmusetuch/.test(k)) return 'gross'
+      if (/kapuzenhandtuch|musselindecke|strickdecke|rucksack|kuscheltuch|schmusetuch/.test(k)) return 'gross'
       if (/musselintuch|l(ä|ae|a)tzchen/.test(k)) return 'klein'
       return null
     }
