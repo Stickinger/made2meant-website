@@ -1852,7 +1852,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
         const hot = P ? ms.filter(m => P.boxes[m.code]) : [], rest = ms.filter(m => !hot.includes(m));
         return (withTitle ? `<h4 class="mpal__title">${escH(g.name)}</h4>` : '')
           + (hot.length ? `<div class="mpal" style="aspect-ratio:${P.ratio}"><img src="${P.img}" alt="Unsere gestickte Motiv-Palette: ${escH(g.name)}" loading="lazy">
-              ${hot.map(m => { const b = P.boxes[m.code]; return `<button type="button" class="mpal__hot ${cfg.selectedMotifs[m.id] ? 'selected' : ''}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%" onclick="toggleMotif('${m.id}')" aria-pressed="${cfg.selectedMotifs[m.id] ? 'true' : 'false'}" aria-label="${escH(m.label)}, plus ${euro(m.price)}" title="${escH(m.label)} · + ${euro(m.price)}"><i class="mpal__tick">✓</i></button>`; }).join('')}
+              ${hot.map(m => { const b = P.boxes[m.code]; return `<button type="button" class="mpal__hot ${cfg.selectedMotifs[m.id] ? 'selected' : ''}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%" onclick="toggleMotif('${m.id}')" aria-pressed="${cfg.selectedMotifs[m.id] ? 'true' : 'false'}" aria-label="${escH(m.label)}, plus ${euro(pm(m, POSITIONS.find(p => p.id === cfg.cur)).price)}" title="${escH(m.label)} · + ${euro(pm(m, POSITIONS.find(p => p.id === cfg.cur)).price)}"><i class="mpal__tick">✓</i></button>`; }).join('')}
             </div>` : '')
           + (rest.length ? `<div class="motifgrid">${rest.map(card).join('')}</div>` : '');
       };
