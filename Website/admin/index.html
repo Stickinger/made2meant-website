@@ -441,6 +441,31 @@
       letter-spacing: 0.05em;
     }
 
+    /* ── NEWSLETTER-BAUKASTEN ── */
+    .nlb__hint { font-size: 0.8rem; color: var(--color-muted); margin: 2px 0 12px; line-height: 1.5; }
+    .nlb__editing { background: #fff6e8; border: 1px solid #ecd9b5; border-radius: var(--radius); padding: 8px 12px; font-size: 0.82rem; margin-bottom: 14px; }
+    .nlb__blk { border: 1px solid var(--color-border); border-radius: var(--radius); margin-bottom: 10px; background: #fff; }
+    .nlb__head { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--color-border); font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
+    .nlb__head span { flex: 1; }
+    .nlb__head button { border: 1px solid var(--color-border); background: #fff; border-radius: 6px; width: 28px; height: 26px; cursor: pointer; font-size: 0.85rem; }
+    .nlb__head button:disabled { opacity: .3; cursor: default; }
+    .nlb__body { padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .nlb__body input[type=text], .nlb__body textarea, .nlb__body select { flex: 1 1 200px; min-width: 0; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 8px; font: inherit; font-size: 0.9rem; background: #fff; }
+    .nlb__body textarea { flex-basis: 100%; min-height: 96px; resize: vertical; }
+    .nlb__body select.nlb__al { flex: 0 0 auto; width: auto; }
+    .nlb__body img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+    .nlb__add { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; font-size: 0.8rem; color: var(--color-muted); }
+    .nlb__add button { border: 1px dashed var(--color-border); background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 0.8rem; cursor: pointer; }
+    .nlb__add button:hover { border-style: solid; border-color: var(--color-text); }
+    .nlb__accent { margin-top: 12px; font-size: 0.8rem; color: var(--color-muted); display: flex; align-items: center; gap: 8px; }
+    .nlb__accent input { width: 38px; height: 28px; padding: 0; border: 1px solid var(--color-border); border-radius: 6px; background: none; }
+    .nlb__dev button { border: 1px solid var(--color-border); background: #fff; padding: 4px 10px; font: inherit; font-size: 0.72rem; cursor: pointer; }
+    .nlb__dev button:first-child { border-radius: 999px 0 0 999px; } .nlb__dev button:last-child { border-radius: 0 999px 999px 0; border-left: 0; }
+    .nlb__dev button.on { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+    .nlb__stage { background: #ece8e1; border-radius: var(--radius); padding: 14px; display: flex; justify-content: center; }
+    .nlb__stage iframe { width: 100%; max-width: 620px; height: 420px; border: 0; background: #fff; border-radius: 8px; transition: max-width .2s; }
+    .nlb__stage.mobile iframe { max-width: 360px; }
+
     /* ── NEWSLETTER EDITOR ── */
     .newsletter-editor {
       min-height: 300px;
@@ -794,13 +819,34 @@
                   <label>Betreff</label>
                   <input type="text" id="nl-subject" placeholder="z.B. Neue Kollektion ist da!">
                 </div>
+                <div id="nlb-editing" class="nlb__editing" hidden></div>
                 <div class="field">
-                  <label>Inhalt (HTML erlaubt)</label>
-                  <textarea id="nl-content" rows="10" placeholder="Hallo {{name}},&#10;&#10;hier kommt dein Newsletter..."></textarea>
+                  <label>Inhalt gestalten</label>
+                  <p class="nlb__hint">Baue den Newsletter aus Bausteinen. <b>{{name}}</b> wird durch den Namen ersetzt, <b>**fett**</b> macht Text fett. Logo oben und Abmelde-Zeile unten kommen automatisch dazu.</p>
+                  <div id="nlb-blocks"></div>
+                  <div class="nlb__add">
+                    <span>+ Baustein:</span>
+                    <button type="button" onclick="nlbAdd('h')">Überschrift</button>
+                    <button type="button" onclick="nlbAdd('t')">Text</button>
+                    <button type="button" onclick="nlbAdd('img')">Bild</button>
+                    <button type="button" onclick="nlbAdd('btn')">Button</button>
+                    <button type="button" onclick="nlbAdd('prod')">Produkt</button>
+                    <button type="button" onclick="nlbAdd('code')">Rabattcode</button>
+                    <button type="button" onclick="nlbAdd('hr')">Trennlinie</button>
+                    <button type="button" onclick="nlbAdd('html')">Eigenes HTML</button>
+                  </div>
+                  <div class="nlb__accent">Farbe für Buttons: <input type="color" id="nlb-accent" value="#C4673F" oninput="nlbAccent=this.value;nlbPreview()"></div>
+                  <textarea id="nl-content" hidden></textarea>
+                </div>
+                <div class="field">
+                  <label style="display:flex;justify-content:space-between;align-items:center">Vorschau – so kommt die E-Mail an
+                    <span class="nlb__dev"><button type="button" id="nlb-dev-d" class="on" onclick="nlbDevice(false)">Computer</button><button type="button" id="nlb-dev-m" onclick="nlbDevice(true)">Handy</button></span></label>
+                  <div class="nlb__stage"><iframe id="nlb-preview" title="Newsletter-Vorschau" sandbox="allow-same-origin"></iframe></div>
                 </div>
                 <div style="display:flex;gap:10px;">
                   <button class="btn-sm btn-sm--outline" onclick="saveFx(this, () => saveNewsletter('draft'), 'Entwurf gespeichert')">Als Entwurf speichern</button>
                   <button class="btn-sm btn-sm--primary" onclick="saveFx(this, () => saveNewsletter('send'), 'Newsletter gesendet', 'Sendet …', '✓ Gesendet')">Jetzt senden →</button>
+                  <button class="btn-sm btn-sm--outline" style="margin-left:auto" onclick="if(confirm('Alles leeren und neu anfangen?')) nlbReset()">Neu anfangen</button>
                 </div>
               </div>
             </div>
@@ -2043,7 +2089,7 @@ function renderColorVariants() {
             <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-muted);margin-bottom:6px;">${lbl}</div>
             ${c.photos[lbl] ? `<div style="position:relative;max-width:170px;margin:0 auto 6px;line-height:0;cursor:pointer;overflow:hidden;border-radius:6px" title="Stickstelle einstellen" onclick="openAreaEditor(${i}, ${JSON.stringify(lbl).replace(/"/g,'&quot;')})"><img src="${c.photos[lbl]}" alt="" style="width:100%;display:block;">${areaOf(c, lbl) ? `<span style="position:absolute;left:${areaOf(c, lbl).x * 100}%;top:${areaOf(c, lbl).y * 100}%;width:${areaOf(c, lbl).w * 100}%;height:${areaOf(c, lbl).h * 100}%;border:2px dashed #fff;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.65)"></span>` : ''}</div>
             <div style="font-size:0.72rem;color:${areaOf(c, lbl) ? '#2e7d4f' : 'var(--color-muted)'};margin-bottom:6px">${areaOf(c, lbl) ? '✓ Stickstelle eingestellt' : 'Stickstelle noch nicht eingestellt'}</div>
-            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:6px"><button type="button" class="btn-sm" style="font-size:0.72rem;padding:3px 10px" onclick="openAreaEditor(${i}, ${JSON.stringify(lbl).replace(/"/g,'&quot;')})">Stickstelle ${areaOf(c, lbl) ? 'ändern' : 'einstellen'}</button><button type="button" class="btn-sm btn-sm--outline" style="font-size:0.72rem;padding:3px 10px" onclick="rotateVariantPhoto(${i}, ${JSON.stringify(lbl).replace(/"/g,'&quot;')}, this)">↻ Drehen</button></div>` : ''}
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:6px"><button type="button" class="btn-sm" style="font-size:0.72rem;padding:3px 10px" onclick="openAreaEditor(${i}, ${JSON.stringify(lbl).replace(/"/g,'&quot;')})">Stickstelle ${areaOf(c, lbl) ? 'ändern' : 'einstellen'}</button>${areaOf(c, lbl) && colorVariants.length > 1 ? `<button type="button" class="btn-sm btn-sm--outline" style="font-size:0.72rem;padding:3px 10px" title="Diese Stickstelle bei allen anderen Farben genauso setzen" onclick="copyAreaToAll(${i}, ${JSON.stringify(lbl).replace(/"/g,'&quot;')}, this)">Für alle Farben übernehmen</button>` : ''}<button type="button" class="btn-sm btn-sm--outline" style="font-size:0.72rem;padding:3px 10px" onclick="rotateVariantPhoto(${i}, ${JSON.stringify(lbl).replace(/"/g,'&quot;')}, this)">↻ Drehen</button><button type="button" class="btn-sm btn-sm--outline" style="font-size:0.72rem;padding:3px 10px" onclick="showAreaFull(${i}, ${JSON.stringify(lbl).replace(/"/g,'&quot;')})">⤢ Vollansicht</button></div>` : ''}
             <div class="dropzone dropzone--row" tabindex="0" role="button"
                  aria-label="Foto für ${lbl} hochladen"
                  onclick="this.querySelector('input[type=file]').click()"
@@ -2077,6 +2123,7 @@ function openAreaEditor(i, lbl) {
     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
       ${areaOf(c, lbl) ? '<button type="button" class="btn-sm btn-sm--outline" style="margin-right:auto" onclick="clearArea()">Einstellung löschen</button>' : ''}
       <button type="button" class="btn-sm btn-sm--outline" onclick="closeAreaEditor()">Abbrechen</button>
+      ${colorVariants.length > 1 ? '<button type="button" class="btn-sm btn-sm--outline" onclick="applyArea(this, true)">Übernehmen für alle Farben</button>' : ''}
       <button type="button" class="btn-sm" onclick="applyArea(this)">Übernehmen</button>
     </div></div>`;
   document.body.appendChild(o);
@@ -2122,7 +2169,53 @@ function areaIsDark(url, r) {
     im.src = url + (url.includes('?') ? '&' : '?') + 'area=1';
   });
 }
-async function applyArea(btn) {
+// Vollansicht: das leere Foto groß mit eingezeichneter Stickstelle (nur ansehen)
+function showAreaFull(i, lbl) {
+  const c = colorVariants[i]; const url = c && c.photos[lbl]; if (!url) return;
+  const a = areaOf(c, lbl);
+  const old = document.getElementById('area-full'); if (old) old.remove();
+  const o = document.createElement('div'); o.id = 'area-full';
+  o.style.cssText = 'position:fixed;inset:0;z-index:4000;background:rgba(20,15,12,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px';
+  o.innerHTML = `<div style="color:#fff;font-size:0.9rem;font-weight:700">${esc(c.name || 'Farbe')} · ${esc(lbl)}${a ? '' : ' · Stickstelle noch nicht eingestellt'}</div>
+    <div style="position:relative;line-height:0"><img src="${esc(url)}" alt="" style="display:block;max-width:92vw;max-height:calc(100vh - 150px);border-radius:8px">${a ? `<span style="position:absolute;left:${a.x * 100}%;top:${a.y * 100}%;width:${a.w * 100}%;height:${a.h * 100}%;border:3px dashed #fff;border-radius:6px;box-shadow:0 0 0 1.5px rgba(0,0,0,.7)"></span>` : ''}</div>
+    <div style="display:flex;gap:8px"><button type="button" class="btn-sm" id="area-full-edit">Stickstelle ${a ? 'ändern' : 'einstellen'}</button><button type="button" class="btn-sm btn-sm--outline" style="background:#fff" id="area-full-close">Schließen</button></div>`;
+  const close = () => { o.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  o.addEventListener('click', e => { if (e.target === o || e.target.id === 'area-full-close') close(); });
+  o.querySelector('#area-full-edit').onclick = () => { close(); openAreaEditor(i, lbl); };
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(o);
+}
+// Seitenverhältnis eines Fotos (Breite / Höhe)
+function imgAspect(url) {
+  return new Promise(res => { const im = new Image(); im.onload = () => res(im.naturalWidth / im.naturalHeight); im.onerror = () => res(null); im.src = url; });
+}
+// Stickstelle einer Farbe bei allen anderen Farben genauso setzen (gleiche Stelle im Foto).
+// Hell/Dunkel wird je Farbe neu aus dem eigenen Foto bestimmt.
+async function copyAreaToAll(i, lbl, btn, quiet) {
+  const src = areaOf(colorVariants[i], lbl); if (!src) return 0;
+  const targets = colorVariants.map((c, j) => ({ c, j })).filter(t => t.j !== i && t.c.photos && t.c.photos[lbl]);
+  const noPhoto = colorVariants.filter((c, j) => j !== i && !(c.photos && c.photos[lbl])).length;
+  if (!targets.length) { alert('Die anderen Farben haben noch kein leeres Foto für „' + lbl + '“. Bitte zuerst die Fotos hochladen.'); return 0; }
+  const have = targets.filter(t => areaOf(t.c, lbl)).length;
+  if (have && !confirm(have + ' andere Farbe(n) haben schon eine eigene Stickstelle für „' + lbl + '“. Mit dieser überschreiben?')) return 0;
+  if (btn) { btn.disabled = true; btn.textContent = '…'; }
+  const rd = v => Math.round(v * 10000) / 10000, r = { x: src.x, y: src.y, w: src.w, h: src.h };
+  let n = 0, differ = 0;
+  for (const t of targets) {
+    const url = t.c.photos[lbl];
+    const [a, dark] = await Promise.all([imgAspect(url), areaIsDark(url, r)]);
+    if (!a) continue;
+    if (src.a && Math.abs(a - src.a) / src.a > 0.03) differ++;
+    if (!t.c.areas) t.c.areas = {};
+    t.c.areas[lbl] = { ...r, a: rd(a), dark }; n++;
+  }
+  renderColorVariants();
+  if (!quiet) showToast('Stickstelle für ' + n + ' weitere Farbe(n) übernommen – jetzt noch das Produkt speichern');
+  if (differ || noPhoto) alert((differ ? differ + ' Foto(s) haben ein anderes Format als dieses. Dort bitte kurz prüfen, ob der Rahmen passt.\n' : '') + (noPhoto ? noPhoto + ' Farbe(n) haben noch kein leeres Foto und wurden übersprungen.' : ''));
+  return n;
+}
+async function applyArea(btn, all) {
   if (!areaEdit) return;
   const img = document.querySelector('#area-img img');
   if (!img || !img.naturalWidth) { alert('Das Foto ist noch nicht geladen. Bitte kurz warten.'); return; }
@@ -2133,6 +2226,7 @@ async function applyArea(btn) {
   if (!c.areas) c.areas = {};
   c.areas[lbl] = { x: rd(r.x), y: rd(r.y), w: rd(r.w), h: rd(r.h), a: rd(img.naturalWidth / img.naturalHeight), dark };
   closeAreaEditor(); renderColorVariants();
+  if (all) { await copyAreaToAll(i, lbl); return; }
   showToast('Stickstelle übernommen – jetzt noch das Produkt speichern');
 }
 
@@ -3442,12 +3536,13 @@ async function loadNewsletter() {
     </table>` : '<div class="empty-state"><p>Noch keine Abonnenten.</p></div>';
 
   const nls = nlRes.data || [];
+  nlbList = nls; nlbInit();
   document.getElementById('newsletters-list').innerHTML = nls.length ? `
     <table class="data-table">
       <thead><tr><th>Betreff</th><th>Status</th><th>Empfänger</th><th>Datum</th></tr></thead>
       <tbody>${nls.map(n=>`
         <tr>
-          <td style="font-size:0.85rem;"><strong>${n.subject}</strong></td>
+          <td style="font-size:0.85rem;"><strong>${esc(n.subject)}</strong>${n.status !== 'sent' ? ` <button class="btn-sm btn-sm--outline" style="margin-left:6px" onclick="nlbOpen('${n.id}')">Bearbeiten</button>` : ` <button class="btn-sm btn-sm--outline" style="margin-left:6px" onclick="nlbOpen('${n.id}', true)">Als Vorlage</button>`}</td>
           <td>${n.status === 'sent' ? '<span class="badge badge--green">Gesendet</span>' : '<span class="badge badge--yellow">Entwurf</span>'}</td>
           <td>${n.recipient_count || '—'}</td>
           <td style="color:var(--color-muted);font-size:0.8rem;">${fmtDate(n.created_at)}</td>
@@ -3493,17 +3588,135 @@ function exportSubscribersCsv() {
   a.click(); URL.revokeObjectURL(url);
 }
 
+// ── Newsletter-Baukasten: Bausteine → E-Mail-taugliches HTML (Inline-Styles) ──
+// Die Bausteine stehen als Kommentar am Anfang des gespeicherten HTML, damit Entwürfe wieder geöffnet werden können.
+const NLB_SITE = 'https://made2meant.com';
+const NLB_NAMES = { h: 'Überschrift', t: 'Text', img: 'Bild', btn: 'Button', prod: 'Produkt', code: 'Rabattcode', hr: 'Trennlinie', html: 'Eigenes HTML' };
+let nlb = [], nlbAccent = '#C4673F', nlbEditId = null, nlbList = [], nlbProducts = null, nlbStarted = false;
+function nlbStart() { return [{ type: 't', text: 'Hallo {{name}},\n\nhier kommt dein Newsletter …', align: 'left' }]; }
+function nlbInit() {
+  if (!nlbStarted) { nlbStarted = true; nlb = nlbStart(); nlbRender(); }
+  if (!nlbProducts) db.from('products').select('name, slug, price, image_url').eq('active', true).order('sort_order').then(({ data }) => { nlbProducts = data || []; nlbRender(); });
+}
+function nlbReset() {
+  nlb = nlbStart(); nlbEditId = null; nlbAccent = '#C4673F';
+  document.getElementById('nl-subject').value = ''; document.getElementById('nlb-accent').value = nlbAccent;
+  nlbRender();
+}
+function nlbAdd(type) {
+  const d = { h: { text: 'Neue Überschrift', align: 'left' }, t: { text: '', align: 'left' }, img: { src: '', link: '', alt: '' },
+    btn: { text: 'Jetzt entdecken', link: NLB_SITE, align: 'center' }, prod: { slug: '', btn: 'Jetzt gestalten' },
+    code: { code: '', text: 'Dein Gutscheincode' }, hr: {}, html: { html: '' } }[type];
+  nlb.push({ type, ...d }); nlbRender();
+}
+function nlbMove(i, d) { const j = i + d; if (j < 0 || j >= nlb.length) return; [nlb[i], nlb[j]] = [nlb[j], nlb[i]]; nlbRender(); }
+function nlbDel(i) { nlb.splice(i, 1); nlbRender(); }
+function nlbDup(i) { nlb.splice(i + 1, 0, JSON.parse(JSON.stringify(nlb[i]))); nlbRender(); }
+function nlbSet(i, k, v, rerender) { nlb[i][k] = v; rerender ? nlbRender() : nlbPreview(); }
+async function nlbPhoto(i, file) { if (!file) return; const url = await uploadToStorage(file); if (url) { nlb[i].src = url; nlbRender(); } }
+function nlbPick(i, slug) {
+  const p = (nlbProducts || []).find(x => x.slug === slug);
+  Object.assign(nlb[i], p ? { slug, name: p.name, price: p.price, img: p.image_url } : { slug: '', name: '', price: null, img: '' });
+  nlbRender();
+}
+function nlbAbs(u) { u = String(u || '').trim(); return !u ? '' : /^(https?:|mailto:)/i.test(u) ? u : NLB_SITE + '/' + u.replace(/^\//, ''); }
+function nlbHasContent() { return nlb.some(b => b.type === 'hr' ? false : b.type === 'img' ? b.src : b.type === 'prod' ? b.slug : b.type === 'code' ? b.code : b.type === 'html' ? (b.html || '').trim() : (b.text || '').trim()); }
+// Text: sicher machen, {{name}} bleibt, **fett**, Leerzeile = neuer Absatz
+function nlbText(t) {
+  return esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\r/g, '');
+}
+function nlbAlignSel(i, b) {
+  return `<select class="nlb__al" onchange="nlbSet(${i},'align',this.value)" aria-label="Ausrichtung">${[['left', 'Links'], ['center', 'Mittig']].map(([v, l]) => `<option value="${v}" ${b.align === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+}
+function nlbRender() {
+  const box = document.getElementById('nlb-blocks'); if (!box) return;
+  const ed = document.getElementById('nlb-editing');
+  if (ed) { ed.hidden = !nlbEditId; ed.textContent = nlbEditId ? 'Du bearbeitest einen gespeicherten Entwurf. „Als Entwurf speichern“ überschreibt ihn.' : ''; }
+  box.innerHTML = nlb.map((b, i) => {
+    let f = '';
+    if (b.type === 'h') f = `<input type="text" value="${esc(b.text)}" placeholder="Überschrift" oninput="nlbSet(${i},'text',this.value)">${nlbAlignSel(i, b)}`;
+    else if (b.type === 't') f = `<textarea placeholder="Dein Text …" oninput="nlbSet(${i},'text',this.value)">${esc(b.text)}</textarea>${nlbAlignSel(i, b)}`;
+    else if (b.type === 'img') f = `${b.src ? `<img src="${esc(b.src)}" alt="">` : ''}
+      <div class="dropzone dropzone--row" tabindex="0" role="button" onclick="this.querySelector('input').click()" ondragover="event.preventDefault()" ondrop="event.preventDefault();nlbPhoto(${i}, event.dataTransfer.files[0])">${b.src ? 'Bild ersetzen' : 'Bild ziehen / klicken'}
+        <input type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="nlbPhoto(${i}, this.files[0]); this.value=''"></div>
+      <input type="text" value="${esc(b.link)}" placeholder="Link beim Antippen (optional)" oninput="nlbSet(${i},'link',this.value)">`;
+    else if (b.type === 'btn') f = `<input type="text" value="${esc(b.text)}" placeholder="Text auf dem Button" oninput="nlbSet(${i},'text',this.value)">
+      <input type="text" value="${esc(b.link)}" placeholder="Link, z.B. https://made2meant.com/shop.html" oninput="nlbSet(${i},'link',this.value)">${nlbAlignSel(i, b)}`;
+    else if (b.type === 'prod') f = `${b.img ? `<img src="${esc(nlbAbs(b.img))}" alt="">` : ''}
+      <select onchange="nlbPick(${i}, this.value)"><option value="">${nlbProducts ? 'Produkt wählen …' : 'Produkte laden …'}</option>${(nlbProducts || []).map(p => `<option value="${esc(p.slug)}" ${p.slug === b.slug ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+      <input type="text" value="${esc(b.btn)}" placeholder="Text auf dem Button" oninput="nlbSet(${i},'btn',this.value)">`;
+    else if (b.type === 'code') f = `<input type="text" value="${esc(b.text)}" placeholder="Zeile darüber, z.B. 10 % auf alles" oninput="nlbSet(${i},'text',this.value)">
+      <input type="text" value="${esc(b.code)}" placeholder="CODE" style="text-transform:uppercase" oninput="nlbSet(${i},'code',this.value.toUpperCase())">`;
+    else if (b.type === 'hr') f = `<span style="font-size:0.8rem;color:var(--color-muted)">Eine feine Linie mit Abstand.</span>`;
+    else if (b.type === 'html') f = `<textarea placeholder="&lt;p&gt;Eigenes HTML …&lt;/p&gt;" style="font-family:monospace;font-size:0.8rem" oninput="nlbSet(${i},'html',this.value)">${esc(b.html)}</textarea>`;
+    return `<div class="nlb__blk"><div class="nlb__head"><span>${NLB_NAMES[b.type]}</span>
+      <button type="button" title="Nach oben" ${i ? '' : 'disabled'} onclick="nlbMove(${i},-1)">↑</button>
+      <button type="button" title="Nach unten" ${i < nlb.length - 1 ? '' : 'disabled'} onclick="nlbMove(${i},1)">↓</button>
+      <button type="button" title="Verdoppeln" onclick="nlbDup(${i})">⧉</button>
+      <button type="button" title="Löschen" onclick="nlbDel(${i})">✕</button></div><div class="nlb__body">${f}</div></div>`;
+  }).join('') || '<p class="nlb__hint">Noch kein Baustein – füge unten einen hinzu.</p>';
+  nlbPreview();
+}
+function nlbButton(text, link, align) {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" ${align === 'left' ? '' : 'align="center"'} style="margin:${align === 'left' ? '4px 0 22px' : '4px auto 22px'}"><tr><td style="background:${nlbAccent};border-radius:999px"><a href="${esc(nlbAbs(link) || NLB_SITE)}" style="display:inline-block;padding:13px 30px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none">${esc(text || 'Mehr erfahren')}</a></td></tr></table>`;
+}
+function nlbHtml(withData) {
+  const out = nlb.map(b => {
+    const al = b.align === 'center' ? 'center' : 'left';
+    if (b.type === 'h') return (b.text || '').trim() ? `<h2 style="font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.3;color:#2B120E;margin:8px 0 14px;text-align:${al}">${nlbText(b.text)}</h2>` : '';
+    if (b.type === 't') return (b.text || '').trim().split(/\n\s*\n/).map(p => `<p style="margin:0 0 16px;text-align:${al}">${nlbText(p).replace(/\n/g, '<br>')}</p>`).join('');
+    if (b.type === 'img') { if (!b.src) return ''; const im = `<img src="${esc(nlbAbs(b.src))}" alt="${esc(b.alt || '')}" width="560" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:12px">`; return `<div style="margin:6px 0 20px">${b.link ? `<a href="${esc(nlbAbs(b.link))}">${im}</a>` : im}</div>`; }
+    if (b.type === 'btn') return nlbButton(b.text, b.link, al);
+    if (b.type === 'prod') { if (!b.slug) return ''; const url = NLB_SITE + '/product.html?slug=' + encodeURIComponent(b.slug);
+      return `<div style="margin:6px 0 22px;border:1px solid #eadfce;border-radius:14px;padding:16px;text-align:center;background:#fffdf9">${b.img ? `<a href="${url}"><img src="${esc(nlbAbs(b.img))}" alt="${esc(b.name)}" width="300" style="display:block;width:100%;max-width:300px;height:auto;margin:0 auto 12px;border:0;border-radius:10px"></a>` : ''}<div style="font-family:Georgia,'Times New Roman',serif;font-size:19px;color:#2B120E;margin:0 0 4px">${esc(b.name)}</div>${b.price != null ? `<div style="font-size:15px;color:#6b635b;margin:0 0 12px">ab € ${Number(b.price).toFixed(2).replace('.', ',')}</div>` : ''}${nlbButton(b.btn || 'Jetzt gestalten', url, 'center').replace('4px auto 22px', '0 auto')}</div>`; }
+    if (b.type === 'code') return (b.code || '').trim() ? `<div style="margin:6px 0 22px;border:2px dashed ${nlbAccent};border-radius:14px;padding:16px;text-align:center">${(b.text || '').trim() ? `<div style="font-size:14px;color:#6b635b;margin:0 0 6px">${nlbText(b.text)}</div>` : ''}<div style="font-family:'Courier New',monospace;font-size:24px;font-weight:bold;letter-spacing:3px;color:#2B120E">${esc(b.code)}</div></div>` : '';
+    if (b.type === 'hr') return `<div style="border-top:1px solid #e5ddd0;margin:24px 0;font-size:0;line-height:0">&nbsp;</div>`;
+    if (b.type === 'html') return b.html || '';
+    return '';
+  }).join('\n');
+  const data = withData ? '<!--m2m-nl:' + btoa(unescape(encodeURIComponent(JSON.stringify({ a: nlbAccent, b: nlb })))) + '-->\n' : '';
+  return data + out;
+}
+function nlbPreview() {
+  const fr = document.getElementById('nlb-preview'); if (!fr) return;
+  // gleicher Rahmen wie beim Versand (newsletter-broadcast)
+  fr.srcdoc = `<!doctype html><meta charset="utf-8"><body style="margin:0;padding:18px;background:#fff"><div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1c1c1c">
+    <h1 style="color:#2B120E;font-size:22px;margin:0 0 16px">made2meant</h1>
+    <div style="font-size:15px;line-height:1.7;color:#2a2724">${nlbHtml(false).replaceAll('{{name}}', 'Anna')}</div>
+    <p style="margin:30px 0 0;font-size:11px;color:#a9a49c;line-height:1.6">Du erhältst diese E-Mail, weil du den made2meant-Newsletter abonniert hast.<br><u>Newsletter abbestellen</u> · Made2Meant GmbH · Franz-Broschek-Platz 5a · 2514 Möllersdorf · Österreich</p></div></body>`;
+  fr.onload = () => { try { fr.style.height = Math.max(260, fr.contentDocument.documentElement.scrollHeight + 4) + 'px'; } catch (_) {} };
+}
+function nlbDevice(mobile) {
+  document.querySelector('.nlb__stage').classList.toggle('mobile', mobile);
+  document.getElementById('nlb-dev-m').classList.toggle('on', mobile); document.getElementById('nlb-dev-d').classList.toggle('on', !mobile);
+  setTimeout(nlbPreview, 220);
+}
+// Entwurf öffnen (oder einen gesendeten Newsletter als Vorlage für einen neuen nehmen)
+function nlbOpen(id, asCopy) {
+  const n = nlbList.find(x => String(x.id) === String(id)); if (!n) return;
+  if (nlbHasContent() && nlb.length && !confirm('Der aktuelle Inhalt im Editor wird ersetzt. Weiter?')) return;
+  const m = /^<!--m2m-nl:([A-Za-z0-9+/=]+)-->/.exec(n.content || '');
+  let ok = false;
+  if (m) { try { const d = JSON.parse(decodeURIComponent(escape(atob(m[1])))); nlb = d.b || []; nlbAccent = d.a || '#C4673F'; ok = true; } catch (_) {} }
+  if (!ok) nlb = [{ type: 'html', html: n.content || '' }];
+  nlbEditId = asCopy ? null : n.id;
+  document.getElementById('nl-subject').value = n.subject || ''; document.getElementById('nlb-accent').value = nlbAccent;
+  nlbRender(); document.getElementById('nl-subject').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 async function saveNewsletter(action) {
   const subject = document.getElementById('nl-subject').value.trim();
-  const content = document.getElementById('nl-content').value.trim();
-  if (!subject || !content) { alert('Bitte Betreff und Inhalt ausfüllen.'); return; }
+  if (!subject || !nlbHasContent()) { alert('Bitte Betreff und Inhalt ausfüllen.'); return; }
+  const content = nlbHtml(true);
+  document.getElementById('nl-content').value = content;
 
   // Entwurf speichern
   if (action !== 'send') {
-    const { error } = await db.from('newsletters').insert({ subject, content, status: 'draft', recipient_count: 0 });
+    const { error } = nlbEditId
+      ? await db.from('newsletters').update({ subject, content }).eq('id', nlbEditId).eq('status', 'draft')
+      : await db.from('newsletters').insert({ subject, content, status: 'draft', recipient_count: 0 });
     if (error) { alert('Fehler: ' + error.message); return; }
-    document.getElementById('nl-subject').value = '';
-    document.getElementById('nl-content').value = '';
+    nlbReset();
     loadNewsletter();
     return true;
   }
@@ -3514,8 +3727,9 @@ async function saveNewsletter(action) {
   if (!confirm(`Newsletter „${subject}" jetzt an ${confirmedCount} bestätigte Abonnenten senden?`)) return;
 
   // Datensatz anlegen (Entwurf) für eine ID; die Function markiert ihn bei Erfolg als „gesendet"
-  const { data: rec, error: insErr } = await db.from('newsletters')
-    .insert({ subject, content, status: 'draft', recipient_count: 0 }).select().single();
+  const { data: rec, error: insErr } = nlbEditId
+    ? await db.from('newsletters').update({ subject, content }).eq('id', nlbEditId).eq('status', 'draft').select().single()
+    : await db.from('newsletters').insert({ subject, content, status: 'draft', recipient_count: 0 }).select().single();
   if (insErr) { alert('Fehler: ' + insErr.message); return; }
 
   const { data, error } = await db.functions.invoke('newsletter-broadcast', {
@@ -3529,8 +3743,7 @@ async function saveNewsletter(action) {
     return;
   }
   alert(`Newsletter gesendet an ${data.sent || 0} Abonnenten` + (data.failed ? ` · ${data.failed} fehlgeschlagen` : '') + '.');
-  document.getElementById('nl-subject').value = '';
-  document.getElementById('nl-content').value = '';
+  nlbReset();
   loadNewsletter();
   return true;
 }
