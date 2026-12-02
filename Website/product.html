@@ -1731,7 +1731,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
         if (part && cfg.setColors[part.slug]) rows.push([part.opt, cfg.setColors[part.slug]]);
         if (!e) { rows.push(['Bestickung', 'ohne']); return; }
         const lines = e.text.split('\n').filter(x => x.trim());
-        rows.push(['Text', (lines.length ? lines.join(' / ') : 'ohne Text – nur Motiv') + (e.c.place ? ' (' + e.c.place + ')' : '')]);
+        rows.push(['Text', (lines.length ? lines.join(' / ') : 'ohne Text – nur Motiv') + (e.c.place && (e.pos.placements || []).length > 1 ? ' (' + e.c.place + ')' : '')]);   // Platzierung nur zeigen, wenn der Kunde zwischen mehreren wählen konnte
         if (e.hasT) { rows.push(['Schrift', e.d.font.nr + ' – ' + e.d.font.name]); if (e.d.threadColor) rows.push(['Garnfarbe', e.d.threadColor.name]); }
         rows.push(['Motiv', e.motifs.length ? e.motifs.map(m => m.label).join(', ') : 'ohne']);
       });
