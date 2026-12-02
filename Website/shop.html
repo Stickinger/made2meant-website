@@ -380,6 +380,10 @@
         (data || []).forEach(im => {
           const ov = im.option_values || {};
           const keys = Object.keys(ov);
+          // Fotos für die Maus-Diashow auf der Karte (js/card-hover.js): allgemeine Fotos + reine Farbfotos, keine leeren Stickstellen-Fotos
+          if (im.url && (!keys.length || (keys.length === 1 && /kappe|farbe/i.test(keys[0])))) {
+            (window.cardPhotos = window.cardPhotos || {}); (window.cardPhotos[im.product_id] = window.cardPhotos[im.product_id] || []).push({ url: im.url, color: keys.length ? String(ov[keys[0]]).toLowerCase() : null });
+          }
           if (keys.length !== 1 || !/kappe|farbe/i.test(keys[0]) || !im.url) return;   // nur reine Farbfotos
           const name = String(ov[keys[0]]);
           const m = colorPhotoMap[im.product_id] || (colorPhotoMap[im.product_id] = {});
@@ -477,5 +481,6 @@
     init();
   </script>
 
+<script src="/js/card-hover.js" defer></script>
 </body>
 </html>

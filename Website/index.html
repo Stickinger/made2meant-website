@@ -645,6 +645,10 @@
         const { data } = await Promise.race([db.from('product_images').select('product_id, url, option_values, sort_order').order('sort_order'), t]);
         (data || []).forEach(im => {
           const ov = im.option_values || {}, keys = Object.keys(ov);
+          // Fotos für die Maus-Diashow auf der Karte (js/card-hover.js): allgemeine Fotos + reine Farbfotos, keine leeren Stickstellen-Fotos
+          if (im.url && (!keys.length || (keys.length === 1 && /kappe|farbe/i.test(keys[0])))) {
+            (window.cardPhotos = window.cardPhotos || {}); (window.cardPhotos[im.product_id] = window.cardPhotos[im.product_id] || []).push({ url: im.url, color: keys.length ? String(ov[keys[0]]).toLowerCase() : null });
+          }
           if (keys.length !== 1 || !/kappe|farbe/i.test(keys[0]) || !im.url) return;   // nur reine Farbfotos
           const name = String(ov[keys[0]]);
           const m = cardColors[im.product_id] || (cardColors[im.product_id] = {});
@@ -973,5 +977,6 @@
     init();
   </script>
 
+<script src="/js/card-hover.js" defer></script>
 </body>
 </html>

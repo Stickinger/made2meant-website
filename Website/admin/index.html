@@ -308,6 +308,19 @@
     .psec__st { margin-left: auto; font-weight: 400; font-size: 0.8rem; color: var(--color-muted); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
     .psec__st.ok { color: #2e7d4f; }
     .psec > .form-grid { padding: 14px; }
+    /* Bestellungen: Reiter nach Arbeitsschritt + Suche */
+    .otabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .otab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--color-border); border-radius: 999px; background: #fff; font: inherit; font-size: 0.85rem; cursor: pointer; }
+    .otab b { font-size: 0.75rem; min-width: 22px; text-align: center; padding: 1px 7px; border-radius: 999px; background: var(--color-surface-2, #F1ECE3); }
+    .otab.on { background: var(--color-text); color: #fff; border-color: var(--color-text); font-weight: 700; }
+    .otab.on b { background: rgba(255,255,255,.2); color: #fff; }
+    .otab--todo:not(.on) b.has { background: var(--color-primary); color: #fff; }
+    .otools { margin-bottom: 12px; }
+    .otools input { width: 100%; max-width: 520px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius); font: inherit; font-size: 0.9rem; background: #fff; }
+    .oitem { margin-bottom: 6px; font-size: 0.85rem; line-height: 1.45; } .oitem:last-child { margin-bottom: 0; }
+    .oitem__txt { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 6px; background: #fff6e8; border: 1px solid #ecd9b5; font-weight: 700; }
+    .oitem small { display: block; color: var(--color-muted); font-size: 0.76rem; }
+    .oage { display: block; font-size: 0.72rem; color: var(--color-muted); } .oage.late { color: var(--color-danger, #b3402e); font-weight: 700; }
     .psec--img { margin-bottom: 8px; }
     .psec--img > summary small { font-weight: 400; font-size: 0.78rem; color: var(--color-muted); }
     .psec__body { padding: 14px; }
@@ -764,27 +777,20 @@
       <div id="tab-orders" class="tab-panel">
         <div class="page-header">
           <h2>Bestellungen</h2>
-          <select id="order-filter" onchange="loadOrdersTable()" style="padding:6px 10px;border:1px solid var(--color-border);border-radius:4px;font-size:0.8rem;">
-            <option value="">Alle Status</option>
-            <option value="pending">Ausstehend</option>
-            <option value="processing">In Bearbeitung</option>
-            <option value="shipped">Versendet</option>
-            <option value="delivered">Zugestellt</option>
-            <option value="cancelled">Storniert</option>
-          </select>
+        </div>
+        <div class="otabs" id="order-tabs"></div>
+        <div class="otools">
+          <input type="search" id="order-search" placeholder="Suchen: Name, E-Mail, Bestell-Nr. oder gestickter Text …" oninput="renderOrdersTable()">
         </div>
         <div class="admin-card">
           <div id="orders-table" style="overflow-x:auto;"></div>
         </div>
 
         <!-- Widerrufe (über widerruf.html eingegangen) -->
-        <div class="admin-card" style="margin-top:20px;">
-          <div class="admin-card__header">
-            <h3>Widerrufe</h3>
-            <span id="withdrawals-count" style="font-size:0.75rem;color:var(--color-muted);">—</span>
-          </div>
+        <details class="psec" style="margin-top:20px;">
+          <summary>Widerrufe<span class="psec__st" id="withdrawals-count">—</span></summary>
           <div id="withdrawals-table" style="overflow-x:auto;"></div>
-        </div>
+        </details>
       </div>
 
       <!-- ══════════ UMSATZ ══════════ -->
@@ -3316,36 +3322,74 @@ async function showCustomerOrders(i) {
     `<div style="display:flex;gap:14px;align-items:center;padding:4px 0;font-size:0.82rem;"><code>#${o.id.slice(0,8).toUpperCase()}</code><span>${fmtDate(o.created_at)}</span><strong>${fmt(Number(o.total) || 0)}</strong><span>${esc((STATUS[o.status] || {}).label || o.status)}</span><button class="btn-sm btn-sm--outline" onclick="viewOrder('${o.id}')">Details</button></div>`).join('') || 'Keine Bestellungen.';
 }
 
+// Reiter nach Arbeitsschritt. „Ausstehend“ (pending) = noch nicht bezahlt, gehört nicht zur Arbeit.
+const ORDER_TABS = [
+  { key: 'todo',      label: 'Zu erledigen',  match: o => o.status === 'processing' },
+  { key: 'shipped',   label: 'Versendet',     match: o => o.status === 'shipped' },
+  { key: 'delivered', label: 'Zugestellt',    match: o => o.status === 'delivered' },
+  { key: 'pending',   label: 'Nicht bezahlt', match: o => o.status === 'pending' },
+  { key: 'cancelled', label: 'Storniert',     match: o => o.status === 'cancelled' },
+  { key: 'all',       label: 'Alle',          match: () => true },
+];
+let ordersAll = [], ordersTab = 'todo';
 async function loadOrdersTable() {
-  const filter = document.getElementById('order-filter')?.value;
-  let query = db.from('orders').select('*').order('created_at', { ascending: false });
-  if (filter) query = query.eq('status', filter);
-  const { data } = await query;
-
-  document.getElementById('orders-table').innerHTML = data?.length ? `
+  const { data, error } = await db.from('orders').select('*, order_items(*)').order('created_at', { ascending: false });
+  if (error) { document.getElementById('orders-table').innerHTML = '<div class="empty-state"><p>Bestellungen konnten nicht geladen werden: ' + esc(error.message) + '</p></div>'; return; }
+  ordersAll = data || [];
+  renderOrdersTable();
+}
+function setOrdersTab(k) { ordersTab = k; renderOrdersTable(); }
+// Was wird gestickt? Text, Motiv, Schrift, Garn – direkt in der Liste
+function orderItemHtml(i) {
+  const o = i.options || {}, ent = Object.entries(o);
+  const pick = re => ent.filter(([k]) => re.test(k)).map(([, v]) => String(v)).filter(Boolean);
+  const texts = ent.filter(([k]) => /^(name|text|zeile)|bestickung$|– text$/i.test(k) && !/stelle|position|anordnung|größe/i.test(k)).map(([, v]) => String(v)).filter(Boolean);
+  const farbe = pick(/^farbe$/i)[0];
+  const meta = [['Motiv', pick(/^motive?$/i)], ['Schrift', pick(/^schriftart$/i)], ['Garn', pick(/^garnfarbe$/i)]].filter(([, v]) => v.length).map(([l, v]) => l + ': ' + esc(v.join(', '))).join(' · ');
+  return `<div class="oitem">${i.quantity}× <strong>${esc(i.name)}</strong>${farbe ? ' <span style="color:var(--color-muted)">(' + esc(farbe) + ')</span>' : ''}${texts.map(t => `<span class="oitem__txt">${esc(t)}</span>`).join('')}${meta ? `<small>${meta}</small>` : ''}</div>`;
+}
+function orderSearchText(o) {
+  return [o.id.slice(0, 8), o.first_name, o.last_name, o.email, o.city, o.tracking_number, ...(o.order_items || []).flatMap(i => [i.name, ...Object.values(i.options || {})])].join(' ').toLowerCase();
+}
+function renderOrdersTable() {
+  const tabs = document.getElementById('order-tabs');
+  if (tabs) tabs.innerHTML = ORDER_TABS.map(t => { const n = ordersAll.filter(t.match).length;
+    return `<button type="button" class="otab ${t.key === 'todo' ? 'otab--todo' : ''} ${t.key === ordersTab ? 'on' : ''}" onclick="setOrdersTab('${t.key}')">${t.label} <b class="${n ? 'has' : ''}">${n}</b></button>`; }).join('');
+  const q = (document.getElementById('order-search')?.value || '').trim().toLowerCase();
+  const tab = ORDER_TABS.find(t => t.key === ordersTab) || ORDER_TABS[0];
+  // Mit Suchtext wird in ALLEN Bestellungen gesucht, nicht nur im offenen Reiter
+  let data = q ? ordersAll.filter(o => orderSearchText(o).includes(q)) : ordersAll.filter(tab.match);
+  if (ordersTab === 'todo' && !q) data = [...data].reverse();   // älteste zuerst = als Nächstes dran
+  const days = d => Math.floor((Date.now() - new Date(d).getTime()) / 86400000);
+  const empty = q ? 'Nichts gefunden für „' + esc(q) + '“.' : ordersTab === 'todo' ? 'Alles erledigt – keine offenen Bestellungen. 🎉' : 'Keine Bestellungen in diesem Reiter.';
+  document.getElementById('orders-table').innerHTML = data.length ? `
     <table class="data-table">
-      <thead><tr><th>Bestell-Nr.</th><th>Kunde</th><th>Gesamt</th><th>Status</th><th>Datum</th><th>Aktionen</th></tr></thead>
-      <tbody>${data.map(o => `
+      <thead><tr><th>Bestellung</th><th>Kunde</th><th>Was wird gestickt</th><th>Gesamt</th><th>Status</th><th></th></tr></thead>
+      <tbody>${data.map(o => { const d = days(o.created_at), open = o.status === 'processing'; return `
         <tr>
-          <td><code style="font-size:0.75rem;">#${o.id.slice(0,8).toUpperCase()}</code></td>
+          <td><code style="font-size:0.75rem;">#${o.id.slice(0,8).toUpperCase()}</code>
+            <span class="oage">${fmtDate(o.created_at)}</span>
+            ${open ? `<span class="oage ${d >= 5 ? 'late' : ''}">${d === 0 ? 'heute' : d === 1 ? 'seit gestern' : 'seit ' + d + ' Tagen'}</span>` : ''}</td>
           <td>
             <strong style="font-size:0.85rem;">${o.first_name ? esc(o.first_name+' '+o.last_name) : '—'}</strong><br>
             <small style="color:var(--color-muted);">${esc(o.email||'')}</small>
           </td>
+          <td>${(o.order_items || []).map(orderItemHtml).join('') || '<span style="color:var(--color-muted)">—</span>'}
+            ${o.notes ? `<div class="oitem"><small>📝 ${esc(o.notes)}</small></div>` : ''}</td>
           <td><strong>${fmt(o.total)}</strong>${o.discount_amount ? `<br><small style="color:var(--color-accent);">- ${fmt(o.discount_amount)}</small>` : ''}</td>
           <td>
             <select onchange="updateOrderStatus('${o.id}', this.value)"
               style="border:1px solid var(--color-border);border-radius:4px;padding:3px 6px;font-size:0.75rem;background:white;">
               ${Object.entries(STATUS).map(([v,s])=>`<option value="${v}" ${o.status===v?'selected':''}>${s.label}</option>`).join('')}
             </select>
+            ${o.senddrop_shipment_id ? '<span class="oage" style="color:#2e7d4f">✓ Label erstellt</span>' : open ? '<span class="oage">noch kein Label</span>' : ''}
           </td>
-          <td style="color:var(--color-muted);font-size:0.8rem;">${fmtDate(o.created_at)}</td>
           <td>
             <button class="btn-sm btn-sm--outline" onclick="viewOrder('${o.id}')">Details</button>
           </td>
-        </tr>`).join('')}
+        </tr>`; }).join('')}
       </tbody>
-    </table>` : '<div class="empty-state"><div class="empty-state__icon">📦</div><p>Keine Bestellungen gefunden.</p></div>';
+    </table>` : `<div class="empty-state"><div class="empty-state__icon">📦</div><p>${empty}</p></div>`;
 }
 
 async function resendConfirmation(orderId, btn) {
@@ -3370,7 +3414,12 @@ async function resendConfirmation(orderId, btn) {
 }
 
 async function updateOrderStatus(id, status) {
-  await db.from('orders').update({ status }).eq('id', id);
+  const { error } = await db.from('orders').update({ status }).eq('id', id);
+  if (error) { alert('Status konnte nicht gespeichert werden: ' + error.message); loadOrdersTable(); return; }
+  // Liste und Zähler sofort anpassen (die Bestellung wandert in den passenden Reiter)
+  const o = ordersAll.find(x => x.id === id); if (o) o.status = status;
+  renderOrdersTable();
+  if (typeof showToast === 'function') showToast('Status geändert: ' + (STATUS[status]?.label || status));
 }
 
 async function viewOrder(id) {
