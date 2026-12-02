@@ -1,0 +1,5 @@
+# Netlify: Ort der Edge Functions, falls das Projekt vom Hauptordner aus gebaut wird.
+# (Wird "Website" als Basisordner verwendet, findet Netlify den Ordner
+#  Website/netlify/edge-functions von selbst und ignoriert diese Datei.)
+[build]
+  edge_functions = "Website/netlify/edge-functions"
