@@ -52,6 +52,41 @@ Deno.serve(async (req) => {
         const code = updated[0].discount_code
         if (code) await admin.rpc('increment_discount_use', { p_code: code })
 
+        // Lagerbestand abziehen (nur einmal je Bestellung – dieser Zweig läuft nur beim ersten Event).
+        // Je Farbe: products.options[Farbe].stock[<Farbe>]; ohne Farb-Bestand: products.stock.
+        // Ein Fehler hier darf die Zahlung nie blockieren.
+        try {
+          const { data: items } = await admin.from('order_items').select('product_id, quantity, options').eq('order_id', orderId)
+          const byProduct: Record<string, any[]> = {}
+          for (const it of items || []) if (it.product_id) (byProduct[it.product_id] = byProduct[it.product_id] || []).push(it)
+          const ids = Object.keys(byProduct)
+          if (ids.length) {
+            const { data: prods } = await admin.from('products').select('id, stock, options').in('id', ids)
+            for (const p of prods || []) {
+              const options = Array.isArray(p.options) ? JSON.parse(JSON.stringify(p.options)) : []
+              const co = options.find((o: any) => /kappe|farbe/i.test(String(o?.name || '')))
+              let total = Number.isFinite(Number(p.stock)) ? Number(p.stock) : null
+              let changedColor = false
+              for (const it of byProduct[p.id]) {
+                const qty = Math.max(1, parseInt(it.quantity) || 1)
+                const color = co ? String((it.options || {})[co.name] ?? '') : ''
+                const cur = co && co.stock && color ? co.stock[color] : undefined
+                if (cur !== undefined && cur !== null && cur !== '') {
+                  co.stock[color] = Math.max(0, Math.floor(Number(cur) || 0) - qty)
+                  changedColor = true
+                }
+                if (total !== null) total = Math.max(0, total - qty)
+              }
+              const patch: Record<string, unknown> = {}
+              if (changedColor) patch.options = options
+              if (total !== null && total !== Number(p.stock)) patch.stock = total
+              if (Object.keys(patch).length) await admin.from('products').update(patch).eq('id', p.id)
+            }
+          }
+        } catch (e) {
+          console.error('Lagerbestand konnte nicht abgezogen werden:', String((e as Error)?.message || e))
+        }
+
         // Benachrichtigung an den Shop-Betreiber auslösen (bezahlte Bestellung)
         try {
           await fetch(Deno.env.get('SUPABASE_URL')! + '/functions/v1/notify-order', {

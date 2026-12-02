@@ -231,6 +231,9 @@
     .cswatch { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; border: 2px solid var(--color-border); background: var(--color-surface-2); cursor: pointer; padding: 0; transition: border-color 0.15s, transform 0.12s; }
     .cswatch img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cswatch:hover { transform: scale(1.06); border-color: var(--color-primary); }
+    .cswatch.soldout { opacity: .45; cursor: not-allowed; position: relative; }
+    .cswatch.soldout:hover { transform: none; border-color: var(--color-border); }
+    .cswatch.soldout::after { content: ''; position: absolute; left: -10%; right: -10%; top: 50%; border-top: 2px solid rgba(40,30,22,.75); transform: rotate(-45deg); }
     .cswatch.selected { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-primary); }
 
     /* Schriftart-Auswahl: echte Stickproben (Schriften-Musterstoff) */
@@ -765,12 +768,12 @@
 
       const opts = currentProduct.options || [];
       capOption = opts.find(o => /kappe|farbe/i.test(o.name)) || null;
-      if (capOption && capOption.values?.length) cfg.capColor = capOption.values[0];
+      if (capOption && capOption.values?.length) cfg.capColor = capOption.values.find(v => !colorSoldOut(v)) || capOption.values[0];
       // Farbe aus dem Shop-Link übernehmen (?farbe=Taupe)
       const wantedColor = new URLSearchParams(location.search).get('farbe');
       if (capOption && wantedColor) {
         const hit = (capOption.values || []).find(v => String(v).toLowerCase() === wantedColor.toLowerCase());
-        if (hit) cfg.capColor = hit;
+        if (hit && !colorSoldOut(hit)) cfg.capColor = hit;
       }
 
       // Feste Textposition kommt aus dem Admin (x/y/size, jeweils 0..1). Fallback: Mitte.
@@ -984,8 +987,26 @@
     function hasText() { const a = curIds(); return a.length > 0 && a.every(id => (cfg.positions[id].text || '').trim()); }
     function motifOnly() { const a = curIds(); return a.length > 0 && a.every(id => !(cfg.positions[id].text || '').trim()) && MOTIFS.some(m => cfg.selectedMotifs[m.id]); }
     // Wie setzt sich der Preis zusammen? (gleiche Regeln am Server: create-checkout-session)
+    // ── Lager & Preis je Farbe (Admin → „Farben & Fotos“; liegen in der Farbe-Option: stock{Farbe}, price{Farbe}) ──
+    // Lager: nicht gesetzt = unbegrenzt, 0 = ausverkauft. Preis: nicht gesetzt = Grundpreis des Produkts.
+    // Der Server rechnet gleich (create-checkout-session) und zieht den Bestand nach der Zahlung ab (stripe-webhook).
+    function colorStock(v) { const n = capOption && capOption.stock ? capOption.stock[v] : undefined; return (n === undefined || n === null || n === '') ? null : Math.max(0, Math.floor(Number(n) || 0)); }
+    function colorSoldOut(v) { return colorStock(v) === 0; }
+    function colorPrice(v) { const n = capOption && capOption.price ? Number(capOption.price[v]) : 0; return n > 0 ? n : null; }
+    function basePrice() { return (cfg.capColor && colorPrice(cfg.capColor)) || Number(currentProduct.price) || 0; }
+    function capReady() { return !capOption || (!!cfg.capColor && !colorSoldOut(cfg.capColor)); }
+    function maxQty() { const n = cfg.capColor ? colorStock(cfg.capColor) : null; return n !== null ? Math.max(1, n) : (currentProduct?.stock || 99); }
+    function capLabelText() {
+      if (!cfg.capColor) return 'Farbe';
+      const n = colorStock(cfg.capColor);
+      return 'Farbe: ' + cfg.capColor + (n === 0 ? ' – ausverkauft' : n !== null && n <= 3 ? ' · nur noch ' + n + ' da' : '');
+    }
+    function capSwatchBtn(v) {
+      const out = colorSoldOut(v), pr = colorPrice(v), tip = v + (out ? ' – ausverkauft' : pr ? ' · ' + euro(pr) : '');
+      return `<button type="button" class="cswatch ${v === cfg.capColor ? 'selected' : ''} ${out ? 'soldout' : ''}" data-val="${escH(v)}" title="${escH(tip)}" aria-label="Farbe ${escH(tip)}" ${out ? 'aria-disabled="true"' : ''} onclick="selectCap('${String(v).replace(/'/g, "\\'")}')"><img src="${escH(colorSwatchImage(v))}" alt="${escH(v)}" loading="lazy"></button>`;
+    }
     function priceBreakdown() {
-      const rows = [{ label: currentProduct.name, amount: Number(currentProduct.price) || 0 }];
+      const rows = [{ label: currentProduct.name, amount: basePrice() }];
       if (cfg.mode === 'ohne' || !POSITIONS.length) return rows;
       const many = isMulti();
       designList().forEach((e, i) => {
@@ -999,7 +1020,7 @@
       return rows;
     }
     function currentPrice() {
-      if (cfg.mode === 'ohne') return Number(currentProduct.price) || 0;
+      if (cfg.mode === 'ohne') return basePrice();
       return Math.round(priceBreakdown().reduce((sum, r) => sum + r.amount, 0) * 100) / 100;
     }
 
@@ -1019,17 +1040,17 @@
 
       const capBlock = (capOption && capOption.values?.length) ? `
         <div class="fld">
-          <span class="fld__label js-caplabel" id="cap-label">Farbe${cfg.capColor ? ': ' + cfg.capColor : ''}</span>
+          <span class="fld__label js-caplabel" id="cap-label">${escH(capLabelText())}</span>
           <div class="cswatches" id="cap-swatches">
-            ${capOption.values.map(v => `<button type="button" class="cswatch ${v === cfg.capColor ? 'selected' : ''}" data-val="${escH(v)}" title="${escH(v)}" aria-label="Farbe ${escH(v)}" onclick="selectCap('${String(v).replace(/'/g, "\\'")}')"><img src="${escH(colorSwatchImage(v))}" alt="${escH(v)}" loading="lazy"></button>`).join('')}
+            ${capOption.values.map(capSwatchBtn).join('')}
           </div>
         </div>` : '';
 
       const capBlockBuilder = (capOption && capOption.values?.length) ? `
         <div class="fld">
-          <span class="fld__label js-caplabel">Farbe${cfg.capColor ? ': ' + cfg.capColor : ''}</span>
+          <span class="fld__label js-caplabel">${escH(capLabelText())}</span>
           <div class="cswatches cswatches--big">
-            ${capOption.values.map(v => `<button type="button" class="cswatch ${v === cfg.capColor ? 'selected' : ''}" data-val="${escH(v)}" title="${escH(v)}" aria-label="Farbe ${escH(v)}" onclick="selectCap('${String(v).replace(/'/g, "\\'")}')"><img src="${escH(colorSwatchImage(v))}" alt="${escH(v)}" loading="lazy"></button>`).join('')}
+            ${capOption.values.map(capSwatchBtn).join('')}
           </div>
         </div>` : '';
 
@@ -1415,11 +1436,13 @@ ${setColorBlockHtml(true)}</section>` : ''}
     }
 
     function selectCap(value) {
+      if (colorSoldOut(value)) return;       // ausverkaufte Farbe ist nicht wählbar
       cfg.capColor = value;
+      if (qty > maxQty()) { qty = maxQty(); const qd = document.getElementById('qty-display'); if (qd) qd.textContent = qty; }
       cfg.previewPos = null;                 // Hauptbild wechselt auf das Foto dieser Farbe
       document.querySelectorAll('.cswatch').forEach(el => el.classList.toggle('selected', el.dataset.val === value));
-      document.querySelectorAll('.js-caplabel').forEach(lbl => { lbl.textContent = 'Farbe: ' + value; });
-      renderThumbs(); renderCanvas(); checkReady();
+      document.querySelectorAll('.js-caplabel').forEach(lbl => { lbl.textContent = capLabelText(); });
+      renderThumbs(); renderCanvas(); updatePrice(); checkReady();
     }
 
     function selectThread(name, auto) {
@@ -1437,7 +1460,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
     function hasMotifStep() { return false; }
 
     function personalizationReady() {
-      const capOk = !capOption || !!cfg.capColor;
+      const capOk = capReady();
       if (POSITIONS.length === 0 || cfg.mode === 'ohne') return capOk;
       const L = designList();
       return capOk && L.length > 0 && L.every(e => e.ready);
@@ -1504,7 +1527,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
       const next = document.getElementById('bld-next'), key = cur.dataset.step;
       const pr = document.getElementById('bld-price'); if (pr) pr.textContent = euro(currentPrice());
       let ok = true, label = last ? (cfg.editUid ? 'Änderungen speichern · ' : 'In den Warenkorb · ') + euro(currentPrice() * qty) : 'Weiter: ' + steps[bIdx + 1].dataset.title;
-      if (key === 'farbe') ok = !capOption || !!cfg.capColor;
+      if (key === 'farbe') ok = capReady();
       const hasMotifStepEl = steps.some(st => st.dataset.step === 'motiv');
       if (key === 'text') {
         ok = builderTextReady() && (hasText() || hasMotifStepEl);
@@ -1573,7 +1596,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
     }
     function builderStepOk(key) {
       const hasMotifStepEl = builderSteps().some(st => st.dataset.step === 'motiv');
-      if (key === 'farbe') return !capOption || !!cfg.capColor;
+      if (key === 'farbe') return capReady();
       if (key === 'text') return builderTextReady() && (hasText() || hasMotifStepEl);
       if (key === 'motiv') return !(cfg.unknownMotifCodes || []).length && (hasText() || chosenMotifList().length > 0);
       return true;
@@ -2523,8 +2546,8 @@ ${setColorBlockHtml(true)}</section>` : ''}
       document.querySelectorAll(`#posplace-${id} .pos-place__btn`).forEach((b, i) => b.classList.toggle('selected', i === k));
       checkReady();
     }
-    function updatePrice() { document.getElementById('price-display').textContent = euro(currentPrice()); }
-    function changeQty(delta) { qty = Math.max(1, Math.min(qty + delta, currentProduct?.stock || 99)); document.getElementById('qty-display').textContent = qty; }
+    function updatePrice() { const el = document.getElementById('price-display'); if (el) el.textContent = euro(currentPrice()); }
+    function changeQty(delta) { qty = Math.max(1, Math.min(qty + delta, maxQty())); document.getElementById('qty-display').textContent = qty; }
 
     function toggleWish(btn) {
       const k = 'wish-' + currentProduct.slug;
@@ -2540,7 +2563,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
       const eb = document.getElementById('edit-btn'); if (eb) eb.hidden = !(POSITIONS.length > 0 && cfg.mode !== 'ohne' && personalizationReady() && Object.keys(cfg.positions).length);
       const btn = document.getElementById('add-btn');
       const hint = document.getElementById('hint');
-      const capOk = !capOption || !!cfg.capColor;
+      const capOk = capReady();
       if (POSITIONS.length === 0) { if (btn) { btn.disabled = !capOk; btn.textContent = 'In den Warenkorb'; } return; }
 
       // Ohne Bestickung: schlicht zum Grundpreis – nur ggf. Farbe nötig

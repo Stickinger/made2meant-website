@@ -280,6 +280,13 @@
         // Danke-Seite hat immer dieselbe Adresse; die Bestellnummer merkt sich der Browser
         try { localStorage.setItem('m2m_last_order', order.id); } catch (_) {}
 
+        // Meldet der Server „ausverkauft / nur noch N× verfügbar" (Status 409)? Dann diesen Text zeigen.
+        async function stockError(data, error) {
+          try {
+            if (error && error.context && error.context.status === 409) { const j = await error.context.json(); return (j && j.error) || ''; }
+          } catch (_) {}
+          return '';
+        }
         if (payMethod === 'stripe') {
           const { data, error } = await db.functions.invoke('create-checkout-session', {
             body: {
@@ -288,6 +295,8 @@
               cancel_url: location.origin + '/checkout.html',
             },
           });
+          const stockMsg = await stockError(data, error);
+          if (stockMsg) throw new Error(stockMsg);
           if (error || !data?.url) {
             throw new Error('Die Kartenzahlung ist noch nicht eingerichtet. Bitte wähle „Überweisung" oder versuch es später.');
           }
@@ -299,9 +308,12 @@
           // Vorkasse: Beträge serverseitig nachrechnen lassen (wie bei Stripe),
           // danach den Betreiber benachrichtigen (Stripe-Bestellungen werden
           // erst nach erfolgreicher Zahlung im Webhook gemeldet).
+          let transferStock = '';
           try {
-            await db.functions.invoke('create-checkout-session', { body: { order_id: order.id, transfer: true } });
+            const r = await db.functions.invoke('create-checkout-session', { body: { order_id: order.id, transfer: true } });
+            transferStock = await stockError(r.data, r.error);
           } catch (_) { /* Bestellung ist angelegt — Nachrechnen darf sie nicht blockieren */ }
+          if (transferStock) throw new Error(transferStock);   // Farbe ausverkauft / zu wenig auf Lager
           try {
             await db.functions.invoke('notify-order', { body: { order_id: order.id } });
           } catch (_) {}

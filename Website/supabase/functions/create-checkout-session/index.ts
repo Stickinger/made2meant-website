@@ -42,8 +42,43 @@ Deno.serve(async (req) => {
     const productIds = [...new Set((order.order_items || []).map((i: any) => i.product_id).filter(Boolean))]
     const productMap: Record<string, any> = {}
     if (productIds.length) {
-      const { data: prods } = await admin.from('products').select('id, slug, price, positions, bundle_items, motifs').in('id', productIds)
+      const { data: prods } = await admin.from('products').select('id, slug, name, price, positions, bundle_items, motifs, options').in('id', productIds)
       for (const p of prods || []) productMap[p.id] = p
+    }
+
+    // ── Lager & Preis je Farbe (Admin → „Farben & Fotos“): liegen in der Farbe-Option des Produkts
+    //    options: [{ name: 'Farbe', values: [...], stock: { Farbe: n }, price: { Farbe: € } }]
+    //    Lager nicht gesetzt = unbegrenzt, 0 = ausverkauft. Preis nicht gesetzt = Grundpreis.
+    //    Identisch halten mit product.html (colorStock / basePrice); abgezogen wird in stripe-webhook.
+    function colorOf(p: any, opts: any): { name: string, stock: number | null, price: number | null } | null {
+      const co = (Array.isArray(p?.options) ? p.options : []).find((o: any) => /kappe|farbe/i.test(String(o?.name || '')))
+      if (!co) return null
+      const name = String((opts || {})[co.name] ?? '')
+      if (!name) return null
+      const st = co.stock ? co.stock[name] : undefined
+      const pr = co.price ? Number(co.price[name]) : 0
+      return {
+        name,
+        stock: (st === undefined || st === null || st === '') ? null : Math.max(0, Math.floor(Number(st) || 0)),
+        price: pr > 0 ? pr : null,
+      }
+    }
+    // Reicht der Bestand? (Mengen derselben Farbe über alle Positionen zusammenzählen)
+    const wanted: Record<string, { label: string, qty: number, stock: number }> = {}
+    for (const i of (order.order_items || [])) {
+      const p = i.product_id ? productMap[i.product_id] : null
+      const c = p ? colorOf(p, i.options) : null
+      if (!c || c.stock === null) continue
+      const key = p.id + '|' + c.name
+      if (!wanted[key]) wanted[key] = { label: String(p.name || i.name) + ' in ' + c.name, qty: 0, stock: c.stock }
+      wanted[key].qty += Math.max(1, parseInt(i.quantity) || 1)
+    }
+    for (const w of Object.values(wanted)) {
+      if (w.qty > w.stock) {
+        return json({ error: w.stock === 0
+          ? `${w.label} ist leider gerade ausverkauft. Bitte nimm es aus dem Warenkorb oder wähle eine andere Farbe.`
+          : `${w.label} ist nur noch ${w.stock}× verfügbar. Bitte passe die Menge im Warenkorb an.` }, 409)
+      }
     }
 
     // Bestickung: fixer Preis 9,90 € pro Stelle; Geschenk-Set-Staffel
@@ -85,7 +120,7 @@ Deno.serve(async (req) => {
       const p = item.product_id ? productMap[item.product_id] : null
       if (!p) return Number(item.price) || 0 // kein Produktbezug → gespeicherten Preis nutzen
       const opts = item.options || {}
-      const base = Number(p.price) || 0
+      const base = colorOf(p, opts)?.price ?? (Number(p.price) || 0)   // eigener Preis der Farbe, sonst Grundpreis
       // Ohne Bestickung → nur Grundpreis
       if (opts['Bestickung'] === 'Ohne Bestickung') return base
       // Anzahl gewählter Stickstellen = Positionen, deren Label als Option-Key vorkommt

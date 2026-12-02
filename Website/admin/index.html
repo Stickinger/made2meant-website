@@ -321,6 +321,9 @@
     .oitem__txt { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 6px; background: #fff6e8; border: 1px solid #ecd9b5; font-weight: 700; }
     .oitem small { display: block; color: var(--color-muted); font-size: 0.76rem; }
     .oage { display: block; font-size: 0.72rem; color: var(--color-muted); } .oage.late { color: var(--color-danger, #b3402e); font-weight: 700; }
+    .cvnum { display: inline-flex !important; flex: none; align-items: center; gap: 6px; white-space: nowrap; font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); margin: 0 !important; }
+    .cvnum input { width: 78px !important; flex: none; padding: 7px 8px !important; border: 1px solid var(--color-border); border-radius: 8px; font: inherit; font-size: 0.88rem; font-weight: 400; letter-spacing: 0; text-transform: none; background: #fff; }
+    .cvnum input.out { border-color: var(--color-danger, #b3402e); color: var(--color-danger, #b3402e); font-weight: 700; }
     .psec--img { margin-bottom: 8px; }
     .psec--img > summary small { font-weight: 400; font-size: 0.78rem; color: var(--color-muted); }
     .psec__body { padding: 14px; }
@@ -1128,6 +1131,7 @@
         <div class="field">
           <label>Lagerbestand *</label>
           <input type="number" id="p-stock" min="0" placeholder="100">
+          <small id="p-stock-hint" style="display:block;margin-top:4px;font-size:0.76rem;color:var(--color-muted)"></small>
         </div>
         <div class="field form-full">
           <label>Kategorien <small style="color:var(--color-muted);font-weight:400">(Mehrfachauswahl möglich)</small></label>
@@ -2064,9 +2068,21 @@ function renderStitchPos() {
 // ── FARBEN & FOTOS (je Farbe: Produktfotos + ein leeres Foto pro Stickstelle) ───────
 const cvOpen = new WeakSet();   // welche Farben gerade aufgeklappt sind (neu geöffnetes Produkt: alle zu)
 function toggleColorVariant(i) { const c = colorVariants[i]; if (!c) return; cvOpen.has(c) ? cvOpen.delete(c) : cvOpen.add(c); renderColorVariants(); }
-function addColorVariant() { const c = { name: '', photos: {}, gallery: [], areas: {} }; cvOpen.add(c); colorVariants.push(c); renderColorVariants(); }
+function addColorVariant() { const c = { name: '', photos: {}, gallery: [], areas: {}, stock: '', price: '' }; cvOpen.add(c); colorVariants.push(c); renderColorVariants(); }
 function removeColorVariant(i) { colorVariants.splice(i, 1); renderColorVariants(); }
 function setColorName(i, v) { colorVariants[i].name = v; }
+// Lager / eigener Preis je Farbe. Lager leer = unbegrenzt, 0 = ausverkauft. Preis leer = Grundpreis.
+function setColorField(i, k, v) { colorVariants[i][k] = String(v).trim().replace(',', '.'); syncColorStock(); }
+function colorStockNum(c) { const v = String(c.stock ?? '').trim(); return v !== '' && Number.isFinite(Number(v)) && Number(v) >= 0 ? Math.floor(Number(v)) : null; }
+// Hat jede Farbe einen Bestand, ist der Lagerbestand des Produkts die Summe (Feld wird gesperrt)
+function syncColorStock() {
+  const inp = document.getElementById('p-stock'), hint = document.getElementById('p-stock-hint'); if (!inp) return;
+  const named = colorVariants.filter(c => (c.name || '').trim());
+  const all = named.length > 0 && named.every(c => colorStockNum(c) !== null);
+  if (all) inp.value = named.reduce((a, c) => a + colorStockNum(c), 0);
+  inp.readOnly = all; inp.style.opacity = all ? '.6' : '';
+  if (hint) hint.textContent = all ? 'Summe aus den Farben – bitte unter „Farben & Fotos“ je Farbe ändern.' : named.length ? 'Tipp: Trag den Bestand je Farbe unter „Farben & Fotos“ ein.' : '';
+}
 
 // Bild ist ein reines Farbfoto (nur mit der Farbe getaggt, keine Stickstelle/weitere Option)
 function isColorOnlyImage(im, colorName) {
@@ -2111,6 +2127,7 @@ async function handleVariantPhoto(i, label, file) {
 function renderColorVariants() {
   const box = document.getElementById('p-colorvariants');
   if (!box) return;
+  syncColorStock();
   const labels = stitchLabels();
   box.innerHTML = colorVariants.map((c, i) => `
     <div style="border:1px solid var(--color-border);border-radius:var(--radius);padding:14px;margin-bottom:12px;">
@@ -2118,6 +2135,10 @@ function renderColorVariants() {
         <button type="button" class="btn-sm btn-sm--outline" style="padding:6px 10px" title="${cvOpen.has(c) ? 'Einklappen' : 'Aufklappen'}" aria-expanded="${cvOpen.has(c)}" onclick="toggleColorVariant(${i})">${cvOpen.has(c) ? '▾' : '▸'}</button>
         <input type="text" placeholder="Farbname, z.B. Weiß" value="${(c.name||'').replace(/"/g,'&quot;')}"
                style="flex:1;min-width:120px;font-weight:700" onchange="setColorName(${i}, this.value)">
+        <label class="cvnum" title="Wie viele Stück dieser Farbe sind da? Leer = unbegrenzt, 0 = ausverkauft">Lager
+          <input type="number" min="0" step="1" placeholder="∞" value="${esc(c.stock ?? '')}" oninput="setColorField(${i}, 'stock', this.value)" class="${colorStockNum(c) === 0 ? 'out' : ''}"></label>
+        <label class="cvnum" title="Eigener Preis für diese Farbe. Leer = Grundpreis des Produkts">Preis €
+          <input type="number" min="0" step="0.01" placeholder="Grundpreis" value="${esc(c.price ?? '')}" oninput="setColorField(${i}, 'price', this.value)" style="width:104px !important"></label>
         ${cvOpen.has(c) ? '' : `<span style="font-size:0.78rem;color:var(--color-muted)">${(c.gallery || []).length} Foto(s) · ${labels.filter(l => areaOf(c, l)).length}/${labels.length} Stickstelle(n)</span>`}
         <button type="button" class="btn-sm btn-sm--outline" onclick="removeColorVariant(${i})">Farbe entfernen</button>
       </div>
@@ -2853,7 +2874,9 @@ async function openProductModal(product = null) {
       // Im Admin eingestellte Stickstelle je Stickstellen-Foto (liegt in positions[].areas[Farbe])
       const areas = {};
       (product?.positions || []).forEach(p => { const a = p.areas && p.areas[name]; if (a && photos[p.label]) areas[p.label] = a; });
-      return { name, photos, gallery, areas };
+      // Lager & eigener Preis je Farbe (liegen in der Farbe-Option: stock{Farbe}, price{Farbe}); leer = unbegrenzt / Grundpreis
+      const st = colorOpt.stock && colorOpt.stock[name], pr = colorOpt.price && colorOpt.price[name];
+      return { name, photos, gallery, areas, stock: Number.isFinite(Number(st)) && st !== null && st !== '' ? String(st) : '', price: Number(pr) > 0 ? String(pr) : '' };
     });
   }
   // Motive laden
@@ -2973,7 +2996,16 @@ async function saveProductInner() {
   // Optionen: erweiterte Optionen + (falls Farben angelegt) die Farbe-Option
   const options = readOptionsFromDOM().filter(o => !/kappe|farbe/i.test(o.name));
   const colorNames = colorVariants.map(c => (c.name || '').trim()).filter(Boolean);
-  if (colorNames.length) options.push({ name: 'Farbe', values: colorNames });
+  if (colorNames.length) {
+    const farbe = { name: 'Farbe', values: colorNames }, cStock = {}, cPrice = {};
+    colorVariants.forEach(c => { const nm = (c.name || '').trim(); if (!nm) return;
+      const st = colorStockNum(c); if (st !== null) cStock[nm] = st;
+      const pr = parseFloat(c.price); if (pr > 0) cPrice[nm] = Math.round(pr * 100) / 100; });
+    if (Object.keys(cStock).length) farbe.stock = cStock;
+    if (Object.keys(cPrice).length) farbe.price = cPrice;
+    options.push(farbe);
+  }
+  syncColorStock();
 
   // Mehrfach-Auswahl: Kategorien & Produktarten, Farben als Freitext
   const catIds   = [...document.querySelectorAll('#p-categories input:checked')].map(i => i.value);
@@ -3745,7 +3777,7 @@ function psecStatus() {
     text: v('p-desc') ? 'ausgefüllt' : '',
     bilder: [document.querySelector('#psec-bilder img[src]:not([src=""])') ? 'Hauptbild ✓' : '', many(typeof galleryImages !== 'undefined' ? galleryImages.length : 0, 'weiteres Bild', 'weitere Bilder')].filter(Boolean).join(' · '),
     stick: many(stitchPositions.length, 'Stickstelle', 'Stickstellen'),
-    farben: many(colorVariants.length, 'Farbe', 'Farben'),
+    farben: [many(colorVariants.length, 'Farbe', 'Farben'), colorVariants.some(c => colorStockNum(c) === 0) ? colorVariants.filter(c => colorStockNum(c) === 0).length + ' ausverkauft' : ''].filter(Boolean).join(' · '),
     motive: many(motifItems.length, 'eigenes Motiv', 'eigene Motive'),
     recs: many(recItems.length, 'Empfehlung', 'Empfehlungen'),
     info: [v('pi-material') && 'Material', v('pi-size') && 'Maße', v('pi-care') && 'Pflege'].filter(Boolean).join(', '),
