@@ -298,6 +298,26 @@
     }
     .form-grid--3 { grid-template-columns: 1fr 1fr 1fr; }
     .form-full { grid-column: 1 / -1; }
+    /* Produkt-Formular: einklappbare Abschnitte */
+    .psec { grid-column: 1 / -1; border: 1px solid var(--color-border); border-radius: var(--radius); background: #fff; }
+    .psec > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 13px 14px; font-weight: 700; font-size: 0.92rem; user-select: none; }
+    .psec > summary::-webkit-details-marker { display: none; }
+    .psec > summary::before { content: '▸'; color: var(--color-muted); width: 12px; flex: none; }
+    .psec[open] > summary::before { content: '▾'; }
+    .psec[open] > summary { border-bottom: 1px solid var(--color-border); }
+    .psec__st { margin-left: auto; font-weight: 400; font-size: 0.8rem; color: var(--color-muted); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
+    .psec__st.ok { color: #2e7d4f; }
+    .psec > .form-grid { padding: 14px; }
+    .psec--img { margin-bottom: 8px; }
+    .psec--img > summary small { font-weight: 400; font-size: 0.78rem; color: var(--color-muted); }
+    .psec__body { padding: 14px; }
+    .isec__grp { font-size: 0.72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted); margin: 18px 0 8px; }
+    .isec__grp:first-of-type { margin-top: 4px; }
+    .isec__help { margin-top: 16px; font-size: 0.82rem; color: var(--color-muted); }
+    .isec__help summary { cursor: pointer; } .isec__help p { margin: 8px 0 0; line-height: 1.6; }
+    .isec__save { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 14px 0 4px; border-top: 1px solid var(--color-border); background: #fff; }
+    .psec__all { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; margin-bottom: -6px; }
+    .psec__all button { background: none; border: 0; padding: 0; font: inherit; font-size: 0.78rem; color: var(--color-muted); text-decoration: underline; cursor: pointer; }
     .color-picks { display: flex; flex-wrap: wrap; gap: 8px; }
     .color-pick { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 7px; border: 1px solid var(--color-border);
       border-radius: 99px; background: #fff; font-size: 0.8rem; cursor: pointer; user-select: none; }
@@ -336,6 +356,19 @@
     .star-btn.on { color: #D9A13B; }
     .star-btn:hover { color: #D9A13B; }
     .chk-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    /* Aufklapp-Auswahl (mehrere möglich): die Häkchen liegen im Aufklapp-Feld */
+    .ms { position: relative; max-width: 520px; }
+    .ms__btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border: 1px solid var(--color-border); border-radius: var(--radius); background: #fff; font: inherit; font-size: 0.92rem; text-align: left; cursor: pointer; color: var(--color-text); text-transform: none; letter-spacing: 0; }
+    .ms__btn.empty .ms__val { color: var(--color-muted); }
+    .ms__val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ms__arr { flex: none; color: var(--color-muted); transition: transform .15s; }
+    .ms.open .ms__arr { transform: rotate(180deg); }
+    .ms__panel { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 60; flex-direction: column; flex-wrap: nowrap; gap: 0; max-height: 300px; overflow-y: auto; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: 0 10px 28px rgba(40,30,20,.14); padding: 6px; }
+    .ms.open .ms__panel { display: flex; }
+    .ms__panel .chk { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; margin: 0; padding: 9px 10px; border: 0; border-radius: 8px; background: none; font-size: 0.9rem; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--color-text); cursor: pointer; }
+    .ms__panel .chk:hover { background: var(--color-surface-2, #F1ECE3); }
+    .ms__panel .chk:has(input:checked) { background: var(--color-surface-2, #F1ECE3); font-weight: 700; border: 0; }
+    .ms__panel .chk input { width: 16px; height: 16px; margin: 0; flex: none; }
     /* Bild-Kacheln (Galerie & Farbfotos): Raster, Buttons passen immer unter ihr Bild */
     .thumbgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px; margin-top: 12px; }
     .thumbtile { min-width: 0; }
@@ -999,36 +1032,55 @@
             <span style="font-size:0.75rem;color:var(--color-muted)">Hero, Über uns, Qualität</span>
           </div>
           <div class="admin-card__body">
-            <p style="color:var(--color-muted); font-size:0.88rem; margin-bottom:18px;">
-              Hier änderst du die Bilder der Startseite, der Über-uns- und der Qualitätsseite — ganz ohne Code.
-              Bilder werden automatisch verkleinert (WebP). Nach dem Speichern sind sie sofort live.<br>
-              <strong>Videos:</strong> In allen Feldern außer der Hero-Slideshow kannst du auch ein Video wählen (MP4, MOV oder WebM, bis 90 Sekunden). Es wird automatisch verkleinert und läuft auf der Website stumm in Dauerschleife.<br>
-              <strong>Zuschneiden:</strong> Unter jedem Bild gibt es den Knopf „✂ Zuschneiden“.
-            </p>
-
-            <label style="display:block;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-muted);margin-bottom:8px;">Hero-Slideshow (Startseite)</label>
-            <p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 12px">Bilder laufen automatisch durch. „Name" erscheint im Titel („Meant for …").</p>
+            <div class="psec__all" style="margin:0 0 10px"><button type="button" onclick="isecAll(true)">Alles aufklappen</button><button type="button" onclick="isecAll(false)">Alles einklappen</button></div>
+            <div class="isec__grp">Startseite</div>
+            <details class="psec psec--img" id="isec-hero">
+              <summary>Hero-Slideshow <small>ganz oben, Bilder laufen durch</small><span class="psec__st" id="isec-st-hero"></span></summary>
+              <div class="psec__body">
+              <p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 12px">Bilder laufen automatisch durch. „Name" erscheint im Titel („Meant for …").</p>
             <div id="si-hero"></div>
             <button type="button" class="btn-sm btn-sm--outline" style="margin-top:4px" onclick="addHeroSlide()">+ Bild hinzufügen</button>
-
-            <label style="display:block;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-muted);margin:26px 0 10px;">Über-uns-Fotos</label>
-            <div id="si-about" style="display:flex;gap:18px;flex-wrap:wrap;"></div>
-
-            <label style="display:block;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-muted);margin:26px 0 10px;">Qualitäts-Foto (Startseite)</label>
-            <div id="si-quality" style="display:flex;gap:18px;flex-wrap:wrap;"></div>
-
-            <label style="display:block;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-muted);margin:26px 0 4px;">Galerie auf der Startseite („Was Babys berührt …")</label>
-            <p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 12px">Diese Fotos laufen in der Galerie, in dieser Reihenfolge. Klick unten ein Foto an, um es aufzunehmen (✓) oder wieder zu entfernen – oder lade ein eigenes hoch. Der Text erscheint klein auf dem Foto.</p>
+              </div>
+            </details>
+            <details class="psec psec--img" id="isec-gallery">
+              <summary>Galerie <small>„Was Babys berührt …“</small><span class="psec__st" id="isec-st-gallery"></span></summary>
+              <div class="psec__body">
+              <p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 12px">Diese Fotos laufen in der Galerie, in dieser Reihenfolge. Klick unten ein Foto an, um es aufzunehmen (✓) oder wieder zu entfernen – oder lade ein eigenes hoch. Der Text erscheint klein auf dem Foto.</p>
             <div id="si-gallery"></div>
             <button type="button" class="btn-sm btn-sm--outline" style="margin-top:4px" onclick="addGallerySlide()">+ Eigenes Foto hochladen</button>
             <div style="font-size:0.78rem;font-weight:700;color:var(--color-muted);margin:16px 0 8px;">Vorhandene Fotos – anklicken zum Auswählen</div>
             <div id="si-gallery-lib" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+              </div>
+            </details>
+            <details class="psec psec--img" id="isec-quality">
+              <summary>Qualitäts-Foto<span class="psec__st" id="isec-st-quality"></span></summary>
+              <div class="psec__body">
+              <div id="si-quality" style="display:flex;gap:18px;flex-wrap:wrap;"></div>
+              </div>
+            </details>
 
-            <label style="display:block;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-muted);margin:26px 0 4px;">Qualitätsseite (6 Fotos)</label>
-            <p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 12px">Je ein Foto pro Abschnitt der Seite „Qualität". Ohne Foto erscheint ein dezenter Farbverlauf mit Symbol.</p>
+            <div class="isec__grp">Über uns</div>
+            <details class="psec psec--img" id="isec-about">
+              <summary>Über-uns-Fotos<span class="psec__st" id="isec-st-about"></span></summary>
+              <div class="psec__body">
+              <div id="si-about" style="display:flex;gap:18px;flex-wrap:wrap;"></div>
+              </div>
+            </details>
+
+            <div class="isec__grp">Qualitätsseite</div>
+            <details class="psec psec--img" id="isec-qualitypage">
+              <summary>Fotos der Qualitätsseite <small>6 Abschnitte</small><span class="psec__st" id="isec-st-qualitypage"></span></summary>
+              <div class="psec__body">
+              <p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 12px">Je ein Foto pro Abschnitt der Seite „Qualität". Ohne Foto erscheint ein dezenter Farbverlauf mit Symbol.</p>
             <div id="si-qualitypage" style="display:flex;gap:18px;flex-wrap:wrap;"></div>
+              </div>
+            </details>
 
-            <div style="display:flex; align-items:center; gap:14px; margin-top:22px; border-top:1px solid var(--color-border); padding-top:16px;">
+            <details class="isec__help"><summary>Hilfe: Videos, Zuschneiden, Bildgröße</summary><p>Hier änderst du die Bilder der Startseite, der Über-uns- und der Qualitätsseite — ganz ohne Code.
+              Bilder werden automatisch verkleinert (WebP). Nach dem Speichern sind sie sofort live.<br>
+              <strong>Videos:</strong> In allen Feldern außer der Hero-Slideshow kannst du auch ein Video wählen (MP4, MOV oder WebM, bis 90 Sekunden). Es wird automatisch verkleinert und läuft auf der Website stumm in Dauerschleife.<br>
+              <strong>Zuschneiden:</strong> Unter jedem Bild gibt es den Knopf „✂ Zuschneiden“.</p></details>
+            <div class="isec__save">
               <button class="btn-sm btn-sm--primary" onclick="saveFx(this, () => saveSiteImages(), 'Website-Bilder gespeichert')">Website-Bilder speichern</button>
               <span id="si-msg" style="font-size:0.85rem;"></span>
             </div>
@@ -1073,11 +1125,11 @@
         </div>
         <div class="field form-full">
           <label>Kategorien <small style="color:var(--color-muted);font-weight:400">(Mehrfachauswahl möglich)</small></label>
-          <div class="chk-grid" id="p-categories"></div>
+          <div class="ms" data-ph="Kategorien wählen …"><button type="button" class="ms__btn" aria-haspopup="true" aria-expanded="false"><span class="ms__val">Kategorien wählen …</span><span class="ms__arr">▾</span></button><div class="chk-grid ms__panel" id="p-categories"></div></div>
         </div>
         <div class="field form-full">
           <label>Produktarten <small style="color:var(--color-muted);font-weight:400">(Shop-Filter — Mehrfachauswahl möglich)</small></label>
-          <div class="chk-grid" id="p-types"></div>
+          <div class="ms" data-ph="Produktarten wählen …"><button type="button" class="ms__btn" aria-haspopup="true" aria-expanded="false"><span class="ms__val">Produktarten wählen …</span><span class="ms__arr">▾</span></button><div class="chk-grid ms__panel" id="p-types"></div></div>
         </div>
         <div class="field form-full">
           <label>Farben <small style="color:var(--color-muted);font-weight:400">(Shop-Filter — kommagetrennt eintippen, z.B. Salbei, Creme, Grau)</small></label>
@@ -2004,7 +2056,9 @@ function renderStitchPos() {
 }
 
 // ── FARBEN & FOTOS (je Farbe: Produktfotos + ein leeres Foto pro Stickstelle) ───────
-function addColorVariant() { colorVariants.push({ name: '', photos: {}, gallery: [], areas: {} }); renderColorVariants(); }
+const cvOpen = new WeakSet();   // welche Farben gerade aufgeklappt sind (neu geöffnetes Produkt: alle zu)
+function toggleColorVariant(i) { const c = colorVariants[i]; if (!c) return; cvOpen.has(c) ? cvOpen.delete(c) : cvOpen.add(c); renderColorVariants(); }
+function addColorVariant() { const c = { name: '', photos: {}, gallery: [], areas: {} }; cvOpen.add(c); colorVariants.push(c); renderColorVariants(); }
 function removeColorVariant(i) { colorVariants.splice(i, 1); renderColorVariants(); }
 function setColorName(i, v) { colorVariants[i].name = v; }
 
@@ -2054,11 +2108,14 @@ function renderColorVariants() {
   const labels = stitchLabels();
   box.innerHTML = colorVariants.map((c, i) => `
     <div style="border:1px solid var(--color-border);border-radius:var(--radius);padding:14px;margin-bottom:12px;">
-      <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;${cvOpen.has(c) ? 'margin-bottom:12px;' : ''}">
+        <button type="button" class="btn-sm btn-sm--outline" style="padding:6px 10px" title="${cvOpen.has(c) ? 'Einklappen' : 'Aufklappen'}" aria-expanded="${cvOpen.has(c)}" onclick="toggleColorVariant(${i})">${cvOpen.has(c) ? '▾' : '▸'}</button>
         <input type="text" placeholder="Farbname, z.B. Weiß" value="${(c.name||'').replace(/"/g,'&quot;')}"
-               style="flex:1;font-weight:700" onchange="setColorName(${i}, this.value)">
+               style="flex:1;min-width:120px;font-weight:700" onchange="setColorName(${i}, this.value)">
+        ${cvOpen.has(c) ? '' : `<span style="font-size:0.78rem;color:var(--color-muted)">${(c.gallery || []).length} Foto(s) · ${labels.filter(l => areaOf(c, l)).length}/${labels.length} Stickstelle(n)</span>`}
         <button type="button" class="btn-sm btn-sm--outline" onclick="removeColorVariant(${i})">Farbe entfernen</button>
       </div>
+      <div ${cvOpen.has(c) ? '' : 'hidden'}>
       <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-muted);margin-bottom:6px;">Produktfotos dieser Farbe <span style="text-transform:none;letter-spacing:0;font-weight:400">— erstes = Titelfoto, wenn der Kunde diese Farbe wählt</span></div>
       ${(c.gallery || []).length ? `<div class="thumbgrid" style="margin:0 0 10px">
         ${c.gallery.map((url, j) => `
@@ -2104,6 +2161,7 @@ function renderColorVariants() {
           </div>
         `).join('')}
       </div>` : '<p style="color:var(--color-muted);font-size:0.8rem;">Lege zuerst oben Stickstellen an — dann kannst du hier je Stelle ein Foto hochladen.</p>'}
+      </div>
     </div>`).join('') || '<p style="color:var(--color-muted);font-size:0.85rem;">Noch keine Farben. Klick „+ Farbe hinzufügen".</p>';
 }
 
@@ -2822,6 +2880,9 @@ async function openProductModal(product = null) {
   });
   renderImagesEditor();
 
+  // Abschnitte: am Anfang alles zu (Überblick); bei einem neuen Produkt sind die Grunddaten offen
+  psecAll(false); if (!product) { const b = document.getElementById('psec-basis'); if (b) b.open = true; }
+  psecStatus();
   openModal('product-modal');
 }
 
@@ -3587,6 +3648,95 @@ function exportSubscribersCsv() {
   a.href = url; a.download = 'newsletter-abonnenten-' + new Date().toISOString().slice(0, 10) + '.csv';
   a.click(); URL.revokeObjectURL(url);
 }
+
+// ── Produkt-Formular: Felder in einklappbare Abschnitte sortieren (einmalig beim Laden) ──
+// Die Felder selbst bleiben unverändert (gleiche IDs) – sie werden nur in <details> verschoben.
+const PSEC = [
+  { key: 'basis',  title: 'Grunddaten',              labels: ['Name', 'Slug', 'Preis', 'Vergleichspreis', 'Lagerbestand'] },
+  { key: 'filter', title: 'Kategorien & Shop-Filter', labels: ['Kategorien', 'Produktarten', 'Farben (Shop'] },
+  { key: 'text',   title: 'Beschreibung',            labels: ['Beschreibung'] },
+  { key: 'bilder', title: 'Bilder',                  labels: ['Hauptbild', 'Weitere Produktbilder'] },
+  { key: 'stick',  title: 'Stickstellen',            labels: ['Stickstellen'] },
+  { key: 'farben', title: 'Farben & Fotos',          labels: ['Farben & Fotos'] },
+  { key: 'motive', title: 'Motive',                  labels: ['Motive'] },
+  { key: 'recs',   title: 'Motiv-Empfehlung',        labels: ['★ Unsere Motiv-Empfehlung'] },
+  { key: 'info',   title: 'Produktdetails (Material, Maße, Pflege)', labels: ['Produktdetails'] },
+  { key: 'seo',    title: 'SEO & Tags',              labels: ['SEO Titel', 'SEO Beschreibung', 'Tags'] },
+];
+function psecBuild() {
+  const grid = document.querySelector('#product-modal .modal__body > .form-grid'); if (!grid || grid.dataset.psec) return;
+  grid.dataset.psec = '1';
+  const fields = [...grid.children].filter(el => el.classList.contains('field') && el.tagName === 'DIV');
+  const lab = el => { const l = el.querySelector(':scope > label'); return l ? l.textContent.trim().replace(/\s+/g, ' ') : ''; };
+  PSEC.forEach(sec => {
+    const mine = fields.filter(el => !el.dataset.psecDone && sec.labels.some(t => lab(el).startsWith(t)));
+    if (!mine.length) return;
+    const d = document.createElement('details'); d.className = 'psec'; d.id = 'psec-' + sec.key;
+    d.innerHTML = `<summary>${sec.title}<span class="psec__st" id="psec-st-${sec.key}"></span></summary><div class="form-grid"></div>`;
+    grid.insertBefore(d, mine[0]);
+    mine.forEach(el => { el.dataset.psecDone = '1'; d.lastElementChild.appendChild(el); });
+  });
+  const bar = document.createElement('div'); bar.className = 'psec__all';
+  bar.innerHTML = '<button type="button" onclick="psecAll(true)">Alles aufklappen</button><button type="button" onclick="psecAll(false)">Alles einklappen</button>';
+  grid.insertBefore(bar, grid.firstChild);
+  const modal = document.getElementById('product-modal');
+  let t = null; const later = () => { clearTimeout(t); t = setTimeout(psecStatus, 150); };
+  ['input', 'change', 'click'].forEach(ev => modal.addEventListener(ev, later));
+  // Pflichtfeld in einem zugeklappten Abschnitt? Dann beim Speichern-Versuch aufklappen.
+  modal.addEventListener('invalid', e => { const d = e.target.closest('.psec'); if (d) d.open = true; }, true);
+}
+function psecAll(open) { document.querySelectorAll('#product-modal .psec').forEach(d => { d.open = open; }); }
+function psecStatus() {
+  const v = id => (document.getElementById(id)?.value || '').trim();
+  const n = sel => document.querySelectorAll(sel).length;
+  const many = (c, one, more) => c ? c + ' ' + (c === 1 ? one : more) : '';
+  const st = {
+    basis: [v('p-name'), v('p-price') ? '€ ' + v('p-price').replace('.', ',') : ''].filter(Boolean).join(' · '),
+    filter: [many(n('#p-categories input:checked'), 'Kategorie', 'Kategorien'), many(n('#p-types input:checked'), 'Produktart', 'Produktarten')].filter(Boolean).join(' · '),
+    text: v('p-desc') ? 'ausgefüllt' : '',
+    bilder: [document.querySelector('#psec-bilder img[src]:not([src=""])') ? 'Hauptbild ✓' : '', many(typeof galleryImages !== 'undefined' ? galleryImages.length : 0, 'weiteres Bild', 'weitere Bilder')].filter(Boolean).join(' · '),
+    stick: many(stitchPositions.length, 'Stickstelle', 'Stickstellen'),
+    farben: many(colorVariants.length, 'Farbe', 'Farben'),
+    motive: many(motifItems.length, 'eigenes Motiv', 'eigene Motive'),
+    recs: many(recItems.length, 'Empfehlung', 'Empfehlungen'),
+    info: [v('pi-material') && 'Material', v('pi-size') && 'Maße', v('pi-care') && 'Pflege'].filter(Boolean).join(', '),
+    seo: [v('p-seo-title') && 'Titel', v('p-seo-desc') && 'Beschreibung', v('p-tags') && 'Tags'].filter(Boolean).join(', '),
+  };
+  Object.entries(st).forEach(([k, txt]) => { const el = document.getElementById('psec-st-' + k); if (el) { el.textContent = txt || '— leer'; el.classList.toggle('ok', !!txt); } });
+}
+psecBuild();
+
+// ── Reiter „Bilder“: Abschnitte einklappbar, rechts steht was drin ist ──
+function isecAll(open) { document.querySelectorAll('#tab-images .psec').forEach(d => { d.open = open; }); }
+function isecStatus() {
+  const media = id => document.querySelectorAll('#' + id + ' img[src]:not([src=""]), #' + id + ' video').length;
+  const kids = id => (document.getElementById(id) || { children: [] }).children.length;
+  const set = (k, txt) => { const el = document.getElementById('isec-st-' + k); if (el) { el.textContent = txt || '— leer'; el.classList.toggle('ok', !!txt); } };
+  const n = (c, one, more) => c ? c + ' ' + (c === 1 ? one : more) : '';
+  set('hero', n(kids('si-hero'), 'Bild', 'Bilder'));
+  set('gallery', n(kids('si-gallery'), 'Foto', 'Fotos'));
+  set('quality', n(media('si-quality'), 'Foto', 'Fotos'));
+  set('about', n(media('si-about'), 'Foto', 'Fotos'));
+  const q = media('si-qualitypage'); set('qualitypage', q ? q + ' von 6 Fotos' : '');
+}
+['si-hero', 'si-gallery', 'si-quality', 'si-about', 'si-qualitypage'].forEach(id => { const el = document.getElementById(id); if (el) new MutationObserver(isecStatus).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] }); });
+isecStatus();
+
+// ── Aufklapp-Auswahl (.ms): zeigt die gewählten Namen im Feld, Häkchen im Aufklapp-Feld ──
+function msLabel(ms) {
+  const names = [...ms.querySelectorAll('.ms__panel input:checked')].map(i => i.closest('label').textContent.trim());
+  ms.querySelector('.ms__val').textContent = names.length ? names.join(', ') : ms.dataset.ph;
+  ms.querySelector('.ms__btn').classList.toggle('empty', !names.length);
+}
+function msClose(except) { document.querySelectorAll('.ms.open').forEach(m => { if (m !== except) { m.classList.remove('open'); m.querySelector('.ms__btn').setAttribute('aria-expanded', 'false'); } }); }
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.ms__btn');
+  if (btn) { const ms = btn.parentElement; msClose(ms); const on = ms.classList.toggle('open'); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); return; }
+  if (!e.target.closest('.ms')) msClose();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') msClose(); });
+document.addEventListener('change', e => { const ms = e.target.closest('.ms'); if (ms) msLabel(ms); });
+document.querySelectorAll('.ms').forEach(ms => { msLabel(ms); new MutationObserver(() => msLabel(ms)).observe(ms.querySelector('.ms__panel'), { childList: true }); });
 
 // ── Newsletter-Baukasten: Bausteine → E-Mail-taugliches HTML (Inline-Styles) ──
 // Die Bausteine stehen als Kommentar am Anfang des gespeicherten HTML, damit Entwürfe wieder geöffnet werden können.
