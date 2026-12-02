@@ -728,9 +728,7 @@
       { name: 'Theo',    img: '/assets/hero/theo.webp',    pos: '50% 50%', posm: '60% 50%', c1: '#E7E5DC', c2: '#CFC6AE' },
       { name: 'Florian', img: '/assets/hero/florian.webp', pos: '50% 58%', posm: '40% 62%', c1: '#F1E8DD', c2: '#E1CDB6' },
     ];
-    // true = die Stickerei-Fotos oben verwenden; false = Hero-Bilder aus dem Admin (Einstellungen → Bilder)
-    const HERO_LOCAL = true;
-    if (!HERO_LOCAL) document.querySelector('.herofull').classList.remove('herofull--split');
+    // Die Fotos oben sind nur der Ersatz: sobald im Admin (Bilder → Hero-Slideshow) Fotos hinterlegt sind, gelten diese.
 
     // Qualitäts-Galerie: Werkstatt-Foto (Admin) + echte bestickte Stücke + unsere Motiv-Musterstoffe
     const QUALITY_SLIDES = [
@@ -781,7 +779,7 @@
         const { data } = await db.from('settings').select('value').eq('key', 'site_images').maybeSingle();
         v = (data && data.value) || {};
       } catch (_) {}
-      if (!HERO_LOCAL && Array.isArray(v.hero) && v.hero.some(s => s && s.img)) {
+      if (Array.isArray(v.hero) && v.hero.some(s => s && s.img)) {
         HERO_SLIDES = v.hero.filter(s => s && (s.img || s.name)).map((s, i) => ({
           name: s.name || '', img: s.img || '',
           c1: HERO_GRAD[i % HERO_GRAD.length][0], c2: HERO_GRAD[i % HERO_GRAD.length][1],
