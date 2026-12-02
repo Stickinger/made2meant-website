@@ -580,6 +580,7 @@
     .area-rect { position: absolute; border: 2px dashed #fff; border-radius: 6px; box-shadow: 0 0 0 1px rgba(0,0,0,.65), 0 0 0 9999px rgba(0,0,0,.30); cursor: move; }
     .area-rect span { position: absolute; left: 6px; top: 12px; font: 700 0.62rem var(--font-main, sans-serif); letter-spacing: .08em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.7); pointer-events: none; }
     .area-h { position: absolute; right: -11px; bottom: -11px; width: 22px; height: 22px; background: #fff; border: 2px solid #b5654a; border-radius: 50%; cursor: nwse-resize; }
+.herorow--over{outline:2px dashed var(--color-primary);outline-offset:2px;background:#fbf3ee!important}.herorow__grip:active{cursor:grabbing}
 </style>
 </head>
 <body>
@@ -4428,11 +4429,19 @@ function renderSiteImages() {
   const hero = document.getElementById('si-hero');
   if (!hero) return;
   hero.innerHTML = siteImages.hero.map((s, i) => `
-    <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;border:1px solid var(--color-border);border-radius:var(--radius);padding:10px;">
+    <div class="herorow" data-hero="${i}" ondragover="heroDragOver(event, ${i})" ondragleave="this.classList.remove('herorow--over')" ondrop="heroDrop(event, ${i})"
+         style="display:flex;gap:12px;align-items:center;margin-bottom:10px;border:1px solid var(--color-border);border-radius:var(--radius);padding:10px;background:#fff;">
+      <div class="herorow__grip" draggable="true" ondragstart="heroDragStart(event, ${i})" ondragend="heroDragEnd()" title="Ziehen, um die Reihenfolge zu ändern"
+           style="align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 4px;cursor:grab;color:var(--color-muted);user-select:none;">
+        <span style="font-size:0.72rem;font-weight:700;letter-spacing:.04em;">${i + 1}</span><span style="font-size:1.2rem;line-height:1;">⠿</span></div>
       <div style="text-align:center;">${siSlot(s.img, `uploadHero(${i},`, 120, `u => setSiUrl('hero', ${i}, u)`)}</div>
       <input type="text" placeholder="Name, z. B. Leni" value="${(s.name || '').replace(/"/g, '&quot;')}"
              style="flex:1;min-width:110px;align-self:flex-start;" onchange="setHeroName(${i}, this.value)">
-      <button type="button" class="btn-sm btn-sm--outline" onclick="removeHeroSlide(${i})">✕</button>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <button type="button" class="btn-sm btn-sm--outline" onclick="moveHeroSlide(${i}, -1)" ${i === 0 ? 'disabled style="opacity:.35"' : ''} title="Nach oben (früher zeigen)" aria-label="Nach oben">↑</button>
+        <button type="button" class="btn-sm btn-sm--outline" onclick="moveHeroSlide(${i}, 1)" ${i === siteImages.hero.length - 1 ? 'disabled style="opacity:.35"' : ''} title="Nach unten (später zeigen)" aria-label="Nach unten">↓</button>
+        <button type="button" class="btn-sm btn-sm--outline" onclick="removeHeroSlide(${i})" title="Bild entfernen" aria-label="Bild entfernen">✕</button>
+      </div>
     </div>`).join('') || '<p style="color:var(--color-muted);font-size:0.85rem;">Noch keine Hero-Bilder. Klick „+ Bild hinzufügen".</p>';
 
   const about = document.getElementById('si-about');
@@ -4492,6 +4501,24 @@ function removeQualityPage(key) { delete siteImages.qualityPage[key]; renderSite
 function setHeroName(i, v) { if (siteImages.hero[i]) siteImages.hero[i].name = v; }
 function addHeroSlide() { siteImages.hero.push({ name: '', img: '' }); renderSiteImages(); }
 function removeHeroSlide(i) { siteImages.hero.splice(i, 1); renderSiteImages(); }
+// Reihenfolge der Hero-Bilder ändern: Pfeile oder am Griff (⠿) ziehen. Gilt erst nach „Website-Bilder speichern".
+function heroMoved() { renderSiteImages(); const st = document.getElementById('si-msg'); if (st) { st.style.color = 'var(--color-muted)'; st.textContent = 'Reihenfolge geändert – bitte speichern.'; } }
+function moveHeroSlide(i, d) {
+  const a = siteImages.hero, j = i + d;
+  if (j < 0 || j >= a.length) return;
+  [a[i], a[j]] = [a[j], a[i]]; heroMoved();
+}
+let heroDragFrom = null;
+function heroDragStart(e, i) { heroDragFrom = i; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'hero' + i); const row = e.target.closest('.herorow'); if (row && e.dataTransfer.setDragImage) e.dataTransfer.setDragImage(row, 20, 20); } catch (_) {} }
+function heroDragOver(e, i) { if (heroDragFrom === null) return; e.preventDefault(); e.currentTarget.classList.toggle('herorow--over', i !== heroDragFrom); }
+function heroDragEnd() { heroDragFrom = null; document.querySelectorAll('.herorow--over').forEach(x => x.classList.remove('herorow--over')); }
+function heroDrop(e, i) {
+  if (heroDragFrom === null) return;
+  e.preventDefault(); e.stopPropagation();
+  const from = heroDragFrom; heroDragEnd();
+  if (from === i) return;
+  const a = siteImages.hero, it = a.splice(from, 1)[0]; a.splice(i, 0, it); heroMoved();
+}
 
 async function uploadHero(i, file) { if (!file) return; const url = await uploadToStorage(file); if (url && siteImages.hero[i]) { siteImages.hero[i].img = url; renderSiteImages(); } }
 async function uploadAbout(which, file) { if (!file) return; const url = await uploadSiteMedia(file); if (url) { siteImages[which] = url; renderSiteImages(); } }
