@@ -10,6 +10,7 @@
   <meta name="theme-color" content="#F57A45">
   <title>Admin — MADE2MEANT</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/fonts.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <!-- PDF-Rendering (erste Seite → PNG beim Upload) -->
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
@@ -2063,6 +2064,10 @@ function renderStitchPos() {
       <input type="text" placeholder="Wo genau? z.B. Ecke unten rechts, Ecke unten links, Mitte  (leer = Standard)"
              value="${(s.placements||[]).join(', ').replace(/"/g,'&quot;')}"
              style="width:100%;font-size:0.82rem" onchange="setStitchPlacements(${i}, this.value)">
+    </div>
+    <div style="margin:-6px 0 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:0.8rem">
+      <button type="button" class="btn-sm btn-sm--outline" style="font-size:0.76rem;padding:3px 10px" onclick="openSizeEditor(${i})">Größen ${fixOf(s) ? 'ändern' : 'festlegen'}</button>
+      ${fixOf(s) ? `<span style="color:#2e7d4f">✓ Feste Größe: Schrift ${Math.round(s.fix.name * 100)} % · Motiv ${Math.round(s.fix.motif * 100)} %</span>` : '<span style="color:var(--color-muted)">Kunde kann Schrift und Motiv noch selbst größer/kleiner machen</span>'}
     </div>`).join('') || '<p style="color:var(--color-muted);font-size:0.85rem;">Noch keine Stickstellen. Klick „+ Stickstelle hinzufügen".</p>';
 }
 
@@ -2191,6 +2196,68 @@ function renderColorVariants() {
       </div>` : '<p style="color:var(--color-muted);font-size:0.8rem;">Lege zuerst oben Stickstellen an — dann kannst du hier je Stelle ein Foto hochladen.</p>'}
       </div>
     </div>`).join('') || '<p style="color:var(--color-muted);font-size:0.85rem;">Noch keine Farben. Klick „+ Farbe hinzufügen".</p>';
+}
+
+// ── FESTE GRÖSSEN je Stickstelle (Schrift + Motiv) ───────
+// Gespeichert in positions[].fix = { name, motif } (1 = 100 %). Ist das gesetzt, kann der Kunde im Shop
+// Name und Motive nur noch verschieben und drehen – die Größe ist vorgegeben.
+function fixOf(s) { return (s && s.fix && +s.fix.name > 0 && +s.fix.motif > 0) ? s.fix : null; }
+let sizeEdit = null;
+const SIZE_FONTS = { 1: "'Caveat', cursive", 2: "'M2M Kinderschrift', 'Comic Sans MS', sans-serif", 3: "Georgia, 'Times New Roman', serif" };
+function openSizeEditor(i) {
+  const s = stitchPositions[i]; if (!s) return;
+  const lbl = (s.label || '').trim(), f = fixOf(s) || { name: 1, motif: 1 };
+  const cv = colorVariants.find(c => c.photos && c.photos[lbl] && areaOf(c, lbl)), a = cv && areaOf(cv, lbl);
+  sizeEdit = { i, name: f.name, motif: f.motif, big: false, font: 2, text: 'Emma' };
+  closeSizeEditor(true);
+  const col = a && a.dark ? '#f3ead9' : '#1a1a1a';
+  const inner = `<div id="size-name" style="position:absolute;left:40%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;line-height:1.08;color:${col}"></div>
+      <img id="size-motif" src="/assets/motive-frei/a1.webp" alt="" style="position:absolute;left:80%;top:50%;transform:translate(-50%,-50%);max-width:none;max-height:none">`;
+  const stage = a
+    ? `<div class="area-img"><img src="${esc(cv.photos[lbl])}" alt=""><div class="area-rect" id="size-rect" style="left:${a.x * 100}%;top:${a.y * 100}%;width:${a.w * 100}%;height:${a.h * 100}%;cursor:default;container-type:inline-size;box-shadow:0 0 0 1px rgba(0,0,0,.65)">${inner}</div></div>`
+    : `<div style="position:relative;align-self:center;width:min(80vw,460px);aspect-ratio:4/3;background:#efe7da;border-radius:6px;line-height:0"><div id="size-rect" style="position:absolute;inset:8%;border:2px dashed rgba(60,45,35,.45);border-radius:10px;container-type:inline-size">${inner}</div></div>`;
+  const o = document.createElement('div'); o.className = 'area-ov'; o.id = 'size-ov';
+  o.innerHTML = `<div class="area-box">
+    <div style="font-weight:700;font-size:1.05rem">Größen festlegen${lbl ? ' – ' + esc(lbl) : ''}</div>
+    <div style="font-size:0.85rem;color:var(--color-muted)">Stell mit den zwei Reglern ein, wie groß Schrift und Motiv gestickt werden. Der Kunde kann beides dann nur noch verschieben und drehen – nicht mehr größer oder kleiner machen.${a ? '' : ' Für diese Stickstelle gibt es noch kein leeres Foto mit Rahmen – du siehst deshalb nur den Stickbereich.'}</div>
+    ${stage}
+    <label style="display:flex;align-items:center;gap:10px;font-size:0.88rem;margin:0"><span style="width:110px">Schriftgröße</span><input type="range" min="30" max="200" step="1" id="size-n" style="flex:1" oninput="sizeEdit.name = this.value / 100; drawSizeEditor()"><b id="size-n-v" style="width:52px;text-align:right"></b></label>
+    <label style="display:flex;align-items:center;gap:10px;font-size:0.88rem;margin:0"><span style="width:110px">Motivgröße</span><input type="range" min="30" max="200" step="1" id="size-m" style="flex:1" oninput="sizeEdit.motif = this.value / 100; drawSizeEditor()"><b id="size-m-v" style="width:52px;text-align:right"></b></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:0.82rem;color:var(--color-muted)">
+      <span>Zum Ausprobieren:</span>
+      <input type="text" value="Emma" maxlength="20" style="width:130px;font-size:0.82rem" oninput="sizeEdit.text = this.value; drawSizeEditor()" aria-label="Beispielname">
+      <select style="font-size:0.82rem;width:auto" onchange="sizeEdit.font = +this.value; drawSizeEditor()" aria-label="Schrift"><option value="1">Schreibschrift</option><option value="2" selected>Kinderschrift</option><option value="3">Klassisch</option></select>
+      <label style="display:flex;align-items:center;gap:5px;margin:0;font-weight:400"><input type="checkbox" style="width:auto" onchange="sizeEdit.big = this.checked; drawSizeEditor()"> großes Motiv zeigen</label>
+    </div>
+    <div style="font-size:0.78rem;color:var(--color-muted)">Sehr lange Namen werden im Shop von selbst kleiner, damit sie in den Stickbereich passen. Große Motive bleiben im gleichen Verhältnis größer als kleine.</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+      ${fixOf(s) ? '<button type="button" class="btn-sm btn-sm--outline" style="margin-right:auto" onclick="applySize(true)">Größe wieder freigeben</button>' : ''}
+      <button type="button" class="btn-sm btn-sm--outline" onclick="closeSizeEditor()">Abbrechen</button>
+      <button type="button" class="btn-sm" onclick="applySize()">Übernehmen</button>
+    </div></div>`;
+  document.body.appendChild(o);
+  o.querySelector('#size-n').value = Math.round(f.name * 100); o.querySelector('#size-m').value = Math.round(f.motif * 100);
+  drawSizeEditor();
+}
+// Gleiche Rechnung wie im Shop: Schrift 14 % der Stickbereich-Breite × Größe, Motiv 21 % (groß: 30 %) × Größe
+function drawSizeEditor() {
+  if (!sizeEdit) return;
+  const n = document.getElementById('size-name'), m = document.getElementById('size-motif'); if (!n || !m) return;
+  n.textContent = sizeEdit.text || 'Emma';
+  n.style.fontFamily = SIZE_FONTS[sizeEdit.font] || SIZE_FONTS[2];
+  n.style.fontWeight = sizeEdit.font === 2 ? 400 : 700;
+  n.style.fontSize = (14 * sizeEdit.name).toFixed(2) + 'cqw';
+  m.style.width = ((sizeEdit.big ? 30 : 21) * sizeEdit.motif).toFixed(2) + 'cqw';
+  document.getElementById('size-n-v').textContent = Math.round(sizeEdit.name * 100) + ' %';
+  document.getElementById('size-m-v').textContent = Math.round(sizeEdit.motif * 100) + ' %';
+}
+function closeSizeEditor(keep) { const o = document.getElementById('size-ov'); if (o) o.remove(); if (!keep) sizeEdit = null; }
+function applySize(free) {
+  if (!sizeEdit) return;
+  const s = stitchPositions[sizeEdit.i];
+  if (s) s.fix = free ? null : { name: Math.round(sizeEdit.name * 100) / 100, motif: Math.round(sizeEdit.motif * 100) / 100 };
+  closeSizeEditor(); renderStitchPos();
+  showToast((free ? 'Größe wieder frei' : 'Größen festgelegt') + ' – jetzt noch das Produkt speichern');
 }
 
 // ── STICKSTELLE AUF DEM FOTO EINSTELLEN (Rahmen ziehen; x/y/w/h als Anteil des Fotos) ───────
@@ -2852,6 +2919,7 @@ async function openProductModal(product = null) {
     x: Number.isFinite(+p.x) ? +p.x : 0.5,
     y: Number.isFinite(+p.y) ? +p.y : 0.45,
     size: Number.isFinite(+p.size) ? +p.size : 0.11,
+    fix: (p.fix && +p.fix.name > 0 && +p.fix.motif > 0) ? { name: +p.fix.name, motif: +p.fix.motif } : null,
   }));
   const labelSet = new Set(stitchPositions.map(s => (s.label || '').trim()).filter(Boolean));
 
@@ -2979,6 +3047,7 @@ async function saveProductInner() {
       x: Number.isFinite(+s.x) ? +s.x : 0.5,
       y: Number.isFinite(+s.y) ? +s.y : 0.45,
       size: Number.isFinite(+s.size) ? +s.size : 0.11,
+      ...(fixOf(s) ? { fix: { name: +s.fix.name, motif: +s.fix.motif } } : {}),
     }))
     .filter(s => s.label);
   // Eingestellte Stickstellen je Farbe mitspeichern (nur wo es auch ein Foto gibt)

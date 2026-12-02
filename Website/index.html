@@ -118,6 +118,7 @@
       .herofull.herofull--split .hero-name { color: var(--color-primary); }
       .herofull.herofull--split .herofull__text { color: var(--color-muted); margin-bottom: 18px; }
       .herofull.herofull--split .btn--cream { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+      .herofull.herofull--split .btn--line { color: var(--color-text); border-color: var(--color-text); }
       .herofull.herofull--split .herofull__slides { position: relative; inset: auto; height: var(--sh); }
       .herofull.herofull--split .herofull__slide img { object-position: var(--posm, 50% 50%); }
       .herofull.herofull--split .herofull__content { padding: 22px 20px 30px; }
@@ -149,8 +150,24 @@
     }
     .herofull__content { position: relative; z-index: 2; max-width: 560px; padding: 48px 0; }
     .herofull__title { font-size: clamp(2.1rem, 4.2vw, 3.3rem); line-height: 1.14; margin-bottom: 16px; }
-    .herofull__text { font-size: 1.08rem; color: var(--color-text); max-width: 370px; margin-bottom: 26px; }
-    .herofull__cta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .herofull__text { font-size: 1.08rem; color: var(--color-text); max-width: 400px; margin-bottom: 26px; }
+    .herofull__cta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .herofull__cta .btn--line { background: transparent; color: #f5f1ea; border: 1.5px solid rgba(245,241,234,.75); }
+    .herofull__cta .btn--line:hover { background: rgba(255,255,255,.12); text-decoration: none; }
+    /* „Jetzt gestalten": Textil aussuchen */
+    .dpick { position: fixed; inset: 0; z-index: 3000; background: rgba(30,22,18,.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .dpick[hidden] { display: none; }
+    .dpick__box { background: var(--color-bg, #f6f3ee); border-radius: 20px; width: min(100%, 860px); max-height: 92vh; overflow: auto; padding: 22px 22px 26px; position: relative; }
+    .dpick__close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(0,0,0,.06); font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--color-text); }
+    .dpick__title { font-family: var(--font-head); font-size: 1.35rem; margin: 0 44px 4px 0; }
+    .dpick__sub { color: var(--color-muted); font-size: 0.9rem; margin: 0 0 16px; }
+    .dpick__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .dpick__item { display: block; background: #fff; border-radius: 14px; overflow: hidden; color: var(--color-text); text-decoration: none; border: 1.5px solid transparent; transition: border-color .2s ease, transform .2s ease; }
+    .dpick__item:hover { border-color: var(--color-primary); text-decoration: none; transform: translateY(-2px); }
+    .dpick__item i { display: block; aspect-ratio: 1; background: #eee center/cover no-repeat; }
+    .dpick__item b { display: block; font-weight: 700; font-size: 0.88rem; padding: 9px 10px 2px; line-height: 1.25; }
+    .dpick__item small { display: block; color: var(--color-muted); font-size: 0.8rem; padding: 0 10px 10px; }
+    @media (max-width: 520px) { .dpick__grid { grid-template-columns: 1fr 1fr; } .dpick__box { padding: 18px 14px 20px; } }
     @media (max-width: 700px) {
       .herofull { min-height: 78vh; align-items: flex-end; }
       .herofull__photo { object-position: 62% top; }
@@ -439,9 +456,10 @@
       <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Bildauswahl"></div>
       <div class="container herofull__content">
         <h1 class="herofull__title">Made personal.<br>Meant for <span class="hero-name" id="hero-name">Leni</span>.</h1>
-        <p class="herofull__text">Babytextilien mit Namen – in Österreich bestickt.</p>
+        <p class="herofull__text">Gestalte dein Design mit Namen und Motiv.<br>Jedes Stück einzeln in Österreich bestickt.</p>
         <div class="herofull__cta">
-          <a href="/shop.html" class="btn btn--cream">Alle Produkte</a>
+          <button type="button" class="btn btn--cream" onclick="openDesignPick()">Jetzt gestalten</button>
+          <a href="/shop.html" class="btn btn--line">Alle Produkte</a>
         </div>
       </div>
     </section>
@@ -595,24 +613,17 @@
   </main>
 
   <!-- ===== FOOTER ===== -->
-  <footer class="footer2">
-    <div class="container">
-      <div class="footer2__top">
-        <div class="footer2__brand">
-          <a href="/index.html" class="footer2__brand-logo">made2meant</a>
-          <p>Personalisierte Lieblingsstücke für kleine Menschen und große Erinnerungen. Mit Sorgfalt in Österreich bestickt.</p>
-          <div class="footer2__socials">
-            <a href="https://www.instagram.com/made2meant/" target="_blank" rel="noopener" aria-label="made2meant auf Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
-          </div>
-        </div>
-        <div><h4>Shop</h4><ul><li><a href="/shop.html">Alle Produkte</a></li><li><a href="/babygeschenke-mit-namen">Geschenke nach Anlass</a></li></ul></div>
-        <div><h4>Service</h4><ul><li><a href="/faq.html">FAQ</a></li><li><a href="/faq.html#lieferung">Versand &amp; Lieferung</a></li><li><a href="/faq.html#ruckgabe">Rückgabe</a></li><li><a href="mailto:support@made2meant.com">Kontakt</a></li></ul></div>
-        <div><h4>Über uns</h4><ul><li><a href="/ueber-uns.html">Unsere Geschichte</a></li><li><a href="/qualitaet.html">Qualität &amp; Materialien</a></li></ul></div>
-      </div>
-      <div class="footer2__bottom">
-        <span>© 2026 Made2Meant GmbH · Made personal. Meant forever.</span>
-        <span><a href="/widerruf.html">Vertrag widerrufen</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/agb.html">AGB</a> · <a href="#cookie-einstellungen" data-cookie-settings>Cookie-Einstellungen</a></span>
-      </div>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copy">© 2026 Made2Meant GmbH · Made personal. Meant forever.</span>
+      <ul class="footer__links">
+        <li><a href="https://www.instagram.com/made2meant/" target="_blank" rel="noopener" aria-label="made2meant auf Instagram" style="display:inline-flex;vertical-align:middle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a></li>
+        <li><a href="/widerruf.html">Vertrag widerrufen</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/agb.html">AGB</a></li>
+        <li><a href="#cookie-einstellungen" data-cookie-settings>Cookie-Einstellungen</a></li>
+      </ul>
     </div>
   </footer>
 
@@ -669,6 +680,29 @@
       if (box) box.style.backgroundImage = `url('${m[k].url}')`;
     }
 
+    // „Jetzt gestalten": Textil aussuchen, dann öffnet sich auf der Produktseite gleich der Gestalter
+    function openDesignPick() {
+      const list = (cardProducts || []).filter(p => p && p.slug && Array.isArray(p.positions) && p.positions.length);
+      if (!list.length) { location.href = '/shop.html'; return; }
+      let o = document.getElementById('dpick');
+      if (!o) {
+        o = document.createElement('div'); o.id = 'dpick'; o.className = 'dpick'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Textil aussuchen');
+        o.addEventListener('click', e => { if (e.target === o || e.target.closest('.dpick__close')) closeDesignPick(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDesignPick(); });
+        document.body.appendChild(o);
+      }
+      const escA = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const eur = v => Number(v).toFixed(2).replace('.', ',') + ' €';
+      o.innerHTML = `<div class="dpick__box">
+        <button type="button" class="dpick__close" aria-label="Schließen">×</button>
+        <h2 class="dpick__title">Was möchtest du gestalten?</h2>
+        <p class="dpick__sub">Such dir ein Textil aus – danach wählst du Farbe, Motiv und Namen.</p>
+        <div class="dpick__grid">${list.map(p => `<a class="dpick__item" href="/product.html?slug=${encodeURIComponent(p.slug)}&gestalten=1">
+          <i style="background-image:url('${escA(p.image_url || '/assets/images/placeholder.png')}')"></i><b>${escA(p.name)}</b>${Number(p.price) > 0 ? `<small>ab ${eur(p.price)}</small>` : ''}</a>`).join('')}</div></div>`;
+      o.hidden = false; document.body.style.overflow = 'hidden';
+      if (window.m2mTrack) m2mTrack('hero', 'gestalten');
+    }
+    function closeDesignPick() { const o = document.getElementById('dpick'); if (o) o.hidden = true; document.body.style.overflow = ''; }
     function shopCard(p) {
       const m = cardColors[p.id] || {};
       const ck = (cardPick[p.id] && m[cardPick[p.id]]) ? cardPick[p.id] : null;

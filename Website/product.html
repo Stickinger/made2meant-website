@@ -634,8 +634,9 @@
     <div class="container footer__inner">
       <span class="footer__copy">© 2026 Made2Meant GmbH · Made personal. Meant forever.</span>
       <ul class="footer__links">
-        <li><a href="https://www.instagram.com/made2meant/" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="/faq.html">FAQ</a></li><li><a href="/widerruf.html">Vertrag widerrufen</a></li><li><a href="/impressum.html">Impressum</a></li>
+        <li><a href="https://www.instagram.com/made2meant/" target="_blank" rel="noopener" aria-label="made2meant auf Instagram" style="display:inline-flex;vertical-align:middle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a></li>
+        <li><a href="/widerruf.html">Vertrag widerrufen</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
         <li><a href="/datenschutz.html">Datenschutz</a></li>
         <li><a href="/agb.html">AGB</a></li>
         <li><a href="#cookie-einstellungen" data-cookie-settings>Cookie-Einstellungen</a></li>
@@ -819,6 +820,7 @@
         x: Number.isFinite(+p.x) ? +p.x : 0.5,
         y: Number.isFinite(+p.y) ? +p.y : 0.45,
         size: Number.isFinite(+p.size) ? +p.size : 0.11,
+        fix: (p.fix && +p.fix.name > 0 && +p.fix.motif > 0) ? { name: +p.fix.name, motif: +p.fix.motif } : null,   // feste Größen aus dem Admin
       }));
       // Design-Empfehlung (Link von der Startseite oder „Design bearbeiten" im Admin): das Design gilt für EINE Stickstelle.
       // Hat das Produkt mehrere Stickstellen, wird hier nur die erste gestaltet – sonst öffnet sich der Gestalter nicht.
@@ -845,7 +847,9 @@
       if (MOTIFS.length) loadMotifRecs(currentProduct.slug);
       loadProductInfo(currentProduct);
       try { restoreDesignFromCart(); } catch (e) { console.warn('Gestaltung konnte nicht geladen werden', e); }
-      applyPresetFromLink().catch(e => console.warn('Empfehlung konnte nicht geladen werden', e));
+      applyPresetFromLink().catch(e => console.warn('Empfehlung konnte nicht geladen werden', e))
+        .then(() => { const q = new URLSearchParams(location.search);   // „Jetzt gestalten" auf der Startseite: Gestalter gleich öffnen
+          if (q.get('gestalten') === '1' && !q.get('edit') && !builderOpen) openBuilder(); });
       renderRelated();   // „Das könnte dir auch gefallen" (lädt separat, blockiert die Seite nicht)
     }
 
@@ -1222,8 +1226,8 @@ ${hasMotifs || POSITIONS.length > 1 ? `<div class="fld__hint">${POSITIONS.length
 ${capBlockBuilder}</section>` : ''}
                   ${!capBlockBuilder && SETP.some(x => x.values.length) ? `<section class="bld__step" data-step="farbe" data-title="Farben im Set" data-dot="Farben wählen">
 ${setColorBlockHtml(true)}</section>` : ''}
+                  ${hasMotifs ? `<section class="bld__step" data-step="motiv" data-title="Dein Motiv" data-dot="Motiv aussuchen">${motifBlock}</section>` : ''}
                   <section class="bld__step" data-step="text" data-title="Dein Text" data-dot="Text schreiben">${posBlock}${fontBlock}${threadBlock}</section>
-                  ${hasMotifs ? `<section class="bld__step" data-step="motiv" data-title="Motiv dazu?" data-dot="Motiv aussuchen">${motifBlock}</section>` : ''}
                   <section class="bld__step" data-step="fertig" data-title="Anordnen &amp; prüfen" data-dot="Anordnen &amp; prüfen">
                     <p class="bld__lead">Zum Verschieben einfach antippen und ziehen.</p>
                     <ul class="bld__sum" id="bld-summary"></ul>
@@ -1569,12 +1573,12 @@ ${setColorBlockHtml(true)}</section>` : ''}
       if (key === 'farbe') ok = capReady();
       const hasMotifStepEl = steps.some(st => st.dataset.step === 'motiv');
       if (key === 'text') {
-        ok = builderTextReady() && (hasText() || hasMotifStepEl);
+        ok = builderTextReady() && (hasText() || (hasMotifStepEl && chosenMotifList().length > 0));
         if (!ok) label = 'Bitte Text eingeben'; else if (!hasText()) label = 'Weiter ohne Text';
       }
       if (key === 'motiv') {
         ok = !(cfg.unknownMotifCodes || []).length;
-        if (ok && !chosenMotifList().length) { if (hasText()) label = 'Weiter ohne Motiv'; else { ok = false; label = 'Bitte ein Motiv wählen'; } }
+        if (ok && !chosenMotifList().length) label = 'Weiter ohne Motiv';   // der Text kommt erst danach
       }
       if (last) ok = personalizationReady() && !(cfg.unknownMotifCodes || []).length;
       // Text wurde (z.B. über den Mülleimer) entfernt → Knopf führt zurück zum Text-Schritt
@@ -1620,7 +1624,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
       if (bIdx === steps.length - 1) el.setAttribute('data-last', ''); else { el.removeAttribute('data-last'); dzFull = false; }
       // Text-Schritt: erste Stickstelle gleich aktivieren, damit man sofort tippen kann
       const aid = isMulti() ? cfg.cur : (POSITIONS[0] && POSITIONS[0].id);
-      if (aid && !(aid in cfg.positions) && !cfg.off[aid] && (cur.dataset.step === 'text' || POSITIONS.length === 1)) {
+      if (aid && !(aid in cfg.positions) && !cfg.off[aid] && (cur.dataset.step === 'text' || cur.dataset.step === 'motiv' || POSITIONS.length === 1)) {
         const cb = document.querySelector(`#poscard-${aid} input[type=checkbox]`); if (cb) cb.checked = true;
         togglePosition(aid, true);
       }
@@ -1636,8 +1640,8 @@ ${setColorBlockHtml(true)}</section>` : ''}
     function builderStepOk(key) {
       const hasMotifStepEl = builderSteps().some(st => st.dataset.step === 'motiv');
       if (key === 'farbe') return capReady();
-      if (key === 'text') return builderTextReady() && (hasText() || hasMotifStepEl);
-      if (key === 'motiv') return !(cfg.unknownMotifCodes || []).length && (hasText() || chosenMotifList().length > 0);
+      if (key === 'text') return builderTextReady() && (hasText() || (hasMotifStepEl && chosenMotifList().length > 0));
+      if (key === 'motiv') return !(cfg.unknownMotifCodes || []).length;
       return true;
     }
     function builderCanReach(i) { return builderSteps().slice(0, i).every(st => builderStepOk(st.dataset.step)); }
@@ -1685,7 +1689,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
       if (!isMulti() || !POSITIONS.some(p => p.id === id)) return;
       if (id === cfg.cur && step == null) return;
       if (id !== cfg.cur) { saveDesign(); cfg.cur = id; loadDesign(id); }
-      const ti = builderSteps().findIndex(st => st.dataset.step === 'text');
+      const ti = builderSteps().findIndex(st => st.dataset.step === 'motiv' || st.dataset.step === 'text');   // erster Gestaltungs-Schritt
       bIdx = step == null ? Math.max(0, ti) : step;
       updatePrice(); builderShow();
     }
@@ -2036,6 +2040,21 @@ ${setColorBlockHtml(true)}</section>` : ''}
     }
     function resetLayout() { if (cfg.fixed) return; cfg.layout = null; dzSel = 'name'; renderDesign(); }
 
+    // Feste Größen der aktuellen Stickstelle (im Admin eingestellt). Dann kann der Kunde nur verschieben und drehen.
+    // Nicht im Admin-Modus „Empfehlung gestalten" und nicht bei fest vorgegebenen Empfehlungen.
+    const REC_DESIGN_MODE = new URLSearchParams(location.search).get('recdesign') === '1';
+    function sizeFix() {
+      if (cfg.fixed || REC_DESIGN_MODE) return null;
+      const p = POSITIONS.find(x => x.id === cfg.cur) || POSITIONS[0];
+      return (p && p.fix) || null;
+    }
+    // Langer Name: so weit verkleinern, dass er in den Stickbereich passt
+    function dzFitName(fx) {
+      const hoop = document.getElementById('dz-hoop'), el = hoop && hoop.querySelector('.dz__el[data-k="name"]'); if (!el || !designName()) return;
+      const W = hoop.clientWidth, w = el.firstElementChild.offsetWidth; if (!W || !w) return;
+      const max = W * 0.94;
+      if (w > max) { cfg.layout.name.s = +(fx.name * max / w).toFixed(3); dzApply('name'); }
+    }
     function dzState(k) { return k === 'name' ? cfg.layout.name : cfg.layout.items[k]; }
     function dzStyle(st) { return `left:${st.x}%;top:${st.y}%;transform:translate(-50%,-50%) rotate(${st.r}deg)`; }
     function dzInner(k, st) {
@@ -2056,6 +2075,8 @@ ${setColorBlockHtml(true)}</section>` : ''}
       if (!builderOpen) return;                       // Vorschau lebt im Gestaltungs-Fenster
       const chosen = chosenMotifList();
       ensureLayout(chosen);
+      const fx = sizeFix();
+      if (fx) { cfg.layout.name.s = fx.name; Object.values(cfg.layout.items).forEach(it => { it.s = fx.motif; }); }
       // Feste Empfehlung mit eigener Anordnung: längere Namen als im Muster kleiner setzen, damit nichts in die Motive läuft
       if (cfg.fixed && cfg.layout.custom) {
         if (cfg.fixed.baseS == null) cfg.fixed.baseS = cfg.layout.name.s;
@@ -2074,18 +2095,18 @@ ${setColorBlockHtml(true)}</section>` : ''}
       box.innerHTML = `
         <div class="dz__head"><span class="dz__title">${isMulti() && POSITIONS.find(p => p.id === cfg.cur) ? escH(texName(POSITIONS.find(p => p.id === cfg.cur))) : 'Dein Design'} – frei anordnen</span>
           ${cfg.layout.custom ? `<button type="button" class="dz__reset" onclick="resetLayout()">↺ Unsere Empfehlung</button>` : ''}</div>
-        <div class="dz__hint">Name und Motive mit dem Finger oder der Maus verschieben. Am runden Punkt unten rechts vergrößern, oben drehen.</div>
+        <div class="dz__hint">${fx ? 'Name und Motive mit dem Finger oder der Maus verschieben, am runden Punkt oben drehen. Die Größe haben wir passend zum Produkt festgelegt.' : 'Name und Motive mit dem Finger oder der Maus verschieben. Am runden Punkt unten rechts vergrößern, oben drehen.'}</div>
         <div class="dz__stage" id="dz-stage" style="background-color:${bg}">
           <div class="dz__hoop" id="dz-hoop">
             <span class="dz__hooplbl">Stickbereich</span>
             <i class="dz__guide dz__guide--v" id="dz-gv"></i><i class="dz__guide dz__guide--h" id="dz-gh"></i>
-            ${keys.map(k => { const st = dzState(k); return `<div class="dz__el ${k === dzSel ? 'sel' : ''}" data-k="${escH(k)}" tabindex="0" role="button" aria-label="${k === 'name' ? 'Name' : 'Motiv'} verschieben" style="${dzStyle(st)}">${dzInner(k, st)}<i class="dz__h dz__h--s" data-h="s"></i><i class="dz__h dz__h--r" data-h="r"></i></div>`; }).join('')}
+            ${keys.map(k => { const st = dzState(k); return `<div class="dz__el ${k === dzSel ? 'sel' : ''}" data-k="${escH(k)}" tabindex="0" role="button" aria-label="${k === 'name' ? 'Name' : 'Motiv'} verschieben" style="${dzStyle(st)}">${dzInner(k, st)}${fx ? '' : '<i class="dz__h dz__h--s" data-h="s"></i>'}<i class="dz__h dz__h--r" data-h="r"></i></div>`; }).join('')}
           </div>
         </div>
         <div class="dz__tools">
           <span class="dz__which" id="dz-which"></span>
-          <button type="button" onclick="dzNudge('s',-0.1)" aria-label="Kleiner" title="Kleiner">−</button>
-          <button type="button" onclick="dzNudge('s',0.1)" aria-label="Größer" title="Größer">+</button>
+          ${fx ? '' : `<button type="button" onclick="dzNudge('s',-0.1)" aria-label="Kleiner" title="Kleiner">−</button>
+          <button type="button" onclick="dzNudge('s',0.1)" aria-label="Größer" title="Größer">+</button>`}
           <button type="button" onclick="dzNudge('r',-15)" aria-label="Nach links drehen" title="Nach links drehen">⟲</button>
           <button type="button" onclick="dzNudge('r',15)" aria-label="Nach rechts drehen" title="Nach rechts drehen">⟳</button>
           <button type="button" id="dz-flip" onclick="dzNudge('f',0)" aria-label="Spiegeln" title="Motiv spiegeln">⇋ <small>Spiegeln</small></button>
@@ -2097,10 +2118,11 @@ ${setColorBlockHtml(true)}</section>` : ''}
         ${(() => { const ex = exampleList(); return ex.length ? `<div class="dz__examples">
           <div class="dz__exthumbs">${ex.map((e, i) => `<button type="button" onclick="openExampleAt(${i})" aria-label="Beispielfoto vergrößern"><img src="${escH(e.img)}" alt="${escH(e.alt)}" loading="lazy"></button>`).join('')}</div>
           <p><b>Beispielfotos</b> – so sieht es gestickt aus.</p></div>` : ''; })()}
-        <div class="dz__warn" id="dz-warn" hidden>Ein Teil ragt über den Stickbereich – bitte etwas nach innen schieben oder verkleinern.</div>
+        <div class="dz__warn" id="dz-warn" hidden>Ein Teil ragt über den Stickbereich – bitte etwas nach innen schieben${fx ? '' : ' oder verkleinern'}.</div>
         ${rec && rec.img ? `<div class="mplace__ex"><img class="mplace__photo" src="${escH(rec.img)}" alt="Beispiel von unseren Musterstücken" loading="lazy"><span>So sticken wir es bei unseren Musterstücken – <b>${escH((MOTIF_PLACES.find(p => p.key === rec.place) || {}).label || '')}</b>. Unsere Empfehlung ist schon voreingestellt.</span></div>` : ''}
         <div class="dz__note">Vorschau: Schrift und Größen sind angenähert. Wir sticken mit deiner gewählten Maschinenschrift und halten uns an deine Anordnung; wenn etwas technisch nicht passt, melden wir uns vorher.</div>`;
       dzBind(); applyTextile();
+      if (fx) { dzFitName(fx); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { const f2 = sizeFix(); if (f2 && cfg.layout && cfg.layout.name.s >= f2.name) dzFitName(f2); }); }
       dzUpdateWhich(); requestAnimationFrame(dzCheckBounds);
     }
 
@@ -2475,6 +2497,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
         return;
       }
       if (what === 'f') { if (dzSel === 'name') return; st.f = !st.f; dzApply(dzSel); dzChanged(); return; }
+      if (what === 's' && sizeFix()) return;
       if (what === 's') st.s = Math.min(2, Math.max(0.5, +(st.s + v).toFixed(2)));
       else if (what === 'r') st.r = ((st.r + v) % 360 + 360) % 360;
       else if (what === 'c') st.x = 50;
@@ -2502,7 +2525,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
         const k = el.dataset.k; dzSelect(k);
         const st = dzState(k), H = hoop.getBoundingClientRect();
         const cx = H.left + st.x / 100 * H.width, cy = H.top + st.y / 100 * H.height;
-        drag = { k, mode: e.target.dataset.h || 'm', sx: e.clientX, sy: e.clientY, x0: st.x, y0: st.y, s0: st.s, r0: st.r, cx, cy,
+        drag = { k, mode: (e.target.dataset.h === 's' && sizeFix()) ? 'm' : (e.target.dataset.h || 'm'), sx: e.clientX, sy: e.clientY, x0: st.x, y0: st.y, s0: st.s, r0: st.r, cx, cy,
                  d0: Math.hypot(e.clientX - cx, e.clientY - cy) || 1, a0: Math.atan2(e.clientY - cy, e.clientX - cx), H };
         hoop.setPointerCapture(e.pointerId);
       });
