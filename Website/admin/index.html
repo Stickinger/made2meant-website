@@ -3524,8 +3524,132 @@ async function updateOrderStatus(id, status) {
   if (typeof showToast === 'function') showToast('Status geändert: ' + (STATUS[status]?.label || status));
 }
 
+// ── BESTELLUNG: übersichtliche Positionen + Vorschau des Kunden-Designs ───────
+// Alles wird aus den gespeicherten Angaben der Bestellung gelesen (Text, Schrift, Garn, Motive, Anordnung),
+// die Vorschau wird daraus neu gezeichnet – wie im Gestalter des Shops (angenähert).
+const ORD_THREADS = { 'Schwarz': '#1A1A1A', 'Creme': '#ECE1CC', 'Caramel': '#B06A2C', 'Braun': '#4A2C1A', 'Orange': '#E8742A', 'Bronze': '#C2922F', 'Rosé': '#DD8EA0',
+  'Dunkelgrün': '#2F5234', 'Dunkelblau': '#1C2B4A', 'Babyblau': '#86B9DD', 'Bordeauxrot': '#7B1C2E', 'Hellrosa': '#F1C2CF', 'Grau': '#A7A8AC', 'Pastelllila': '#B9A7D6', 'Waldgrün': '#456E3A' };
+const ORD_FONTS = { 1: ["'Caveat', cursive", 700], 2: ["'M2M Kinderschrift', 'Comic Sans MS', sans-serif", 400], 3: ["Georgia, 'Times New Roman', serif", 700] };
+const ORD_SUFFIX = ['Garnfarbe', 'Schriftart', 'Motive', 'Design-Anordnung', 'Design-Koordinaten'];
+let ordDesigns = [];   // für die große Ansicht
+function ordNorm(t) { return String(t || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]/g, ''); }
+// Angaben einer Position sortieren: je bestickter Stelle eine Gruppe, der Rest (Farbe, Set-Inhalt …) extra
+function ordParse(item, prod) {
+  const o = item.options || {}, keys = Object.keys(o), used = new Set();
+  const pres = [...new Set(keys.map(k => { const sfx = ORD_SUFFIX.find(x => k === x || k.endsWith(' – ' + x)); return sfx ? k.slice(0, k.length - sfx.length) : null; }).filter(x => x !== null))];
+  const labels = ((prod && prod.positions) || []).map(p => p.label).filter(l => l && l in o);
+  // ohne Produktdaten: Text-Felder sind die, zu denen es „… – Stelle" gibt
+  keys.forEach(k => { if (k.endsWith(' – Stelle')) { const l = k.slice(0, -9); if (l in o && !labels.includes(l)) labels.push(l); } });
+  const groups = [], left = labels.slice();
+  (pres.length ? pres : (labels.length ? [''] : [])).forEach(pre => {
+    const g = { title: pre.replace(/ – $/, ''), opts: {} };
+    ORD_SUFFIX.forEach(x => { const k = pre + x; if (k in o) { g.opts[x] = String(o[k]); used.add(k); } });
+    // passende Stickstelle: Name passt zum Textil, sonst die nächste freie
+    let li = left.findIndex(l => g.title && (ordNorm(l).includes(ordNorm(g.title)) || ordNorm(g.title).includes(ordNorm(l))));
+    if (li < 0) li = left.length ? 0 : -1;
+    if (li >= 0) { g.label = left.splice(li, 1)[0]; g.text = String(o[g.label]); used.add(g.label);
+      const sk = g.label + ' – Stelle'; if (sk in o) { g.place = String(o[sk]); used.add(sk); } }
+    groups.push(g);
+  });
+  left.forEach(l => { const g = { title: '', opts: {}, label: l, text: String(o[l]) }; used.add(l); const sk = l + ' – Stelle'; if (sk in o) { g.place = String(o[sk]); used.add(sk); } groups.push(g); });
+  const rest = keys.filter(k => !used.has(k)).map(k => [k, String(o[k])]);
+  const colorKey = keys.find(k => /^(farbe|kappe)/i.test(k) && !k.includes(' – '));
+  return { groups, rest, color: colorKey ? String(o[colorKey]) : '' };
+}
+function ordCoords(str) {
+  return String(str || '').split(' (x/y')[0].split(' | ').map(t => {
+    const m = /^(.*) (-?[\d.]+)\/(-?[\d.]+) (\d+) % (-?\d+)°( gespiegelt)?$/.exec(t.trim());
+    return m ? { k: m[1], x: +m[2], y: +m[3], s: +m[4] / 100, r: +m[5], f: !!m[6] } : null;
+  }).filter(Boolean);
+}
+function ordTextLines(t) {
+  const s = String(t || ''); if (/^ohne Text/i.test(s) || !s.trim()) return [];
+  return /Zeile \d+: /.test(s) ? s.split(' | ').map(x => x.replace(/^Zeile \d+: /, '')) : [s];
+}
+// Vorschau zeichnen. W = Breite in px. ctx = { prod, imgs, color }
+function ordPreview(g, ctx, W) {
+  const els = ordCoords(g.opts['Design-Koordinaten']); if (!els.length) return '';
+  const lines = ordTextLines(g.text), fnr = parseInt(g.opts['Schriftart'], 10) || 1, font = ORD_FONTS[fnr] || ORD_FONTS[1];
+  const pos = ctx.prod && (ctx.prod.positions || []).find(p => p.label === g.label);
+  const col = String(ctx.color || '').toLowerCase();
+  let a = null, photo = '';
+  if (pos && pos.areas && col) {
+    const key = Object.keys(pos.areas).find(k => k.toLowerCase() === col), ar = key && pos.areas[key];
+    const im = (ctx.imgs || []).find(i => { const ov = i.option_values || {}; return ov.Stelle === pos.label && Object.keys(ov).some(k => k !== 'Stelle' && String(ov[k]).toLowerCase() === col); });
+    if (ar && ar.w > 0 && ar.h > 0 && ar.a > 0 && im && im.url) { a = ar; photo = im.url; }
+  }
+  const thread = ORD_THREADS[g.opts['Garnfarbe']] || (a && a.dark ? '#ECE1CC' : '#1A1A1A');
+  const inner = els.map(e => {
+    const st = `position:absolute;left:${e.x}%;top:${e.y}%;transform:translate(-50%,-50%) rotate(${e.r}deg)`;
+    if (e.k === 'Name') return lines.length ? `<div style="${st};white-space:nowrap;text-align:center;line-height:1.08;font-family:${font[0]};font-weight:${font[1]};font-size:${(14 * e.s).toFixed(2)}cqw;color:${thread}">${lines.map(esc).join('<br>')}</div>` : '';
+    const code = (/^[A-Za-z]\d+/.exec(e.k) || [''])[0].toLowerCase();
+    return code ? `<img src="/assets/motive-frei/${code}.webp" alt="${esc(e.k)}" style="${st}${e.f ? ' scaleX(-1)' : ''};width:${(21 * e.s).toFixed(2)}cqw;max-width:none">`
+      : `<div style="${st};font:700 3.4cqw var(--font-main);border:1px dashed #999;padding:1cqw 2cqw;border-radius:1cqw;background:rgba(255,255,255,.7)">${esc(e.k)}</div>`;
+  }).join('');
+  if (a) {   // echtes Foto der Stickstelle, auf den Stickbereich herangezoomt
+    const pw = W * 0.72 / a.w, ph = pw / a.a, aw = a.w * pw, ah = a.h * ph, H = Math.max(ah * 1.55, W * 0.5);
+    const rx = (W - aw) / 2, ry = (H - ah) / 2;
+    return `<div style="position:relative;width:${W}px;height:${H.toFixed(0)}px;overflow:hidden;border-radius:10px;background:#efe7da;line-height:0">
+      <img src="${esc(photo)}" alt="" style="position:absolute;left:${(rx - a.x * pw).toFixed(1)}px;top:${(ry - a.y * ph).toFixed(1)}px;width:${pw.toFixed(1)}px;height:${ph.toFixed(1)}px;max-width:none">
+      <div style="position:absolute;left:${rx.toFixed(1)}px;top:${ry.toFixed(1)}px;width:${aw.toFixed(1)}px;height:${ah.toFixed(1)}px;outline:1.5px dashed rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.25);border-radius:6px;container-type:inline-size;line-height:1.2">${inner}</div></div>`;
+  }
+  return `<div style="position:relative;width:${W}px;height:${(W * 0.75).toFixed(0)}px;border-radius:10px;background:#efe7da;line-height:0">
+    <div style="position:absolute;inset:6%;border:1.5px dashed rgba(60,45,35,.4);border-radius:8px;container-type:inline-size;line-height:1.2">${inner}</div></div>`;
+}
+function ordRow(k, v) { return v ? `<tr><td style="padding:3px 14px 3px 0;color:var(--color-muted);white-space:nowrap;vertical-align:top;border:0;font-size:0.82rem">${esc(k)}</td><td style="padding:3px 0;border:0;font-size:0.88rem">${v}</td></tr>` : ''; }
+function ordItemHtml(i, ctx) {
+  const P = ordParse(i, ctx.prod); ctx = { ...ctx, color: P.color };
+  const top = P.rest.filter(([k]) => k !== 'Set-Inhalt').map(([k, v]) => ordRow(k, esc(v))).join('') + P.rest.filter(([k]) => k === 'Set-Inhalt').map(([k, v]) => ordRow(k, esc(v))).join('');
+  const blocks = P.groups.map(g => {
+    const idx = ordDesigns.push({ g, ctx }) - 1, prev = ordPreview(g, ctx, 230), lines = ordTextLines(g.text);
+    const th = g.opts['Garnfarbe'], hex = ORD_THREADS[th];
+    const tech = [g.opts['Design-Anordnung'], g.opts['Design-Koordinaten']].filter(Boolean);
+    return `<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;padding:12px;margin-top:10px;background:var(--color-surface-2, #f6f3ee);border-radius:10px">
+      ${prev ? `<div style="flex:0 0 auto;cursor:zoom-in" title="Groß ansehen" onclick="ordZoom(${idx})">${prev}<div style="font-size:0.7rem;color:var(--color-muted);margin-top:4px;text-align:center">Vorschau (angenähert) · antippen für groß</div></div>` : ''}
+      <div style="flex:1;min-width:210px">
+        ${g.title || g.label ? `<div style="font-weight:700;font-size:0.9rem;margin-bottom:4px">${esc(g.title || g.label)}</div>` : ''}
+        <table style="border-collapse:collapse">
+          ${ordRow('Text', lines.length ? '<strong style="font-size:1rem">' + lines.map(esc).join('<br>') + '</strong>' : '<em>ohne Text – nur Motiv</em>')}
+          ${ordRow('Schrift', esc(g.opts['Schriftart'] || ''))}
+          ${ordRow('Garnfarbe', th ? (hex ? `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${hex};border:1px solid rgba(0,0,0,.2);vertical-align:-1px;margin-right:6px"></span>` : '') + esc(th) : '')}
+          ${ordRow('Motive', esc(g.opts['Motive'] || ''))}
+          ${ordRow('Stelle', esc(g.place || ''))}
+        </table>
+        ${tech.length ? `<details style="margin-top:6px;font-size:0.76rem;color:var(--color-muted)"><summary style="cursor:pointer">Genaue Anordnung (für die Stickerei)</summary><div style="margin-top:4px;line-height:1.5">${tech.map(esc).join('<br>')}</div></details>` : ''}
+      </div></div>`;
+  }).join('');
+  return `<div style="border:1px solid var(--color-border);border-radius:12px;padding:14px;margin-bottom:12px;background:#fff">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap">
+      <div style="font-weight:700;font-size:1rem">${i.quantity}× ${esc(i.name)}</div>
+      <div style="white-space:nowrap"><span style="color:var(--color-muted);font-size:0.82rem">${i.quantity > 1 ? i.quantity + ' × ' + fmt(i.price) + ' = ' : ''}</span><strong>${fmt(i.price * i.quantity)}</strong></div>
+    </div>
+    ${top ? `<table style="border-collapse:collapse;margin-top:6px">${top}</table>` : ''}
+    ${blocks}
+  </div>`;
+}
+function ordZoom(idx) {
+  const d = ordDesigns[idx]; if (!d) return;
+  const o = document.createElement('div');
+  o.style.cssText = 'position:fixed;inset:0;z-index:6000;background:rgba(20,15,12,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;cursor:zoom-out';
+  o.innerHTML = ordPreview(d.g, d.ctx, Math.min(window.innerWidth - 32, 720)) + '<div style="color:#fff;font-size:0.85rem">Vorschau – Schrift und Größen sind angenähert. Klicken zum Schließen.</div>';
+  o.onclick = () => o.remove();
+  document.body.appendChild(o);
+}
+
 async function viewOrder(id) {
   const { data: o } = await db.from('orders').select('*, order_items(*)').eq('id', id).single();
+  // Produktdaten für die Design-Vorschau (Stickstellen + leere Fotos)
+  ordDesigns = [];
+  const pids = [...new Set((o.order_items || []).map(i => i.product_id).filter(Boolean))];
+  let ordProds = [], ordImgs = [];
+  if (pids.length) {
+    try {
+      const [a, b] = await Promise.all([db.from('products').select('id, slug, name, positions, options').in('id', pids),
+        db.from('product_images').select('product_id, url, option_values').in('product_id', pids)]);
+      ordProds = a.data || []; ordImgs = b.data || [];
+    } catch (_) {}
+  }
+  const ordCtx = i => ({ prod: ordProds.find(p => p.id === i.product_id) || null, imgs: ordImgs.filter(x => x.product_id === i.product_id) });
   document.getElementById('order-modal-title').textContent = 'Bestellung #' + o.id.slice(0,8).toUpperCase();
   document.getElementById('order-modal-body').innerHTML = `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
@@ -3543,18 +3667,14 @@ async function viewOrder(id) {
         <div style="font-size:0.85rem;">${esc(o.address)}, ${esc(o.zip)} ${esc(o.city)}, ${esc(o.country)}</div>
       </div>
     </div>
+    <div style="display:flex;gap:8px 22px;flex-wrap:wrap;font-size:0.85rem;padding:10px 14px;background:var(--color-surface-2, #f6f3ee);border-radius:10px;margin-bottom:18px;">
+      <span><span style="color:var(--color-muted)">Bestellt am</span> ${o.created_at ? new Date(o.created_at).toLocaleString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}</span>
+      <span><span style="color:var(--color-muted)">Zahlung</span> ${esc(String(o.notes || '').replace(/^Zahlung:\s*/, '') || '—')}</span>
+      <span><span style="color:var(--color-muted)">Status</span> ${esc((typeof STATUS !== 'undefined' && STATUS[o.status] && STATUS[o.status].label) || o.status || '—')}</span>
+      <span><span style="color:var(--color-muted)">Teile</span> ${(o.order_items || []).reduce((n, i) => n + (i.quantity || 0), 0)}</span>
+    </div>
     <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-muted);margin-bottom:8px;">Bestellpositionen</div>
-    <table class="data-table" style="margin-bottom:16px;">
-      <thead><tr><th>Produkt</th><th>Menge</th><th>Preis</th><th>Gesamt</th></tr></thead>
-      <tbody>${(o.order_items||[]).map(i=>`
-        <tr>
-          <td>${esc(i.name)}${i.options && Object.keys(i.options).length ? `<br><small style="color:var(--color-muted)">${Object.entries(i.options).map(([k,v]) => esc(k)+': '+esc(String(v))).join(' · ')}</small>` : ''}</td>
-          <td>${i.quantity}</td>
-          <td>${fmt(i.price)}</td>
-          <td><strong>${fmt(i.price*i.quantity)}</strong></td>
-        </tr>`).join('')}
-      </tbody>
-    </table>
+    <div style="margin-bottom:16px;">${(o.order_items||[]).map(i => ordItemHtml(i, ordCtx(i))).join('')}</div>
     <div style="text-align:right;">
       <div style="display:flex;justify-content:flex-end;gap:24px;font-size:0.85rem;margin-bottom:4px;">
         <span style="color:var(--color-muted);">Zwischensumme</span><span>${fmt(o.subtotal)}</span>

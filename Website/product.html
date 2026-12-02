@@ -2810,8 +2810,23 @@ ${setColorBlockHtml(true)}</section>` : ''}
       try { list = (await loadProducts()).filter(p => p.product_type !== 'set' && Array.isArray(p.positions) && p.positions.length === 1); } catch (_) {}
       if (!list.some(p => p.slug === currentProduct.slug)) list.unshift(currentProduct);
       const q = new URLSearchParams(location.search); q.delete('farbe');
+      // Foto je Textil: das Farbfoto der ersten Farbe (ohne Stickerei) – hier ist man schon beim Gestalten.
+      // Gibt es keines, bleibt das normale Produktfoto.
+      const plain = {};
+      try {
+        const ids = list.map(p => p.id).filter(Boolean);
+        const { data: imgs } = ids.length ? await db.from('product_images').select('product_id, url, option_values, sort_order').in('product_id', ids).order('sort_order') : { data: [] };
+        list.forEach(p => {
+          const o = (p.options || []).find(x => /kappe|farbe/i.test(x.name)); if (!o) return;
+          const mine = (imgs || []).filter(i => i.product_id === p.id);
+          for (const v of (o.values || [])) {
+            const hit = mine.find(i => { const k = Object.keys(i.option_values || {}); return k.length === 1 && /kappe|farbe/i.test(k[0]) && i.option_values[k[0]] === v; });
+            if (hit && hit.url) { plain[p.slug] = hit.url; break; }
+          }
+        });
+      } catch (_) {}
       box.innerHTML = list.map(p => { q.set('slug', p.slug); const cur = p.slug === currentProduct.slug;
-        return `<a href="/product.html?${escH(q.toString())}" class="${cur ? 'cur' : ''}" ${cur ? 'aria-current="true" onclick="return false"' : ''}><img src="${escH(p.image_url || '')}" alt="" loading="lazy">${escH(p.name)}<small>${euro(p.price)}</small></a>`; }).join('');
+        return `<a href="/product.html?${escH(q.toString())}" class="${cur ? 'cur' : ''}" ${cur ? 'aria-current="true" onclick="return false"' : ''}><img src="${escH(plain[p.slug] || p.image_url || '')}" alt="" loading="lazy">${escH(p.name)}<small>${euro(p.price)}</small></a>`; }).join('');
     }
     // Admin: fertige Gestaltung an den Reiter „Empfehlungen“ zurückgeben (Fenster wurde von dort geöffnet)
     function sendRecDesign() {

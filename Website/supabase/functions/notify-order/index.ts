@@ -68,10 +68,22 @@ Deno.serve(async (req) => {
     const payLabel = isTransfer ? 'Überweisung (Vorkasse)' : 'Karte (Stripe)'
 
     // ── Gemeinsame Bausteine ──
-    const itemRows = (order.order_items || []).map((i: any) => {
-      const opts = i.options && Object.keys(i.options).length
-        ? '<div style="color:#8a8580;font-size:13px;margin-top:2px">' +
-          Object.entries(i.options).map(([k, v]) => esc(k) + ': ' + esc(v)).join(' · ') + '</div>'
+    // Angaben je Position: eine Zeile pro Angabe (statt alles hintereinander).
+    // Der Kunde sieht die technischen Stick-Angaben (Anordnung/Koordinaten) nicht – die stehen nur in der Mail an uns.
+    const TECH = /Design-(Koordinaten|Anordnung)$/
+    const optEntries = (i: any, forCustomer: boolean) => {
+      const all = Object.entries(i.options || {}) as [string, any][]
+      const tech = all.filter(([k]) => TECH.test(k)), main = all.filter(([k]) => !TECH.test(k))
+      // wichtigste Angaben zuerst
+      const rank = (k: string) => /^(farbe|kappe)/i.test(k) ? 0 : /Garnfarbe$|Schriftart$|Motive$/.test(k) ? 2 : / – Stelle$/.test(k) ? 3 : /Set-Inhalt|Design-Empfehlung|Bestickung/.test(k) ? 4 : 1
+      main.sort((a, b) => rank(a[0]) - rank(b[0]))
+      return forCustomer ? main : [...main, ...tech]
+    }
+    const itemRowsFor = (forCustomer: boolean) => (order.order_items || []).map((i: any) => {
+      const ent = optEntries(i, forCustomer)
+      const opts = ent.length
+        ? '<table style="border-collapse:collapse;margin-top:4px;font-size:13px">' +
+          ent.map(([k, v]) => `<tr><td style="padding:1px 10px 1px 0;color:#8a8580;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:1px 0;vertical-align:top${TECH.test(k) ? ';color:#8a8580;font-size:12px' : ''}">${esc(v)}</td></tr>`).join('') + '</table>'
         : ''
       const img = (i.products && i.products.image_url) || i.image_url || ''
       const thumb = img
@@ -79,7 +91,7 @@ Deno.serve(async (req) => {
         : `<td style="padding:0;border-bottom:1px solid #eee;width:0"></td>`
       return `<tr>
         ${thumb}
-        <td style="padding:10px 0;border-bottom:1px solid #eee;vertical-align:top">${esc(i.name)}${opts}</td>
+        <td style="padding:10px 0;border-bottom:1px solid #eee;vertical-align:top"><strong>${esc(i.name)}</strong>${opts}</td>
         <td style="padding:10px 0;border-bottom:1px solid #eee;text-align:center;white-space:nowrap;vertical-align:top">${i.quantity}×</td>
         <td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;white-space:nowrap;vertical-align:top">${euro(i.price * i.quantity)}</td>
       </tr>`
@@ -87,8 +99,8 @@ Deno.serve(async (req) => {
     const discountRow = order.discount_amount > 0
       ? `<tr><td colspan="3" style="padding:4px 0;color:#3F6B4C">Rabatt${order.discount_code ? ' (' + esc(order.discount_code) + ')' : ''}</td><td style="padding:4px 0;text-align:right;color:#3F6B4C">− ${euro(order.discount_amount)}</td></tr>`
       : ''
-    const summaryTable = `
-      <table style="width:100%;border-collapse:collapse;font-size:14px">${itemRows}
+    const summaryTableFor = (forCustomer: boolean) => `
+      <table style="width:100%;border-collapse:collapse;font-size:14px">${itemRowsFor(forCustomer)}
         <tr><td colspan="3" style="padding:10px 0 2px">Zwischensumme</td><td style="padding:10px 0 2px;text-align:right">${euro(order.subtotal)}</td></tr>
         ${discountRow}
         <tr><td colspan="3" style="padding:2px 0">Versand</td><td style="padding:2px 0;text-align:right">${order.shipping > 0 ? euro(order.shipping) : 'Kostenlos'}</td></tr>
@@ -100,10 +112,10 @@ Deno.serve(async (req) => {
       ${esc(order.zip || '')} ${esc(order.city || '')}, ${esc(order.country || '')}`
 
     // Reine Text-Fassung (Mails mit Text + HTML landen seltener im Spam)
-    const itemsText = (order.order_items || []).map((i: any) => {
-      const opts = i.options && Object.keys(i.options).length
-        ? ' (' + Object.entries(i.options).map(([k, v]) => `${k}: ${v}`).join(', ') + ')' : ''
-      return `- ${i.quantity}x ${i.name}${opts}: ${euro(i.price * i.quantity)}`
+    const itemsTextFor = (forCustomer: boolean) => (order.order_items || []).map((i: any) => {
+      const ent = optEntries(i, forCustomer)
+      const opts = ent.length ? '\n' + ent.map(([k, v]) => `    ${k}: ${v}`).join('\n') : ''
+      return `- ${i.quantity}x ${i.name}: ${euro(i.price * i.quantity)}${opts}`
     }).join('\n')
     const totalsText = [
       `Zwischensumme: ${euro(order.subtotal)}`,
@@ -128,12 +140,12 @@ Deno.serve(async (req) => {
           to: recipients,
           reply_to: order.email || undefined,
           subject: `Neue Bestellung ${shortId} - ${euro(order.total)}`,
-          text: `Neue Bestellung ${shortId}\nZahlungsart: ${payLabel}\n\n${itemsText}\n\n${totalsText}\n\nKunde:\n${addressText}\n${order.email || ''}\n\nIm Admin ansehen: ${site}/admin`,
+          text: `Neue Bestellung ${shortId}\nZahlungsart: ${payLabel}\n\n${itemsTextFor(false)}\n\n${totalsText}\n\nKunde:\n${addressText}\n${order.email || ''}\n\nIm Admin ansehen: ${site}/admin`,
           html: `
             <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1c1c1c">
               <h2 style="color:#2B120E;margin:0 0 4px">Neue Bestellung ${shortId}</h2>
               <p style="color:#8a8580;margin:0 0 20px">Zahlungsart: ${esc(payLabel)}</p>
-              ${summaryTable}
+              ${summaryTableFor(false)}
               <h3 style="margin:24px 0 6px">Kunde</h3>
               <p style="margin:0;font-size:14px;line-height:1.6">${addressBlock}<br>${esc(order.email || '')}</p>
               <p style="margin:24px 0 0"><a href="${site}/admin" style="background:#2B120E;color:#F2F1EC;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px">Im Admin ansehen</a></p>
@@ -186,7 +198,7 @@ Deno.serve(async (req) => {
       const mail = await sendMail({
         to: [order.email],
         subject: `Deine Bestellung ${shortId} bei made2meant`,
-        text: `Danke${order.first_name ? ', ' + order.first_name : ''}!\n\nWir haben deine Bestellung ${shortId} erhalten und freuen uns, dein Lieblingsstück mit Sorgfalt in Österreich für dich zu besticken.\n\n${payText}\n\nDeine Bestellung:\n${itemsText}\n\n${totalsText}\n\nLieferadresse:\n${addressText}\n\nFragen zu deiner Bestellung? Antworte einfach auf diese E-Mail.\n\nMade2Meant GmbH, Franz-Broschek-Platz 5a, 2514 Möllersdorf, Österreich\n${site}`,
+        text: `Danke${order.first_name ? ', ' + order.first_name : ''}!\n\nWir haben deine Bestellung ${shortId} erhalten und freuen uns, dein Lieblingsstück mit Sorgfalt in Österreich für dich zu besticken.\n\n${payText}\n\nDeine Bestellung:\n${itemsTextFor(true)}\n\n${totalsText}\n\nLieferadresse:\n${addressText}\n\nFragen zu deiner Bestellung? Antworte einfach auf diese E-Mail.\n\nMade2Meant GmbH, Franz-Broschek-Platz 5a, 2514 Möllersdorf, Österreich\n${site}`,
         html: `
           <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1c1c1c">
             <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7a6d64;margin:0 0 6px">Bestellbestätigung</p>
@@ -196,7 +208,7 @@ Deno.serve(async (req) => {
               mit Sorgfalt in Österreich für dich zu besticken.
             </p>
             ${payBlock}
-            ${summaryTable}
+            ${summaryTableFor(true)}
             <h3 style="margin:26px 0 6px;font-size:15px">Lieferadresse</h3>
             <p style="margin:0;font-size:14px;line-height:1.6">${addressBlock}</p>
             ${order.tracking_link

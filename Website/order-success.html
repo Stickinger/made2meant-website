@@ -124,7 +124,7 @@
         return `
         <div class="s-item">
           ${img ? `<img class="s-item__img" src="${esc(img)}" alt="" loading="lazy">` : ''}
-          <div class="s-item__main"><strong>${esc(i.name)}</strong> × ${i.quantity}${i.options && Object.keys(i.options).length ? `<div class="s-item__opts">${Object.entries(i.options).map(([k,v]) => esc(k)+': '+esc(String(v))).join(' · ')}</div>` : ''}</div>
+          <div class="s-item__main"><strong>${esc(i.name)}</strong> × ${i.quantity}${i.options && Object.keys(i.options).length ? `<div class="s-item__opts">${Object.entries(i.options).filter(([k]) => !/Design-(Koordinaten|Anordnung)$/.test(k)).map(([k,v]) => esc(k)+': '+esc(String(v))).join(' · ')}</div>` : ''}</div>
           <div>${euro(i.price * i.quantity)}</div>
         </div>`; }).join('');
 

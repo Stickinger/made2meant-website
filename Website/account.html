@@ -212,7 +212,7 @@
 
     function optionsHtml(opts) {
       if (!opts || !Object.keys(opts).length) return '';
-      return `<div class="oitem__opts">${Object.entries(opts).map(([k,v]) => esc(k)+': '+esc(String(v))).join(' · ')}</div>`;
+      return `<div class="oitem__opts">${Object.entries(opts).filter(([k]) => !/Design-(Koordinaten|Anordnung)$/.test(k)).map(([k,v]) => esc(k)+': '+esc(String(v))).join(' · ')}</div>`;
     }
 
     function openOrder(id) {
@@ -361,7 +361,7 @@
       const o = orderMap[id];
       if (!o) return;
       const rows = o.order_items.map(i => {
-        const opts = i.options && Object.keys(i.options).length ? '<br><span style="color:#888;font-size:12px">' + Object.entries(i.options).map(([k,v]) => esc(k)+': '+esc(String(v))).join(' · ') + '</span>' : '';
+        const opts = i.options && Object.keys(i.options).length ? '<br><span style="color:#888;font-size:12px">' + Object.entries(i.options).filter(([k]) => !/Design-(Koordinaten|Anordnung)$/.test(k)).map(([k,v]) => esc(k)+': '+esc(String(v))).join(' · ') + '</span>' : '';
         return `<tr><td style="padding:6px 0;border-bottom:1px solid #eee">${esc(i.name)}${opts}</td><td style="text-align:center;border-bottom:1px solid #eee">${i.quantity}</td><td style="text-align:right;border-bottom:1px solid #eee">${euro(i.price*i.quantity)}</td></tr>`;
       }).join('');
       const w = window.open('', '_blank', 'width=720,height=900');
