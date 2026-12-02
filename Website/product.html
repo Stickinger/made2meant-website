@@ -526,6 +526,31 @@
   <script src="/js/consent.js" defer></script>
 </head>
 <body>
+<!-- Gestickter Look für den Namen in der Vorschau: Fadenlinien, leicht unruhige Kante, erhabene Fäden mit Glanz und kleinem Schatten.
+     Wird in dzInner() per filter:url(#m2m-stitch) auf den Namen gelegt – funktioniert mit jeder Schrift und Garnfarbe. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="m2m-stitch" filterUnits="userSpaceOnUse" x="-40" y="-30" width="760" height="320" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+  <feImage href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3'%3E%3Crect width='3' height='3' fill='%23808080'/%3E%3Cpath d='M-1 2.5 L2.5 -1 M0.5 4 L4 0.5' stroke='%23fff' stroke-width='0.75'/%3E%3C/svg%3E" x="0" y="0" width="3" height="3" result="tile0"/>
+  <feTile in="tile0" result="tile"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.9 0.06" numOctaves="1" seed="9" result="fib"/>
+  <feDisplacementMap in="tile" in2="fib" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="lines"/>
+  <feComposite in="lines" in2="rough" operator="in" result="linesIn"/>
+  <feColorMatrix in="linesIn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.9 0 0 0 0" result="bumpA"/>
+  <feGaussianBlur in="rough" stdDeviation="1.4" result="soft"/>
+  <feComposite in="soft" in2="bumpA" operator="arithmetic" k1="0" k2="0.5" k3="0.35" k4="0" result="bump"/>
+  <feSpecularLighting in="bump" surfaceScale="2.2" specularConstant="0.36" specularExponent="14" lighting-color="#fff" result="spec"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting>
+  <feComposite in="spec" in2="rough" operator="in" result="specIn"/>
+  <feDiffuseLighting in="bump" surfaceScale="1.8" diffuseConstant="1.08" lighting-color="#fff" result="dif"><feDistantLight azimuth="225" elevation="58"/></feDiffuseLighting>
+  <feComposite in="dif" in2="rough" operator="in" result="difIn"/>
+  <feBlend in="rough" in2="difIn" mode="multiply" result="shaded"/>
+  <feComposite in="specIn" in2="shaded" operator="arithmetic" k1="0" k2="0.5" k3="1" k4="0" result="lit"/>
+  <feGaussianBlur in="rough" stdDeviation="0.9" result="sb"/><feOffset in="sb" dx="0.6" dy="1.1" result="so"/>
+  <feColorMatrix in="so" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.38 0" result="shadow"/>
+  <feMerge><feMergeNode in="shadow"/><feMergeNode in="lit"/></feMerge>
+</filter></defs></svg>
+
 
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
@@ -1999,7 +2024,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
       if (k === 'name') {
         const fp = FONT_PREVIEW[cfg.font?.nr] || FONT_PREVIEW[1];
         const col = cfg.threadColor ? cfg.threadColor.hex : '#1A1A1A';
-        return `<span style="font-family:${fp.family};font-weight:${fp.weight};font-size:${(14 * st.s).toFixed(2)}cqw;color:${col};text-align:center;line-height:1.08;transform:skewX(${fp.skew}deg);text-shadow:0 1px 0 rgba(255,255,255,.25)">${designName() ? escH(designName()).replace(/\n/g, '<br>') : '<i style="opacity:.6;font-style:normal;font-size:.62em;font-family:var(--font-main);font-weight:700">Hier tippen &amp; schreiben</i>'}</span>`;
+        return `<span style="font-family:${fp.family};font-weight:${fp.weight};font-size:${(14 * st.s).toFixed(2)}cqw;color:${col};text-align:center;line-height:1.08;transform:skewX(${fp.skew}deg);${designName() ? 'padding:.14em .36em;margin:-.14em -.36em;filter:url(#m2m-stitch)' : 'text-shadow:0 1px 0 rgba(255,255,255,.25)'}">${designName() ? escH(designName()).replace(/\n/g, '<br>') : '<i style="opacity:.6;font-style:normal;font-size:.62em;font-family:var(--font-main);font-weight:700">Hier tippen &amp; schreiben</i>'}</span>`;
       }
       const m = MOTIFS.find(x => x.id === k); if (!m) return '';
       const w = (m.size === 'gross' ? 30 : 21) * st.s;
