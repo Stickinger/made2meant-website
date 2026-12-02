@@ -810,6 +810,10 @@
         y: Number.isFinite(+p.y) ? +p.y : 0.45,
         size: Number.isFinite(+p.size) ? +p.size : 0.11,
       }));
+      // Design-Empfehlung (Link von der Startseite oder „Design bearbeiten" im Admin): das Design gilt für EINE Stickstelle.
+      // Hat das Produkt mehrere Stickstellen, wird hier nur die erste gestaltet – sonst öffnet sich der Gestalter nicht.
+      { const lq = new URLSearchParams(location.search);
+        if (!lq.get('edit') && (lq.get('recdesign') === '1' || lq.get('rec') || lq.get('fix') === '1') && POSITIONS.length > 1) POSITIONS = POSITIONS.slice(0, 1); }
       cfg.previewPos = currentProduct.image_url ? 'main' : null;   // Start: Hauptbild des Produkts
       cfg.cur = POSITIONS[0] ? POSITIONS[0].id : null;
       await loadSetParts();
@@ -1794,6 +1798,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
       { match: /kuscheltuch|gans/,  recs: [{ title: 'Häschen', codes: ['A2'] }, { title: 'Bär auf dem Mond', codes: ['A6'] }] },
     ];
     let MOTIF_RECS = [];
+    let OWN_REC_PHOTOS = [];   // Fotos aus den im Admin gepflegten Motiv-Empfehlungen dieses Produkts
 
     // ── Produktdetails (unten auf der Seite) ──
     // Standardtexte je Produktart; im Admin pro Produkt überschreibbar
@@ -1841,7 +1846,10 @@ ${setColorBlockHtml(true)}</section>` : ''}
       const base = (Array.isArray(own) && own.length) ? own
         : ((MOTIF_REC_DEFAULTS.find(d => d.match.test(String(slug || '').toLowerCase())) || {}).recs || []);
       MOTIF_RECS = buildRecs(base); setTexRecs();
+      OWN_REC_PHOTOS = (Array.isArray(own) ? own : []).filter(r => r && r.img).slice(0, 4)
+        .map(r => ({ img: r.img, alt: 'Echt gestickt' + (r.title ? ': ' + r.title : '') }));
       renderMotifRecs();
+      if (OWN_REC_PHOTOS.length) { try { renderCanvas(); } catch (_) {} }
     }
     function renderMotifRecs() {
       const box = document.getElementById('motif-recs');
@@ -2075,8 +2083,8 @@ ${setColorBlockHtml(true)}</section>` : ''}
           ${showName ? '' : '<button type="button" class="dz__addtext" onclick="builderToText()">+ Text hinzufügen</button>'}
           <button type="button" class="dz__del" onclick="dzNudge('d',0)" aria-label="Entfernen" title="Ausgewähltes Element entfernen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
         </div>
-        ${(() => { const T = textileStageCfg(); return T && T.examples && T.examples.length ? `<div class="dz__examples">
-          <div class="dz__exthumbs">${T.examples.map(e => `<button type="button" onclick="openExample('${e.img}', '${escH(e.alt).replace(/'/g, '')}')" aria-label="Beispielfoto vergrößern"><img src="${e.img}" alt="${escH(e.alt)}" loading="lazy"></button>`).join('')}</div>
+        ${(() => { const ex = exampleList(); return ex.length ? `<div class="dz__examples">
+          <div class="dz__exthumbs">${ex.map((e, i) => `<button type="button" onclick="openExampleAt(${i})" aria-label="Beispielfoto vergrößern"><img src="${escH(e.img)}" alt="${escH(e.alt)}" loading="lazy"></button>`).join('')}</div>
           <p><b>Beispielfotos</b> – so sieht es gestickt aus.</p></div>` : ''; })()}
         <div class="dz__warn" id="dz-warn" hidden>Ein Teil ragt über den Stickbereich – bitte etwas nach innen schieben oder verkleinern.</div>
         ${rec && rec.img ? `<div class="mplace__ex"><img class="mplace__photo" src="${escH(rec.img)}" alt="Beispiel von unseren Musterstücken" loading="lazy"><span>So sticken wir es bei unseren Musterstücken – <b>${escH((MOTIF_PLACES.find(p => p.key === rec.place) || {}).label || '')}</b>. Unsere Empfehlung ist schon voreingestellt.</span></div>` : ''}
@@ -2360,6 +2368,14 @@ ${setColorBlockHtml(true)}</section>` : ''}
       if (!cfg.threadTouched) { const want = c.dark ? 'Creme' : 'Schwarz'; if (!cfg.threadColor || cfg.threadColor.name !== want) selectThread(want, true); }
       return true;
     }
+    // Beispielfotos unter dem Gestalter: zuerst die Fotos aus „Motiv-Empfehlung" im Admin (pro Produkt),
+    // nur wenn dort keine Fotos hinterlegt sind, die fest eingebauten Fotos.
+    function exampleList() {
+      if (OWN_REC_PHOTOS.length) return OWN_REC_PHOTOS;
+      const T = textileStageCfg();
+      return (T && T.examples) || [];
+    }
+    function openExampleAt(i) { const e = exampleList()[i]; if (e) openExample(e.img, e.alt); }
     function openExample(src, alt) {
       const o = document.createElement('div'); o.className = 'dz__lightbox'; o.onclick = () => o.remove();
       o.innerHTML = `<figure><img src="${escH(src)}" alt="${escH(alt)}"><figcaption><b>Beispielfoto</b> – so sieht eine echte Stickerei von uns aus. Dein Stück wird nach deiner eigenen Gestaltung gestickt.</figcaption></figure>`;
