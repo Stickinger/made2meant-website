@@ -106,13 +106,13 @@ body .announcebar__item svg { width: 13px; height: 13px; }
 .navbar__inner { height: 46px; padding: 0 8px 0 20px; }
 .navbar__logo { width: 92px; height: 30px; }
 .nav-icons a { width: 34px; height: 34px; }
-.nav-burger { display: none; }
+.nav-icons .nav-burger { display: none; }   /* stärker als ".nav-icons button" auf den Themen-Seiten */
 @media (max-width: 820px) {
   .navbar, .navbar.scrolled, .home .navbar { top: 5px; margin: 5px 0; padding: 0 10px; }
   .navbar__inner { height: auto; min-height: 42px; border-radius: 21px; padding: 0 4px 0 14px; row-gap: 0; }
   .navbar__logo { width: 84px; height: 28px; }
   .nav-icons { gap: 2px; }
-  .nav-burger { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .nav-icons .nav-burger { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .nav-burger svg { width: 20px; height: 20px; }
   /* Seiten mit Menü-Knopf: Links klappen erst beim Antippen auf */
   .navbar__inner:has(.nav-burger) .navbar__links { display: none; }
@@ -134,6 +134,8 @@ body .announcebar__item svg { width: 13px; height: 13px; }
 .herofull__slide img { object-position: center 35%; }
 .herofull__content { max-width: 820px; padding: 0 24px 96px; margin: 0 auto; }
 .herofull__title { color: var(--cream); font-size: clamp(2.1rem, 5.4vw, 4.4rem); line-height: 1.02; margin-bottom: 18px; }
+p.herofull__title { font-family: var(--font-head); font-weight: 600; text-transform: uppercase; letter-spacing: 0.01em; }   /* Slogan sieht aus wie eine Überschrift, ist aber keine */
+.herofull__kicker { color: rgba(242,241,236,0.86); }
 .hero-name { font-family: 'Caveat', cursive; text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 1.25em; color: #F4DCC8; }
 .herofull__text { color: rgba(242,241,236,0.88); font-size: 0.95rem; max-width: 440px; margin: 0 auto 28px; }
 .herofull__cta { justify-content: center; }
@@ -253,3 +255,39 @@ body .announcebar__item svg { width: 13px; height: 13px; }
 /* Formulare & Eingaben */
 input:not([type=checkbox]):not([type=radio]), select, textarea { border-radius: var(--radius); }
 .form-card { border-radius: var(--radius-lg); }
+
+/* ── Themen-Seiten: sichtbare Überschrift, Einleitung, Lesetext, Produkt-Linkliste ── */
+.lp-h1 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.14; margin: 18px 0 12px; overflow-wrap: break-word; }
+@media (max-width: 560px) { .lp-h1 { font-size: clamp(1.25rem, 6vw, 1.7rem); } }
+.lp-intro { max-width: 760px; color: var(--color-muted); line-height: 1.8; font-size: 1.02rem; margin: 0 0 6px; }
+.lp-seotext { max-width: 760px; margin: 46px 0 0; }
+.lp-seotext h2 { font-size: clamp(1.25rem, 2.2vw, 1.7rem); margin: 34px 0 10px; }
+.lp-seotext h2:first-child { margin-top: 0; }
+.lp-seotext p, .lp-seotext li { color: var(--color-muted); line-height: 1.85; }
+.lp-seotext p { margin: 0 0 12px; }
+.lp-seotext ul { margin: 0 0 12px; padding-left: 20px; }
+.lp-seotext a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.lp-plist { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.lp-plist a { display: inline-block; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: 99px; padding: 9px 16px; font-size: 0.88rem; font-weight: 600; color: var(--color-text); }
+.lp-sec-title { font-size: clamp(1.3rem, 2.3vw, 1.8rem); margin: 44px 0 4px; }
+
+/* ── Ratgeber ── */
+.rg-meta { font-size: .82rem; color: var(--color-muted); margin: -4px 0 14px; }
+.rg-text { margin-top: 30px; }
+.rg-text h3 { font-size: 1.05rem; margin: 0 0 4px; }
+.rg-ideas { margin: 0 0 12px; padding-left: 22px; }
+.rg-ideas > li { margin-bottom: 14px; padding-left: 4px; }
+.rg-ideas > li::marker { font-weight: 700; color: var(--color-primary); }
+.rg-text [data-lp-grid] { margin: 8px 0 26px; }
+.rg-tablewrap { overflow-x: auto; margin: 0 0 14px; }
+.rg-table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: .92rem; }
+.rg-table th, .rg-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--color-border); line-height: 1.5; color: var(--color-muted); }
+.rg-table thead th { color: var(--color-text); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+.rg-table tbody th { color: var(--color-text); font-weight: 700; white-space: nowrap; }
+.rg-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 30px 0 0; }
+@media (max-width: 900px) { .rg-cards { grid-template-columns: 1fr; } }
+.rg-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); color: inherit; transition: border-color .15s; }
+.rg-card:hover { border-color: var(--color-primary); text-decoration: none; }
+.rg-card h2 { font-size: 1.12rem; line-height: 1.3; margin: 0; }
+.rg-card p { margin: 0; color: var(--color-muted); line-height: 1.6; font-size: .92rem; flex: 1; }
+.rg-card span { font-weight: 700; font-size: .86rem; color: var(--color-primary); }

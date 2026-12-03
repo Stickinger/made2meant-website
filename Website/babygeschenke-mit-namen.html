@@ -8,21 +8,40 @@
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#F57A45">
-  <title>Babygeschenke mit Namen – persönlich bestickt | Made2Meant</title>
-  <meta name="description" content="Persönliche Babygeschenke mit Namen: zur Babyparty, Geburt, Taufe und zum 1. Geburtstag – plus Geschenke für Mama &amp; Papa. Bestickt, nicht bedruckt.">
+  <title>Personalisierte Babygeschenke mit Namen – bestickt | made2meant</title>
+  <meta name="description" content="Personalisierte Babygeschenke mit Namen: Babydecke, Kapuzenhandtuch, Lätzchen &amp; Kuscheltier – einzeln in Österreich bestickt statt bedruckt. Jetzt gestalten.">
   <link rel="canonical" href="https://made2meant.com/babygeschenke-mit-namen">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="made2meant">
   <meta property="og:locale" content="de_AT">
-  <meta property="og:title" content="Babygeschenke mit Namen – persönlich bestickt | Made2Meant">
+  <meta property="og:title" content="Personalisierte Babygeschenke mit Namen – bestickt in Österreich">
   <meta property="og:description" content="Persönliche Babygeschenke mit Namen: zur Babyparty, Geburt, Taufe und zum 1. Geburtstag – plus Geschenke für Mama &amp; Papa. Bestickt, nicht bedruckt.">
   <meta property="og:url" content="https://made2meant.com/babygeschenke-mit-namen">
   <meta property="og:image" content="https://made2meant.com/assets/images/og-made2meant.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/css/style.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://made2meant.com/"}, {"@type": "ListItem", "position": 2, "name": "Geschenke nach Anlass", "item": "https://made2meant.com/babygeschenke-mit-namen"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist ein gutes personalisiertes Geschenk für ein Baby?", "acceptedAnswer": {"@type": "Answer", "text": "Etwas, das jeden Tag gebraucht wird und trotzdem bleibt: eine Babydecke, ein Kapuzenhandtuch oder ein Lätzchen. Mit dem gestickten Namen wird daraus ein Erinnerungsstück, das die Babyzeit überdauert."}}, {"@type": "Question", "name": "Wird der Name gestickt oder gedruckt?", "acceptedAnswer": {"@type": "Answer", "text": "Gestickt. Jedes Stück wird einzeln in unserer Werkstatt in Österreich mit Stickgarn bestickt. Der Name ist fühlbar, bleicht nicht aus und löst sich nicht ab."}}, {"@type": "Question", "name": "Was kostet die Bestickung?", "acceptedAnswer": {"@type": "Answer", "text": "Du zahlst den Artikel plus die Bestickung. Eine Stickstelle kostet 9,90 € – egal ob Name oder Motiv. Name und Motiv an derselben Stelle: Das Zweite kommt als kleines Motiv für 5,90 € oder als großes für 9,90 € dazu. Den genauen Preis siehst du beim Gestalten sofort."}}, {"@type": "Question", "name": "Wie lange dauert die Lieferung?", "acceptedAnswer": {"@type": "Answer", "text": "Jedes Stück wird nach deiner Bestellung einzeln bestickt. Rechne mit 5–7 Werktagen, bis das Paket bei dir ist. Der Versand kostet 3,90 € nach Österreich, Deutschland und in die Schweiz, ab 59 € ist er kostenlos."}}, {"@type": "Question", "name": "Kann ich das Geschenk direkt an die Eltern schicken lassen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Gib bei der Bestellung einfach eine abweichende Lieferadresse an. Auf dem Lieferschein steht kein Preis."}}, {"@type": "Question", "name": "Kann ich ein besticktes Geschenk zurückgeben?", "acceptedAnswer": {"@type": "Answer", "text": "Artikel mit Namen oder Motiv fertigen wir eigens für dich an, deshalb sind sie vom Rücktrittsrecht ausgenommen. Machen wir beim Sticken einen Fehler, sticken wir kostenlos neu."}}]}</script>
   <style>
+    .pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 30px 0 8px; }
+    @media (max-width: 900px) { .pgrid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .pgrid { grid-template-columns: 1fr 1fr; } }
+    .pcard__img { background: linear-gradient(140deg, #EFE7DA, #E1CDB2); }
+
+    .lp-faq { max-width: 760px; margin: 40px 0 0; }
+    .lp-faq h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin-bottom: 14px; }
+    .lp-faq details { border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); margin-bottom: 10px; overflow: hidden; }
+    .lp-faq summary { cursor: pointer; padding: 15px 18px; font-weight: 700; font-size: 0.95rem; color: var(--color-heading); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    .lp-faq summary::-webkit-details-marker { display: none; }
+    .lp-faq summary::after { content: '+'; color: var(--color-primary); font-weight: 700; font-size: 1.2rem; line-height: 1; }
+    .lp-faq details[open] summary::after { content: '−'; }
+    .lp-faq details p { padding: 0 18px 16px; color: var(--color-muted); line-height: 1.8; margin: 0; }
+    .lp-related { max-width: 760px; margin: 42px 0 0; }
+    .lp-related h2 { font-size: 1.1rem; margin-bottom: 14px; }
+    .lp-related__links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .lp-related__links a { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: 99px; padding: 9px 16px; font-size: 0.86rem; font-weight: 600; color: var(--color-text); }
+    .lp-related__links a:hover { border-color: var(--color-primary); color: var(--color-primary); text-decoration: none; }
     .announcebar { background: var(--color-surface-2); color: var(--color-muted); font-size: 0.8rem; border-bottom: 1px solid var(--color-border); }
     .announcebar__inner { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; padding: 9px 24px; }
     .announcebar__item { display: inline-flex; align-items: center; gap: 7px; }
@@ -94,7 +113,7 @@
   <div class="announcebar">
     <div class="announcebar__inner">
       <span class="announcebar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3s7 3 7 9-3.5 9-7 9-7-3-7-9 7-9 7-9z"/></svg>Mit Sorgfalt in Österreich bestickt</span>
-      <span class="announcebar__item shipbar" id="shipping-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span class="shipbar__label">Kostenloser Versand ab 119 €</span><span class="shipbar__track"><span class="shipbar__fill"></span></span></span>
+      <span class="announcebar__item shipbar" id="shipping-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span class="shipbar__label">Kostenloser Versand ab 59 €</span><span class="shipbar__track"><span class="shipbar__fill"></span></span></span>
       <span class="announcebar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg>Feinste Stoffe für die Kleinen</span>
     </div>
   </div>
@@ -124,8 +143,10 @@
     <div class="container">
       <nav class="lp-breadcrumb" aria-label="Brotkrümel"><a href="/">Start</a> / <span>Geschenke nach Anlass</span></nav>
 
-      <h1 class="sr-only">Babygeschenke mit Namen – für jeden Anlass</h1>
+      <h1 class="lp-h1">Personalisierte Babygeschenke mit Namen</h1>
+      <p class="lp-intro">Babydecke, Kapuzenhandtuch, Lätzchen oder Kuscheltier: Du wählst das Textil, den Namen und ein Motiv – wir sticken jedes Stück einzeln in unserer Werkstatt in Österreich. Gestickt, nicht gedruckt.</p>
 
+      <h2 class="lp-sec-title">Geschenke nach Anlass</h2>
       <div class="prodgrid">
         <a class="prodcard prodcard--main" href="/babyparty-geschenke"><span>Babyparty →</span></a>
         <a class="prodcard prodcard--main" href="/geschenke-zur-geburt"><span>Zur Geburt →</span></a>
@@ -133,6 +154,40 @@
         <a class="prodcard prodcard--main" href="/geschenke-1-geburtstag"><span>1. Geburtstag →</span></a>
         <a class="prodcard prodcard--main" href="/geschenke-fuer-junge-eltern"><span>Für Mama &amp; Papa →</span></a>
       </div>
+
+      <h2 class="lp-sec-title">Unsere Babygeschenke zum Besticken</h2>
+      <div data-lp-grid><ul class="lp-plist"><li><a href="/product.html?slug=bio-kapuzenhandtuch">Bio-Kapuzenhandtuch mit Hasenohren mit Namen bestickt</a></li><li><a href="/product.html?slug=bio-musselindecke">Bio-Musselindecke mit Namen bestickt</a></li><li><a href="/product.html?slug=strickdecke">Strickdecke mit Namen bestickt</a></li><li><a href="/product.html?slug=bio-musselintuch">Bio-Musselintuch mit Namen bestickt</a></li><li><a href="/product.html?slug=bio-kuscheltuch">Bio-Kuschelgans mit Namen bestickt</a></li><li><a href="/product.html?slug=baumwoll-laetzchen">Baumwoll-Lätzchen mit Namen bestickt</a></li><li><a href="/product.html?slug=bio-tier-waschlappen">Bio-Tier-Waschlappen mit Namen bestickt</a></li><li><a href="/product.html?slug=tierrucksack-lapidou">Tierrucksack von Lapidou mit Namen bestickt</a></li></ul></div>
+
+      <section class="lp-seotext">
+        <h2>Gestickt statt gedruckt – was den Unterschied macht</h2>
+        <p>Viele personalisierte Babygeschenke werden bedruckt. Wir sticken. Der Name wird mit Stickgarn direkt in den Stoff gearbeitet, die Fadenenden vernähen wir sauber. Das fühlt man, und es hält: Eine Stickerei bleicht nicht aus, blättert nicht ab und übersteht die Waschmaschine. Gerade bei Dingen, die ein Baby täglich berührt und die oft gewaschen werden, macht das den Unterschied.</p>
+        <p>Mehr dazu, wie wir Stoffe auswählen und testen, steht auf unserer Seite zur <a href="/qualitaet.html">Qualität</a>.</p>
+
+        <h2>Welches Babygeschenk mit Namen passt?</h2>
+        <ul>
+          <li><strong>Babydecke mit Namen:</strong> die leichte <a href="/product.html?slug=bio-musselindecke">Bio-Musselindecke</a> (120 × 120 cm) für Kinderwagen und Babybett oder die warme <a href="/product.html?slug=strickdecke">Strickdecke</a> fürs Babyzimmer. Alle Decken findest du unter <a href="/babydecke-mit-namen">Babydecke mit Namen bestickt</a>.</li>
+          <li><strong>Kapuzenhandtuch mit Namen:</strong> das <a href="/product.html?slug=bio-kapuzenhandtuch">Bio-Kapuzenhandtuch mit Hasenohren</a> (75 × 75 cm) – ein Klassiker zur Geburt, weil es vom ersten Bad an gebraucht wird.</li>
+          <li><strong>Kuscheltier mit Namen:</strong> die <a href="/product.html?slug=bio-kuscheltuch">Bio-Kuschelgans</a> zum Kuscheln, mit Riemen für den Schnuller.</li>
+          <li><strong>Kleine Geschenke:</strong> das <a href="/product.html?slug=baumwoll-laetzchen">Baumwoll-Lätzchen</a>, das <a href="/product.html?slug=bio-musselintuch">Bio-Musselintuch</a> oder der <a href="/product.html?slug=bio-tier-waschlappen">Bio-Tier-Waschlappen</a> – gut als Mitbringsel oder als Ergänzung zu einer Decke.</li>
+          <li><strong>Für Größere:</strong> der <a href="/product.html?slug=tierrucksack-lapidou">Tierrucksack von Lapidou</a>, zum Beispiel zum 1. Geburtstag oder zum Krippenstart.</li>
+        </ul>
+
+        <h2>So entsteht dein Geschenk</h2>
+        <p>Du suchst ein Textil aus, wählst die Farbe und trägst den Namen ein. Schrift, Garnfarbe und Motiv bestimmst du selbst. Dabei siehst du in der Vorschau sofort, wie dein Stück aussehen wird – mit Schrift, Größe und Position. Wer nicht lange wählen möchte, nimmt eine unserer fertigen Design-Empfehlungen und ergänzt nur noch den Namen.</p>
+
+        <h2>Preis, Lieferung und Versand</h2>
+        <p>Du zahlst den Artikel plus die Bestickung. Eine Stickstelle kostet 9,90 €, den genauen Gesamtpreis siehst du beim Gestalten, bevor du bestellst. Wir sticken nach deiner Bestellung, das Paket ist in 5–7 Werktagen bei dir. Der Versand nach Österreich, Deutschland und in die Schweiz kostet 3,90 € und ist ab 59 € kostenlos.</p>
+      </section>
+
+      <section class="lp-faq">
+        <h2>Häufige Fragen</h2>
+      <details><summary>Was ist ein gutes personalisiertes Geschenk für ein Baby?</summary><p>Etwas, das jeden Tag gebraucht wird und trotzdem bleibt: eine Babydecke, ein Kapuzenhandtuch oder ein Lätzchen. Mit dem gestickten Namen wird daraus ein Erinnerungsstück, das die Babyzeit überdauert.</p></details>
+      <details><summary>Wird der Name gestickt oder gedruckt?</summary><p>Gestickt. Jedes Stück wird einzeln in unserer Werkstatt in Österreich mit Stickgarn bestickt. Der Name ist fühlbar, bleicht nicht aus und löst sich nicht ab.</p></details>
+      <details><summary>Was kostet die Bestickung?</summary><p>Du zahlst den Artikel plus die Bestickung. Eine Stickstelle kostet 9,90 € – egal ob Name oder Motiv. Name und Motiv an derselben Stelle: Das Zweite kommt als kleines Motiv für 5,90 € oder als großes für 9,90 € dazu. Den genauen Preis siehst du beim Gestalten sofort.</p></details>
+      <details><summary>Wie lange dauert die Lieferung?</summary><p>Jedes Stück wird nach deiner Bestellung einzeln bestickt. Rechne mit 5–7 Werktagen, bis das Paket bei dir ist. Der Versand kostet 3,90 € nach Österreich, Deutschland und in die Schweiz, ab 59 € ist er kostenlos.</p></details>
+      <details><summary>Kann ich das Geschenk direkt an die Eltern schicken lassen?</summary><p>Ja. Gib bei der Bestellung einfach eine abweichende Lieferadresse an. Auf dem Lieferschein steht kein Preis.</p></details>
+      <details><summary>Kann ich ein besticktes Geschenk zurückgeben?</summary><p>Artikel mit Namen oder Motiv fertigen wir eigens für dich an, deshalb sind sie vom Rücktrittsrecht ausgenommen. Machen wir beim Sticken einen Fehler, sticken wir kostenlos neu.</p></details>
+      </section>
 
       <section class="lp-cta">
         <h2>Für jeden Moment das passende Geschenk</h2>
@@ -146,6 +201,7 @@
       <span class="footer__copy">© 2026 Made2Meant GmbH · Made personal. Meant forever.</span>
       <ul class="footer__links">
         <li><a href="https://www.instagram.com/made2meant/" target="_blank" rel="noopener" aria-label="made2meant auf Instagram" style="display:inline-flex;vertical-align:middle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a></li>
+        <li><a href="/ratgeber/">Ratgeber</a></li>
         <li><a href="/widerruf.html">Vertrag widerrufen</a></li>
         <li><a href="/impressum.html">Impressum</a></li>
         <li><a href="/datenschutz.html">Datenschutz</a></li>
@@ -159,6 +215,8 @@
   <script src="/js/track.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/cart.js"></script>
+  <script src="/js/products.js"></script>
+  <script src="/js/lp-grid.js"></script>
   <script>updateNav(); updateCartBadge();</script>
 </body>
 </html>

@@ -208,7 +208,7 @@
           <span>${euro(item.price * item.quantity)}</span>
         </div>`).join('');
       const total = getCartTotal();
-      const shipping = total >= 119 ? 0 : 3.90;
+      const shipping = total >= ((typeof FREE_SHIPPING_THRESHOLD === 'number') ? FREE_SHIPPING_THRESHOLD : 59) ? 0 : 3.90;   // Grenze aus js/cart.js
       const disc = appliedDiscount ? appliedDiscount.amount : 0;
       const grand = Math.max(0, total - disc) + shipping;
       document.getElementById('summary-items').innerHTML = items;
@@ -227,7 +227,7 @@
     async function placeOrder(f) {
       const user = await getUser();
       const total = getCartTotal();
-      const shipping = total >= 119 ? 0 : 3.90;
+      const shipping = total >= ((typeof FREE_SHIPPING_THRESHOLD === 'number') ? FREE_SHIPPING_THRESHOLD : 59) ? 0 : 3.90;   // Grenze aus js/cart.js
       const disc = appliedDiscount ? appliedDiscount.amount : 0;
       const row = {
         user_id: user?.id || null,

@@ -115,6 +115,7 @@
       .herofull.herofull--split .herofull__bg { background: #F6F3EE; }
       .herofull.herofull--split .herofull__scrim { display: none; }
       .herofull.herofull--split .herofull__title { color: var(--color-text); margin-bottom: 10px; }
+      .herofull.herofull--split .herofull__kicker { color: var(--color-muted); margin-bottom: 8px; }
       .herofull.herofull--split .hero-name { color: var(--color-primary); }
       .herofull.herofull--split .herofull__text { color: var(--color-muted); margin-bottom: 18px; }
       .herofull.herofull--split .btn--cream { background: var(--color-text); color: #fff; border-color: var(--color-text); }
@@ -150,6 +151,8 @@
     }
     .herofull__content { position: relative; z-index: 2; max-width: 560px; padding: 48px 0; }
     .herofull__title { font-size: clamp(2.1rem, 4.2vw, 3.3rem); line-height: 1.14; margin-bottom: 16px; }
+    /* Hauptüberschrift für Google: kleine Zeile über dem Slogan */
+    .herofull__kicker { font-family: var(--font-main); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.4; margin: 0 0 12px; }
     .herofull__text { font-size: 1.08rem; color: var(--color-text); max-width: 400px; margin-bottom: 26px; }
     .herofull__cta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
     .herofull__cta .btn--line { background: transparent; color: #f5f1ea; border: 1.5px solid rgba(245,241,234,.75); }
@@ -411,7 +414,7 @@
   <div class="announcebar">
     <div class="announcebar__inner">
       <span class="announcebar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3s7 3 7 9-3.5 9-7 9-7-3-7-9 7-9 7-9z"/></svg>Mit Sorgfalt in Österreich bestickt</span>
-      <span class="announcebar__item shipbar" id="shipping-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span class="shipbar__label">Kostenloser Versand ab 119 €</span><span class="shipbar__track"><span class="shipbar__fill"></span></span></span>
+      <span class="announcebar__item shipbar" id="shipping-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span class="shipbar__label">Kostenloser Versand ab 59 €</span><span class="shipbar__track"><span class="shipbar__fill"></span></span></span>
       <span class="announcebar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg>Feinste Stoffe für die Kleinen</span>
     </div>
   </div>
@@ -456,7 +459,8 @@
       </button>
       <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Bildauswahl"></div>
       <div class="container herofull__content">
-        <h1 class="herofull__title">Made personal.<br>Meant for <span class="hero-name" id="hero-name">Leni</span>.</h1>
+        <h1 class="herofull__kicker">Personalisierte Babygeschenke mit Namen</h1>
+        <p class="herofull__title">Made personal.<br>Meant for <span class="hero-name" id="hero-name">Leni</span>.</p>
         <p class="herofull__text">Gestalte dein Design mit Namen und Motiv.<br>Jedes Stück einzeln in Österreich bestickt.</p>
         <div class="herofull__cta">
           <button type="button" class="btn btn--cream" onclick="openDesignPick()">Jetzt gestalten</button>
@@ -619,6 +623,7 @@
       <span class="footer__copy">© 2026 Made2Meant GmbH · Made personal. Meant forever.</span>
       <ul class="footer__links">
         <li><a href="https://www.instagram.com/made2meant/" target="_blank" rel="noopener" aria-label="made2meant auf Instagram" style="display:inline-flex;vertical-align:middle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a></li>
+        <li><a href="/ratgeber/">Ratgeber</a></li>
         <li><a href="/widerruf.html">Vertrag widerrufen</a></li>
         <li><a href="/impressum.html">Impressum</a></li>
         <li><a href="/datenschutz.html">Datenschutz</a></li>

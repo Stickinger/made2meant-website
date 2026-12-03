@@ -119,9 +119,9 @@ function updateCartBadge() {
 }
 
 // ── KOSTENLOSER VERSAND: Fortschritt in der Ankündigungsleiste ──
-// (Grenze auch in cart.html/checkout.html/create-checkout-session — beim
-// Ändern überall anpassen)
-const FREE_SHIPPING_THRESHOLD = 119;
+// Die Grenze steht hier und in der Server-Rechnung (create-checkout-session) – beide müssen gleich sein.
+// cart.html und checkout.html lesen sie von hier. Die festen Texte „ab 59 €" auf den Seiten beim Ändern mit anpassen.
+const FREE_SHIPPING_THRESHOLD = 59;
 
 function updateShippingBar() {
   const bar = document.getElementById('shipping-bar');
@@ -134,7 +134,7 @@ function updateShippingBar() {
 
   if (total <= 0) {
     bar.classList.remove('shipbar--active', 'shipbar--done');
-    if (label) label.textContent = 'Kostenloser Versand ab 119 €';
+    if (label) label.textContent = 'Kostenloser Versand ab ' + FREE_SHIPPING_THRESHOLD + ' €';
   } else if (total >= FREE_SHIPPING_THRESHOLD) {
     bar.classList.add('shipbar--active', 'shipbar--done');
     if (label) label.textContent = 'Du hast kostenlosen Versand! 🎉';
@@ -145,6 +145,38 @@ function updateShippingBar() {
     if (label) label.textContent = 'Noch € ' + remaining.toFixed(2).replace('.', ',') + ' bis zum kostenlosen Versand';
   }
 }
+
+// ── LIEFERDATUM: aus „5–7 Werktage" wird ein Datum ──
+// Werktage = Montag bis Freitag ohne österreichische Feiertage (24.12. und 31.12. zählen wir vorsichtshalber auch nicht).
+// Gezählt wird ab dem Tag nach der Bestellung. Bei anderer Lieferzeit nur DELIVERY_DAYS ändern
+// (die Texte „5–7 Werktage" auf den Seiten dann auch).
+const DELIVERY_DAYS = [5, 7];
+function m2mEaster(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+    g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+    l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+    mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(y, mo - 1, da);
+}
+function m2mIsHoliday(d) {
+  const key = (d.getMonth() + 1) + '-' + d.getDate();
+  if (['1-1', '1-6', '5-1', '8-15', '10-26', '11-1', '12-8', '12-24', '12-25', '12-26', '12-31'].includes(key)) return true;
+  const e = m2mEaster(d.getFullYear());
+  return [1, 39, 50, 60].some(n => { const x = new Date(e); x.setDate(e.getDate() + n); return x.getMonth() === d.getMonth() && x.getDate() === d.getDate(); });
+}
+function m2mAddWorkdays(from, n) {
+  const d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+  while (n > 0) { d.setDate(d.getDate() + 1); const wd = d.getDay(); if (wd !== 0 && wd !== 6 && !m2mIsHoliday(d)) n--; }
+  return d;
+}
+// Voraussichtliche Lieferung als Text, z. B. „Fr, 11.12. – Di, 15.12."
+function deliveryWindowText(now) {
+  const t = now || new Date(), WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  const f = d => WD[d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.';
+  return f(m2mAddWorkdays(t, DELIVERY_DAYS[0])) + ' – ' + f(m2mAddWorkdays(t, DELIVERY_DAYS[1]));
+}
+// Zahlarten, die die Kasse anbietet (gleicher Wortlaut wie in checkout.html)
+const PAY_METHODS_TEXT = 'Karte · Klarna · Apple Pay · Überweisung';
 
 // Kleine grüne Meldung unten rechts
 function showToast(message) {

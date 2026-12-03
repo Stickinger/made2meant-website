@@ -36,6 +36,26 @@
     .cart-price li { display: flex; justify-content: space-between; gap: 12px; padding: 1px 0; color: var(--color-muted); }
     .cart-price__sum { margin-top: 4px; padding-top: 5px !important; border-top: 1px solid var(--color-border); font-weight: 700; color: var(--color-text) !important; }
     .cart-edit { display: inline-block; font-size: 0.82rem; font-weight: 700; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+    /* Design-Bild: die Gestaltung des Kunden statt des Farbfotos (groß aufgebaut, dann verkleinert → sieht aus wie im Gestalter) */
+    .cdz { --w: 116; flex: 0 0 auto; align-self: flex-start; width: calc(var(--w) * 1px); position: relative; overflow: hidden; border-radius: 8px; border: 1px solid var(--color-border); background: #fbfbfa; }
+    .cdz__in { position: absolute; left: 0; top: 0; width: 360px; transform-origin: 0 0; transform: scale(calc(var(--w) / 360)); background-repeat: no-repeat; }
+    .cdz__hoop { position: absolute; inset: 6%; container-type: inline-size; }
+    .cdz__el { position: absolute; width: max-content; line-height: 1; white-space: nowrap; }
+    .cdz__el img { display: block; height: auto; max-width: none; }
+    .cdz__el img.blend { mix-blend-mode: multiply; }
+    .cdz__el span { display: block; text-align: center; line-height: 1.08; padding: .14em .36em; margin: -.14em -.36em; filter: url(#m2m-stitch); }
+    @media (max-width: 600px) { .cdz { --w: 88; } }
+    /* Handy: Angaben als „Farbe: Weiß" untereinander, damit die Werte nicht in eine schmale Spalte gequetscht werden */
+    @media (max-width: 600px) {
+      .cart-opts > div { display: block; }
+      .cart-opts dt, .cart-opts dd { display: inline; }
+      .cart-opts dt::after { content: ": "; }
+      .cart-table td { padding-left: 6px; padding-right: 6px; }
+    }
+    .cart-eta { font-size: 0.88rem; color: var(--color-muted); margin-top: 10px; }
+    .cart-eta span:last-child { text-align: right; color: var(--color-text); }
+    .cart-pay { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 14px 0 0; font-size: 0.78rem; color: var(--color-muted); text-align: center; }
+    .cart-pay svg { flex: 0 0 14px; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .cart-item-img {
       width: 64px;
       height: 64px;
@@ -111,6 +131,29 @@
   <script src="/js/consent.js" defer></script>
 </head>
 <body>
+<!-- Gestickter Look für den Namen im Design-Bild (gleicher Filter wie im Gestalter auf der Produktseite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="m2m-stitch" filterUnits="userSpaceOnUse" x="-40" y="-30" width="760" height="320" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+  <feImage href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3'%3E%3Crect width='3' height='3' fill='%23808080'/%3E%3Cpath d='M-1 2.5 L2.5 -1 M0.5 4 L4 0.5' stroke='%23fff' stroke-width='0.75'/%3E%3C/svg%3E" x="0" y="0" width="3" height="3" result="tile0"/>
+  <feTile in="tile0" result="tile"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.9 0.06" numOctaves="1" seed="9" result="fib"/>
+  <feDisplacementMap in="tile" in2="fib" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="lines"/>
+  <feComposite in="lines" in2="rough" operator="in" result="linesIn"/>
+  <feColorMatrix in="linesIn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.9 0 0 0 0" result="bumpA"/>
+  <feGaussianBlur in="rough" stdDeviation="1.4" result="soft"/>
+  <feComposite in="soft" in2="bumpA" operator="arithmetic" k1="0" k2="0.5" k3="0.35" k4="0" result="bump"/>
+  <feSpecularLighting in="bump" surfaceScale="2.2" specularConstant="0.36" specularExponent="14" lighting-color="#fff" result="spec"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting>
+  <feComposite in="spec" in2="rough" operator="in" result="specIn"/>
+  <feDiffuseLighting in="bump" surfaceScale="1.8" diffuseConstant="1.08" lighting-color="#fff" result="dif"><feDistantLight azimuth="225" elevation="58"/></feDiffuseLighting>
+  <feComposite in="dif" in2="rough" operator="in" result="difIn"/>
+  <feBlend in="rough" in2="difIn" mode="multiply" result="shaded"/>
+  <feComposite in="specIn" in2="shaded" operator="arithmetic" k1="0" k2="0.5" k3="1" k4="0" result="lit"/>
+  <feGaussianBlur in="rough" stdDeviation="0.9" result="sb"/><feOffset in="sb" dx="0.6" dy="1.1" result="so"/>
+  <feColorMatrix in="so" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.38 0" result="shadow"/>
+  <feMerge><feMergeNode in="shadow"/><feMergeNode in="lit"/></feMerge>
+</filter></defs></svg>
 
 
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -174,6 +217,25 @@
       return out;
     }
 
+    // Design-Bild: zeigt die Gestaltung (Name + Motive auf dem Stoff), die beim Hinzufügen gemerkt wurde (item.preview).
+    // Ältere Einträge ohne diese Angaben behalten ihr Foto.
+    function designThumb(item) {
+      const p = item && item.preview;
+      if (!p || !Array.isArray(p.els) || !p.els.length) return '';
+      const num = (v, d) => (Number.isFinite(+v) ? +v : d);
+      const ar = Math.min(3, Math.max(0.4, num(p.ar, 4 / 3)));
+      const els = p.els.map(e => {
+        const pos = `left:${num(e.x, 50)}%;top:${num(e.y, 50)}%;transform:translate(-50%,-50%) rotate(${num(e.r, 0)}deg)`;
+        if (e.k === 't') return `<div class="cdz__el" style="${pos}"><span style="font-family:${esc(e.ff)};font-weight:${num(e.fw, 400)};font-size:${num(e.fs, 14)}cqw;color:${esc(e.col)};transform:skewX(${num(e.sk, 0)}deg)">${esc(e.text).replace(/\n/g, '<br>')}</span></div>`;
+        return `<div class="cdz__el" style="${pos}"><img src="${esc(e.src)}" ${e.blend ? 'class="blend"' : ''} style="width:${num(e.w, 21)}cqw${e.f ? ';transform:scaleX(-1)' : ''}" alt=""></div>`;
+      }).join('');
+      const ph = p.photo;
+      const bg = ph && ph.img
+        ? `background-color:#fbfbfa;background-image:url('${esc(String(ph.img).replace(/'/g, '%27'))}');background-size:${num(ph.s, 100)}% auto;background-position:${num(ph.px, 50)}% ${num(ph.py, 50)}%`
+        : `background-color:${esc(p.bg || '#efe7da')}`;
+      return `<div class="cdz" style="aspect-ratio:${ar}" role="img" aria-label="Deine Gestaltung für ${esc(item.name)}"><div class="cdz__in" style="aspect-ratio:${ar};${bg}"><div class="cdz__hoop">${els}</div></div></div>`;
+    }
+
     async function renderCart() {
       const cart = getCart();
       const content = document.getElementById('cart-content');
@@ -195,8 +257,8 @@
         <tr>
           <td>
             <div style="display:flex; align-items:center; gap:12px;">
-              <img src="${esc(item.image_url || '/assets/images/placeholder.png')}"
-                   alt="${esc(item.name)}" class="cart-item-img">
+              ${designThumb(item) || `<img src="${esc(item.image_url || '/assets/images/placeholder.png')}"
+                   alt="${esc(item.name)}" class="cart-item-img">`}
               <div>
                 <strong>${esc(item.name)}</strong><br>
                 ${item.options && Object.keys(item.options).length ? `
@@ -233,7 +295,8 @@
       const total = getCartTotal();
       const disc = await resolveDiscount(total);
       if (disc.error) discNotice = disc.error;
-      const shipping = total >= 119 ? 0 : 3.90;
+      const FREE = (typeof FREE_SHIPPING_THRESHOLD === 'number') ? FREE_SHIPPING_THRESHOLD : 59;   // Grenze aus js/cart.js
+      const shipping = total >= FREE ? 0 : 3.90;
       const grandTotal = Math.max(0, total - disc.amount) + shipping;
       const noticeColor = disc.amount > 0 ? 'var(--color-success)' : 'var(--color-danger)';
       const notice = discNotice;
@@ -284,11 +347,15 @@
               <span>${shipping === 0 ? '<span style="color:var(--color-success)">Kostenlos</span>' : euroCart(shipping)}</span>
             </div>
             <div class="ship-progress">
-              <div class="ship-progress__track"><div class="ship-progress__fill" style="width:${Math.min(100, total / 119 * 100).toFixed(0)}%"></div></div>
+              <div class="ship-progress__track"><div class="ship-progress__fill" style="width:${Math.min(100, total / FREE * 100).toFixed(0)}%"></div></div>
               ${shipping > 0
-                ? `<span class="ship-progress__label">Noch <strong>${euroCart((119 - total))}</strong> bis zum kostenlosen Versand</span>`
+                ? `<span class="ship-progress__label">Noch <strong>${euroCart((FREE - total))}</strong> bis zum kostenlosen Versand</span>`
                 : `<span class="ship-progress__label ship-progress__label--done">Geschafft – du erhältst kostenlosen Versand!</span>`}
             </div>
+            ${typeof deliveryWindowText === 'function' ? `<div class="cart-summary__row cart-eta">
+              <span>Lieferung</span>
+              <span>voraussichtlich ${esc(deliveryWindowText())}</span>
+            </div>` : ''}
             <div class="cart-summary__row cart-summary__row--total">
               <span>Gesamt</span>
               <span>${euroCart(grandTotal)}</span>
@@ -299,6 +366,7 @@
             <a href="/index.html" class="btn btn--outline" style="display:block; margin-top:10px; text-align:center;">
               Weiter shoppen
             </a>
+            ${typeof PAY_METHODS_TEXT !== 'undefined' ? `<p class="cart-pay"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sicher bezahlen: ${esc(PAY_METHODS_TEXT)}</p>` : ''}
           </div>
         </div>
       `;
@@ -348,7 +416,7 @@
 
     // ── POPUP: Vorschläge für kostenlosen Versand ──────────────
     // Zeigt einmal pro Browser-Sitzung Produkte, mit denen die Lücke
-    // zu 119 € geschlossen werden kann — am liebsten eines, das allein
+    // zur Gratis-Versand-Grenze geschlossen werden kann — am liebsten eines, das allein
     // reicht, sonst die teuersten darunter zum Kombinieren.
     const SHIP_POPUP_KEY = 'shipmodal_dismissed';
     let shipSuggestions = [];

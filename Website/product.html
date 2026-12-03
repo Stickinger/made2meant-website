@@ -42,7 +42,8 @@
 
     .pd { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; padding: 12px 0 70px; align-items: start; }
     .pd > * { min-width: 0; }   /* Grid-Items dürfen schrumpfen (kein Überlauf) */
-    .pinfo__title { overflow-wrap: anywhere; }
+    /* Lange Wörter: erst sauber nach Silben trennen, nur im Notfall hart umbrechen */
+    .pinfo__title { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
     @media (max-width: 880px) {
       .pd { grid-template-columns: 1fr; gap: 28px; }
       .gallery { position: static; top: auto; }
@@ -109,6 +110,7 @@
     /* INFO */
     .pinfo__eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-primary); margin-bottom: 8px; }
     .pinfo__title { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.12; margin-bottom: 10px; }
+    @media (max-width: 560px) { .pinfo__title { font-size: clamp(1.3rem, 6.4vw, 1.9rem); } }   /* Handy: lange Wörter passen in eine Zeile */
     .pinfo__tag { color: var(--color-muted); margin-bottom: 18px; }
     .set-save { display: inline-block; margin: -4px 0 8px; padding: 4px 12px; border-radius: 99px; background: rgba(74,127,90,0.12); color: #3F6B4C; font-size: 0.82rem; font-weight: 700; }
     .set-box { border: 1px solid var(--color-border); border-radius: 18px; padding: 14px 18px; margin: 14px 0 6px; background: var(--color-surface); }
@@ -119,6 +121,14 @@
     .set-box__qty { display: inline-block; min-width: 26px; font-weight: 700; color: var(--color-heading); }
     .pinfo__price { font-size: 1.9rem; font-weight: 800; font-family: var(--font-main); color: var(--color-text); }
     .pinfo__pricenote { font-size: 0.8rem; color: var(--color-muted); margin: 2px 0 18px; }
+    /* Preis mit Namen gleich beim Grundpreis nennen – niemand soll erst im Gestalter vom Aufpreis erfahren */
+    .pinfo__withname { font-size: 0.92rem; color: var(--color-text); margin: -10px 0 18px; }
+    .pinfo__withname strong { font-weight: 800; }
+    /* Lieferdatum und Zahlarten direkt unter dem Kaufen-Knopf */
+    .buy-info { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; font-size: 0.86rem; color: var(--color-text); }
+    .buy-info li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.4; }
+    .buy-info svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; color: var(--color-muted); }
+    .buy-info small { display: block; font-size: 0.78rem; color: var(--color-muted); }
     .pinfo__chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
     .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; font-weight: 600; color: var(--color-accent); border: 1px solid var(--color-border); background: var(--color-surface); border-radius: 99px; padding: 7px 13px; }
     .chip svg { width: 15px; height: 15px; }
@@ -567,7 +577,7 @@
   <div class="announcebar">
     <div class="announcebar__inner">
       <span class="announcebar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3s7 3 7 9-3.5 9-7 9-7-3-7-9 7-9 7-9z"/></svg>Mit Sorgfalt in Österreich bestickt</span>
-      <span class="announcebar__item shipbar" id="shipping-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span class="shipbar__label">Kostenloser Versand ab 119 €</span><span class="shipbar__track"><span class="shipbar__fill"></span></span></span>
+      <span class="announcebar__item shipbar" id="shipping-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span class="shipbar__label">Kostenloser Versand ab 59 €</span><span class="shipbar__track"><span class="shipbar__fill"></span></span></span>
       <span class="announcebar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg>Feinste Stoffe für die Kleinen</span>
     </div>
   </div>
@@ -609,7 +619,7 @@
     <section class="ptrust">
       <div class="container ptrust__inner">
         <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-7 10-7 10z"/></svg><div><strong>Mit Liebe personalisiert</strong><span>In 5–7 Werktagen bei dir</span></div></div>
-        <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><div><strong>Kostenloser Versand</strong><span>ab 119 € Bestellwert</span></div></div>
+        <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><div><strong>Kostenloser Versand</strong><span>ab 59 € Bestellwert</span></div></div>
         <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg><div><strong>Fehler? Wir sticken neu</strong><span>kostenlos, wenn uns etwas misslingt</span></div></div>
       </div>
     </section>
@@ -636,6 +646,7 @@
       <span class="footer__copy">© 2026 Made2Meant GmbH · Made personal. Meant forever.</span>
       <ul class="footer__links">
         <li><a href="https://www.instagram.com/made2meant/" target="_blank" rel="noopener" aria-label="made2meant auf Instagram" style="display:inline-flex;vertical-align:middle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a></li>
+        <li><a href="/ratgeber/">Ratgeber</a></li>
         <li><a href="/widerruf.html">Vertrag widerrufen</a></li>
         <li><a href="/impressum.html">Impressum</a></li>
         <li><a href="/datenschutz.html">Datenschutz</a></li>
@@ -1202,6 +1213,7 @@ ${hasMotifs || POSITIONS.length > 1 ? `<div class="fld__hint">${POSITIONS.length
           <div class="pinfo__price" id="price-display">${euro(currentPrice())}</div>
           ${setItems.length && Number(p.compare_price) > Number(p.price) ? `<div class="set-save">Einzeln ${euro(p.compare_price)} · du sparst ${euro(p.compare_price - p.price)}</div>` : ''}
           <div class="pinfo__pricenote" id="price-note">${priceNote}</div>
+          ${personalizable ? `<div class="pinfo__withname" id="price-withname" ${withNameHtml() ? '' : 'hidden'}>${withNameHtml()}</div>` : ''}
           ${setItems.length ? `<div class="set-box">
             <div class="set-box__title">Das ist im Set</div>
             <ul>${setItems.map(i => `<li><span class="set-box__qty">${Math.max(1, parseInt(i.qty) || 1)}×</span> ${escHtml(i.name)}</li>`).join('')}</ul>
@@ -1261,6 +1273,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
             <button type="button" class="buy-plain" onclick="buyPlain()">Ohne Bestickung in den Warenkorb</button>
             <button type="button" id="edit-btn" hidden onclick="openBuilder()">✎ Gestaltung bearbeiten</button>
           </div>` : ''}
+          ${buyInfoHtml(personalizable)}
           ${featuresHtml(p, personalizable)}
         </div>
       `;
@@ -1457,7 +1470,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
       const items = [...(own ? own.items : [])];
       if (personalizable) { if (!own) items.push(['pen', 'Schrift, Garn & Motiv wählbar']); items.push(['needle', 'Bestickt in Österreich']); }
       items.push(['truck', 'In 5–7 Werktagen bei dir']);
-      if (items.length % 2) items.push(['box', 'Versandfrei ab 119 €']);
+      if (items.length % 2) items.push(['box', 'Versandfrei ab 59 €']);
       const seen = new Set(), list = items.filter(i => !seen.has(i[1]) && seen.add(i[1]));
       return `<div class="feat"><h2 class="feat__title">Auf einen Blick</h2><div class="feat__grid">${list.map(([ic, t]) =>
         `<div class="feat__item"><svg viewBox="0 0 24 24" aria-hidden="true">${FEAT_ICONS[ic]}</svg><span>${escH(t)}</span></div>`).join('')}</div></div>`;
@@ -1844,7 +1857,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
         { t: 'Maße', v: pick('size') },
         { t: 'Pflege', v: pick('care') },
         { t: 'Unsere Stickerei', v: 'In unserer Werkstatt in Österreich mit hochwertigem Stickgarn gestickt – Fadenenden werden sauber vernäht. Garnfarbe, Schrift und Motiv wählst du oben selbst.' },
-        { t: 'Lieferung', v: 'Jedes Stück wird für dich angefertigt und ist in 5–7 Werktagen bei dir. Versandkostenfrei ab 119 € Bestellwert.' },
+        { t: 'Lieferung', v: 'Jedes Stück wird für dich angefertigt und ist in 5–7 Werktagen bei dir. Versandkostenfrei ab 59 € Bestellwert.' },
       ].filter(r => r.v);
       const sec = document.getElementById('pdetails');
       document.getElementById('pdetails-list').innerHTML = rows.map((r, i) =>
@@ -2635,7 +2648,26 @@ ${setColorBlockHtml(true)}</section>` : ''}
       document.querySelectorAll(`#posplace-${id} .pos-place__btn`).forEach((b, i) => b.classList.toggle('selected', i === k));
       checkReady();
     }
-    function updatePrice() { const el = document.getElementById('price-display'); if (el) el.textContent = euro(currentPrice()); }
+    function updatePrice() { const el = document.getElementById('price-display'); if (el) el.textContent = euro(currentPrice());
+      const w = document.getElementById('price-withname'); if (w) { const h = withNameHtml(); w.innerHTML = h; w.hidden = !h; } }
+    // Lieferdatum und Zahlarten unter dem Kaufen-Knopf. Die Angaben kommen aus js/cart.js –
+    // lädt ein Browser noch eine alte Fassung davon, fällt die Zeile einfach weg (die Seite bleibt heil).
+    function buyInfoHtml(personalizable) {
+      const eta = (typeof deliveryWindowText === 'function') ? deliveryWindowText() : '';
+      const pay = (typeof PAY_METHODS_TEXT !== 'undefined') ? PAY_METHODS_TEXT : '';
+      const rows = [];
+      if (eta) rows.push(`<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span>Heute bestellt, voraussichtlich <strong>${escH(eta)}</strong> bei dir<small>${personalizable ? 'Wir sticken dein Stück einzeln für dich – ' : ''}5–7 Werktage ab Bestellung</small></span></li>`);
+      if (pay) rows.push(`<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sicher bezahlen: ${escH(pay)}</span></li>`);
+      return rows.length ? `<ul class="buy-info">${rows.join('')}</ul>` : '';
+    }
+    // „Mit Namen bestickt ab …": nur solange oben noch der reine Grundpreis steht
+    function withNameHtml() {
+      try {
+        if (!POSITIONS.length || cfg.mode === 'ohne') return '';
+        if (currentPrice() > basePrice() + 0.001) return '';
+        return 'Mit Namen bestickt ab <strong>' + euro(basePrice() + embroideryPriceAt(1)) + '</strong>';
+      } catch (_) { return ''; }
+    }
     function changeQty(delta) { qty = Math.max(1, Math.min(qty + delta, maxQty())); document.getElementById('qty-display').textContent = qty; }
 
     function toggleWish(btn) {
@@ -2840,6 +2872,36 @@ ${setColorBlockHtml(true)}</section>` : ''}
       if (window.opener && !window.opener.closed) { window.opener.postMessage({ type: 'm2m-recdesign', design }, location.origin); window.close(); }
       else alert('Das Admin-Fenster ist nicht mehr offen. Bitte die Gestaltung im Admin über „Design bearbeiten“ neu starten.');
     }
+    // Kleines Abbild der Gestaltung für den Warenkorb – dort sieht der Kunde sein Design statt des Farbfotos.
+    // Gleiche Angaben wie im Gestalter: Lage in % des Stickbereichs, Größen in % seiner Breite.
+    function cartPreview() {
+      try {
+        if (!POSITIONS.length || cfg.mode === 'ohne' || isMulti()) return null;
+        const name = designName(), chosen = chosenMotifList();
+        if (!name && !chosen.length) return null;
+        if (!cfg.layout) ensureLayout(chosen);
+        const L = cfg.layout, els = [];
+        chosen.forEach(m => { const st = L.items[m.id]; if (!st) return;
+          els.push({ k: 'm', src: motifCutout(m), blend: !m.code, w: +((m.size === 'gross' ? 30 : 21) * st.s).toFixed(2), f: !!st.f, x: st.x, y: st.y, r: st.r || 0 }); });
+        if (name) { const fp = FONT_PREVIEW[cfg.font && cfg.font.nr] || FONT_PREVIEW[1], st = L.name;
+          els.push({ k: 't', text: name, ff: fp.family, fw: fp.weight, sk: fp.skew, col: cfg.threadColor ? cfg.threadColor.hex : '#1A1A1A', fs: +(14 * st.s).toFixed(2), x: st.x, y: st.y, r: st.r || 0 }); }
+        if (!els.length) return null;
+        const out = { ar: 4 / 3, bg: fabricTone(), els };
+        // Foto der Stickstelle in der gewählten Farbe (wie im Gestalter), mit etwas Stoff rundherum
+        const T0 = textileStageCfg(), cu = customStage();
+        const T = cu ? { aspect: cu.a.a, rect: { dx: 0, dy: 0, w: cu.a.w, h: cu.a.h } } : T0;
+        const c = cu ? { img: cu.img, v: [cu.a.x, cu.a.y] } : (T && T.colors && T.colors[String(cfg.capColor || '').toLowerCase()]);
+        if (c && T && c.img) {
+          const R = { l: c.v[0] + T.rect.dx, t: c.v[1] + T.rect.dy, w: c.w || T.rect.w, h: c.h || T.rect.h };
+          const IN = 0.06, kx = (1 - 2 * IN) / R.w, ky = (1 - 2 * IN) / R.h;
+          if (R.w > 0 && R.h > 0 && Math.abs(1 - kx) > 0.01 && Math.abs(1 - ky) > 0.01) {
+            out.ar = +((R.w * T.aspect) / R.h).toFixed(4);
+            out.photo = { img: c.img, s: +(kx * 100).toFixed(2), px: +((IN - R.l * kx) / (1 - kx) * 100).toFixed(2), py: +((IN - R.t * ky) / (1 - ky) * 100).toFixed(2) };
+          }
+        }
+        return out;
+      } catch (_) { return null; }
+    }
     function handleAddToCart() {
       const options = {};
       // Geschenk-Set: Inhalt mitschicken, damit er in Bestellung & Bestell-Mail steht
@@ -2872,7 +2934,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
       const previewUrl = (typeof view === 'string' && view[0] === 'g') ? currentGallery()[+view.slice(1)] : displayImage();
       const base = { ...currentProduct, price: currentPrice(), image_url: previewUrl,
         breakdown: priceBreakdown(), uid: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-        design: POSITIONS.length ? designSnapshot() : null };
+        design: POSITIONS.length ? designSnapshot() : null, preview: cartPreview() };
       // Aus dem Warenkorb heraus bearbeitet → alte Position ersetzen
       if (cfg.editUid) { const old = getCart().find(it => it.uid === cfg.editUid); if (old) removeFromCart(old.key || old.id); }
       for (let i = 0; i < qty; i++) addToCart(base, options);
