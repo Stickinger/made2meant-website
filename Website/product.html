@@ -2658,6 +2658,8 @@ ${setColorBlockHtml(true)}</section>` : ''}
       const rows = [];
       if (eta) rows.push(`<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span>Heute bestellt, voraussichtlich <strong>${escH(eta)}</strong> bei dir<small>${personalizable ? 'Wir sticken dein Stück einzeln für dich – ' : ''}5–7 Werktage ab Bestellung</small></span></li>`);
       if (pay) rows.push(`<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sicher bezahlen: ${escH(pay)}</span></li>`);
+      // Google-Bewertungen (Stand 3.12.2026: 5,0 aus 6) – Zahl hier und auf der Startseite von Hand nachziehen
+      rows.push(`<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg><span><strong>5,0 von 5</strong> bei 6 Bewertungen auf Google · <a href="https://www.google.com/maps/search/?api=1&query=Made2Meant+GmbH+Traiskirchen" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">lesen</a></span></li>`);
       return rows.length ? `<ul class="buy-info">${rows.join('')}</ul>` : '';
     }
     // „Mit Namen bestickt ab …": nur solange oben noch der reine Grundpreis steht

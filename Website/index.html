@@ -306,6 +306,13 @@
     .revcard__stars { color: var(--color-primary); letter-spacing: 2px; margin-bottom: 12px; font-size: 0.9rem; }
     .revcard__text { font-style: italic; color: var(--color-text); line-height: 1.7; margin-bottom: 16px; }
     .revcard__who { font-size: 0.85rem; color: var(--color-muted); font-weight: 700; }
+    .revcard { margin: 0; display: flex; flex-direction: column; }
+    .revcard__text { margin: 0 0 16px; flex: 1; font-size: .95rem; }
+    .revsum { margin: 10px 0 0; color: var(--color-text); font-size: .98rem; }
+    .revsum__stars { color: var(--color-primary); letter-spacing: 2px; }
+    .revsum__date { color: var(--color-muted); font-size: .82rem; white-space: nowrap; }
+    .revmore { text-align: center; margin: 22px 0 0; font-size: .9rem; }
+    .revmore a { color: var(--color-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
     /* ── NEWSLETTER ── */
     .newsletter { background: var(--color-surface-2); border-radius: var(--radius-lg); padding: 44px; text-align: center; }
@@ -551,6 +558,23 @@
           <h2>Unsere Produkte – dein Name.</h2>
         </div>
         <div class="pgrid" id="bestseller-grid"><p class="loading">Wird geladen…</p></div>
+      </div>
+    </section>
+
+    <!-- Google-Bewertungen: wörtlich aus dem Google-Profil „Made2Meant GmbH" (Stand 3.12.2026: 5,0 aus 6).
+         Kommen neue dazu, hier die Zahl und die Karten von Hand nachziehen. Namen nur mit Vorname + Anfangsbuchstabe. -->
+    <section class="section reveal" id="bewertungen" style="padding-top:0">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Das sagen andere über uns.</h2>
+          <p class="revsum"><span class="revsum__stars" aria-hidden="true">★★★★★</span> <strong>5,0 von 5</strong> · 6 Bewertungen auf Google <span class="revsum__date">(Stand 3. Dezember 2026)</span></p>
+        </div>
+        <div class="revgrid">
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Wir haben eine personalisierte Bestellung aufgegeben und leider wurde diese zunächst in der falschen Farbe bestickt. Der Kundenservice hat aber sofort und unkompliziert reagiert und uns eine komplett neue Bestellung in der gewünschten Farbe kostenlos angefertigt. […] Fehler können passieren – entscheidend ist, wie damit umgegangen wird. Und das war hier wirklich vorbildlich!“</blockquote><figcaption class="revcard__who">Yvonne H. · Google-Bewertung</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Haben auf der Baby Expo unsere eigene Decke besticken lassen. Schnell und super gemacht. Werden auch noch die 2. Decke besticken lassen.“</blockquote><figcaption class="revcard__who">Lisa M. · Google-Bewertung</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Super Qualität und freundliches Personal!“</blockquote><figcaption class="revcard__who">Luca R. · Google-Bewertung</figcaption></figure>
+        </div>
+        <p class="revmore"><a href="https://www.google.com/maps/search/?api=1&query=Made2Meant+GmbH+Traiskirchen" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen →</a></p>
       </div>
     </section>
 
