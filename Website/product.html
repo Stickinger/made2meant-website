@@ -94,7 +94,12 @@
     .dims__note { position: absolute; left: 110px; right: 16px; bottom: 16px; text-align: right; font-size: 0.74rem; color: var(--color-muted); }
     @media (max-width: 600px) { .dims__box--flat { width: 50%; margin-top: -10%; } .dims__box--photo { height: 68%; margin-top: -8%; } }
     /* Pfeile zum Durchblättern der Fotos */
-    .gallery__nav { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; z-index: 2; }
+    .gallery__nav { display: contents; }
+    .gallery__nav[hidden] { display: none; }
+    .gallery__nav button { position: absolute; top: 50%; margin-top: -19px; z-index: 2; opacity: 0.92; transition: opacity .2s ease, border-color .2s ease; }
+    .gallery__nav button:first-child { left: 12px; }
+    .gallery__nav button:last-child { right: 12px; }
+    .gallery__nav button:hover { opacity: 1; }
     .gallery__nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: var(--shadow); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--color-text); padding: 0; }
     .gallery__nav button:hover { border-color: var(--color-primary); }
     /* Auf einen Blick: Eigenschaften mit Symbolen */
