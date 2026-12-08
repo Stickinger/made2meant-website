@@ -371,7 +371,7 @@
     .reveal.is-visible { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
     /* ── So funktioniert's (3 Schritte) ── */
-    .howto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: center; margin-top: 12px; padding: 38px 44px; border-radius: var(--radius-lg); background: var(--color-surface); border: 1px solid var(--color-border); box-shadow: 0 18px 44px rgba(40,30,22,0.10); }
+    .howto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: center; margin-top: 40px; padding: 38px 44px; border-radius: var(--radius-lg); background: var(--color-surface); border: 1px solid var(--color-border); box-shadow: 0 18px 44px rgba(40,30,22,0.10); }
     .howto__step { display: flex; align-items: center; gap: 22px; position: relative; }
     .howto__step + .howto__step::before { content: '›'; position: absolute; left: -22px; top: 50%; transform: translate(-50%, -54%); font-size: 2.4rem; line-height: 1; color: #E3B9AE; }
     .howto__icon { flex: 0 0 92px; width: 92px; height: 92px; border-radius: 50%; background: #F6DED8; color: #D9502F; display: flex; align-items: center; justify-content: center; }
@@ -404,6 +404,9 @@
     .how p { margin: 0; color: var(--color-muted); font-size: 0.95rem; line-height: 1.5; }
     .how-cta { margin-top: 24px; display: flex; gap: 14px 22px; align-items: center; flex-wrap: wrap; }
     .how-cta span { color: var(--color-muted); font-size: 0.9rem; }
+    /* Startseite: Überschriften und ihre Unterzeilen mittig */
+    main .sec-head { text-align: center; }
+    .how-cta { justify-content: center; text-align: center; }
     @media (max-width: 900px) { .how { grid-template-columns: 1fr 1fr; gap: 12px; } }
     @media (max-width: 560px) { .how { grid-template-columns: 1fr; } .how li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; padding: 16px; } .how li::before { grid-row: 1 / span 2; margin: 0; } .how h3 { font-size: 1.05rem; } }
     @media (max-width: 900px) { .recs { grid-template-columns: 1fr 1fr; gap: 12px; } }
@@ -440,9 +443,8 @@
         <a href="/shop.html" aria-label="Suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></a>
         <a href="/login.html" id="nav-login" aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
         <a href="/account.html" id="nav-account" style="display:none" aria-label="Mein Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
-        <button class="btn btn--ghost" id="nav-logout" style="display:none;padding:0;font-size:0.85rem" onclick="logout()">Logout</button>
         <a href="/cart.html" class="cart-icon" aria-label="Warenkorb">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v13a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20.5" r="1.3"/><circle cx="18" cy="20.5" r="1.3"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg>
           <span id="cart-badge" style="display:none">0</span>
         </a>
         <button type="button" class="nav-burger" aria-label="Menü" onclick="this.closest('.navbar').classList.toggle('menu-open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -480,15 +482,15 @@
       <div class="howto trust-wrap reveal is-visible" aria-label="So funktioniert's">
         <div class="howto__step">
           <span class="howto__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="7" r="3"/><path d="M22.5 9.8 12 36l8 8 4-4 4 4 8-8L25.5 9.8"/><path d="M20 17l-2.5 19M26.5 17v19"/><path d="M12 36h24"/></svg></span>
-          <div><strong><b>Schritt 1</b> Textil auswählen</strong><span>Decke, Handtuch &amp; mehr</span></div>
+          <div><strong><b>Schritt 1</b> Textil auswählen</strong></div>
         </div>
         <div class="howto__step">
           <span class="howto__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M33 7l8 8-22 22-10 3 3-10z"/><path d="M28.5 11.5l8 8"/><path d="M12 30l6 6"/></svg></span>
-          <div><strong><b>Schritt 2</b> Name &amp; Motiv wählen</strong><span>Schrift, Garnfarbe und Motiv</span></div>
+          <div><strong><b>Schritt 2</b> Name &amp; Motiv wählen</strong></div>
         </div>
         <div class="howto__step">
           <span class="howto__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M37 7L11 41"/><ellipse cx="34.5" cy="10.5" rx="1.4" ry="3" transform="rotate(37 34.5 10.5)"/><path d="M34 12c-9-6-17 1-12 7 4 5 14 3 16 9 1.5 4.5-2 8-6 7"/></svg></span>
-          <div><strong><b>Schritt 3</b> Besticken lassen</strong><span>Wir sticken es in Österreich</span></div>
+          <div><strong><b>Schritt 3</b> Besticken lassen</strong></div>
         </div>
       </div>
     </div>
@@ -496,10 +498,10 @@
     <!-- Kategorien-Sektion („Wonach suchst du?") vorerst entfernt – Kategorien noch nicht sinnvoll. -->
 
     <!-- ===== UNSERE EMPFEHLUNGEN (fertige Designs – nur der Name fehlt) ===== -->
-    <section class="section reveal" style="padding-top:36px" id="empfehlungen">
+    <section class="section reveal" style="padding-top:56px" id="empfehlungen">
       <div class="container">
         <div class="sec-head">
-          <h2>Unsere Design-Empfehlungen.</h2>
+          <h2 style="text-transform:none;letter-spacing:0">Unsere Design-Empfehlungen</h2>
           <p class="recs-sub">Fertige Designs, die wir besonders mögen. Du wählst Textil und Farbe und trägst nur noch den Namen ein.</p>
         </div>
         <div class="recs" id="recs-grid"></div>
