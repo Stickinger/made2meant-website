@@ -73,6 +73,12 @@
       padding: 6px;
       font-size: 1rem;
     }
+    /* Menge wirklich mittig: die kleinen Pfeile im Zahlenfeld schieben die Zahl sonst nach links */
+    .qty-input { -moz-appearance: textfield; appearance: textfield; }
+    .qty-input::-webkit-outer-spin-button, .qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .cart-sum { white-space: nowrap; }
+    .cart-color { font-weight: 500; color: var(--color-muted); }
+    .cart-opts__title .cart-color { font-weight: 500; }
     .remove-btn {
       background: none;
       border: none;
@@ -194,6 +200,8 @@
     // Optionen fürs Anzeigen ordnen: Sets werden je Textil gruppiert (Überschrift + kurze Zeilen).
     function optGroups(options) {
       const SHORT = { 'Garnfarbe': 'Garn', 'Schriftart': 'Schrift', 'Motive': 'Motiv' };
+      // Im Warenkorb nur das Wichtigste zeigen: Stelle, Garnfarbe, Schriftart bleiben in der Bestellung gespeichert, werden hier aber nicht aufgelistet.
+      const HIDE = /(– Stelle|Garnfarbe|Schriftart)$/;
       const entries = Object.entries(options || {}).filter(([k]) => !/Design-(Koordinaten|Anordnung)$/.test(k));
       const parsed = entries.map(([k, v]) => {
         const key = String(k).replace(/ Bestickung – Stelle$/, ' – Stelle').replace(/ Bestickung$/, ' – Text');
@@ -204,7 +212,7 @@
       const isPart = {};
       parsed.forEach(p => { if (p.group && /^(Farbe|Tier|Garnfarbe|Schriftart|Motive)$/.test(p.label)) isPart[p.group] = true; });
       const out = [], byName = {};
-      parsed.forEach(p => {
+      parsed.filter(p => !HIDE.test(p.key)).forEach(p => {
         if (p.group && isPart[p.group]) {
           if (!byName[p.group]) { byName[p.group] = { title: p.group, rows: [] }; out.push(byName[p.group]); }
           byName[p.group].rows.push([SHORT[p.label] || p.label, p.value]);
@@ -214,7 +222,17 @@
           g.rows.push([p.key, p.value]);
         }
       });
-      return out;
+      // Produktfarbe wandert neben den Namen (Einzelprodukt: neben den Produktnamen, Set: neben den Namen des Teils)
+      let color = '';
+      out.forEach(g => {
+        const i = g.rows.findIndex(([k]) => k === 'Farbe');
+        if (i < 0) return;
+        const v = g.rows.splice(i, 1)[0][1];
+        if (g.title) g.color = v; else color = v;
+      });
+      const groups = out.filter(g => g.rows.length || g.title);
+      groups.color = color;
+      return groups;
     }
 
     // Design-Bild: zeigt die Gestaltung (Name + Motive auf dem Stoff), die beim Hinzufügen gemerkt wurde (item.preview).
@@ -260,12 +278,14 @@
               ${designThumb(item) || `<img src="${esc(item.image_url || '/assets/images/placeholder.png')}"
                    alt="${esc(item.name)}" class="cart-item-img">`}
               <div>
-                <strong>${esc(item.name)}</strong><br>
-                ${item.options && Object.keys(item.options).length ? `
-                  ${optGroups(item.options).map(g => `${g.title ? `<div class="cart-opts__title">${esc(g.title)}</div>` : ''}
-                  <dl class="cart-opts">
+                ${(() => {
+                  const G = item.options && Object.keys(item.options).length ? optGroups(item.options) : [];
+                  const col = c => c ? ` <span class="cart-color">· ${esc(c)}</span>` : '';
+                  return `<strong>${esc(item.name)}</strong>${col(G.color)}<br>` + G.map(g => `${g.title ? `<div class="cart-opts__title">${esc(g.title)}${col(g.color)}</div>` : ''}
+                  ${g.rows.length ? `<dl class="cart-opts">
                     ${g.rows.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
-                  </dl>`).join('')}` : ''}
+                  </dl>` : ''}`).join('');
+                })()}
                 ${Array.isArray(item.breakdown) && item.breakdown.length > 1 ? `
                   <details class="cart-pricebox"><summary>${euroCart(item.price)} pro Stück · Preis im Detail</summary><ul class="cart-price">
                     ${item.breakdown.map(r => `<li><span>${esc(r.label)}</span><span>${r.note ? esc(r.note) : euroCart(r.amount)}</span></li>`).join('')}
@@ -285,7 +305,7 @@
               onchange="handleQtyChange(${idx}, this.value)"
             >
           </td>
-          <td><strong>${euroCart((item.price * item.quantity))}</strong></td>
+          <td class="cart-sum"><strong>${euroCart((item.price * item.quantity))}</strong></td>
           <td>
             <button class="remove-btn" onclick="handleRemove(${idx})" title="Entfernen" aria-label="${esc(item.name)} entfernen">✕</button>
           </td>
