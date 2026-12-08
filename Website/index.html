@@ -328,6 +328,11 @@
     .revgrid .revcard .revcard__who { grid-column: 2; grid-row: 1; margin-top: 0; color: #D9502F; }
     .revcard__text { grid-column: 1 / -1; grid-row: 2; margin: 14px 0 0; }
     .revcard__more { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin: 8px 0 0; }
+    .revcard__photos { grid-column: 1 / -1; grid-row: 4; display: flex; gap: 8px; margin-top: 14px; }
+    .revcard__photos button { width: 76px; height: 76px; padding: 0; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; }
+    .revcard__photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .revpop__photos { display: grid; gap: 10px; margin: 0 0 18px; }
+    .revpop__photos img { display: block; width: 100%; max-height: 60vh; object-fit: contain; border-radius: 12px; background: #f1ede6; }
     .revsum__stars { color: #D9502F !important; }
     .revpop__who { color: #D9502F; }
     .revsum { margin: 10px 0 0; color: var(--color-text); font-size: .98rem; }
@@ -564,17 +569,17 @@
       </div>
     </section>
 
-    <!-- Google-Bewertungen: wörtlich aus dem Google-Profil „Made2Meant GmbH" (Stand 3.12.2026: 5,0 aus 6).
+    <!-- Google-Bewertungen: wörtlich aus dem Google-Profil „Made2Meant GmbH" (Stand 8.12.2026: 5,0 aus 7).
          Kommen neue dazu, hier die Zahl und die Karten von Hand nachziehen. Namen nur mit Vorname + Anfangsbuchstabe. -->
     <section class="section reveal" id="bewertungen" style="padding-top:0">
       <div class="container">
         <div class="sec-head">
           <h2>Das sagen andere über uns</h2>
-          <p class="revsum"><span class="revsum__stars" aria-hidden="true">★★★★★</span> <strong>5,0 von 5</strong> · 6 Bewertungen auf Google <span class="revsum__date">(Stand 3. Dezember 2026)</span></p>
+          <p class="revsum"><span class="revsum__stars" aria-hidden="true">★★★★★</span> <strong>5,0 von 5</strong> · 7 Bewertungen auf Google <span class="revsum__date">(Stand 8. Dezember 2026)</span></p>
         </div>
         <div class="revgrid">
           <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Wir haben eine personalisierte Bestellung aufgegeben und leider wurde diese zunächst in der falschen Farbe bestickt. Der Kundenservice hat aber sofort und unkompliziert reagiert und uns eine komplett neue Bestellung in der gewünschten Farbe kostenlos angefertigt. […] Fehler können passieren – entscheidend ist, wie damit umgegangen wird. Und das war hier wirklich vorbildlich!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Yvonne H.</figcaption></figure>
-          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Haben auf der Baby Expo unsere eigene Decke besticken lassen. Schnell und super gemacht. Werden auch noch die 2. Decke besticken lassen.“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Lisa M.</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Haben auf der Baby Expo unsere eigene Decke besticken lassen. Schnell und super gemacht. Werden auch noch die 2. Decke besticken lassen.“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><div class="revcard__photos"><button type="button" onclick="openReview(this)" aria-label="Foto zur Bewertung vergrößern"><img src="/assets/images/reviews/lisa-m-1.jpg" alt="Weiße Strickdecke mit gesticktem Namen und Schnecke, Foto aus der Bewertung von Lisa M." loading="lazy" width="1200" height="679"></button><button type="button" onclick="openReview(this)" aria-label="Foto zur Bewertung vergrößern"><img src="/assets/images/reviews/lisa-m-2.jpg" alt="Visitenkarte und Kärtchen von made2meant, Foto aus der Bewertung von Lisa M." loading="lazy" width="676" height="1200"></button></div><figcaption class="revcard__who">Lisa M.</figcaption></figure>
           <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Super Qualität und freundliches Personal!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Luca R.</figcaption></figure>
         </div>
         <p class="revmore"><a href="https://www.google.com/maps/search/?api=1&query=Made2Meant+GmbH+Traiskirchen" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen →</a></p>
@@ -751,11 +756,14 @@
         document.body.appendChild(o);
       }
       const all = document.querySelector('.revmore a');
-      o.innerHTML = '<div class="revpop__box"><button type="button" class="revpop__x" aria-label="Schließen">×</button><div class="revpop__stars" aria-hidden="true"></div><p class="revpop__who"></p><p class="revpop__text"></p>'
+      o.innerHTML = '<div class="revpop__box"><button type="button" class="revpop__x" aria-label="Schließen">×</button><div class="revpop__stars" aria-hidden="true"></div><p class="revpop__who"></p><p class="revpop__text"></p><div class="revpop__photos"></div>'
         + (all ? '<a class="revpop__all" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen →</a>' : '') + '</div>';
       o.querySelector('.revpop__stars').textContent = c.querySelector('.revcard__stars').textContent;
       o.querySelector('.revpop__who').textContent = c.querySelector('.revcard__who').textContent + ' · Google-Bewertung';
       o.querySelector('.revpop__text').textContent = c.querySelector('.revcard__text').textContent;
+      { const ph = o.querySelector('.revpop__photos'), imgs = [...c.querySelectorAll('.revcard__photos img')];
+        imgs.forEach(im => { const n = document.createElement('img'); n.src = im.getAttribute('src'); n.alt = im.alt; ph.appendChild(n); });
+        if (!imgs.length) ph.remove(); }
       if (all) o.querySelector('.revpop__all').href = all.href;
       o.hidden = false; document.body.style.overflow = 'hidden'; o.querySelector('.revpop__x').focus();
     }
