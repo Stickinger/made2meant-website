@@ -119,7 +119,11 @@
     .footer2__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--color-border); margin-top: 40px; padding-top: 20px; font-size: 0.82rem; color: var(--color-muted); }
     .footer2__bottom a { color: var(--color-muted); }
     @media (max-width: 860px) { .footer2__top { grid-template-columns: 1fr 1fr; } }
+    /* Text unter den Produkten mittig */
+    #shop-seotext { margin-left: auto; margin-right: auto; text-align: center; }
+    #bewertungen .sec-head { text-align: center; }
   </style>
+  <link rel="stylesheet" href="/css/reviews.css">
   <link rel="stylesheet" href="/css/design-v2.css">
   <script src="/js/consent.js" defer></script>
 </head>
@@ -194,10 +198,47 @@
       <section class="lp-seotext" id="shop-seotext">
         <h2>Personalisierte Baby-Geschenke – gestickt in Österreich</h2>
         <p>Alle Stücke in unserem Shop kannst du mit Namen und Motiv besticken lassen: Babydecken, das Kapuzenhandtuch, Lätzchen, Kuscheltier, Waschlappen und den Tierrucksack. Du wählst Farbe, Schrift und Garn und siehst in der Vorschau sofort, wie dein Stück aussehen wird. Wir sticken jedes Teil einzeln in unserer Werkstatt – gestickt, nicht gedruckt.</p>
-        <p>Du suchst etwas Bestimmtes? Hier geht es direkt zu <a href="/babydecke-mit-namen">Babydecken mit Namen</a> und zu unseren <a href="/babygeschenke-mit-namen">Babygeschenken mit Namen nach Anlass</a>: <a href="/geschenke-zur-geburt">zur Geburt</a>, <a href="/taufgeschenke">zur Taufe</a>, <a href="/babyparty-geschenke">zur Babyparty</a>, <a href="/geschenke-1-geburtstag">zum 1. Geburtstag</a> und <a href="/geschenke-fuer-junge-eltern">für Mama &amp; Papa</a>.</p>
         <p>Nach deiner Bestellung ist das Paket in 5–7 Werktagen bei dir. Der Versand kostet 3,90 € und ist ab 69 € kostenlos. Antworten auf die häufigsten Fragen findest du in den <a href="/faq.html">FAQ</a>.</p>
       </section>
     </div>
+
+    <!-- Google-Bewertungen: gleiche Karten wie auf der Startseite (dort mitpflegen) -->
+    <section class="section" id="bewertungen" style="padding:56px 0 24px">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Das sagen andere über uns</h2>
+          <p class="revsum"><span class="revsum__stars" aria-hidden="true">★★★★★</span> <strong>5,0 von 5</strong> · 7 Bewertungen auf Google <span class="revsum__date">(Stand 8. Dezember 2026)</span></p>
+        </div>
+        <div class="revwrap">
+          <button type="button" class="revnav revnav--prev" aria-label="Vorherige Bewertungen" onclick="revStep(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="revgrid" id="revgrid" tabindex="0" aria-label="Bewertungen, mit den Pfeilen weiterblättern">
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Wir haben eine personalisierte Bestellung aufgegeben und leider wurde diese zunächst in der falschen Farbe bestickt. Der Kundenservice hat aber sofort und unkompliziert reagiert und uns eine komplett neue Bestellung in der gewünschten Farbe kostenlos angefertigt.
+
+Besonders positiv überrascht hat uns, dass wir die ursprünglich falsch bestickte Variante sogar noch geschenkt bekommen haben.
+
+Fehler können passieren – entscheidend ist, wie damit umgegangen wird. Und das war hier wirklich vorbildlich! Wir sind begeistert vom Kundenservice, der Freundlichkeit und der Kulanz.
+
+Vielen lieben Dank für die tolle Lösung! Absolute Weiterempfehlung!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Yvonne H.</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Haben auf der Baby Expo unsere eigene Decke besticken lassen.
+
+Schnell und super gemacht. Werden auch noch die 2. Decke besticken lassen.“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><div class="revcard__photos"><button type="button" onclick="openReview(this)" aria-label="Foto zur Bewertung vergrößern"><img src="/assets/images/reviews/lisa-m-1.jpg" alt="Weiße Strickdecke mit gesticktem Namen und Schnecke, Foto aus der Bewertung von Lisa M." loading="lazy" width="1200" height="679"></button><button type="button" onclick="openReview(this)" aria-label="Foto zur Bewertung vergrößern"><img src="/assets/images/reviews/lisa-m-2.jpg" alt="Visitenkarte und Kärtchen von made2meant, Foto aus der Bewertung von Lisa M." loading="lazy" width="676" height="1200"></button></div><figcaption class="revcard__who">Lisa M.</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Ich möchte mich herzlich beim gesamten Team von Made2Meant bedanken. Von der ersten Anfrage bis zur Umsetzung war die Zusammenarbeit ausgesprochen angenehm, professionell und unkompliziert.
+
+Da es sich bei diesem Projekt um ein Geschenk handelt und die Überraschung noch gewahrt bleiben soll, möchte ich bewusst nicht ins Detail gehen. Umso mehr kann ich jedoch sagen, dass meine Erwartungen nicht nur erfüllt, sondern deutlich übertroffen wurden.
+
+Meine Vorstellungen und Wünsche wurden zu meiner vollsten Zufriedenheit umgesetzt. Ich bin unglaublich froh darüber, dass meine Ideen und Pläne so präzise, hochwertig und nahezu perfekt in die Realität umgesetzt werden konnten.
+
+Die Kommunikation war jederzeit freundlich und transparent. Auf Wünsche wurde eingegangen, und man hat während des gesamten Projekts gemerkt, mit wie viel Engagement, Leidenschaft und Liebe zum Detail hier gearbeitet wird.
+
+Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, das fertige Ergebnis zu verschenken und kann Made2Meant uneingeschränkt weiterempfehlen.“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">M. L.</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Perfektes, freundliches Team auf der Baby Expo Wr. Neustadt. Sehr bemüht“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Susanne K.</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Super Qualität und freundliches Personal!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Luca R.</figcaption></figure>
+        </div>
+          <button type="button" class="revnav revnav--next" aria-label="Weitere Bewertungen" onclick="revStep(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <p class="revmore"><a href="https://www.google.com/maps/search/?api=1&query=Made2Meant+GmbH+Traiskirchen" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen →</a></p>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -482,5 +523,7 @@
   </script>
 
 <script src="/js/card-hover.js?v=2" defer></script>
+  <script src="/js/reviews-ui.js" defer></script>
+  <script src="/js/reviews.js" defer></script>
 </body>
 </html>

@@ -299,58 +299,6 @@
     .feat__text p { color: var(--color-muted); line-height: 1.9; max-width: 460px; }
     @media (max-width: 820px) { .feat { grid-template-columns: 1fr; gap: 28px; } }
 
-    /* ── BEWERTUNGEN ── */
-    /* Bewertungen als Reihe zum Durchblättern: 3 nebeneinander, am Handy eine (mit Blick auf die nächste) */
-    .revwrap { position: relative; }
-    .revgrid { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 4px 2px 8px; }
-    .revgrid::-webkit-scrollbar { display: none; }
-    .revgrid .revcard { flex: 0 0 calc((100% - 44px) / 3); min-width: 0; scroll-snap-align: start; }
-    @media (max-width: 1000px) { .revgrid .revcard { flex-basis: calc((100% - 22px) / 2); } }
-    @media (max-width: 640px) { .revgrid { gap: 14px; } .revgrid .revcard { flex-basis: 86%; } }
-    .revnav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--color-border); background: #fff; color: #CB6843; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 18px rgba(40,30,22,.12); }
-    .revnav svg { width: 20px; height: 20px; }
-    .revnav--prev { left: -18px; } .revnav--next { right: -18px; }
-    .revnav:disabled { opacity: 0; pointer-events: none; }
-    @media (max-width: 640px) { .revnav { display: none; } }
-    .revcard { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 26px; }
-    .revcard__stars { color: var(--color-primary); letter-spacing: 2px; margin-bottom: 12px; font-size: 0.9rem; }
-    .revcard__text { font-style: italic; color: var(--color-text); line-height: 1.7; margin-bottom: 16px; }
-    .revcard__who { font-size: 0.85rem; color: var(--color-muted); font-weight: 700; }
-    .revcard { margin: 0; display: flex; flex-direction: column; }
-    .revcard__text { margin: 0 0 16px; flex: 1; font-size: .95rem; }
-    /* Lange Bewertungen: nach 4 Zeilen „…" und „Weiterlesen" → öffnet die ganze Bewertung in einem Fenster */
-    .revcard__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; flex: 0 1 auto; }
-    @media (max-width: 800px) { .revcard__text { -webkit-line-clamp: 6; line-clamp: 6; } }
-    .revcard__more { align-self: flex-start; margin: -8px 0 14px; padding: 0; border: 0; background: none; font: 700 0.86rem var(--font-main); color: #CB6843; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-    .revcard__more[hidden] { display: none; }
-    .revcard__who { margin-top: auto; }
-    .revpop { position: fixed; inset: 0; z-index: 3500; background: rgba(30,22,18,.55); display: flex; align-items: center; justify-content: center; padding: 18px; }
-    .revpop[hidden] { display: none; }
-    .revpop__box { position: relative; width: min(100%, 520px); max-height: 86vh; overflow: auto; background: var(--color-surface, #fbf9f5); border-radius: 20px; padding: 28px 28px 24px; box-shadow: 0 24px 60px rgba(30,14,10,.28); }
-    .revpop__x { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(0,0,0,.06); font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--color-text); }
-    .revpop__stars { color: #CB6843; letter-spacing: 3px; font-size: 1.1rem; }
-    .revpop__who { margin: 6px 0 14px; font-size: .85rem; font-weight: 700; color: var(--color-muted); }
-    .revpop__text { margin: 0 0 18px; font-style: italic; line-height: 1.75; color: var(--color-text); white-space: pre-line; }
-    .revpop__all { font-size: .9rem; font-weight: 700; color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
-    /* Karte: Sterne und Name in einer Zeile oben, beides in Terrakotta */
-    .revcard { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; align-content: start; }
-    .revgrid .revcard .revcard__stars { grid-column: 1; grid-row: 1; margin-bottom: 0; color: #CB6843; }
-    .revgrid .revcard .revcard__who { grid-column: 2; grid-row: 1; margin-top: 0; color: #CB6843; }
-    .revcard__text { grid-column: 1 / -1; grid-row: 2; margin: 14px 0 0; }
-    .revcard__more { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin: 8px 0 0; }
-    .revcard__photos { grid-column: 1 / -1; grid-row: 4; display: flex; gap: 8px; margin-top: 14px; }
-    .revcard__photos button { width: 76px; height: 76px; padding: 0; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; }
-    .revcard__photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .revpop__photos { display: grid; gap: 10px; margin: 0 0 18px; }
-    .revpop__photos img { display: block; width: 100%; max-height: 60vh; object-fit: contain; border-radius: 12px; background: #f1ede6; }
-    .revsum__stars { color: #CB6843 !important; }
-    .revpop__who { color: #CB6843; }
-    .revsum { margin: 10px 0 0; color: var(--color-text); font-size: .98rem; }
-    .revsum__stars { color: var(--color-primary); letter-spacing: 2px; }
-    .revsum__date { color: var(--color-muted); font-size: .82rem; white-space: nowrap; }
-    .revmore { text-align: center; margin: 22px 0 0; font-size: .9rem; }
-    .revmore a { color: var(--color-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-
     /* ── NEWSLETTER ── */
     .newsletter { background: var(--color-surface-2); border-radius: var(--radius-lg); padding: 44px; text-align: center; }
     .newsletter form { display: flex; gap: 10px; max-width: 440px; margin: 18px auto 0; }
@@ -450,6 +398,7 @@
     @media (max-width: 560px) { .rec__name { font-size: 0.95rem; } .rec__meta { font-size: 0.8rem; } .rec__cta { width: 100%; text-align: center; padding: 10px 8px; } .rec__body { padding: 12px 6px 0; } }
   </style>
 
+  <link rel="stylesheet" href="/css/reviews.css">
   <link rel="stylesheet" href="/css/design-v2.css">
   <script src="/js/consent.js" defer></script>
 </head>
@@ -708,6 +657,7 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
   <script src="/js/reveal.js"></script>
   <script src="/js/newsletter-popup.js"></script>
   <script src="/js/faq.js"></script>
+  <script src="/js/reviews-ui.js" defer></script>
   <script src="/js/reviews.js" defer></script>
   <script>faqRenderHome();</script>
 
@@ -775,44 +725,6 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
       o.hidden = false; document.body.style.overflow = 'hidden';
       if (window.m2mTrack) m2mTrack('hero', 'gestalten');
     }
-    // Bewertungen: „Weiterlesen" nur zeigen, wenn der Text wirklich abgeschnitten ist
-    function markLongReviews() {
-      document.querySelectorAll('.revcard').forEach(c => { const t = c.querySelector('.revcard__text'), b = c.querySelector('.revcard__more'); if (t && b) b.hidden = t.scrollHeight <= t.clientHeight + 2; });
-    }
-    window.addEventListener('load', markLongReviews); window.addEventListener('resize', markLongReviews);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(markLongReviews);
-    // Pfeile: eine „Seite" weiter; am Rand verschwindet der jeweilige Pfeil
-    function revStep(d) { const g = document.getElementById('revgrid'); if (g) g.scrollBy({ left: d * g.clientWidth, behavior: 'smooth' }); }
-    function revNavState() {
-      const g = document.getElementById('revgrid'); if (!g) return;
-      const p = document.querySelector('.revnav--prev'), n = document.querySelector('.revnav--next');
-      if (p) p.disabled = g.scrollLeft < 8; if (n) n.disabled = g.scrollLeft + g.clientWidth > g.scrollWidth - 8;
-    }
-    (function () { const g = document.getElementById('revgrid'); if (!g) return;
-      g.addEventListener('scroll', revNavState, { passive: true }); window.addEventListener('resize', revNavState); window.addEventListener('load', revNavState); revNavState();
-      g.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); revStep(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); revStep(-1); } }); })();
-    function openReview(btn) {
-      const c = btn.closest('.revcard'); if (!c) return;
-      let o = document.getElementById('revpop');
-      if (!o) {
-        o = document.createElement('div'); o.id = 'revpop'; o.className = 'revpop'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Bewertung');
-        o.addEventListener('click', e => { if (e.target === o || e.target.closest('.revpop__x')) closeReview(); });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReview(); });
-        document.body.appendChild(o);
-      }
-      const all = document.querySelector('.revmore a');
-      o.innerHTML = '<div class="revpop__box"><button type="button" class="revpop__x" aria-label="Schließen">×</button><div class="revpop__stars" aria-hidden="true"></div><p class="revpop__who"></p><p class="revpop__text"></p><div class="revpop__photos"></div>'
-        + (all ? '<a class="revpop__all" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen →</a>' : '') + '</div>';
-      o.querySelector('.revpop__stars').textContent = c.querySelector('.revcard__stars').textContent;
-      o.querySelector('.revpop__who').textContent = c.querySelector('.revcard__who').textContent + ' · Google-Bewertung';
-      o.querySelector('.revpop__text').textContent = c.querySelector('.revcard__text').textContent;
-      { const ph = o.querySelector('.revpop__photos'), imgs = [...c.querySelectorAll('.revcard__photos img')];
-        imgs.forEach(im => { const n = document.createElement('img'); n.src = im.getAttribute('src'); n.alt = im.alt; ph.appendChild(n); });
-        if (!imgs.length) ph.remove(); }
-      if (all) o.querySelector('.revpop__all').href = all.href;
-      o.hidden = false; document.body.style.overflow = 'hidden'; o.querySelector('.revpop__x').focus();
-    }
-    function closeReview() { const o = document.getElementById('revpop'); if (o) o.hidden = true; document.body.style.overflow = ''; }
     function closeDesignPick() { const o = document.getElementById('dpick'); if (o) o.hidden = true; document.body.style.overflow = ''; }
     function shopCard(p) {
       const m = cardColors[p.id] || {};

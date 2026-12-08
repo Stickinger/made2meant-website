@@ -1,0 +1,53 @@
+/* made2meant — Google-Bewertungen (Startseite + Shop). Wird VOR design-v2.css geladen. */
+/* ── BEWERTUNGEN ── */
+/* Bewertungen als Reihe zum Durchblättern: 3 nebeneinander, am Handy eine (mit Blick auf die nächste) */
+.revwrap { position: relative; }
+.revgrid { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 4px 2px 8px; }
+.revgrid::-webkit-scrollbar { display: none; }
+.revgrid .revcard { flex: 0 0 calc((100% - 44px) / 3); min-width: 0; scroll-snap-align: start; }
+@media (max-width: 1000px) { .revgrid .revcard { flex-basis: calc((100% - 22px) / 2); } }
+@media (max-width: 640px) { .revgrid { gap: 14px; } .revgrid .revcard { flex-basis: 86%; } }
+.revnav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--color-border); background: #fff; color: #CB6843; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 18px rgba(40,30,22,.12); }
+.revnav svg { width: 20px; height: 20px; }
+.revnav--prev { left: -18px; } .revnav--next { right: -18px; }
+.revnav:disabled { opacity: 0; pointer-events: none; }
+@media (max-width: 640px) { .revnav { display: none; } }
+.revcard { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 26px; }
+.revcard__stars { color: var(--color-primary); letter-spacing: 2px; margin-bottom: 12px; font-size: 0.9rem; }
+.revcard__text { font-style: italic; color: var(--color-text); line-height: 1.7; margin-bottom: 16px; }
+.revcard__who { font-size: 0.85rem; color: var(--color-muted); font-weight: 700; }
+.revcard { margin: 0; display: flex; flex-direction: column; }
+.revcard__text { margin: 0 0 16px; flex: 1; font-size: .95rem; }
+/* Lange Bewertungen: nach 4 Zeilen „…" und „Weiterlesen" → öffnet die ganze Bewertung in einem Fenster */
+.revcard__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; flex: 0 1 auto; }
+@media (max-width: 800px) { .revcard__text { -webkit-line-clamp: 6; line-clamp: 6; } }
+.revcard__more { align-self: flex-start; margin: -8px 0 14px; padding: 0; border: 0; background: none; font: 700 0.86rem var(--font-main); color: #CB6843; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.revcard__more[hidden] { display: none; }
+.revcard__who { margin-top: auto; }
+.revpop { position: fixed; inset: 0; z-index: 3500; background: rgba(30,22,18,.55); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.revpop[hidden] { display: none; }
+.revpop__box { position: relative; width: min(100%, 520px); max-height: 86vh; overflow: auto; background: var(--color-surface, #fbf9f5); border-radius: 20px; padding: 28px 28px 24px; box-shadow: 0 24px 60px rgba(30,14,10,.28); }
+.revpop__x { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(0,0,0,.06); font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--color-text); }
+.revpop__stars { color: #CB6843; letter-spacing: 3px; font-size: 1.1rem; }
+.revpop__who { margin: 6px 0 14px; font-size: .85rem; font-weight: 700; color: var(--color-muted); }
+.revpop__text { margin: 0 0 18px; font-style: italic; line-height: 1.75; color: var(--color-text); white-space: pre-line; }
+.revpop__all { font-size: .9rem; font-weight: 700; color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
+/* Karte: Sterne und Name in einer Zeile oben, beides in Terrakotta */
+.revcard { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; align-content: start; }
+.revgrid .revcard .revcard__stars { grid-column: 1; grid-row: 1; margin-bottom: 0; color: #CB6843; }
+.revgrid .revcard .revcard__who { grid-column: 2; grid-row: 1; margin-top: 0; color: #CB6843; }
+.revcard__text { grid-column: 1 / -1; grid-row: 2; margin: 14px 0 0; }
+.revcard__more { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin: 8px 0 0; }
+.revcard__photos { grid-column: 1 / -1; grid-row: 4; display: flex; gap: 8px; margin-top: 14px; }
+.revcard__photos button { width: 76px; height: 76px; padding: 0; border: 1px solid var(--color-border); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; }
+.revcard__photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.revpop__photos { display: grid; gap: 10px; margin: 0 0 18px; }
+.revpop__photos img { display: block; width: 100%; max-height: 60vh; object-fit: contain; border-radius: 12px; background: #f1ede6; }
+.revsum__stars { color: #CB6843 !important; }
+.revpop__who { color: #CB6843; }
+.revsum { margin: 10px 0 0; color: var(--color-text); font-size: .98rem; }
+.revsum__stars { color: var(--color-primary); letter-spacing: 2px; }
+.revsum__date { color: var(--color-muted); font-size: .82rem; white-space: nowrap; }
+.revmore { text-align: center; margin: 22px 0 0; font-size: .9rem; }
+.revmore a { color: var(--color-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
