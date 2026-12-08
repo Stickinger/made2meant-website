@@ -15,6 +15,7 @@
   --ink:             #2B120E;   /* tiefes Espresso – der dunkle Akzent */
   --ink-soft:        #4A2C22;
   --cream:           #F2EDDC;
+  --stone:           #B0A29A;   /* Stone – Footer, ruhige Flächen */
   --color-primary:       #2B120E;
   --color-primary-hover: #4A2C22;
   --color-accent:        #2B120E;
@@ -234,17 +235,17 @@ p.herofull__title { font-family: var(--font-head); font-weight: 600; text-transf
 .revcard__who { font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; }
 
 /* Newsletter: der eine dunkle Block */
-.newsletter { background: #CB6843; border-radius: var(--radius-xl); padding: 64px 28px; color: var(--cream); }
-.newsletter h2 { color: var(--cream); }
+.newsletter { background: #D28D77; border-radius: var(--radius-xl); padding: 64px 28px; color: var(--ink); }
+.newsletter h2 { color: var(--ink); }
 .newsletter .label-style { color: rgba(242,237,220,0.6); }
-.newsletter p { color: rgba(255,255,255,0.9) !important; }
-.newsletter form { max-width: 480px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; padding: 6px; }
-.newsletter input { background: transparent; border: 0; color: var(--cream); border-radius: 999px; padding: 12px 18px; }
-.newsletter input::placeholder { color: rgba(255,255,255,0.8); }
+.newsletter p, .newsletter p a { color: var(--ink) !important; }
+.newsletter form { max-width: 480px; background: rgba(255,255,255,0.28); border: 1px solid rgba(43,18,14,0.25); border-radius: 999px; padding: 6px; }
+.newsletter input { background: transparent; border: 0; color: var(--ink); border-radius: 999px; padding: 12px 18px; }
+.newsletter input::placeholder { color: rgba(43,18,14,0.7); }
 .newsletter input:focus { outline: none; }
 .newsletter .btn--primary { background: var(--cream); color: var(--ink); }
 .newsletter .btn--primary:hover { background: #fff; }
-#nl-msg { color: rgba(242,237,220,0.85) !important; }
+#nl-msg { color: var(--ink) !important; }
 @media (max-width: 480px) { .newsletter form { border-radius: 24px; } }
 
 /* Footer: abgerundetes Panel */
@@ -257,10 +258,10 @@ p.herofull__title { font-family: var(--font-head); font-weight: 600; text-transf
 .footer { background: var(--color-surface-2); border: 0; border-radius: var(--radius-xl); margin: 72px 12px 12px; padding: 32px 0; }
 .footer .footer__links a:hover { color: var(--ink); }
 /* Fußzeile in Terrakotta, Schrift hell */
-.footer, .footer2 { background: #CB6843; }
-.footer, .footer .footer__copy, .footer .footer__links a, .footer2, .footer2 a, .footer2 h4, .footer2 p, .footer2 li, .footer2__bottom { color: #fff; }
-.footer .footer__links a:hover, .footer2 ul a:hover, .footer2__socials a:hover { color: #fff; text-decoration: underline; }
-.footer2__bottom { border-top-color: rgba(255,255,255,0.35); }
+.footer, .footer2 { background: #B0A29A; }
+.footer, .footer .footer__copy, .footer .footer__links a, .footer2, .footer2 a, .footer2 h4, .footer2 p, .footer2 li, .footer2__bottom { color: var(--ink); }
+.footer .footer__links a:hover, .footer2 ul a:hover, .footer2__socials a:hover { color: var(--ink); text-decoration: underline; }
+.footer2__bottom { border-top-color: rgba(43,18,14,0.25); }
 
 /* Formulare & Eingaben */
 input:not([type=checkbox]):not([type=radio]), select, textarea { border-radius: var(--radius); }
@@ -301,3 +302,13 @@ input:not([type=checkbox]):not([type=radio]), select, textarea { border-radius: 
 .rg-card h2 { font-size: 1.12rem; line-height: 1.3; margin: 0; }
 .rg-card p { margin: 0; color: var(--color-muted); line-height: 1.6; font-size: .92rem; flex: 1; }
 .rg-card span { font-weight: 700; font-size: .86rem; color: var(--color-primary); }
+
+/* ── Hintergrund mit feiner Stoff-/Papierstruktur (nicht ganz glatt) ──
+   Zwei Lagen: feines Korn + ganz zarte, unregelmäßige Leinenfäden. */
+body {
+  background-color: var(--color-bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36  0 0 0 0 .24  0 0 0 0 .14  0 0 0 .2 -.08'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .55' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36  0 0 0 0 .24  0 0 0 0 .14  0 0 0 .2 -.1'/%3E%3C/filter%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .012' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36  0 0 0 0 .24  0 0 0 0 .14  0 0 0 .2 -.1'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23w)'/%3E%3Crect width='360' height='360' filter='url(%23v)'/%3E%3C/svg%3E");
+  background-size: 240px 240px, 360px 360px;
+}
