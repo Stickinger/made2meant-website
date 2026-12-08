@@ -635,6 +635,9 @@
       <a href="#" onclick="showTab('recs',this)">
         <span class="icon">⭐</span> Design-Empfehlungen
       </a>
+      <a href="#" onclick="showTab('faq',this)">
+        <span class="icon">❓</span> FAQ
+      </a>
 
       <div class="admin-nav-section">Analyse</div>
       <a href="#" onclick="showTab('revenue',this)">
@@ -1028,6 +1031,34 @@
             <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:22px; border-top:1px solid var(--color-border); padding-top:16px;">
               <button class="btn-sm btn-sm--primary" onclick="saveFx(this, () => saveHomeRecs(), 'Empfehlungen gespeichert')">Empfehlungen speichern</button>
               <span id="hr-msg" style="font-size:0.85rem;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════ FAQ ══════════ -->
+      <div id="tab-faq" class="tab-panel">
+        <div class="page-header"><h2>FAQ</h2></div>
+        <div class="admin-card" style="max-width:860px;">
+          <div class="admin-card__header">
+            <h3>Häufige Fragen</h3>
+            <span style="font-size:0.75rem;color:var(--color-muted)">FAQ-Seite und Startseite</span>
+          </div>
+          <div class="admin-card__body">
+            <p style="color:var(--color-muted); font-size:0.88rem; margin-bottom:8px;">
+              Hier bearbeitest du die Fragen und Antworten der FAQ-Seite. Fragen mit Häkchen „Auch auf der Startseite“ stehen zusätzlich im kurzen FAQ-Bereich der Startseite.
+              Geändert wird erst mit „FAQ speichern“.
+            </p>
+            <p style="color:var(--color-muted); font-size:0.82rem; margin-bottom:18px;">
+              <strong>So schreibst du Antworten:</strong> ganz normaler Text. Fett: <code>**Wort**</code> · Link: <code>[Text](/agb.html)</code> oder <code>[Mail](mailto:support@made2meant.com)</code> · Liste: Zeile mit <code>- </code> beginnen · Absatz: eine Leerzeile.
+            </p>
+            <div id="faq-note" style="font-size:0.85rem;margin-bottom:12px;"></div>
+            <div id="faq-list"><p style="color:var(--color-muted);font-size:0.85rem;">Wird geladen …</p></div>
+            <button type="button" class="btn-sm btn-sm--outline" style="margin-top:4px" onclick="faqAddCat()">+ Thema hinzufügen</button>
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:22px; border-top:1px solid var(--color-border); padding-top:16px;">
+              <button class="btn-sm btn-sm--primary" onclick="saveFx(this, () => saveFaqAdmin(), 'FAQ gespeichert')">FAQ speichern</button>
+              <a class="btn-sm btn-sm--outline" href="/faq.html" target="_blank" rel="noopener">FAQ-Seite ansehen</a>
+              <span id="faq-msg" style="font-size:0.85rem;"></span>
             </div>
           </div>
         </div>
@@ -1484,6 +1515,7 @@
 <script src="/js/auth.js"></script>
 <script src="/js/catalog.js"></script>
 <script src="/js/motif-catalog.js"></script>
+<script src="/js/faq.js"></script>
 <script>
 
 // ══════════════════════════════════════════
@@ -1518,7 +1550,7 @@ function showTab(name, link) {
   const titles = {
     dashboard:'Dashboard', products:'Produkte', sets:'Geschenk-Sets', categories:'Kategorien',
     orders:'Bestellungen', customers:'Kunden', revenue:'Umsatz', discounts:'Rabattcodes',
-    newsletter:'Newsletter', analytics:'Analytics', images:'Bilder', recs:'Design-Empfehlungen', settings:'Einstellungen'
+    newsletter:'Newsletter', analytics:'Analytics', images:'Bilder', recs:'Design-Empfehlungen', faq:'FAQ', settings:'Einstellungen'
   };
   document.getElementById('topbar-title').textContent = titles[name] || name;
   if (link) link.classList.add('active');
@@ -1535,6 +1567,7 @@ function showTab(name, link) {
   if (name === 'analytics')  loadAnalytics();
   if (name === 'images')     loadSiteImages();
   if (name === 'recs')       loadHomeRecs();
+  if (name === 'faq')        loadFaqAdmin();
   if (name === 'settings')   loadSettings();
 }
 
@@ -4787,6 +4820,104 @@ function hrFromDefaults() {
     return { id: hrId(), product: p ? p.slug : '', farbe: d.farbe, motiv: d.motiv.slice(), schrift: d.schrift, garn: d.garn, img: d.img, titel: d.titel, layout: null, sample: '' };
   }).filter(r => r.product);
 }
+// ══════════ FAQ ══════════
+// Liegt im selben Eintrag wie die Website-Bilder (settings → site_images, Feld „faqs"), weil nur der öffentlich lesbar ist.
+let faqCats = [];
+async function loadFaqAdmin() {
+  const note = document.getElementById('faq-note');
+  const { data, error } = await db.from('settings').select('value').eq('key', 'site_images').maybeSingle();
+  if (error) { note.innerHTML = '<span style="color:#b91c1c">Fehler beim Laden: ' + esc(error.message) + '</span>'; return; }
+  const saved = data && data.value && data.value.faqs;
+  if (faqValid(saved)) {
+    faqCats = saved.cats.map(c => ({ title: c.title || '', items: (c.items || []).map(i => ({ q: i.q || '', a: i.a || '', home: !!i.home })) }));
+    note.textContent = '';
+  } else {
+    // Noch nichts gespeichert: den festen Text der Website als Startpunkt übernehmen
+    faqCats = await faqImportFromSite();
+    note.innerHTML = '<span style="color:var(--color-muted)">Das ist der aktuelle Text der Website. Er wird erst von hier gesteuert, sobald du einmal speicherst.</span>';
+  }
+  renderFaqAdmin();
+}
+async function faqImportFromSite() {
+  const cats = [];
+  try {
+    const parse = async url => new DOMParser().parseFromString(await (await fetch(url, { cache: 'no-store' })).text(), 'text/html');
+    const [fp, hp] = await Promise.all([parse('/faq.html'), parse('/index.html').catch(() => null)]);
+    const key = t => String(t || '').toLowerCase().replace(/[^a-zäöüß0-9]+/g, ' ').trim();
+    const home = hp ? [...hp.querySelectorAll('.hfaq__list summary')].map(x => key(x.textContent)) : [];
+    // Auf der Startseite heißt manche Frage etwas anders – dann am Anfang der Antwort erkennen
+    const homeA = hp ? [...hp.querySelectorAll('.hfaq__list .hfaq__a')].map(x => key(x.textContent).slice(0, 40)) : [];
+    let cur = null;
+    [...fp.querySelectorAll('.faq > *')].forEach(el => {
+      if (el.matches('h2.faq__cat')) { cur = { title: el.textContent.trim(), items: [] }; cats.push(cur); }
+      else if (el.matches('details.qa')) {
+        if (!cur) { cur = { title: 'Allgemein', items: [] }; cats.push(cur); }
+        const q = el.querySelector('summary').textContent.trim(), b = el.querySelector('.qa__body');
+        cur.items.push({ q, a: b ? faqFromHtml(b) : '', home: home.includes(key(q)) || (!!b && homeA.includes(key(b.textContent).slice(0, 40))) });
+      }
+    });
+  } catch (e) { /* leer starten */ }
+  return cats;
+}
+function faqSync() {   // Eingaben aus den Feldern in die Liste übernehmen (vor jedem Umbau der Liste)
+  document.querySelectorAll('#faq-list [data-f]').forEach(el => {
+    const c = faqCats[+el.dataset.c]; if (!c) return;
+    if (el.dataset.f === 'title') { c.title = el.value; return; }
+    const it = c.items[+el.dataset.i]; if (!it) return;
+    if (el.dataset.f === 'home') it.home = el.checked; else it[el.dataset.f] = el.value;
+  });
+}
+function renderFaqAdmin() {
+  const box = document.getElementById('faq-list'); if (!box) return;
+  const lab = t => `<label style="display:block;font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-muted);margin:0 0 4px;">${t}</label>`;
+  const mini = (t, fn, dis, title) => `<button type="button" class="btn-sm btn-sm--outline" style="padding:4px 9px" title="${title}" ${dis ? 'disabled style="padding:4px 9px;opacity:.35"' : ''} onclick="${fn}">${t}</button>`;
+  if (!faqCats.length) { box.innerHTML = '<p style="color:var(--color-muted);font-size:0.85rem;">Noch keine Themen. Lege unten das erste an.</p>'; return; }
+  box.innerHTML = faqCats.map((c, ci) => `
+    <div style="border:1px solid var(--color-border);border-radius:var(--radius);padding:14px;margin-bottom:16px;background:#faf9f6;">
+      <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
+        <div style="flex:1;min-width:220px;">${lab('Thema')}<input type="text" data-f="title" data-c="${ci}" value="${esc(c.title)}" style="width:100%;font-weight:700;"></div>
+        ${mini('↑', `faqMoveCat(${ci},-1)`, ci === 0, 'Thema nach oben')}${mini('↓', `faqMoveCat(${ci},1)`, ci === faqCats.length - 1, 'Thema nach unten')}
+        <button type="button" class="btn-sm btn-sm--danger" onclick="faqDelCat(${ci})">Thema löschen</button>
+      </div>
+      ${c.items.map((it, ii) => `
+      <div style="border:1px solid var(--color-border);border-radius:var(--radius);padding:12px;margin-bottom:10px;background:#fff;">
+        ${lab('Frage')}<input type="text" data-f="q" data-c="${ci}" data-i="${ii}" value="${esc(it.q)}" style="width:100%;margin-bottom:10px;">
+        ${lab('Antwort')}<textarea data-f="a" data-c="${ci}" data-i="${ii}" rows="${Math.min(12, Math.max(3, Math.ceil((it.a || '').length / 90) + (it.a || '').split('\n').length - 1))}" style="width:100%;font-family:inherit;line-height:1.5;">${esc(it.a)}</textarea>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.85rem;margin-right:auto;cursor:pointer;"><input type="checkbox" data-f="home" data-c="${ci}" data-i="${ii}" ${it.home ? 'checked' : ''}> Auch auf der Startseite</label>
+          ${mini('↑', `faqMoveItem(${ci},${ii},-1)`, ii === 0, 'Frage nach oben')}${mini('↓', `faqMoveItem(${ci},${ii},1)`, ii === c.items.length - 1, 'Frage nach unten')}
+          <button type="button" class="btn-sm btn-sm--danger" onclick="faqDelItem(${ci},${ii})">Frage löschen</button>
+        </div>
+      </div>`).join('')}
+      <button type="button" class="btn-sm btn-sm--outline" onclick="faqAddItem(${ci})">+ Frage hinzufügen</button>
+    </div>`).join('');
+}
+function faqAddCat() { faqSync(); faqCats.push({ title: '', items: [{ q: '', a: '', home: false }] }); renderFaqAdmin(); }
+function faqDelCat(ci) { faqSync(); const c = faqCats[ci]; if (c.items.some(i => i.q.trim()) && !confirm('Thema „' + (c.title || 'ohne Titel') + '“ mit ' + c.items.length + ' Fragen löschen?')) return; faqCats.splice(ci, 1); renderFaqAdmin(); }
+function faqMoveCat(ci, d) { faqSync(); const j = ci + d; if (j < 0 || j >= faqCats.length) return; [faqCats[ci], faqCats[j]] = [faqCats[j], faqCats[ci]]; renderFaqAdmin(); }
+function faqAddItem(ci) { faqSync(); faqCats[ci].items.push({ q: '', a: '', home: false }); renderFaqAdmin(); }
+function faqDelItem(ci, ii) { faqSync(); const it = faqCats[ci].items[ii]; if (it.q.trim() && !confirm('Frage „' + it.q + '“ löschen?')) return; faqCats[ci].items.splice(ii, 1); renderFaqAdmin(); }
+function faqMoveItem(ci, ii, d) { faqSync(); const a = faqCats[ci].items, j = ii + d; if (j < 0 || j >= a.length) return; [a[ii], a[j]] = [a[j], a[ii]]; renderFaqAdmin(); }
+async function saveFaqAdmin() {
+  const msg = document.getElementById('faq-msg');
+  const say = (t, ok) => { msg.textContent = t; msg.style.color = ok ? '#2D8659' : '#b91c1c'; return !!ok; };
+  faqSync();
+  const cats = faqCats.map(c => ({ title: c.title.trim(), items: c.items.map(i => ({ q: i.q.trim(), a: i.a.trim(), home: !!i.home })).filter(i => i.q || i.a) })).filter(c => c.items.length);
+  if (!cats.length) return say('Bitte mindestens eine Frage eintragen.');
+  for (const c of cats) {
+    if (!c.title) return say('Bitte jedem Thema einen Namen geben.');
+    for (const i of c.items) { if (!i.q) return say('Thema „' + c.title + '“: Eine Antwort hat keine Frage.'); if (!i.a) return say('„' + i.q + '“: Die Antwort fehlt.'); }
+  }
+  // Im selben Eintrag liegen auch die Website-Bilder – alles andere unverändert lassen
+  const { data: cur, error: readErr } = await db.from('settings').select('value').eq('key', 'site_images').maybeSingle();
+  if (readErr) return say('Fehler: ' + readErr.message);
+  const value = { ...((cur && cur.value) || {}), faqs: { cats } };
+  const { error } = await db.from('settings').upsert({ key: 'site_images', value, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+  if (error) return say('Fehler: ' + error.message);
+  document.getElementById('faq-note').textContent = '';
+  return say('✓ Gespeichert – die FAQ sind jetzt live.', true);
+}
+
 async function loadHomeRecs() {
   const [pRes, sRes] = await Promise.all([
     db.from('products').select('slug, name, price, options, product_type, active, bundle_items').order('name'),

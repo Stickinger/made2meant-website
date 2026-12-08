@@ -234,13 +234,13 @@ p.herofull__title { font-family: var(--font-head); font-weight: 600; text-transf
 .revcard__who { font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; }
 
 /* Newsletter: der eine dunkle Block */
-.newsletter { background: var(--ink); border-radius: var(--radius-xl); padding: 64px 28px; color: var(--cream); }
+.newsletter { background: #D9502F; border-radius: var(--radius-xl); padding: 64px 28px; color: var(--cream); }
 .newsletter h2 { color: var(--cream); }
 .newsletter .label-style { color: rgba(242,241,236,0.6); }
-.newsletter p { color: rgba(242,241,236,0.75) !important; }
-.newsletter form { max-width: 480px; background: rgba(242,241,236,0.08); border: 1px solid rgba(242,241,236,0.25); border-radius: 999px; padding: 6px; }
+.newsletter p { color: rgba(255,255,255,0.9) !important; }
+.newsletter form { max-width: 480px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; padding: 6px; }
 .newsletter input { background: transparent; border: 0; color: var(--cream); border-radius: 999px; padding: 12px 18px; }
-.newsletter input::placeholder { color: rgba(242,241,236,0.55); }
+.newsletter input::placeholder { color: rgba(255,255,255,0.8); }
 .newsletter input:focus { outline: none; }
 .newsletter .btn--primary { background: var(--cream); color: var(--ink); }
 .newsletter .btn--primary:hover { background: #fff; }
@@ -256,6 +256,11 @@ p.herofull__title { font-family: var(--font-head); font-weight: 600; text-transf
 /* Einfacher Footer (Rechtsseiten, Produkt, Personalisierung) */
 .footer { background: var(--color-surface-2); border: 0; border-radius: var(--radius-xl); margin: 72px 12px 12px; padding: 32px 0; }
 .footer .footer__links a:hover { color: var(--ink); }
+/* Fußzeile in Terrakotta, Schrift hell */
+.footer, .footer2 { background: #D9502F; }
+.footer, .footer .footer__copy, .footer .footer__links a, .footer2, .footer2 a, .footer2 h4, .footer2 p, .footer2 li, .footer2__bottom { color: #fff; }
+.footer .footer__links a:hover, .footer2 ul a:hover, .footer2__socials a:hover { color: #fff; text-decoration: underline; }
+.footer2__bottom { border-top-color: rgba(255,255,255,0.35); }
 
 /* Formulare & Eingaben */
 input:not([type=checkbox]):not([type=radio]), select, textarea { border-radius: var(--radius); }
