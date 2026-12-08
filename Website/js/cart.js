@@ -120,8 +120,8 @@ function updateCartBadge() {
 
 // ── KOSTENLOSER VERSAND: Fortschritt in der Ankündigungsleiste ──
 // Die Grenze steht hier und in der Server-Rechnung (create-checkout-session) – beide müssen gleich sein.
-// cart.html und checkout.html lesen sie von hier. Die festen Texte „ab 59 €" auf den Seiten beim Ändern mit anpassen.
-const FREE_SHIPPING_THRESHOLD = 59;
+// cart.html und checkout.html lesen sie von hier. Die festen Texte „ab 69 €" auf den Seiten beim Ändern mit anpassen.
+const FREE_SHIPPING_THRESHOLD = 69;
 
 function updateShippingBar() {
   const bar = document.getElementById('shipping-bar');

@@ -103,8 +103,8 @@
     @media (min-width: 901px) {
       .herofull.herofull--split { --hh: clamp(560px, 90vh, 860px); --pw: 58%; height: var(--hh); min-height: 0; }
       .herofull.herofull--split .herofull__blur { display: block; position: absolute; inset: -60px; background-size: cover; background-position: center; filter: blur(34px) saturate(1.05); transform: scale(1.05); }
-      .herofull.herofull--split .herofull__scrim { background: linear-gradient(90deg, rgba(30,14,10,0.55) 0%, rgba(30,14,10,0.38) 45%, rgba(30,14,10,0.22) 100%); right: var(--pw); }
-      .herofull.herofull--split .herofull__slide img { left: auto; right: 0; width: var(--pw); object-position: var(--pos, 50% 50%); box-shadow: -18px 0 48px rgba(30,14,10,0.28); }
+      .herofull.herofull--split .herofull__scrim { background: linear-gradient(90deg, rgba(30,14,10,0.55) 0%, rgba(30,14,10,0.4) 26%, rgba(30,14,10,0.16) 44%, rgba(30,14,10,0) 60%); right: 0; }
+      .herofull.herofull--split .herofull__slide img { left: auto; right: 0; width: calc(var(--pw) + 12%); object-position: var(--pos, 50% 50%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.5) 14%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.5) 14%, #000 30%); }
       .herofull.herofull--split .hero-dots { left: calc(100% - var(--pw) / 2); bottom: 20px; transform: translateX(-50%); }
       .herofull.herofull--split .hero-nav--prev { left: calc(100% - var(--pw) + 18px); }
       .herofull.herofull--split .herofull__content { max-width: calc(100% - var(--pw) - 24px); padding-left: clamp(32px, 4vw, 72px); }
@@ -421,8 +421,7 @@
   <div class="announcebar">
     <div class="announcebar__inner">
       <span class="announcebar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3s7 3 7 9-3.5 9-7 9-7-3-7-9 7-9 7-9z"/></svg>Mit Sorgfalt in Österreich bestickt</span>
-      <span class="announcebar__item shipbar" id="shipping-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span class="shipbar__label">Kostenloser Versand ab 59 €</span><span class="shipbar__track"><span class="shipbar__fill"></span></span></span>
-      <span class="announcebar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg>Feinste Stoffe für die Kleinen</span>
+      <span class="announcebar__item shipbar" id="shipping-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span class="shipbar__label">Kostenloser Versand ab 69 €</span><span class="shipbar__track"><span class="shipbar__fill"></span></span></span>
     </div>
   </div>
 

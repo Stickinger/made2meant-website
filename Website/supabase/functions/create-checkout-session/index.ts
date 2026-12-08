@@ -190,8 +190,8 @@ Deno.serve(async (req) => {
 
     subtotal = Math.round(subtotal * 100) / 100
 
-    // Versand serverseitig bestimmen (frei ab 59 € – gleiche Grenze wie FREE_SHIPPING_THRESHOLD in js/cart.js)
-    const shipping = subtotal >= 59 ? 0 : 3.90
+    // Versand serverseitig bestimmen (frei ab 69 € – gleiche Grenze wie FREE_SHIPPING_THRESHOLD in js/cart.js)
+    const shipping = subtotal >= 69 ? 0 : 3.90
     if (shipping > 0) {
       line_items.push({
         price_data: { currency: 'eur', product_data: { name: 'Versand' }, unit_amount: Math.round(shipping * 100) },

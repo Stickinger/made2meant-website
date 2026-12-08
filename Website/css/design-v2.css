@@ -98,9 +98,9 @@ h2 { font-size: clamp(1.6rem, 3.2vw, 2.6rem); }
 }
 
 /* ── Kompakter Kopfbereich (niedriger) ── */
-body .announcebar { font-size: 0.66rem; line-height: 1.35; }
-body .announcebar__inner { padding: 5px 16px; gap: 22px; }
-body .announcebar__item svg { width: 13px; height: 13px; }
+body .announcebar { font-size: 0.8rem; line-height: 1.35; font-weight: 500; color: var(--ink); }
+body .announcebar__inner { padding: 9px 16px; gap: 34px; }
+body .announcebar__item svg { width: 16px; height: 16px; color: var(--ink); }
 .navbar, .navbar.scrolled { top: 6px; margin: 6px 0; }
 .home .navbar { margin-bottom: -52px; }
 .navbar__inner { height: 46px; padding: 0 8px 0 20px; }
@@ -124,7 +124,8 @@ body .announcebar__item svg { width: 13px; height: 13px; }
 @media (max-width: 720px) {
   /* Handy: nur eine Zeile oben (Versand) */
   body .announcebar .announcebar__item:not(.shipbar) { display: none; }
-  body .announcebar__inner { padding: 4px 12px; }
+  body .announcebar { font-size: 0.74rem; }
+  body .announcebar__inner { padding: 7px 12px; }
 }
 
 /* Hero: gerahmtes, abgerundetes Vollbild, Text unten mittig */

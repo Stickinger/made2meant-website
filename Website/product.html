@@ -591,8 +591,7 @@
   <div class="announcebar">
     <div class="announcebar__inner">
       <span class="announcebar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3s7 3 7 9-3.5 9-7 9-7-3-7-9 7-9 7-9z"/></svg>Mit Sorgfalt in Österreich bestickt</span>
-      <span class="announcebar__item shipbar" id="shipping-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span class="shipbar__label">Kostenloser Versand ab 59 €</span><span class="shipbar__track"><span class="shipbar__fill"></span></span></span>
-      <span class="announcebar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg>Feinste Stoffe für die Kleinen</span>
+      <span class="announcebar__item shipbar" id="shipping-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span class="shipbar__label">Kostenloser Versand ab 69 €</span><span class="shipbar__track"><span class="shipbar__fill"></span></span></span>
     </div>
   </div>
 
@@ -633,7 +632,7 @@
     <section class="ptrust">
       <div class="container ptrust__inner">
         <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-7 10-7 10z"/></svg><div><strong>Mit Liebe personalisiert</strong><span>In 5–7 Werktagen bei dir</span></div></div>
-        <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><div><strong>Kostenloser Versand</strong><span>ab 59 € Bestellwert</span></div></div>
+        <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><div><strong>Kostenloser Versand</strong><span>ab 69 € Bestellwert</span></div></div>
         <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg><div><strong>Fehler? Wir sticken neu</strong><span>kostenlos, wenn uns etwas misslingt</span></div></div>
       </div>
     </section>
@@ -1511,7 +1510,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
       const items = [...(own ? own.items : [])];
       if (personalizable) { if (!own) items.push(['pen', 'Schrift, Garn & Motiv wählbar']); items.push(['needle', 'Bestickt in Österreich']); }
       items.push(['truck', 'In 5–7 Werktagen bei dir']);
-      if (items.length % 2) items.push(['box', 'Versandfrei ab 59 €']);
+      if (items.length % 2) items.push(['box', 'Versandfrei ab 69 €']);
       const seen = new Set(), list = items.filter(i => !seen.has(i[1]) && seen.add(i[1]));
       return `<div class="feat"><h2 class="feat__title">Auf einen Blick</h2><div class="feat__grid">${list.map(([ic, t]) =>
         `<div class="feat__item"><svg viewBox="0 0 24 24" aria-hidden="true">${FEAT_ICONS[ic]}</svg><span>${escH(t)}</span></div>`).join('')}</div></div>`;
@@ -1898,7 +1897,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
         { t: 'Maße', v: pick('size') },
         { t: 'Pflege', v: pick('care') },
         { t: 'Unsere Stickerei', v: 'In unserer Werkstatt in Österreich mit hochwertigem Stickgarn gestickt – Fadenenden werden sauber vernäht. Garnfarbe, Schrift und Motiv wählst du oben selbst.' },
-        { t: 'Lieferung', v: 'Jedes Stück wird für dich angefertigt und ist in 5–7 Werktagen bei dir. Versandkostenfrei ab 59 € Bestellwert.' },
+        { t: 'Lieferung', v: 'Jedes Stück wird für dich angefertigt und ist in 5–7 Werktagen bei dir. Versandkostenfrei ab 69 € Bestellwert.' },
       ].filter(r => r.v);
       const sec = document.getElementById('pdetails');
       document.getElementById('pdetails-list').innerHTML = rows.map((r, i) =>

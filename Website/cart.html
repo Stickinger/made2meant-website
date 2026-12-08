@@ -295,7 +295,7 @@
       const total = getCartTotal();
       const disc = await resolveDiscount(total);
       if (disc.error) discNotice = disc.error;
-      const FREE = (typeof FREE_SHIPPING_THRESHOLD === 'number') ? FREE_SHIPPING_THRESHOLD : 59;   // Grenze aus js/cart.js
+      const FREE = (typeof FREE_SHIPPING_THRESHOLD === 'number') ? FREE_SHIPPING_THRESHOLD : 69;   // Grenze aus js/cart.js
       const shipping = total >= FREE ? 0 : 3.90;
       const grandTotal = Math.max(0, total - disc.amount) + shipping;
       const noticeColor = disc.amount > 0 ? 'var(--color-success)' : 'var(--color-danger)';
