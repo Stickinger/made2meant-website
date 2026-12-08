@@ -894,6 +894,7 @@
       if (MOTIFS.length) loadMotifRecs(currentProduct.slug);
       loadProductInfo(currentProduct);
       try { restoreDesignFromCart(); } catch (e) { console.warn('Gestaltung konnte nicht geladen werden', e); }
+      restoreDesignFromOrder().catch(e => console.warn('Bestellte Gestaltung konnte nicht geladen werden', e));
       applyPresetFromLink().catch(e => console.warn('Empfehlung konnte nicht geladen werden', e))
         .then(() => { const q = new URLSearchParams(location.search);   // „Jetzt gestalten" auf der Startseite: Gestalter gleich öffnen
           if (q.get('gestalten') === '1' && !q.get('edit') && !builderOpen) openBuilder(); });
@@ -2869,8 +2870,57 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const uid = new URLSearchParams(location.search).get('edit'); if (!uid) return;
       const item = getCart().find(it => it.uid === uid && it.id === currentProduct.id);
       if (!item || !item.design || !POSITIONS.length || item.design.mode === 'ohne') return;
-      const d = item.design;
-      cfg.editUid = uid; qty = Math.max(1, parseInt(item.quantity) || 1);
+      applySavedDesign(item.design, item.quantity, uid);
+    }
+    // „Nochmal bestellen" aus dem Kundenkonto (?nochmal=<Bestellposition>): Die Gestaltung wird aus den
+    // gespeicherten Angaben der Bestellung wieder aufgebaut (Text, Stelle, Schrift, Garn, Motive, Anordnung).
+    // Man landet im Gestalter beim letzten Schritt und kann noch alles ändern, bevor es in den Warenkorb geht.
+    function designFromOrderOptions(o) {
+      if (!o || !POSITIONS.length || o['Bestickung'] === 'Ohne Bestickung') return null;
+      const many = isMulti(), d = { mode: 'mit', positions: {}, per: {}, setColors: {}, capColor: null };
+      if (capOption && o[capOption.name]) d.capColor = o[capOption.name];
+      SETP.forEach(x => { const v = o[x.name + ' – ' + x.opt]; if (v) d.setColors[x.slug] = v; });
+      POSITIONS.forEach(pos => {
+        if (!(pos.label in o)) return;
+        const pre = many ? texName(pos) + ' – ' : '';
+        const raw = String(o[pos.label] || ''), lines = raw === NO_TEXT_LABEL ? [] : raw.split(' | ').map(x => x.replace(/^Zeile \d+: /, ''));
+        d.positions[pos.id] = { l1: lines[0] || '', l2: lines[1] || '', place: o[pos.label + ' – Stelle'] || '' };
+        const labels = String(o[pre + 'Motive'] || '').split(', ').map(x => x.trim()).filter(Boolean);
+        const motifs = labels.map(l => MOTIFS.find(m => m.label === l) || MOTIFS.find(m => l.startsWith(m.label))).filter(Boolean);
+        // Anordnung: „Name 50/40 100 % 0° | T13 30/60 80 % 0° gespiegelt (x/y in % …)"
+        let layout = null;
+        const co = String(o[pre + 'Design-Koordinaten'] || '').replace(/\s*\(x\/y.*$/, '');
+        if (co) {
+          const L = { name: { x: 50, y: 50, s: 1, r: 0 }, items: {}, custom: /^Selbst angeordnet/.test(String(o[pre + 'Design-Anordnung'] || '')) };
+          let ok = true;
+          co.split(' | ').forEach(part => {
+            const m = part.match(/^(.*) (-?[\d.]+)\/(-?[\d.]+) (\d+) % (-?[\d.]+)°( gespiegelt)?$/); if (!m) { ok = false; return; }
+            const st = { x: +m[2], y: +m[3], s: +m[4] / 100, r: +m[5] };
+            if (m[1] === 'Name') { L.name = st; return; }
+            const mo = motifs.find(k => (k.code || k.label) === m[1]); if (!mo) { ok = false; return; }
+            L.items[mo.id] = Object.assign(st, { f: !!m[6] });
+          });
+          if (ok && motifs.every(k => L.items[k.id])) layout = L;
+        }
+        d.per[pos.id] = { fontNr: parseInt(o[pre + 'Schriftart']) || 1, thread: o[pre + 'Garnfarbe'] || null, threadTouched: !!o[pre + 'Garnfarbe'],
+          motifs: motifs.map(k => k.id), layout };
+      });
+      const first = Object.keys(d.per)[0]; if (!first) return null;
+      return Object.assign(d, d.per[first]);
+    }
+    async function restoreDesignFromOrder() {
+      const id = new URLSearchParams(location.search).get('nochmal'); if (!id || !POSITIONS.length) return;
+      const { data: it } = await db.from('order_items').select('product_id, quantity, options').eq('id', id).maybeSingle();
+      if (!it || it.product_id !== currentProduct.id) return;   // nicht eingeloggt / fremde Bestellung / anderes Produkt → normale Produktseite
+      const d = designFromOrderOptions(it.options || {});
+      if (d) applySavedDesign(d, 1, null);
+      else {   // ohne Bestickung bestellt: nur die Farbe wieder wählen
+        const o = it.options || {};
+        if (capOption && o[capOption.name] && (capOption.values || []).includes(o[capOption.name])) selectCap(o[capOption.name]);
+      }
+    }
+    function applySavedDesign(d, quantity, uid) {
+      cfg.editUid = uid || null; qty = Math.max(1, parseInt(quantity) || 1);
       const qd = document.getElementById('qty-display'); if (qd) qd.textContent = qty;
       if (capOption && d.capColor && (capOption.values || []).includes(d.capColor)) selectCap(d.capColor);
       Object.keys(d.setColors || {}).forEach(slug => selectSetColor(slug, d.setColors[slug], true));

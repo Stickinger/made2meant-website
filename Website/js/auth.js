@@ -116,3 +116,14 @@ function setupPasswordToggles() {
   });
 }
 document.addEventListener('DOMContentLoaded', setupPasswordToggles);
+
+// Passwort-vergessen-Link: Landet jemand damit nicht auf der Passwort-Seite (z. B. auf der Startseite),
+// schicken wir ihn dorthin weiter. Die Anmeldung aus dem Link bleibt dabei erhalten.
+try {
+  db.auth.onAuthStateChange((event) => {
+    if (event === 'PASSWORD_RECOVERY' && !/passwort-neu/.test(location.pathname)) {
+      try { sessionStorage.setItem('m2m_pw_recovery', '1'); } catch (_) {}
+      location.href = '/passwort-neu.html';
+    }
+  });
+} catch (_) {}

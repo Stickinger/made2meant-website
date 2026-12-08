@@ -74,6 +74,7 @@
       .account-layout { grid-template-columns: 1fr; }
       .account-nav { position: static; display: flex; flex-wrap: wrap; gap: 4px; }
     }
+    .oitem__again { display: inline-block; font-size: .85rem; font-weight: 700; color: #CB6843; text-decoration: underline; text-underline-offset: 3px; }
   </style>
   <link rel="stylesheet" href="/css/design-v2.css">
   <script src="/js/consent.js" defer></script>
@@ -190,7 +191,7 @@
 
     async function loadOrders(userId) {
       const { data, error } = await db.from('orders')
-        .select('*, order_items(*)').eq('user_id', userId).order('created_at', { ascending: false });
+        .select('*, order_items(*, products(slug, active))').eq('user_id', userId).order('created_at', { ascending: false });
       const list = document.getElementById('orders-list');
       if (error || !data || data.length === 0) {
         list.innerHTML = `<div style="text-align:center; padding:50px 0;"><p style="color:var(--color-muted);">Du hast noch keine Bestellungen.</p><a href="/shop.html" class="btn btn--primary" style="width:auto; margin-top:20px;">Jetzt entdecken</a></div>`;
@@ -223,7 +224,8 @@
 
       const items = o.order_items.map(i => `
         <div class="oitem">
-          <div><strong>${esc(i.name)}</strong> × ${i.quantity}${optionsHtml(i.options)}</div>
+          <div><strong>${esc(i.name)}</strong> × ${i.quantity}${optionsHtml(i.options)}${i.products && i.products.slug && i.products.active !== false
+            ? `<div style="margin-top:8px"><a class="oitem__again" href="/product.html?slug=${encodeURIComponent(i.products.slug)}&nochmal=${encodeURIComponent(i.id)}">↻ Nochmal bestellen</a></div>` : ''}</div>
           <div>${euro(i.price * i.quantity)}</div>
         </div>`).join('');
 
@@ -350,11 +352,18 @@
       const subject = document.getElementById('rk-subject').value.trim();
       const message = document.getElementById('rk-message').value.trim();
       if (!message) { showToast('Bitte beschreib dein Anliegen.'); return; }
-      const { error } = await db.from('order_complaints').insert({
-        order_id: id, user_id: currentUser.id, subject, message,
-      });
-      if (error) { showToast('Fehler: ' + error.message); return; }
-      showToast('Danke! Wir melden uns bei dir.');
+      // Geht an die Server-Funktion „notify-complaint": speichert die Meldung und schickt uns eine E-Mail.
+      const btn = document.activeElement && document.activeElement.tagName === 'BUTTON' ? document.activeElement : null;
+      if (btn) btn.disabled = true;
+      let fail = '';
+      try {
+        const { data, error } = await db.functions.invoke('notify-complaint', { body: { order_id: id, subject, message } });
+        if (error) { let m = ''; try { m = (await error.context.json()).error || ''; } catch (_) {} fail = m || 'x'; }
+        else if (data && data.error) fail = data.error;
+      } catch (_) { fail = 'x'; }
+      if (btn) btn.disabled = false;
+      if (fail) { showToast(fail !== 'x' ? fail : 'Das hat gerade nicht geklappt. Bitte schreib uns an support@made2meant.com.'); return; }
+      showToast('Danke! Wir haben deine Nachricht erhalten und melden uns bei dir.');
       togglePanel('none');
     }
 

@@ -46,6 +46,20 @@
         <div class="form-error" id="error-msg"></div>
 
         <button type="submit" class="btn btn--primary">Einloggen</button>
+        <p class="form-link" style="margin-top:14px"><a href="#" id="forgot-link">Passwort vergessen?</a></p>
+      </form>
+
+      <!-- Passwort vergessen: E-Mail eingeben → Link zum Zurücksetzen kommt per Mail -->
+      <form id="reset-form" hidden>
+        <p style="color:var(--color-muted);font-size:.92rem;margin:0 0 16px">Gib deine E-Mail-Adresse ein. Wir schicken dir einen Link, mit dem du ein neues Passwort festlegen kannst.</p>
+        <div class="form-group">
+          <label for="reset-email">E-Mail</label>
+          <input type="email" id="reset-email" placeholder="deine@email.com" autocomplete="email" required>
+        </div>
+        <div class="form-error" id="reset-error"></div>
+        <p id="reset-ok" hidden style="background:#EAF1EA;color:#3d5a3d;border-radius:10px;padding:12px 14px;font-size:.92rem;margin:0 0 14px"></p>
+        <button type="submit" class="btn btn--primary">Link schicken</button>
+        <p class="form-link" style="margin-top:14px"><a href="#" id="back-link">← Zurück zum Einloggen</a></p>
       </form>
 
       <p class="form-link">
@@ -60,8 +74,34 @@
   <script>
     // Bereits eingeloggte User direkt weiterleiten
     getUser().then(user => {
-      if (user) window.location.href = '/account.html';
+      if (user && !/type=recovery/.test(location.hash)) window.location.href = '/account.html';
     });
+
+    // Passwort vergessen
+    (function () {
+      const lf = document.getElementById('login-form'), rf = document.getElementById('reset-form'), h = document.querySelector('.form-card h2');
+      const show = (reset) => { lf.hidden = reset; rf.hidden = !reset; h.textContent = reset ? 'Passwort vergessen' : 'Einloggen';
+        document.querySelector('.form-card > .form-link').hidden = reset; };
+      document.getElementById('forgot-link').addEventListener('click', e => { e.preventDefault();
+        document.getElementById('reset-email').value = document.getElementById('email').value; show(true); document.getElementById('reset-email').focus(); });
+      document.getElementById('back-link').addEventListener('click', e => { e.preventDefault(); show(false); });
+      rf.addEventListener('submit', async e => {
+        e.preventDefault();
+        const err = document.getElementById('reset-error'), ok = document.getElementById('reset-ok'), btn = rf.querySelector('button[type="submit"]');
+        err.classList.remove('visible'); ok.hidden = true;
+        const email = document.getElementById('reset-email').value.trim();
+        btn.disabled = true; btn.textContent = 'Bitte warten...';
+        try {
+          const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/passwort-neu.html' });
+          if (error && /rate limit|security purposes|too many/i.test(error.message || '')) throw new Error('Du hast gerade erst einen Link angefordert. Bitte warte kurz und versuch es dann noch einmal.');
+          if (error && /failed to fetch|network/i.test(error.message || '')) throw error;
+          // Aus Sicherheitsgründen immer dieselbe Meldung – egal, ob es zu der Adresse ein Konto gibt.
+          ok.textContent = 'Wenn es zu dieser Adresse ein Konto gibt, ist jetzt eine E-Mail mit einem Link unterwegs. Schau bitte auch im Spam-Ordner nach.';
+          ok.hidden = false;
+        } catch (ex) { err.textContent = authErrorMessage(ex); err.classList.add('visible'); }
+        btn.disabled = false; btn.textContent = 'Link schicken';
+      });
+    })();
 
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
