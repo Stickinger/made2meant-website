@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#F57A45">
+  <meta name="theme-color" content="#CB6843">
   <title>made2meant — Personalisierte Babytextilien & Geschenke, bestickt in Österreich</title>
   <meta name="description" content="Personalisierte Babytextilien & Geschenke mit Namen und Motiv – Kapuzentücher, Musselintücher, Babydecken & mehr, liebevoll in Österreich bestickt statt bedruckt.">
   <link rel="canonical" href="https://made2meant.com/">
@@ -300,8 +300,18 @@
     @media (max-width: 820px) { .feat { grid-template-columns: 1fr; gap: 28px; } }
 
     /* ── BEWERTUNGEN ── */
-    .revgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    @media (max-width: 800px) { .revgrid { grid-template-columns: 1fr; } }
+    /* Bewertungen als Reihe zum Durchblättern: 3 nebeneinander, am Handy eine (mit Blick auf die nächste) */
+    .revwrap { position: relative; }
+    .revgrid { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 4px 2px 8px; }
+    .revgrid::-webkit-scrollbar { display: none; }
+    .revgrid .revcard { flex: 0 0 calc((100% - 44px) / 3); min-width: 0; scroll-snap-align: start; }
+    @media (max-width: 1000px) { .revgrid .revcard { flex-basis: calc((100% - 22px) / 2); } }
+    @media (max-width: 640px) { .revgrid { gap: 14px; } .revgrid .revcard { flex-basis: 86%; } }
+    .revnav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--color-border); background: #fff; color: #CB6843; display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 18px rgba(40,30,22,.12); }
+    .revnav svg { width: 20px; height: 20px; }
+    .revnav--prev { left: -18px; } .revnav--next { right: -18px; }
+    .revnav:disabled { opacity: 0; pointer-events: none; }
+    @media (max-width: 640px) { .revnav { display: none; } }
     .revcard { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 26px; }
     .revcard__stars { color: var(--color-primary); letter-spacing: 2px; margin-bottom: 12px; font-size: 0.9rem; }
     .revcard__text { font-style: italic; color: var(--color-text); line-height: 1.7; margin-bottom: 16px; }
@@ -311,21 +321,21 @@
     /* Lange Bewertungen: nach 4 Zeilen „…" und „Weiterlesen" → öffnet die ganze Bewertung in einem Fenster */
     .revcard__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; flex: 0 1 auto; }
     @media (max-width: 800px) { .revcard__text { -webkit-line-clamp: 6; line-clamp: 6; } }
-    .revcard__more { align-self: flex-start; margin: -8px 0 14px; padding: 0; border: 0; background: none; font: 700 0.86rem var(--font-main); color: #D9502F; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .revcard__more { align-self: flex-start; margin: -8px 0 14px; padding: 0; border: 0; background: none; font: 700 0.86rem var(--font-main); color: #CB6843; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     .revcard__more[hidden] { display: none; }
     .revcard__who { margin-top: auto; }
     .revpop { position: fixed; inset: 0; z-index: 3500; background: rgba(30,22,18,.55); display: flex; align-items: center; justify-content: center; padding: 18px; }
     .revpop[hidden] { display: none; }
     .revpop__box { position: relative; width: min(100%, 520px); max-height: 86vh; overflow: auto; background: var(--color-surface, #fbf9f5); border-radius: 20px; padding: 28px 28px 24px; box-shadow: 0 24px 60px rgba(30,14,10,.28); }
     .revpop__x { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(0,0,0,.06); font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--color-text); }
-    .revpop__stars { color: #D9502F; letter-spacing: 3px; font-size: 1.1rem; }
+    .revpop__stars { color: #CB6843; letter-spacing: 3px; font-size: 1.1rem; }
     .revpop__who { margin: 6px 0 14px; font-size: .85rem; font-weight: 700; color: var(--color-muted); }
-    .revpop__text { margin: 0 0 18px; font-style: italic; line-height: 1.75; color: var(--color-text); }
+    .revpop__text { margin: 0 0 18px; font-style: italic; line-height: 1.75; color: var(--color-text); white-space: pre-line; }
     .revpop__all { font-size: .9rem; font-weight: 700; color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
     /* Karte: Sterne und Name in einer Zeile oben, beides in Terrakotta */
     .revcard { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; align-content: start; }
-    .revgrid .revcard .revcard__stars { grid-column: 1; grid-row: 1; margin-bottom: 0; color: #D9502F; }
-    .revgrid .revcard .revcard__who { grid-column: 2; grid-row: 1; margin-top: 0; color: #D9502F; }
+    .revgrid .revcard .revcard__stars { grid-column: 1; grid-row: 1; margin-bottom: 0; color: #CB6843; }
+    .revgrid .revcard .revcard__who { grid-column: 2; grid-row: 1; margin-top: 0; color: #CB6843; }
     .revcard__text { grid-column: 1 / -1; grid-row: 2; margin: 14px 0 0; }
     .revcard__more { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin: 8px 0 0; }
     .revcard__photos { grid-column: 1 / -1; grid-row: 4; display: flex; gap: 8px; margin-top: 14px; }
@@ -333,8 +343,8 @@
     .revcard__photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .revpop__photos { display: grid; gap: 10px; margin: 0 0 18px; }
     .revpop__photos img { display: block; width: 100%; max-height: 60vh; object-fit: contain; border-radius: 12px; background: #f1ede6; }
-    .revsum__stars { color: #D9502F !important; }
-    .revpop__who { color: #D9502F; }
+    .revsum__stars { color: #CB6843 !important; }
+    .revpop__who { color: #CB6843; }
     .revsum { margin: 10px 0 0; color: var(--color-text); font-size: .98rem; }
     .revsum__stars { color: var(--color-primary); letter-spacing: 2px; }
     .revsum__date { color: var(--color-muted); font-size: .82rem; white-space: nowrap; }
@@ -401,10 +411,10 @@
     .howto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: center; margin-top: 40px; padding: 38px 44px; border-radius: var(--radius-lg); background: var(--color-surface); border: 1px solid var(--color-border); box-shadow: 0 18px 44px rgba(40,30,22,0.10); }
     .howto__step { display: flex; align-items: center; gap: 22px; position: relative; }
     .howto__step + .howto__step::before { content: '›'; position: absolute; left: -22px; top: 50%; transform: translate(-50%, -54%); font-size: 2.4rem; line-height: 1; color: #E3B9AE; }
-    .howto__icon { flex: 0 0 92px; width: 92px; height: 92px; border-radius: 50%; background: #F6DED8; color: #D9502F; display: flex; align-items: center; justify-content: center; }
+    .howto__icon { flex: 0 0 92px; width: 92px; height: 92px; border-radius: 50%; background: #F6DED8; color: #CB6843; display: flex; align-items: center; justify-content: center; }
     .howto__icon svg { width: 52px; height: 52px; }
     .howto__step strong { display: block; font-size: 1.3rem; line-height: 1.25; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text); }
-    .howto__step strong b { display: block; color: #D9502F; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; margin-bottom: 4px; }
+    .howto__step strong b { display: block; color: #CB6843; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; margin-bottom: 4px; }
     .howto__step span:not(.howto__icon) { display: block; color: var(--color-muted); font-size: 0.98rem; margin-top: 5px; text-transform: none; }
     @media (max-width: 1100px) { .howto { padding: 30px 28px; gap: 22px; } .howto__icon { flex-basis: 72px; width: 72px; height: 72px; } .howto__icon svg { width: 40px; height: 40px; } .howto__step strong { font-size: 1.08rem; } .howto__step { gap: 16px; } .howto__step + .howto__step::before { left: -11px; } }
     @media (max-width: 800px) { .howto { grid-template-columns: 1fr; gap: 20px; padding: 26px 22px; } .howto__step + .howto__step::before { display: none; } .howto__icon { flex-basis: 68px; width: 68px; height: 68px; } .howto__icon svg { width: 38px; height: 38px; } .howto__step strong { font-size: 1.12rem; } }
@@ -421,12 +431,12 @@
     .rec__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; flex-wrap: wrap; }
     .rec__price { font-weight: 700; color: var(--color-text); }
     .rec__price small { display: block; font-weight: 400; font-size: 0.74rem; color: var(--color-muted); }
-    .rec__cta { display: inline-block; background: #D9502F; color: #fff; font-weight: 600; font-size: 0.9rem; padding: 10px 16px; border-radius: 999px; white-space: nowrap; }
+    .rec__cta { display: inline-block; background: #CB6843; color: #fff; font-weight: 600; font-size: 0.9rem; padding: 10px 16px; border-radius: 999px; white-space: nowrap; }
     .recs-sub { color: var(--color-muted); margin: 10px 0 0; }
     /* So bestellst du (4 Schritte) */
     .how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; counter-reset: how; }
     .how li { counter-increment: how; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 22px 20px 24px; }
-    .how li::before { content: counter(how); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #D9502F; color: #fff; font-weight: 800; font-size: 1.25rem; margin-bottom: 14px; }
+    .how li::before { content: counter(how); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #CB6843; color: #fff; font-weight: 800; font-size: 1.25rem; margin-bottom: 14px; }
     .how h3 { font-size: 1.12rem; margin: 0 0 6px; color: var(--color-text); }
     .how p { margin: 0; color: var(--color-muted); font-size: 0.95rem; line-height: 1.5; }
     .how-cta { margin-top: 24px; display: flex; gap: 14px 22px; align-items: center; flex-wrap: wrap; }
@@ -577,10 +587,32 @@
           <h2>Das sagen andere über uns</h2>
           <p class="revsum"><span class="revsum__stars" aria-hidden="true">★★★★★</span> <strong>5,0 von 5</strong> · 7 Bewertungen auf Google <span class="revsum__date">(Stand 8. Dezember 2026)</span></p>
         </div>
-        <div class="revgrid">
-          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Wir haben eine personalisierte Bestellung aufgegeben und leider wurde diese zunächst in der falschen Farbe bestickt. Der Kundenservice hat aber sofort und unkompliziert reagiert und uns eine komplett neue Bestellung in der gewünschten Farbe kostenlos angefertigt. […] Fehler können passieren – entscheidend ist, wie damit umgegangen wird. Und das war hier wirklich vorbildlich!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Yvonne H.</figcaption></figure>
-          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Haben auf der Baby Expo unsere eigene Decke besticken lassen. Schnell und super gemacht. Werden auch noch die 2. Decke besticken lassen.“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><div class="revcard__photos"><button type="button" onclick="openReview(this)" aria-label="Foto zur Bewertung vergrößern"><img src="/assets/images/reviews/lisa-m-1.jpg" alt="Weiße Strickdecke mit gesticktem Namen und Schnecke, Foto aus der Bewertung von Lisa M." loading="lazy" width="1200" height="679"></button><button type="button" onclick="openReview(this)" aria-label="Foto zur Bewertung vergrößern"><img src="/assets/images/reviews/lisa-m-2.jpg" alt="Visitenkarte und Kärtchen von made2meant, Foto aus der Bewertung von Lisa M." loading="lazy" width="676" height="1200"></button></div><figcaption class="revcard__who">Lisa M.</figcaption></figure>
+        <div class="revwrap">
+          <button type="button" class="revnav revnav--prev" aria-label="Vorherige Bewertungen" onclick="revStep(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="revgrid" id="revgrid" tabindex="0" aria-label="Bewertungen, mit den Pfeilen weiterblättern">
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Wir haben eine personalisierte Bestellung aufgegeben und leider wurde diese zunächst in der falschen Farbe bestickt. Der Kundenservice hat aber sofort und unkompliziert reagiert und uns eine komplett neue Bestellung in der gewünschten Farbe kostenlos angefertigt.
+
+Besonders positiv überrascht hat uns, dass wir die ursprünglich falsch bestickte Variante sogar noch geschenkt bekommen haben.
+
+Fehler können passieren – entscheidend ist, wie damit umgegangen wird. Und das war hier wirklich vorbildlich! Wir sind begeistert vom Kundenservice, der Freundlichkeit und der Kulanz.
+
+Vielen lieben Dank für die tolle Lösung! Absolute Weiterempfehlung!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Yvonne H.</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Haben auf der Baby Expo unsere eigene Decke besticken lassen.
+
+Schnell und super gemacht. Werden auch noch die 2. Decke besticken lassen.“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><div class="revcard__photos"><button type="button" onclick="openReview(this)" aria-label="Foto zur Bewertung vergrößern"><img src="/assets/images/reviews/lisa-m-1.jpg" alt="Weiße Strickdecke mit gesticktem Namen und Schnecke, Foto aus der Bewertung von Lisa M." loading="lazy" width="1200" height="679"></button><button type="button" onclick="openReview(this)" aria-label="Foto zur Bewertung vergrößern"><img src="/assets/images/reviews/lisa-m-2.jpg" alt="Visitenkarte und Kärtchen von made2meant, Foto aus der Bewertung von Lisa M." loading="lazy" width="676" height="1200"></button></div><figcaption class="revcard__who">Lisa M.</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Ich möchte mich herzlich beim gesamten Team von Made2Meant bedanken. Von der ersten Anfrage bis zur Umsetzung war die Zusammenarbeit ausgesprochen angenehm, professionell und unkompliziert.
+
+Da es sich bei diesem Projekt um ein Geschenk handelt und die Überraschung noch gewahrt bleiben soll, möchte ich bewusst nicht ins Detail gehen. Umso mehr kann ich jedoch sagen, dass meine Erwartungen nicht nur erfüllt, sondern deutlich übertroffen wurden.
+
+Meine Vorstellungen und Wünsche wurden zu meiner vollsten Zufriedenheit umgesetzt. Ich bin unglaublich froh darüber, dass meine Ideen und Pläne so präzise, hochwertig und nahezu perfekt in die Realität umgesetzt werden konnten.
+
+Die Kommunikation war jederzeit freundlich und transparent. Auf Wünsche wurde eingegangen, und man hat während des gesamten Projekts gemerkt, mit wie viel Engagement, Leidenschaft und Liebe zum Detail hier gearbeitet wird.
+
+Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, das fertige Ergebnis zu verschenken und kann Made2Meant uneingeschränkt weiterempfehlen.“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">M. L.</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Perfektes, freundliches Team auf der Baby Expo Wr. Neustadt. Sehr bemüht“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Susanne K.</figcaption></figure>
           <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Super Qualität und freundliches Personal!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Luca R.</figcaption></figure>
+        </div>
+          <button type="button" class="revnav revnav--next" aria-label="Weitere Bewertungen" onclick="revStep(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
         <p class="revmore"><a href="https://www.google.com/maps/search/?api=1&query=Made2Meant+GmbH+Traiskirchen" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen →</a></p>
       </div>
@@ -676,6 +708,7 @@
   <script src="/js/reveal.js"></script>
   <script src="/js/newsletter-popup.js"></script>
   <script src="/js/faq.js"></script>
+  <script src="/js/reviews.js" defer></script>
   <script>faqRenderHome();</script>
 
   <script>
@@ -748,6 +781,16 @@
     }
     window.addEventListener('load', markLongReviews); window.addEventListener('resize', markLongReviews);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(markLongReviews);
+    // Pfeile: eine „Seite" weiter; am Rand verschwindet der jeweilige Pfeil
+    function revStep(d) { const g = document.getElementById('revgrid'); if (g) g.scrollBy({ left: d * g.clientWidth, behavior: 'smooth' }); }
+    function revNavState() {
+      const g = document.getElementById('revgrid'); if (!g) return;
+      const p = document.querySelector('.revnav--prev'), n = document.querySelector('.revnav--next');
+      if (p) p.disabled = g.scrollLeft < 8; if (n) n.disabled = g.scrollLeft + g.clientWidth > g.scrollWidth - 8;
+    }
+    (function () { const g = document.getElementById('revgrid'); if (!g) return;
+      g.addEventListener('scroll', revNavState, { passive: true }); window.addEventListener('resize', revNavState); window.addEventListener('load', revNavState); revNavState();
+      g.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); revStep(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); revStep(-1); } }); })();
     function openReview(btn) {
       const c = btn.closest('.revcard'); if (!c) return;
       let o = document.getElementById('revpop');
@@ -954,7 +997,7 @@
               <circle cx="415" cy="215" r="185" fill="rgba(255,255,255,0.40)"/>
               <circle cx="505" cy="355" r="95" fill="rgba(255,255,255,0.28)"/>
               <path d="M415 300 c-46 -46 -86 -74 -86 -116 a42 42 0 0 1 86 -20 a42 42 0 0 1 86 20 c0 42 -40 70 -86 116 z"
-                    fill="none" stroke="#C56A47" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" opacity="0.55"/>
+                    fill="none" stroke="#CB6843" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" opacity="0.55"/>
             </svg>
           </div>
           <div class="herofull__blur" style="background-image:url('${s.img}')"></div>

@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#F57A45">
+  <meta name="theme-color" content="#CB6843">
   <title>Admin — MADE2MEANT</title>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/fonts.css">
@@ -882,7 +882,7 @@
                     <button type="button" onclick="nlbAdd('hr')">Trennlinie</button>
                     <button type="button" onclick="nlbAdd('html')">Eigenes HTML</button>
                   </div>
-                  <div class="nlb__accent">Farbe für Buttons: <input type="color" id="nlb-accent" value="#C4673F" oninput="nlbAccent=this.value;nlbPreview()"></div>
+                  <div class="nlb__accent">Farbe für Buttons: <input type="color" id="nlb-accent" value="#CB6843" oninput="nlbAccent=this.value;nlbPreview()"></div>
                   <textarea id="nl-content" hidden></textarea>
                 </div>
                 <div class="field">
@@ -4046,14 +4046,14 @@ document.querySelectorAll('.ms').forEach(ms => { msLabel(ms); new MutationObserv
 // Die Bausteine stehen als Kommentar am Anfang des gespeicherten HTML, damit Entwürfe wieder geöffnet werden können.
 const NLB_SITE = 'https://made2meant.com';
 const NLB_NAMES = { h: 'Überschrift', t: 'Text', img: 'Bild', btn: 'Button', prod: 'Produkt', code: 'Rabattcode', hr: 'Trennlinie', html: 'Eigenes HTML' };
-let nlb = [], nlbAccent = '#C4673F', nlbEditId = null, nlbList = [], nlbProducts = null, nlbStarted = false;
+let nlb = [], nlbAccent = '#CB6843', nlbEditId = null, nlbList = [], nlbProducts = null, nlbStarted = false;
 function nlbStart() { return [{ type: 't', text: 'Hallo {{name}},\n\nhier kommt dein Newsletter …', align: 'left' }]; }
 function nlbInit() {
   if (!nlbStarted) { nlbStarted = true; nlb = nlbStart(); nlbRender(); }
   if (!nlbProducts) db.from('products').select('name, slug, price, image_url').eq('active', true).order('sort_order').then(({ data }) => { nlbProducts = data || []; nlbRender(); });
 }
 function nlbReset() {
-  nlb = nlbStart(); nlbEditId = null; nlbAccent = '#C4673F';
+  nlb = nlbStart(); nlbEditId = null; nlbAccent = '#CB6843';
   document.getElementById('nl-subject').value = ''; document.getElementById('nlb-accent').value = nlbAccent;
   nlbRender();
 }
@@ -4151,7 +4151,7 @@ function nlbOpen(id, asCopy) {
   if (nlbHasContent() && nlb.length && !confirm('Der aktuelle Inhalt im Editor wird ersetzt. Weiter?')) return;
   const m = /^<!--m2m-nl:([A-Za-z0-9+/=]+)-->/.exec(n.content || '');
   let ok = false;
-  if (m) { try { const d = JSON.parse(decodeURIComponent(escape(atob(m[1])))); nlb = d.b || []; nlbAccent = d.a || '#C4673F'; ok = true; } catch (_) {} }
+  if (m) { try { const d = JSON.parse(decodeURIComponent(escape(atob(m[1])))); nlb = d.b || []; nlbAccent = d.a || '#CB6843'; ok = true; } catch (_) {} }
   if (!ok) nlb = [{ type: 'html', html: n.content || '' }];
   nlbEditId = asCopy ? null : n.id;
   document.getElementById('nl-subject').value = n.subject || ''; document.getElementById('nlb-accent').value = nlbAccent;
@@ -4417,7 +4417,7 @@ function busyOverlay(text) {
   if (!el) {
     el = document.createElement('div'); el.id = 'busy-overlay';
     el.style.cssText = 'position:fixed;inset:0;z-index:3000;background:rgba(30,20,15,.62);display:flex;align-items:center;justify-content:center;padding:24px;';
-    el.innerHTML = '<div style="background:#fff;border-radius:14px;padding:22px 26px;max-width:380px;text-align:center;font-size:.95rem;line-height:1.45;"><div id="busy-text"></div><div style="height:8px;border-radius:99px;background:#eee;margin-top:14px;overflow:hidden;"><div id="busy-bar" style="height:100%;width:0;background:#D9502F;transition:width .3s"></div></div></div>';
+    el.innerHTML = '<div style="background:#fff;border-radius:14px;padding:22px 26px;max-width:380px;text-align:center;font-size:.95rem;line-height:1.45;"><div id="busy-text"></div><div style="height:8px;border-radius:99px;background:#eee;margin-top:14px;overflow:hidden;"><div id="busy-bar" style="height:100%;width:0;background:#CB6843;transition:width .3s"></div></div></div>';
     document.body.appendChild(el);
   }
   el.querySelector('#busy-text').textContent = text;
@@ -4517,7 +4517,7 @@ function openCropper(srcUrl, isVideo) {
         ${isVideo ? '<video id="crop-media" muted playsinline loop autoplay style="max-width:92vw;max-height:66vh;display:block;"></video>'
                   : '<img id="crop-media" alt="" style="max-width:92vw;max-height:66vh;display:block;">'}
         <div id="crop-rect" style="position:absolute;box-shadow:0 0 0 9999px rgba(0,0,0,.55);outline:2px solid #fff;cursor:move;">
-          ${['nw', 'ne', 'sw', 'se'].map(h => `<span data-h="${h}" style="position:absolute;width:22px;height:22px;background:#fff;border:2px solid #D9502F;border-radius:50%;${h[0] === 'n' ? 'top:-11px' : 'bottom:-11px'};${h[1] === 'w' ? 'left:-11px' : 'right:-11px'};cursor:${h}-resize;"></span>`).join('')}
+          ${['nw', 'ne', 'sw', 'se'].map(h => `<span data-h="${h}" style="position:absolute;width:22px;height:22px;background:#fff;border:2px solid #CB6843;border-radius:50%;${h[0] === 'n' ? 'top:-11px' : 'bottom:-11px'};${h[1] === 'w' ? 'left:-11px' : 'right:-11px'};cursor:${h}-resize;"></span>`).join('')}
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;" id="crop-ratios">
@@ -4525,7 +4525,7 @@ function openCropper(srcUrl, isVideo) {
       </div>
       <div style="display:flex;gap:10px;">
         <button type="button" id="crop-cancel" style="padding:10px 20px;border-radius:99px;border:1px solid #fff;background:transparent;color:#fff;font:600 .9rem inherit;cursor:pointer;">Abbrechen</button>
-        <button type="button" id="crop-ok" style="padding:10px 22px;border-radius:99px;border:0;background:#D9502F;color:#fff;font:700 .9rem inherit;cursor:pointer;">Zuschneiden</button>
+        <button type="button" id="crop-ok" style="padding:10px 22px;border-radius:99px;border:0;background:#CB6843;color:#fff;font:700 .9rem inherit;cursor:pointer;">Zuschneiden</button>
       </div>`;
     document.body.appendChild(ov);
     const wrap = ov.querySelector('#crop-wrap'), media = ov.querySelector('#crop-media'), rect = ov.querySelector('#crop-rect');
@@ -4692,9 +4692,9 @@ function renderSiteImages() {
       if (hidden.includes(img)) return '';
       const on = siteImages.qualitySlides.some(x => x.img === img);
       return `<span style="position:relative;display:inline-block;line-height:0;">
-        <button type="button" title="${cap.replace(/"/g, '&quot;')}" onclick="toggleGalleryLib(${k})" style="position:relative;padding:0;border:3px solid ${on ? '#D9502F' : 'transparent'};border-radius:10px;background:#fff;cursor:pointer;line-height:0;">
+        <button type="button" title="${cap.replace(/"/g, '&quot;')}" onclick="toggleGalleryLib(${k})" style="position:relative;padding:0;border:3px solid ${on ? '#CB6843' : 'transparent'};border-radius:10px;background:#fff;cursor:pointer;line-height:0;">
           <img src="${img}" alt="" loading="lazy" style="width:84px;height:84px;object-fit:cover;border-radius:7px;opacity:${on ? 1 : 0.75};">
-          ${on ? '<span style="position:absolute;bottom:4px;right:4px;width:20px;height:20px;border-radius:50%;background:#D9502F;color:#fff;font-size:13px;line-height:20px;font-weight:700;">✓</span>' : ''}
+          ${on ? '<span style="position:absolute;bottom:4px;right:4px;width:20px;height:20px;border-radius:50%;background:#CB6843;color:#fff;font-size:13px;line-height:20px;font-weight:700;">✓</span>' : ''}
         </button>
         <button type="button" title="Foto aus der Liste löschen" aria-label="Foto aus der Liste löschen" onclick="hideGalleryLib(${k})" style="position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:1px solid var(--color-border);background:#fff;color:#444;font-size:13px;line-height:20px;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18);">✕</button>
       </span>`; }).join('')

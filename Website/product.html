@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#F57A45">
+  <meta name="theme-color" content="#CB6843">
   <title>Produkt — made2meant</title>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="preconnect" href="https://xqeedhnajvftvcsjzfly.supabase.co" crossorigin>
@@ -126,7 +126,7 @@
     .pinfo__title { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.12; margin-bottom: 10px; }
     @media (max-width: 560px) { .pinfo__title { font-size: clamp(1.3rem, 6.4vw, 1.9rem); } }   /* Handy: lange Wörter passen in eine Zeile */
     .pinfo__tag { color: var(--color-muted); margin-bottom: 18px; }
-    .set-save { display: inline-block; margin: -4px 0 8px; padding: 4px 12px; border-radius: 99px; background: rgba(74,127,90,0.12); color: #3F6B4C; font-size: 0.82rem; font-weight: 700; }
+    .set-save { display: inline-block; margin: -4px 0 8px; padding: 4px 12px; border-radius: 99px; background: rgba(137,161,137,0.12); color: #5C775C; font-size: 0.82rem; font-weight: 700; }
     .set-box { border: 1px solid var(--color-border); border-radius: 18px; padding: 14px 18px; margin: 14px 0 6px; background: var(--color-surface); }
     .set-box__title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 8px; }
     .set-box ul { list-style: none; margin: 0; padding: 0; }
@@ -427,7 +427,7 @@
     .bld__tabs button b { font-size: 0.92rem; }
     .bld__tabs button small { font-size: 0.74rem; color: var(--color-muted); }
     .bld__tabs button.cur { border-color: var(--color-primary); background: #fbf1ec; box-shadow: 0 0 0 1px var(--color-primary); }
-    .bld__tabs button.done small { color: #3F6B4C; font-weight: 700; }
+    .bld__tabs button.done small { color: #5C775C; font-weight: 700; }
     .bld--multi .pos-card:not(.cur) { display: none; }
     .bld--curoff .bld__step[data-step="text"] > .fld ~ .fld { display: none; }
     .setcols { margin-bottom: 6px; }
@@ -460,9 +460,9 @@
     .bld__bar .bld__dots { flex: 1; min-width: 0; border-bottom: 0; }
     @media (min-width: 900px) { .bld__bar { padding: 0 64px 0 14px; } }
     .bld__skip { display: block; width: 100%; margin-top: 12px; padding: 11px 14px; border: 1.5px solid var(--color-border); border-radius: 12px; background: #fff; font: 700 0.86rem var(--font-main); color: var(--color-text); cursor: pointer; text-align: center; }
-    .bld__skip:hover { border-color: #D9502F; color: #D9502F; }
+    .bld__skip:hover { border-color: #CB6843; color: #CB6843; }
     .bld__skip[hidden] { display: none; }
-    .bld__dots { --color-primary: #D9502F; }
+    .bld__dots { --color-primary: #CB6843; }
     .bld__dots li { flex: 1; position: relative; text-align: center; }
     .bld__dots li + li::before { content: ''; position: absolute; top: 12px; right: 50%; width: 100%; height: 2px; background: var(--color-border); }
     .bld__dots li.done + li::before, .bld__dots li.done + li.cur::before { background: var(--color-primary); }
@@ -471,7 +471,7 @@
     .bld__dots b { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--color-border); background: var(--color-surface); display: grid; place-items: center; font-size: 0.74rem; font-weight: 800; }
     .bld__dots small { font-size: 0.66rem; font-weight: 700; line-height: 1.15; }
     .bld__dots li.done b { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
-    .bld__dots li.cur b { border-color: var(--color-primary); color: var(--color-primary); box-shadow: 0 0 0 3px rgba(217,80,47,.16); }
+    .bld__dots li.cur b { border-color: var(--color-primary); color: var(--color-primary); box-shadow: 0 0 0 3px rgba(203,104,67,.16); }
     .bld__dots li.cur small, .bld__dots li.done small { color: var(--color-text); }
     @media (min-width: 900px) { .bld__dots { padding: 12px 20% 8px; } .bld__dots small { font-size: 0.74rem; } }
     .bld__sumtitle { font-size: 0.72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); margin: 0 0 6px; }
@@ -515,8 +515,8 @@
     .bld__sum li span:last-child { text-align: right; }
     .bld__foot { display: flex; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--color-surface); border-top: 1px solid var(--color-border); }
     .bld__foot .btn { margin: 0; }
-    .bld__foot #bld-next { background: #D9502F; border-color: #D9502F; color: #fff; }
-    .bld__foot #bld-next:hover:not(:disabled) { background: #C24425; border-color: #C24425; }
+    .bld__foot #bld-next { background: #CB6843; border-color: #CB6843; color: #fff; }
+    .bld__foot #bld-next:hover:not(:disabled) { background: #B5572F; border-color: #B5572F; }
     .bld__foot #bld-back { flex: 0 0 auto; width: auto; padding-left: 16px; padding-right: 16px; }
     .bld__foot #bld-next { flex: 1; white-space: nowrap; letter-spacing: .04em; padding-left: 12px; padding-right: 12px; overflow: hidden; text-overflow: ellipsis; }
     .bld .cswatches--big .cswatch { width: 64px; height: 64px; }
@@ -1145,7 +1145,7 @@
         </div>` : '';
 
       const setDeal = isGiftSet() ? `
-          <div class="fld__hint" style="color:#3F6B4C;font-weight:700">Set-Aktion: 2 Bestickungen ${euro(17.80)} statt ${euro(19.80)} · 3 Bestickungen nur ${euro(23.70)}.</div>` : '';
+          <div class="fld__hint" style="color:#5C775C;font-weight:700">Set-Aktion: 2 Bestickungen ${euro(17.80)} statt ${euro(19.80)} · 3 Bestickungen nur ${euro(23.70)}.</div>` : '';
       const posBlock = !personalizable ? '' : `
         <div class="fld">
           <span class="fld__label">Personalisierung</span>

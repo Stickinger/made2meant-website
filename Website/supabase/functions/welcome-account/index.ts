@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
     const first = String(user.user_metadata?.full_name || '').trim().split(/\s+/)[0] || ''
     const hello = first ? `Hallo ${esc(first)},` : 'Hallo,'
     const btn = (href: string, label: string) =>
-      `<a href="${href}" style="display:inline-block;background:#2B120E;color:#F2F1EC;padding:13px 28px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:bold">${label}</a>`
+      `<a href="${href}" style="display:inline-block;background:#2B120E;color:#F2EDDC;padding:13px 28px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:bold">${label}</a>`
     const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;color:#1c1c1c;text-align:center">
       <h1 style="font-size:24px;margin:0 0 14px">Willkommen bei made2meant</h1>
       <p style="font-size:15px;line-height:1.6;color:#4d4842;margin:0 auto 14px;max-width:420px">${hello}<br>schön, dass du da bist! Dein Kundenkonto ist angelegt.</p>

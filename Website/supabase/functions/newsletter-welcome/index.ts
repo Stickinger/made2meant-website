@@ -57,7 +57,7 @@ function frame(inner: string) {
   return `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;color:#1c1c1c;text-align:center">${inner}</div>`
 }
 const button = (href: string, label: string) =>
-  `<a href="${href}" style="display:inline-block;background:#2B120E;color:#F2F1EC;padding:13px 28px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:bold">${label}</a>`
+  `<a href="${href}" style="display:inline-block;background:#2B120E;color:#F2EDDC;padding:13px 28px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:bold">${label}</a>`
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })

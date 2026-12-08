@@ -116,7 +116,7 @@ Deno.serve(async (req) => {
         <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1c1c1c">
           <h2 style="color:#2B120E;margin:0 0 12px">Neuer Widerruf ${ref}</h2>
           ${details}
-          <p style="margin:22px 0 0"><a href="${site}/admin" style="background:#2B120E;color:#F2F1EC;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px">Im Admin ansehen</a></p>
+          <p style="margin:22px 0 0"><a href="${site}/admin" style="background:#2B120E;color:#F2EDDC;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px">Im Admin ansehen</a></p>
         </div>`,
     })
     result.shop = shopMail.ok ? 'gesendet' : ('nicht gesendet: ' + shopMail.detail)

@@ -148,7 +148,7 @@ Deno.serve(async (req) => {
               ${summaryTableFor(false)}
               <h3 style="margin:24px 0 6px">Kunde</h3>
               <p style="margin:0;font-size:14px;line-height:1.6">${addressBlock}<br>${esc(order.email || '')}</p>
-              <p style="margin:24px 0 0"><a href="${site}/admin" style="background:#2B120E;color:#F2F1EC;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px">Im Admin ansehen</a></p>
+              <p style="margin:24px 0 0"><a href="${site}/admin" style="background:#2B120E;color:#F2EDDC;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:14px">Im Admin ansehen</a></p>
             </div>`,
         })
         if (mail.ok) {
@@ -175,7 +175,7 @@ Deno.serve(async (req) => {
         const row = (label: string, value: string) => value
           ? `<tr><td style="padding:4px 12px 4px 0;color:#8a8580">${label}</td><td style="padding:4px 0;font-weight:bold">${esc(value)}</td></tr>` : ''
         payBlock = `
-          <div style="background:#F2F1EC;border-radius:16px;padding:18px 20px;margin:0 0 24px">
+          <div style="background:#F2EDDC;border-radius:16px;padding:18px 20px;margin:0 0 24px">
             <p style="margin:0 0 10px;font-weight:bold">Bitte überweise den Betrag auf unser Konto:</p>
             ${b.iban ? `<table style="font-size:14px;border-collapse:collapse">
               ${row('Empfänger', b.empfaenger || 'Made2Meant GmbH')}
@@ -212,7 +212,7 @@ Deno.serve(async (req) => {
             <h3 style="margin:26px 0 6px;font-size:15px">Lieferadresse</h3>
             <p style="margin:0;font-size:14px;line-height:1.6">${addressBlock}</p>
             ${order.tracking_link
-              ? `<p style="margin:24px 0 0"><a href="${esc(order.tracking_link)}" style="background:#2B120E;color:#F2F1EC;padding:11px 20px;border-radius:999px;text-decoration:none;font-size:14px;display:inline-block">📦 Sendung verfolgen</a></p>`
+              ? `<p style="margin:24px 0 0"><a href="${esc(order.tracking_link)}" style="background:#2B120E;color:#F2EDDC;padding:11px 20px;border-radius:999px;text-decoration:none;font-size:14px;display:inline-block">📦 Sendung verfolgen</a></p>`
               : ''}
             <p style="margin:18px 0 0;font-size:14px;line-height:1.6">
               <a href="${site}/order-success.html?id=${order.id}" style="color:#8a5a3b">Bestellung &amp; Lieferstatus ansehen →</a>

@@ -136,7 +136,7 @@
   .ck-btns { display: flex; flex-wrap: wrap; gap: 8px; }
   .ck-btn { flex: 1 1 140px; border-radius: 999px; padding: 11px 16px; font: inherit; font-size: .78rem; font-weight: 700;
     letter-spacing: .06em; text-transform: uppercase; cursor: pointer; border: 1px solid #2B120E; }
-  .ck-btn--solid { background: #2B120E; color: #F2F1EC; }
+  .ck-btn--solid { background: #2B120E; color: #F2EDDC; }
   .ck-btn--line { background: transparent; color: #2B120E; }
   .ck-link { background: none; border: 0; padding: 8px 0 0; font: inherit; font-size: .8rem; color: #7A6D64; text-decoration: underline; cursor: pointer; }
   .ck-foot { text-align: center; font-size: .78rem; padding: 18px 16px 24px; color: #7A6D64; }

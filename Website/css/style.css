@@ -17,20 +17,20 @@
   --color-muted:      #837A6F;   /* warmes Taupe für Sekundärtext */
 
   /* Akzentfarben */
-  --color-primary:       #C56A47;   /* Terrakotta */
-  --color-primary-hover: #AE5A3A;
-  --color-accent:        #6E8D7A;   /* Salbei */
-  --color-accent-hover:  #5C7A68;
-  --color-moss:          #8DA190;   /* Moos */
+  --color-primary:       #CB6843;   /* Terrakotta */
+  --color-primary-hover: #B5572F;
+  --color-accent:        #89A189;   /* Salbei */
+  --color-accent-hover:  #748C74;
+  --color-moss:          #89A189;   /* Moos */
   --color-taupe:         #B7B1A8;
   --color-sand:          #E7DCCB;
 
   /* Kompatibilität mit bestehenden Komponenten */
   --color-stein:      #E7E0D5;
   --color-ton:        #E7DCCB;
-  --color-salbei:     #8DA190;
-  --color-success:    #6E8D7A;
-  --color-danger:     #C56A47;
+  --color-salbei:     #89A189;
+  --color-success:    #89A189;
+  --color-danger:     #CB6843;
 
   /* Typographie */
   --font-main:  'Nunito', system-ui, -apple-system, sans-serif;
