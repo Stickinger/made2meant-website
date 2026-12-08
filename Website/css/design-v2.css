@@ -91,8 +91,8 @@ h2 { font-size: clamp(1.6rem, 3.2vw, 2.6rem); }
 /* Lupe, Konto und Warenkorb in Terrakotta */
 .nav-icons a { color: #D9502F; }
 .nav-icons a:hover { color: #B8401F; }
-#cart-badge { background: #D9502F; }
-#cart-badge { background: var(--ink); top: 2px; right: 0; }
+/* Zähler am Warenkorb: kleine Terrakotta-Marke mit der Anzahl, sauber mittig */
+#cart-badge { background: #D9502F; color: #fff; top: 0; right: -2px; min-width: 17px; width: auto; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 99px; font-size: 0.64rem; font-weight: 800; line-height: 17px; text-align: center; box-shadow: 0 0 0 2px #F8F6F1; }
 /* Handy: Menü-Links in der Glas-Karte, Hero beginnt darunter */
 @media (max-width: 820px) {
   .navbar, .navbar.scrolled, .home .navbar { top: 8px; margin: 8px 0; padding: 0 12px; }

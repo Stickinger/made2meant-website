@@ -240,6 +240,19 @@
     .bld .dz__tools { gap: 5px; flex-wrap: wrap; }
     .bld .dz__tools button { min-width: 0; flex: 0 1 auto; padding: 0 9px; }
     @media (max-width: 420px) { .bld .dz__tools button small { display: none; } .bld .dz__tools button { padding: 0 8px; min-width: 36px; } }
+    .dz__postabs { display: inline-flex; gap: 5px; flex-wrap: wrap; margin-left: 4px; padding-left: 10px; border-left: 1px solid var(--color-border); }
+    .dz__postabs[hidden] { display: none; }
+    .dz__tools .dz__postabs button { white-space: nowrap; }
+    .dz__tools .dz__postabs button.cur { border-color: var(--color-primary); background: #fbf1ec; box-shadow: 0 0 0 1px var(--color-primary); }
+    .dz__examples--side { position: absolute; right: calc(100% + 16px); top: var(--ext, 0); margin: 0; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .dz__examples--side .dz__exthumbs { flex-direction: column; }
+    .dz__examples--side p { max-width: 84px; text-align: center; font-size: 0.72rem; }
+    .bld__othergrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+    .bld__other { display: block; background: #fff; border: 1.5px solid var(--color-border); border-radius: 12px; overflow: hidden; color: var(--color-text); text-decoration: none; }
+    .bld__other:hover { border-color: var(--color-primary); text-decoration: none; }
+    .bld__other i { display: block; aspect-ratio: 1; background: #eee center/cover no-repeat; }
+    .bld__other b { display: block; font-size: 0.76rem; font-weight: 700; line-height: 1.25; padding: 7px 8px 2px; }
+    .bld__other small { display: block; font-size: 0.72rem; color: var(--color-muted); padding: 0 8px 8px; }
     .dz__tools .dz__which { font-size: 0.72rem; color: var(--color-muted); margin-right: auto; }
     .dz__warn { font-size: 0.72rem; color: #c0392b; margin-top: 6px; }
     .dz__note { font-size: 0.7rem; color: var(--color-muted); margin-top: 8px; }
@@ -442,6 +455,14 @@
     .bld__ttl b { display: block; font-size: 1rem; color: var(--color-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .bld__price { font-weight: 800; font-size: 1rem; color: var(--color-text); white-space: nowrap; }
     .bld__dots { list-style: none; margin: 0; padding: 8px 10px 6px; display: flex; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+    .bld__top[hidden] { display: none; }
+    .bld__bar { display: flex; align-items: center; gap: 6px; padding: 0 8px 0 12px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); min-height: 54px; }
+    .bld__bar .bld__dots { flex: 1; min-width: 0; border-bottom: 0; }
+    @media (min-width: 900px) { .bld__bar { padding: 0 64px 0 14px; } }
+    .bld__skip { display: block; width: 100%; margin-top: 12px; padding: 11px 14px; border: 1.5px solid var(--color-border); border-radius: 12px; background: #fff; font: 700 0.86rem var(--font-main); color: var(--color-text); cursor: pointer; text-align: center; }
+    .bld__skip:hover { border-color: #D9502F; color: #D9502F; }
+    .bld__skip[hidden] { display: none; }
+    .bld__dots { --color-primary: #D9502F; }
     .bld__dots li { flex: 1; position: relative; text-align: center; }
     .bld__dots li + li::before { content: ''; position: absolute; top: 12px; right: 50%; width: 100%; height: 2px; background: var(--color-border); }
     .bld__dots li.done + li::before, .bld__dots li.done + li.cur::before { background: var(--color-primary); }
@@ -450,7 +471,7 @@
     .bld__dots b { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--color-border); background: var(--color-surface); display: grid; place-items: center; font-size: 0.74rem; font-weight: 800; }
     .bld__dots small { font-size: 0.66rem; font-weight: 700; line-height: 1.15; }
     .bld__dots li.done b { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
-    .bld__dots li.cur b { border-color: var(--color-primary); color: var(--color-primary); box-shadow: 0 0 0 3px rgba(43,18,14,.10); }
+    .bld__dots li.cur b { border-color: var(--color-primary); color: var(--color-primary); box-shadow: 0 0 0 3px rgba(217,80,47,.16); }
     .bld__dots li.cur small, .bld__dots li.done small { color: var(--color-text); }
     @media (min-width: 900px) { .bld__dots { padding: 12px 20% 8px; } .bld__dots small { font-size: 0.74rem; } }
     .bld__sumtitle { font-size: 0.72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); margin: 0 0 6px; }
@@ -494,6 +515,8 @@
     .bld__sum li span:last-child { text-align: right; }
     .bld__foot { display: flex; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--color-surface); border-top: 1px solid var(--color-border); }
     .bld__foot .btn { margin: 0; }
+    .bld__foot #bld-next { background: #D9502F; border-color: #D9502F; color: #fff; }
+    .bld__foot #bld-next:hover:not(:disabled) { background: #C24425; border-color: #C24425; }
     .bld__foot #bld-back { flex: 0 0 auto; width: auto; padding-left: 16px; padding-right: 16px; }
     .bld__foot #bld-next { flex: 1; white-space: nowrap; letter-spacing: .04em; padding-left: 12px; padding-right: 12px; overflow: hidden; text-overflow: ellipsis; }
     .bld .cswatches--big .cswatch { width: 64px; height: 64px; }
@@ -1078,11 +1101,11 @@
       const many = isMulti();
       designList().forEach((e, i) => {
         const sfx = many ? ' – ' + texName(e.pos) : '';
-        rows.push({ label: (e.only ? 'Stickerei' : 'Bestickung mit Text') + sfx, amount: embroideryPriceAt(i + 1) });
-        if (e.text.includes('\n')) rows.push({ label: 'Zweite Textzeile' + sfx, amount: LINE2_PRICE });
+        rows.push({ kind: e.only ? 'stick' : 'text', label: (e.only ? 'Stickerei' : 'Bestickung mit Text') + sfx, amount: embroideryPriceAt(i + 1) });
+        if (e.text.includes('\n')) rows.push({ kind: 'line2', label: 'Zweite Textzeile' + sfx, amount: LINE2_PRICE });
         // Nur Motiv (ohne Text): die Stickerei (9,90 €) enthält das erste Motiv – wir rechnen das teuerste gewählte Motiv an
         const incl = e.only ? e.motifs.reduce((a, m) => (!a || m.price > a.price ? m : a), null) : null;
-        e.motifs.forEach(m => rows.push(m === incl ? { label: 'Motiv ' + m.label + sfx, amount: 0, note: 'in der Stickerei enthalten' } : { label: 'Motiv ' + m.label + (m.size === 'gross' && !tierOf(e.pos) ? ' (groß)' : '') + sfx, amount: m.price }));
+        e.motifs.forEach(m => rows.push(m === incl ? { kind: 'motif0', label: 'Motiv ' + m.label + sfx, amount: 0, note: 'in der Stickerei enthalten' } : { kind: 'motif', label: 'Motiv ' + m.label + (m.size === 'gross' && !tierOf(e.pos) ? ' (groß)' : '') + sfx, amount: m.price }));
       });
       return rows;
     }
@@ -1237,26 +1260,29 @@ ${hasMotifs || POSITIONS.length > 1 ? `<div class="fld__hint">${POSITIONS.length
           ${SETP.some(x => x.values.length) ? `<div class="setcols"><div class="fld__label" style="margin-bottom:10px">Farben im Set</div>${setColorBlockHtml(false)}</div>` : ''}
 
           ${personalizable ? `<div class="bld" id="builder" hidden role="dialog" aria-modal="true" aria-label="Dein Stück gestalten">
-            <div class="bld__top">
-              <button type="button" class="bld__x" onclick="closeBuilder()" aria-label="Schließen">✕</button>
+            <div class="bld__top" hidden>
               <div class="bld__ttl"><small id="bld-count"></small><b id="bld-title"></b></div>
               <span class="bld__price" id="bld-price"></span>
             </div>
             <div class="bld__tabs" id="bld-tabs" hidden></div>
-            <ol class="bld__dots" id="bld-dots" aria-label="Schritte"></ol>
+            <div class="bld__bar">
+              <button type="button" class="bld__x" onclick="closeBuilder()" aria-label="Schließen">✕</button>
+              <ol class="bld__dots" id="bld-dots" aria-label="Schritte"></ol>
+            </div>
             <div class="bld__body">
               <div class="bld__preview"><div class="dz" id="design-editor"></div></div>
               <div class="bld__panel" id="bld-panel">
                 <div id="embroidery-fields">
                   ${capBlockBuilder ? `<section class="bld__step" data-step="farbe" data-title="Farbe des Textils" data-dot="Produkt auswählen">
-${capBlockBuilder}</section>` : ''}
+${capBlockBuilder}<div class="fld bld__others" hidden><span class="fld__label">Oder ein anderes Produkt</span><div class="bld__othergrid"></div></div></section>` : ''}
                   ${!capBlockBuilder && SETP.some(x => x.values.length) ? `<section class="bld__step" data-step="farbe" data-title="Farben im Set" data-dot="Farben wählen">
-${setColorBlockHtml(true)}</section>` : ''}
-                  ${hasMotifs ? `<section class="bld__step" data-step="motiv" data-title="Dein Motiv" data-dot="Motiv aussuchen">${motifBlock}</section>` : ''}
+${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__label">Oder ein anderes Produkt</span><div class="bld__othergrid"></div></div></section>` : ''}
                   <section class="bld__step" data-step="text" data-title="Dein Text" data-dot="Text schreiben">${posBlock}${fontBlock}${threadBlock}</section>
+                  ${hasMotifs ? `<section class="bld__step" data-step="motiv" data-title="Dein Motiv" data-dot="Motiv aussuchen">${motifBlock}</section>` : ''}
                   <section class="bld__step" data-step="fertig" data-title="Anordnen &amp; prüfen" data-dot="Anordnen &amp; prüfen">
                     <p class="bld__lead">Zum Verschieben einfach antippen und ziehen.</p>
                     <ul class="bld__sum" id="bld-summary"></ul>
+                    <button type="button" class="bld__skip" id="bld-skip" hidden onclick="skipPending()"></button>
                     <p class="bld__lead" style="font-size:.76rem">Die Vorschau ist angenähert. Passt etwas technisch nicht, melden wir uns vorher.</p>
                   </section>
                 </div>
@@ -1575,12 +1601,33 @@ ${setColorBlockHtml(true)}</section>` : ''}
       const all = [...document.querySelectorAll('#builder .bld__step')];
       return cfg.fixed ? all.filter(st => st.dataset.step !== 'motiv') : all;
     }
+    // Schritt 1: auch ein anderes Produkt wählen können (öffnet dort gleich wieder den Gestalter)
+    let _otherProds = null;
+    async function loadOtherProducts() {
+      const boxes = [...document.querySelectorAll('.bld__others')]; if (!boxes.length) return;
+      try {
+        if (!_otherProds) {
+          const { data } = await db.from('products').select('slug, name, image_url, price, positions').eq('active', true);
+          _otherProds = (data || []).filter(x => x.slug && Array.isArray(x.positions) && x.positions.length);
+        }
+        const list = _otherProds.filter(x => x.slug !== currentProduct.slug);
+        if (!list.length) return;
+        const html = list.map(x => `<a class="bld__other" href="/product.html?slug=${encodeURIComponent(x.slug)}&gestalten=1" onclick="return switchProduct()">
+          <i style="background-image:url('${escH(x.image_url || '/assets/images/placeholder.png')}')"></i><b>${escH(x.name)}</b>${Number(x.price) > 0 ? `<small>ab ${Number(x.price).toFixed(2).replace('.', ',')} €</small>` : ''}</a>`).join('');
+        boxes.forEach(b => { b.querySelector('.bld__othergrid').innerHTML = html; b.hidden = false; });
+      } catch (e) { /* ohne Liste geht der Gestalter normal weiter */ }
+    }
+    function switchProduct() {
+      const started = (typeof designName === 'function' && designName()) || MOTIFS.some(m => cfg.selectedMotifs[m.id]);
+      return !started || confirm('Wenn du das Produkt wechselst, beginnt die Gestaltung neu. Trotzdem wechseln?');
+    }
     function openBuilder() {
       const el = document.getElementById('builder'); if (!el) return;
       if (cfg.mode !== 'mit') setMode('mit');
       builderOpen = true; bIdx = 0;
       el.hidden = false; document.body.classList.add('bld-open');
       bldViewport(); builderShow();
+      loadOtherProducts();
       if (window.m2mTrack) m2mTrack('builder', 'open');
     }
     function closeBuilder() {
@@ -1626,12 +1673,13 @@ ${setColorBlockHtml(true)}</section>` : ''}
       if (key === 'farbe') ok = capReady();
       const hasMotifStepEl = steps.some(st => st.dataset.step === 'motiv');
       if (key === 'text') {
-        ok = builderTextReady() && (hasText() || (hasMotifStepEl && chosenMotifList().length > 0));
+        ok = builderTextReady() && (hasText() || hasMotifStepEl);   // ohne Text weiter geht nur, wenn danach noch ein Motiv gewählt werden kann
         if (!ok) label = 'Bitte Text eingeben'; else if (!hasText()) label = 'Weiter ohne Text';
       }
       if (key === 'motiv') {
-        ok = !(cfg.unknownMotifCodes || []).length;
-        if (ok && !chosenMotifList().length) label = 'Weiter ohne Motiv';   // der Text kommt erst danach
+        ok = !(cfg.unknownMotifCodes || []).length && (hasText() || chosenMotifList().length > 0);
+        if (!ok && !(cfg.unknownMotifCodes || []).length) label = 'Bitte ein Motiv wählen';   // kein Text und kein Motiv = nichts zu sticken
+        else if (ok && !chosenMotifList().length) label = 'Weiter ohne Motiv';
       }
       if (last) ok = personalizationReady() && !(cfg.unknownMotifCodes || []).length;
       // Text wurde (z.B. über den Mülleimer) entfernt → Knopf führt zurück zum Text-Schritt
@@ -1658,6 +1706,9 @@ ${setColorBlockHtml(true)}</section>` : ''}
         }
       }
       renderTexTabs();
+      // Zwei Stickstellen (z.B. Kapuze vorne / Rücken hinten): die zweite darf man auch auslassen
+      { const sk = document.getElementById('bld-skip'), pend = isMulti() && last && (cfg.cur in cfg.positions) && (hasText() || motifOnly()) ? texPending() : null;
+        if (sk) { sk.hidden = !pend; if (pend) sk.textContent = texName(pend) + ' überspringen – ohne Bestickung'; } }
       next.disabled = !ok; next.textContent = label;
       renderBuilderDots();
       if (last) renderBuilderSummary();
@@ -1693,8 +1744,8 @@ ${setColorBlockHtml(true)}</section>` : ''}
     function builderStepOk(key) {
       const hasMotifStepEl = builderSteps().some(st => st.dataset.step === 'motiv');
       if (key === 'farbe') return capReady();
-      if (key === 'text') return builderTextReady() && (hasText() || (hasMotifStepEl && chosenMotifList().length > 0));
-      if (key === 'motiv') return !(cfg.unknownMotifCodes || []).length;
+      if (key === 'text') return builderTextReady() && (hasText() || hasMotifStepEl);
+      if (key === 'motiv') return !(cfg.unknownMotifCodes || []).length && (hasText() || chosenMotifList().length > 0);
       return true;
     }
     function builderCanReach(i) { return builderSteps().slice(0, i).every(st => builderStepOk(st.dataset.step)); }
@@ -1707,6 +1758,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
     }
     function builderJump(i) { if (i === bIdx) return; if (i > bIdx && !builderCanReach(i)) return; bIdx = i; builderShow(); }
     // ── Sets: zwischen den Textilien wechseln ──
+    function skipPending() { const p = texPending(); if (!p) return; cfg.off[p.id] = true; updatePrice(); updateBuilderNav(); }
     function texPending() { return isMulti() ? (POSITIONS.find(p => !(p.id in cfg.positions) && !cfg.off[p.id]) || null) : null; }   // noch nicht angefasst
     function texUnready() { const e = designList().find(x => !x.ready); return e ? e.pos : null; }
     function saveDesign() { if (!isMulti() || !cfg.cur) return; if (cfg.cur in cfg.positions) ensureLayout(chosenMotifList()); cfg.designs[cfg.cur] = liveDesign(); }
@@ -1778,14 +1830,34 @@ ${setColorBlockHtml(true)}</section>` : ''}
     function textLabel(t) { const l = String(t || '').split('\n').filter(x => x.trim()); return l.length > 1 ? l.map((x, i) => `Zeile ${i + 1}: ${x}`).join(' | ') : (l[0] || ''); }
     function renderTexTabs() {
       const box = document.getElementById('bld-tabs'); if (!box) return;
+      const inTools = document.getElementById('dz-postabs'), useTools = !!(inTools && inTools.offsetParent !== null || inTools && inTools.parentElement.offsetParent !== null);
+      if (inTools) inTools.hidden = true;
       if (!isMulti()) { box.hidden = true; return; }
       const L = designList();
+      if (useTools) {   // Positionen stehen neben dem Papierkorb unter dem Foto
+        box.hidden = true; inTools.hidden = false;
+        inTools.innerHTML = POSITIONS.map(p => {
+          const e = L.find(x => x.pos.id === p.id);
+          const st = e ? (e.ready ? 'gestaltet' : 'in Arbeit') : (cfg.off[p.id] ? 'ohne Bestickung' : 'noch offen');
+          return `<button type="button" class="${p.id === cfg.cur ? 'cur' : ''}" onclick="switchTextile('${p.id}')" title="${escH(texName(p))} – ${st}" ${p.id === cfg.cur ? 'aria-current="true"' : ''}>${e && e.ready ? '✓ ' : ''}${escH(texName(p))}</button>`;
+        }).join('');
+        return;
+      }
       box.hidden = false;
       box.innerHTML = '<span class="bld__tabslbl">Welches Textil gestaltest du?</span>' + POSITIONS.map(p => {
         const e = L.find(x => x.pos.id === p.id);
         const st = e ? (e.ready ? '✓ gestaltet' : 'in Arbeit') : (cfg.off[p.id] ? 'ohne Bestickung' : 'noch offen');
         return `<button type="button" class="${p.id === cfg.cur ? 'cur' : ''} ${e && e.ready ? 'done' : ''}" onclick="switchTextile('${p.id}')" ${p.id === cfg.cur ? 'aria-current="true"' : ''}><b>${escH(texName(p))}</b><small>${st}</small></button>`;
       }).join('');
+    }
+    // Preis kurz: Produkt, dann Text / Motiv je einmal mit Anzahl („Motiv 2×")
+    function sumPriceRows(pb) {
+      const out = [{ label: pb[0].label, amount: pb[0].amount }];
+      [['text', 'Text'], ['stick', 'Stickerei'], ['line2', 'Zweite Textzeile'], ['motif', 'Motiv']].forEach(([k, name]) => {
+        const g = pb.filter(r => r.kind === k); if (!g.length) return;
+        out.push({ label: name + (g.length > 1 ? ' ' + g.length + '×' : ''), amount: g.reduce((a, r) => a + r.amount, 0) });
+      });
+      return out;
     }
     function renderBuilderSummary() {
       const ul = document.getElementById('bld-summary'); if (!ul) return;
@@ -1797,10 +1869,12 @@ ${setColorBlockHtml(true)}</section>` : ''}
         const part = many ? SETP.find(x => x.posId === p.id) : null;
         if (part && cfg.setColors[part.slug]) rows.push([part.opt, cfg.setColors[part.slug]]);
         if (!e) { rows.push(['Bestickung', 'ohne']); return; }
+        // Eine Zeile je Textil: „Lukas + Löwe" (Schrift und Garnfarbe klein darunter)
         const lines = e.text.split('\n').filter(x => x.trim());
-        rows.push(['Text', (lines.length ? lines.join(' / ') : 'ohne Text – nur Motiv') + (e.c.place && (e.pos.placements || []).length > 1 ? ' (' + e.c.place + ')' : '')]);   // Platzierung nur zeigen, wenn der Kunde zwischen mehreren wählen konnte
-        if (e.hasT) { rows.push(['Schrift', e.d.font.nr + ' – ' + e.d.font.name]); if (e.d.threadColor) rows.push(['Garnfarbe', e.d.threadColor.name]); }
-        rows.push(['Motiv', e.motifs.length ? e.motifs.map(m => m.label).join(', ') : 'ohne']);
+        const what = [...(lines.length ? [lines.join(' / ')] : []), ...e.motifs.map(m => String(m.label).replace(/^[A-Z]\d+\s+/, ''))].join(' + ');
+        const place = e.c.place && (e.pos.placements || []).length > 1 ? e.c.place : '';   // Platzierung nur zeigen, wenn der Kunde zwischen mehreren wählen konnte
+        const note = [e.hasT ? e.d.font.name : '', e.hasT && e.d.threadColor ? e.d.threadColor.name : '', place].filter(Boolean).join(' · ');
+        rows.push({ one: what || 'ohne', note });
       });
       // Set-Teile ohne Stickstelle (z.B. Waschlappen)
       SETP.filter(x => !(many && x.posId) && cfg.setColors[x.slug]).forEach(x => { rows.push({ head: x.name, id: cfg.cur }); rows.push([x.opt, cfg.setColors[x.slug]]); });
@@ -1808,9 +1882,10 @@ ${setColorBlockHtml(true)}</section>` : ''}
       ul.innerHTML = '<li class="sub" style="display:block;padding:10px 12px 4px;border:none"><p class="bld__sumtitle">Deine Gestaltung</p></li>'
         + rows.map(r => r.head
             ? `<li class="sub" style="padding-top:12px"><span><b style="color:var(--color-text)">${escH(r.head)}</b></span><span>${r.id === cfg.cur ? '' : `<button type="button" class="bld__sumedit" onclick="switchTextile('${r.id}')">✎ ändern</button>`}</span></li>`
+            : r.one != null ? `<li class="sub" style="display:block"><b style="display:block;color:var(--color-text);font-weight:700">${escH(r.one)}</b>${r.note ? `<small style="color:var(--color-muted)">${escH(r.note)}</small>` : ''}</li>`
             : `<li class="sub"><span>${escH(r[0])}</span><span>${escH(r[1])}</span></li>`).join('')
         + '<li class="sub" style="display:block;padding:14px 12px 4px;border:none"><p class="bld__sumtitle">So setzt sich der Preis zusammen</p></li>'
-        + pb.map(r => `<li class="sub"><span>${escH(r.label)}</span><span>${r.note ? '<small>' + escH(r.note) + '</small>' : euro(r.amount)}</span></li>`).join('')
+        + sumPriceRows(pb).map(r => `<li class="sub"><span>${escH(r.label)}</span><span>${euro(r.amount)}</span></li>`).join('')
         + (qty > 1 ? `<li class="sub"><span>Stückpreis</span><span>${euro(unit)}</span></li><li class="sub"><span>Menge</span><span>× ${qty}</span></li>` : '')
         + `<li><span>Gesamt</span><span>${euro(unit * qty)}</span></li>`;
     }
@@ -2121,6 +2196,17 @@ ${setColorBlockHtml(true)}</section>` : ''}
       return `<img src="${escH(motifCutout(m))}" ${m.code ? '' : 'class="blend"'} style="width:${w.toFixed(2)}cqw${st.f ? ';transform:scaleX(-1)' : ''}" alt="${escH(m.label)}" draggable="false">`;
     }
 
+    // Computer: Beispielfotos links neben das Hauptfoto, wenn dort genug Platz ist
+    function dzPlaceExamples() {
+      const ex = document.querySelector('#design-editor .dz__examples'), st = document.getElementById('dz-stage'); if (!ex || !st) return;
+      ex.classList.remove('dz__examples--side');
+      const dz = st.offsetParent, r = dz && dz.getBoundingClientRect(), pv = dz && dz.closest('.bld__preview');
+      if (!pv || window.innerWidth < 900) return;
+      if (r.left - pv.getBoundingClientRect().left < 130) return;
+      ex.style.setProperty('--ext', st.offsetTop + 'px');
+      ex.classList.add('dz__examples--side');
+    }
+    window.addEventListener('resize', dzPlaceExamples);
     function renderDesign() {
       const box = document.getElementById('design-editor');
       if (!box) return;
@@ -2166,6 +2252,7 @@ ${setColorBlockHtml(true)}</section>` : ''}
           <button type="button" onclick="dzNudge('c',0)">Mittig</button>
           ${showName ? '' : '<button type="button" class="dz__addtext" onclick="builderToText()">+ Text hinzufügen</button>'}
           <button type="button" class="dz__del" onclick="dzNudge('d',0)" aria-label="Entfernen" title="Ausgewähltes Element entfernen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
+          <span class="dz__postabs" id="dz-postabs" hidden></span>
         </div>
         <button type="button" class="dz__fullbtn" id="dz-fullbtn" hidden onclick="dzToggleFull()">${dzFull ? '← Zurück zum Anordnen' : '⤢ Ganzes Produkt ansehen'}</button>
         ${(() => { const ex = exampleList(); return ex.length ? `<div class="dz__examples">
@@ -2175,6 +2262,8 @@ ${setColorBlockHtml(true)}</section>` : ''}
         ${rec && rec.img ? `<div class="mplace__ex"><img class="mplace__photo" src="${escH(rec.img)}" alt="Beispiel von unseren Musterstücken" loading="lazy"><span>So sticken wir es bei unseren Musterstücken – <b>${escH((MOTIF_PLACES.find(p => p.key === rec.place) || {}).label || '')}</b>. Unsere Empfehlung ist schon voreingestellt.</span></div>` : ''}
         <div class="dz__note">Vorschau: Schrift und Größen sind angenähert. Wir sticken mit deiner gewählten Maschinenschrift und halten uns an deine Anordnung; wenn etwas technisch nicht passt, melden wir uns vorher.</div>`;
       dzBind(); applyTextile();
+      if (builderOpen) renderTexTabs();
+      dzPlaceExamples();
       if (fx) { dzFitName(fx); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { const f2 = sizeFix(); if (f2 && cfg.layout && cfg.layout.name.s >= f2.name) dzFitName(f2); }); }
       dzUpdateWhich(); requestAnimationFrame(dzCheckBounds);
     }

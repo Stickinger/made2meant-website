@@ -137,7 +137,7 @@ function updateShippingBar() {
     if (label) label.textContent = 'Kostenloser Versand ab ' + FREE_SHIPPING_THRESHOLD + ' €';
   } else if (total >= FREE_SHIPPING_THRESHOLD) {
     bar.classList.add('shipbar--active', 'shipbar--done');
-    if (label) label.textContent = 'Du hast kostenlosen Versand! 🎉';
+    if (label) label.textContent = 'Du hast kostenlosen Versand!';
   } else {
     bar.classList.add('shipbar--active');
     bar.classList.remove('shipbar--done');

@@ -308,6 +308,28 @@
     .revcard__who { font-size: 0.85rem; color: var(--color-muted); font-weight: 700; }
     .revcard { margin: 0; display: flex; flex-direction: column; }
     .revcard__text { margin: 0 0 16px; flex: 1; font-size: .95rem; }
+    /* Lange Bewertungen: nach 4 Zeilen „…" und „Weiterlesen" → öffnet die ganze Bewertung in einem Fenster */
+    .revcard__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; flex: 0 1 auto; }
+    @media (max-width: 800px) { .revcard__text { -webkit-line-clamp: 6; line-clamp: 6; } }
+    .revcard__more { align-self: flex-start; margin: -8px 0 14px; padding: 0; border: 0; background: none; font: 700 0.86rem var(--font-main); color: #D9502F; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .revcard__more[hidden] { display: none; }
+    .revcard__who { margin-top: auto; }
+    .revpop { position: fixed; inset: 0; z-index: 3500; background: rgba(30,22,18,.55); display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .revpop[hidden] { display: none; }
+    .revpop__box { position: relative; width: min(100%, 520px); max-height: 86vh; overflow: auto; background: var(--color-surface, #fbf9f5); border-radius: 20px; padding: 28px 28px 24px; box-shadow: 0 24px 60px rgba(30,14,10,.28); }
+    .revpop__x { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(0,0,0,.06); font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--color-text); }
+    .revpop__stars { color: #D9502F; letter-spacing: 3px; font-size: 1.1rem; }
+    .revpop__who { margin: 6px 0 14px; font-size: .85rem; font-weight: 700; color: var(--color-muted); }
+    .revpop__text { margin: 0 0 18px; font-style: italic; line-height: 1.75; color: var(--color-text); }
+    .revpop__all { font-size: .9rem; font-weight: 700; color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
+    /* Karte: Sterne und Name in einer Zeile oben, beides in Terrakotta */
+    .revcard { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; align-content: start; }
+    .revcard__stars { grid-column: 1; grid-row: 1; margin-bottom: 0; color: #D9502F; }
+    .revcard__who { grid-column: 2; grid-row: 1; margin-top: 0; color: #D9502F; }
+    .revcard__text { grid-column: 1 / -1; grid-row: 2; margin: 14px 0 0; }
+    .revcard__more { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin: 8px 0 0; }
+    .revsum__stars { color: #D9502F !important; }
+    .revpop__who { color: #D9502F; }
     .revsum { margin: 10px 0 0; color: var(--color-text); font-size: .98rem; }
     .revsum__stars { color: var(--color-primary); letter-spacing: 2px; }
     .revsum__date { color: var(--color-muted); font-size: .82rem; white-space: nowrap; }
@@ -519,7 +541,7 @@
             <div class="qslider__dots" id="qslider-dots"></div>
           </div>
           <div>
-            <h2 style="margin:0 0 16px">Was Babys berührt, wählen wir sorgfältig.</h2>
+            <h2 style="margin:0 0 16px">Was Babys berührt, wählen wir sorgfältig</h2>
             <p style="color:var(--color-muted)">Jeden Artikel testen wir selbst – ins Sortiment kommt nur, was die Wäsche übersteht.</p>
             <div class="quality__badges">
               <span class="badge-cert">Gestickt, nicht gedruckt</span>
@@ -532,31 +554,11 @@
     </section>
 
 
-    <!-- ===== SO BESTELLST DU ===== -->
-    <section class="section reveal" id="so-bestellst-du" style="padding-bottom:0">
-      <div class="container">
-        <div class="sec-head">
-          <h2>So bestellst du.</h2>
-          <p class="recs-sub">In 4 einfachen Schritten zu deinem Stück mit Namen.</p>
-        </div>
-        <ol class="how">
-          <li><h3>Produkt aussuchen</h3><p>Such dir unten ein Produkt aus und tippe darauf.</p></li>
-          <li><h3>Namen eintragen</h3><p>Schreib den Namen hinein. Farbe, Schrift und Motiv wählst du mit einem Klick.</p></li>
-          <li><h3>Bestellen &amp; bezahlen</h3><p>Leg es in den Warenkorb und bezahle mit Karte, Klarna oder Apple Pay.</p></li>
-          <li><h3>Wir sticken, du bekommst Post</h3><p>Wir sticken dein Stück in Österreich. Nach 5–7 Werktagen ist es bei dir.</p></li>
-        </ol>
-        <div class="how-cta">
-          <a href="#alle-produkte" class="btn btn--primary">Jetzt Produkt aussuchen ↓</a>
-          <span>Keine Lust zu wählen? Nimm oben eine <a href="#empfehlungen">Design-Empfehlung</a>, dann fehlt nur noch der Name.</span>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== ALLE PRODUKTE ===== -->
     <section class="section reveal" id="alle-produkte">
       <div class="container">
         <div class="sec-head">
-          <h2>Unsere Produkte – dein Name.</h2>
+          <h2>Unsere Produkte – dein Name</h2>
         </div>
         <div class="pgrid" id="bestseller-grid"><p class="loading">Wird geladen…</p></div>
       </div>
@@ -567,13 +569,13 @@
     <section class="section reveal" id="bewertungen" style="padding-top:0">
       <div class="container">
         <div class="sec-head">
-          <h2>Das sagen andere über uns.</h2>
+          <h2>Das sagen andere über uns</h2>
           <p class="revsum"><span class="revsum__stars" aria-hidden="true">★★★★★</span> <strong>5,0 von 5</strong> · 6 Bewertungen auf Google <span class="revsum__date">(Stand 3. Dezember 2026)</span></p>
         </div>
         <div class="revgrid">
-          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Wir haben eine personalisierte Bestellung aufgegeben und leider wurde diese zunächst in der falschen Farbe bestickt. Der Kundenservice hat aber sofort und unkompliziert reagiert und uns eine komplett neue Bestellung in der gewünschten Farbe kostenlos angefertigt. […] Fehler können passieren – entscheidend ist, wie damit umgegangen wird. Und das war hier wirklich vorbildlich!“</blockquote><figcaption class="revcard__who">Yvonne H. · Google-Bewertung</figcaption></figure>
-          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Haben auf der Baby Expo unsere eigene Decke besticken lassen. Schnell und super gemacht. Werden auch noch die 2. Decke besticken lassen.“</blockquote><figcaption class="revcard__who">Lisa M. · Google-Bewertung</figcaption></figure>
-          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Super Qualität und freundliches Personal!“</blockquote><figcaption class="revcard__who">Luca R. · Google-Bewertung</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Wir haben eine personalisierte Bestellung aufgegeben und leider wurde diese zunächst in der falschen Farbe bestickt. Der Kundenservice hat aber sofort und unkompliziert reagiert und uns eine komplett neue Bestellung in der gewünschten Farbe kostenlos angefertigt. […] Fehler können passieren – entscheidend ist, wie damit umgegangen wird. Und das war hier wirklich vorbildlich!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Yvonne H. · Google-Bewertung</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Haben auf der Baby Expo unsere eigene Decke besticken lassen. Schnell und super gemacht. Werden auch noch die 2. Decke besticken lassen.“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Lisa M. · Google-Bewertung</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Super Qualität und freundliches Personal!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Luca R. · Google-Bewertung</figcaption></figure>
         </div>
         <p class="revmore"><a href="https://www.google.com/maps/search/?api=1&query=Made2Meant+GmbH+Traiskirchen" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen →</a></p>
       </div>
@@ -596,7 +598,7 @@
       <div class="container">
         <div class="hfaq">
           <div class="sec-head" style="text-align:center">
-            <h2>Häufige Fragen.</h2>
+            <h2>Häufige Fragen</h2>
           </div>
           <div class="hfaq__list">
             <details>
@@ -628,7 +630,7 @@
     <section class="section reveal" style="padding-top:0">
       <div class="container">
         <div class="newsletter">
-          <h2 style="margin:0 0 6px">10% auf deine erste Bestellung.</h2>
+          <h2 style="margin:0 0 6px">10% auf deine erste Bestellung</h2>
           <p style="color:var(--color-muted)">Melde dich zum Newsletter an.</p>
           <form onsubmit="handleNewsletter(event)">
             <input type="email" id="nl-email" placeholder="Deine E-Mail" required aria-label="E-Mail-Adresse">
@@ -733,6 +735,31 @@
       o.hidden = false; document.body.style.overflow = 'hidden';
       if (window.m2mTrack) m2mTrack('hero', 'gestalten');
     }
+    // Bewertungen: „Weiterlesen" nur zeigen, wenn der Text wirklich abgeschnitten ist
+    function markLongReviews() {
+      document.querySelectorAll('.revcard').forEach(c => { const t = c.querySelector('.revcard__text'), b = c.querySelector('.revcard__more'); if (t && b) b.hidden = t.scrollHeight <= t.clientHeight + 2; });
+    }
+    window.addEventListener('load', markLongReviews); window.addEventListener('resize', markLongReviews);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(markLongReviews);
+    function openReview(btn) {
+      const c = btn.closest('.revcard'); if (!c) return;
+      let o = document.getElementById('revpop');
+      if (!o) {
+        o = document.createElement('div'); o.id = 'revpop'; o.className = 'revpop'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Bewertung');
+        o.addEventListener('click', e => { if (e.target === o || e.target.closest('.revpop__x')) closeReview(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReview(); });
+        document.body.appendChild(o);
+      }
+      const all = document.querySelector('.revmore a');
+      o.innerHTML = '<div class="revpop__box"><button type="button" class="revpop__x" aria-label="Schließen">×</button><div class="revpop__stars" aria-hidden="true"></div><p class="revpop__who"></p><p class="revpop__text"></p>'
+        + (all ? '<a class="revpop__all" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen →</a>' : '') + '</div>';
+      o.querySelector('.revpop__stars').textContent = c.querySelector('.revcard__stars').textContent;
+      o.querySelector('.revpop__who').textContent = c.querySelector('.revcard__who').textContent;
+      o.querySelector('.revpop__text').textContent = c.querySelector('.revcard__text').textContent;
+      if (all) o.querySelector('.revpop__all').href = all.href;
+      o.hidden = false; document.body.style.overflow = 'hidden'; o.querySelector('.revpop__x').focus();
+    }
+    function closeReview() { const o = document.getElementById('revpop'); if (o) o.hidden = true; document.body.style.overflow = ''; }
     function closeDesignPick() { const o = document.getElementById('dpick'); if (o) o.hidden = true; document.body.style.overflow = ''; }
     function shopCard(p) {
       const m = cardColors[p.id] || {};
