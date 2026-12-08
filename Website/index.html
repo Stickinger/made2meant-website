@@ -324,8 +324,8 @@
     .revpop__all { font-size: .9rem; font-weight: 700; color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
     /* Karte: Sterne und Name in einer Zeile oben, beides in Terrakotta */
     .revcard { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; align-content: start; }
-    .revcard__stars { grid-column: 1; grid-row: 1; margin-bottom: 0; color: #D9502F; }
-    .revcard__who { grid-column: 2; grid-row: 1; margin-top: 0; color: #D9502F; }
+    .revgrid .revcard .revcard__stars { grid-column: 1; grid-row: 1; margin-bottom: 0; color: #D9502F; }
+    .revgrid .revcard .revcard__who { grid-column: 2; grid-row: 1; margin-top: 0; color: #D9502F; }
     .revcard__text { grid-column: 1 / -1; grid-row: 2; margin: 14px 0 0; }
     .revcard__more { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin: 8px 0 0; }
     .revsum__stars { color: #D9502F !important; }
@@ -573,9 +573,9 @@
           <p class="revsum"><span class="revsum__stars" aria-hidden="true">★★★★★</span> <strong>5,0 von 5</strong> · 6 Bewertungen auf Google <span class="revsum__date">(Stand 3. Dezember 2026)</span></p>
         </div>
         <div class="revgrid">
-          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Wir haben eine personalisierte Bestellung aufgegeben und leider wurde diese zunächst in der falschen Farbe bestickt. Der Kundenservice hat aber sofort und unkompliziert reagiert und uns eine komplett neue Bestellung in der gewünschten Farbe kostenlos angefertigt. […] Fehler können passieren – entscheidend ist, wie damit umgegangen wird. Und das war hier wirklich vorbildlich!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Yvonne H. · Google-Bewertung</figcaption></figure>
-          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Haben auf der Baby Expo unsere eigene Decke besticken lassen. Schnell und super gemacht. Werden auch noch die 2. Decke besticken lassen.“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Lisa M. · Google-Bewertung</figcaption></figure>
-          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Super Qualität und freundliches Personal!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Luca R. · Google-Bewertung</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Wir haben eine personalisierte Bestellung aufgegeben und leider wurde diese zunächst in der falschen Farbe bestickt. Der Kundenservice hat aber sofort und unkompliziert reagiert und uns eine komplett neue Bestellung in der gewünschten Farbe kostenlos angefertigt. […] Fehler können passieren – entscheidend ist, wie damit umgegangen wird. Und das war hier wirklich vorbildlich!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Yvonne H.</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Haben auf der Baby Expo unsere eigene Decke besticken lassen. Schnell und super gemacht. Werden auch noch die 2. Decke besticken lassen.“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Lisa M.</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Super Qualität und freundliches Personal!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Luca R.</figcaption></figure>
         </div>
         <p class="revmore"><a href="https://www.google.com/maps/search/?api=1&query=Made2Meant+GmbH+Traiskirchen" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen →</a></p>
       </div>
@@ -754,7 +754,7 @@
       o.innerHTML = '<div class="revpop__box"><button type="button" class="revpop__x" aria-label="Schließen">×</button><div class="revpop__stars" aria-hidden="true"></div><p class="revpop__who"></p><p class="revpop__text"></p>'
         + (all ? '<a class="revpop__all" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen →</a>' : '') + '</div>';
       o.querySelector('.revpop__stars').textContent = c.querySelector('.revcard__stars').textContent;
-      o.querySelector('.revpop__who').textContent = c.querySelector('.revcard__who').textContent;
+      o.querySelector('.revpop__who').textContent = c.querySelector('.revcard__who').textContent + ' · Google-Bewertung';
       o.querySelector('.revpop__text').textContent = c.querySelector('.revcard__text').textContent;
       if (all) o.querySelector('.revpop__all').href = all.href;
       o.hidden = false; document.body.style.overflow = 'hidden'; o.querySelector('.revpop__x').focus();
