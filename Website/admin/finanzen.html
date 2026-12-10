@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <title>Finanzen — MADE2MEANT</title>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/admin/finanzen.css">
+</head>
+<body>
+
+<!-- ═══ Sperrbildschirm: Login-Prüfung und zweiter Faktor ═══ -->
+<div id="gate" class="gate">
+  <div class="gate__box">
+    <div class="gate__brand">made2meant · Finanzen</div>
+    <div id="gate-body"><p class="muted">Zugang wird geprüft …</p></div>
+  </div>
+</div>
+
+<!-- ═══ App ═══ -->
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <div class="side__brand">made2meant<span>Finanzen</span></div>
+    <nav class="side__nav">
+      <a href="#" data-act="tab" data-tab="overview" class="active">Übersicht</a>
+      <a href="#" data-act="tab" data-tab="invoices">Rechnungen</a>
+      <a href="#" data-act="tab" data-tab="customers">Kunden</a>
+      <a href="#" data-act="tab" data-tab="bank">Kontoabgleich</a>
+      <a href="#" data-act="tab" data-tab="audit">Protokoll</a>
+      <a href="#" data-act="tab" data-tab="settings">Einstellungen</a>
+      <a href="#" data-act="tab" data-tab="security">Sicherheit</a>
+    </nav>
+    <div class="side__foot">
+      <a href="/admin/index.html">← Zum Shop-Admin</a>
+      <a href="#" data-act="logout">Abmelden</a>
+      <span id="who" class="muted"></span>
+    </div>
+  </aside>
+  <main class="main">
+    <div id="view"></div>
+  </main>
+</div>
+
+<dialog id="dlg" class="dlg"><div id="dlg-body"></div></dialog>
+<div id="toast" class="toast" hidden></div>
+<div id="print-area"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="/js/supabase.js"></script>
+<script src="/admin/finanzen.js"></script>
+</body>
+</html>

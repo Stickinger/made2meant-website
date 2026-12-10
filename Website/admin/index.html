@@ -647,6 +647,11 @@
         <span class="icon">📈</span> Analytics
       </a>
 
+      <div class="admin-nav-section">Finanzen</div>
+      <a href="/admin/finanzen.html">
+        <span class="icon">🧾</span> Rechnungen &amp; Zahlungen
+      </a>
+
       <div class="admin-nav-section">System</div>
       <a href="#" onclick="showTab('settings',this)">
         <span class="icon">⚙️</span> Einstellungen
@@ -5159,6 +5164,14 @@ async function init() {
   if (!adminRow) {
     alert('Kein Admin-Zugang für dieses Konto.');
     window.location.href = '/index.html';
+    return;
+  }
+
+  // Zweiter Faktor (Authenticator-App) ist Pflicht: Einrichtung und Code-Eingabe
+  // laufen über die Sperrseite des Finanzbereichs, danach geht es hierher zurück.
+  const { data: aal, error: aalErr } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aalErr || !aal || aal.currentLevel !== 'aal2') {
+    window.location.href = '/admin/finanzen.html#shop-admin';
     return;
   }
 

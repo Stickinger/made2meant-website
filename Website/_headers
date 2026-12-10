@@ -9,3 +9,9 @@
 /admin/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+# Finanzbereich: nur eigene Dateien, Supabase-Bibliothek und die eigene Datenbank erlaubt
+/admin/finanzen*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://xqeedhnajvftvcsjzfly.supabase.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+  Cross-Origin-Opener-Policy: same-origin
+  Referrer-Policy: no-referrer

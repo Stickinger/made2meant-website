@@ -72,9 +72,15 @@
   <script src="/js/supabase.js"></script>
   <script src="/js/auth.js"></script>
   <script>
+    // Nach dem Login zurück zur gewünschten Seite – nur eigene Admin-Seiten erlaubt
+    function nextUrl() {
+      const n = new URLSearchParams(location.search).get('next') || '';
+      return /^\/admin\/[a-z0-9._\/-]*$/i.test(n) ? n : '/account.html';
+    }
+
     // Bereits eingeloggte User direkt weiterleiten
     getUser().then(user => {
-      if (user && !/type=recovery/.test(location.hash)) window.location.href = '/account.html';
+      if (user && !/type=recovery/.test(location.hash)) window.location.href = nextUrl();
     });
 
     // Passwort vergessen
@@ -117,7 +123,7 @@
 
       try {
         await login(email, password);
-        window.location.href = '/account.html';
+        window.location.href = nextUrl();
       } catch (err) {
         errorMsg.textContent = authErrorMessage(err);
         errorMsg.classList.add('visible');
