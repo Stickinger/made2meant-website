@@ -52,6 +52,10 @@ function payState(i) {
   if (Number(i.paid_total) > 0) return ['Teilbezahlt', 'amber'];
   return ['Offen', 'amber'];
 }
+function numberExample(seq) {
+  const d = Math.min(Math.max(Number(cfg.digits) || 4, 1), 8);
+  return (cfg.prefix || 'RE-') + (cfg.with_year === false ? '' : today().slice(0, 4) + '-') + String(seq).padStart(d, '0');
+}
 const badge = i => { const [l, c] = payState(i); return `<span class="badge badge--${c}">${l}</span>`; };
 
 // ── Zustand ─────────────────────────────────────────────────
@@ -202,7 +206,7 @@ function invTable(list, empty) {
   return `<div class="tablewrap"><table>
     <thead><tr><th>Nummer</th><th>Kunde</th><th>Datum</th><th>Fällig</th><th class="num">Netto</th><th class="num">Brutto</th><th class="num">Offen</th><th>Status</th></tr></thead>
     <tbody>${list.map(i => `<tr class="click" data-act="inv-open" data-id="${i.id}">
-      <td style="white-space:nowrap"><strong>${esc(i.number || 'Entwurf')}</strong></td>
+      <td style="white-space:nowrap"><strong>${esc(i.number || 'Entwurf')}</strong>${i.legacy ? ' <span class="muted">· nacherfasst</span>' : ''}</td>
       <td>${esc(custName(i.customer_snapshot || customers.find(k => k.id === i.customer_id)))}</td>
       <td>${dmy(i.issue_date || i.created_at)}</td>
       <td>${i.kind === 'storno' ? '—' : dmy(i.due_date)}</td>
@@ -298,6 +302,7 @@ function renderDraft() {
     <div class="row">
       <button class="btn btn--ghost" data-act="draft-save">Entwurf speichern</button>
       <button class="btn" data-act="draft-issue">Rechnung ausstellen</button>
+      <button class="btn btn--ghost" data-act="draft-legacy" title="Für Rechnungen, die schon außerhalb dieses Programms ausgestellt wurden">Als frühere Rechnung eintragen</button>
       ${c.id ? '<button class="btn btn--danger" data-act="draft-delete" style="margin-left:auto">Entwurf löschen</button>' : ''}
     </div>`;
   renderItems();
@@ -362,8 +367,9 @@ function renderIssued() {
       <p>${badge(c)} <span class="muted">ausgestellt am ${dmy(c.issue_date)}${isInv ? ' · zahlbar bis ' + dmy(c.due_date) : ''}</span></p></div>
       <div class="row">
         <button class="btn btn--ghost" data-act="tab" data-tab="invoices">Zurück</button>
-        <button class="btn" data-act="inv-print">Drucken / PDF</button>
+        ${c.legacy ? '' : '<button class="btn" data-act="inv-print">Drucken / PDF</button>'}
       </div></div>
+    ${c.legacy ? '<p class="note">Diese Rechnung wurde schon früher außerhalb dieses Programms ausgestellt und hier nur nachträglich eingetragen. Gültig ist das Original, deshalb gibt es hier keinen Ausdruck.</p>' : ''}
     <div class="card"><div class="grid">
       <div><div class="muted">Kunde</div><strong>${esc(custName(k))}</strong><br>${esc(k.street || '')}<br>${esc([k.zip, k.city].filter(Boolean).join(' '))}<br>${esc(k.country || '')}
         ${k.uid_number ? '<br>UID: ' + esc(k.uid_number) : ''}</div>
@@ -481,6 +487,18 @@ function paymentDialog() {
     if (!amount) throw new Error('Bitte einen Betrag eintragen.');
     ok(await db.from('fin_payments').insert({ invoice_id: current.id, paid_on: v.paid_on, amount, method: v.method, reference: v.reference.trim() || null }));
     toast('Zahlung gebucht.'); openInvoice(current.id);
+  });
+}
+
+function legacyDialog() {
+  dialog(`<h2>Frühere Rechnung eintragen</h2>
+    <p class="note">Nur für Rechnungen, die du schon außerhalb dieses Programms ausgestellt hast. Trage Nummer und Datum genau so ein, wie sie auf der Rechnung stehen. Danach kann der Eintrag nicht mehr geändert werden, und neue Rechnungen zählen hinter der höchsten Nummer weiter.</p>
+    <form><div class="grid">
+    <div><label for="l-num">Rechnungsnummer</label><input id="l-num" name="number" placeholder="${esc(numberExample(1))}" maxlength="40" required></div>
+    <div><label for="l-date">Rechnungsdatum</label><input id="l-date" type="date" name="issue_date" max="${today()}" required></div>
+    </div>${dlgButtons('Eintragen')}</form>`, async v => {
+    const inv = ok(await db.rpc('fin_record_legacy_invoice', { p_id: current.id, p_number: v.number.trim(), p_issue_date: v.issue_date }));
+    toast('Rechnung ' + inv.number + ' eingetragen.'); openInvoice(inv.id);
   });
 }
 
@@ -710,18 +728,21 @@ VIEWS.settings = async () => {
         ${f('uid', 'UID-Nummer')}${f('fn', 'Firmenbuchnummer')}${f('court', 'Firmenbuchgericht')}${f('email', 'E-Mail')}${f('phone', 'Telefon')}${f('web', 'Website')}</div></div>
       <div class="card"><h2>Bankverbindung auf der Rechnung</h2><div class="grid">${f('bank', 'Bank')}${f('iban', 'IBAN')}${f('bic', 'BIC')}</div></div>
       <div class="card"><h2>Rechnungen</h2><div class="grid">
-        ${f('prefix', 'Vorsilbe der Rechnungsnummer')}${f('start_seq', 'Erste Nummer eines neuen Jahres', 'type="number" min="1"')}${f('terms_days', 'Zahlungsziel in Tagen', 'type="number" min="0"')}
+        ${f('prefix', 'Vorsilbe der Rechnungsnummer')}
+        <div><label for="s-with_year">Jahr in der Nummer</label><select id="s-with_year" name="with_year"><option value="1" ${cfg.with_year === false ? '' : 'selected'}>Ja, z. B. RE-2026-0001 (zählt jedes Jahr neu)</option><option value="0" ${cfg.with_year === false ? 'selected' : ''}>Nein, durchgehend zählen</option></select></div>
+        <div><label for="s-digits">Stellen der laufenden Nummer</label><input id="s-digits" name="digits" type="number" min="1" max="8" value="${Number(cfg.digits) || 4}"></div>
+        ${f('start_seq', 'Erste Nummer', 'type="number" min="1"')}${f('terms_days', 'Zahlungsziel in Tagen', 'type="number" min="0"')}
         <div class="wide"><label for="s-footer">Schlusstext</label><input id="s-footer" name="footer" value="${esc(cfg.footer ?? '')}"></div></div>
-        <p class="muted" style="margin-top:10px">Beispiel für die nächste Nummer: ${esc(cfg.prefix || 'RE-')}${today().slice(0, 4)}-0001. Die Startnummer gilt nur, solange im Jahr noch keine Rechnung ausgestellt wurde.</p></div>
+        <p class="muted" style="margin-top:10px">So sehen die Nummern aus: ${esc(numberExample(1))}, ${esc(numberExample(2))} … Die „Erste Nummer“ gilt nur, solange noch keine Rechnung ausgestellt oder als frühere Rechnung eingetragen wurde. Danach zählt das Programm von selbst weiter.</p></div>
       <div class="row"><button class="btn">Speichern</button></div>
     </form>`;
   $('#settings-form').addEventListener('submit', async e => {
     e.preventDefault();
     try {
       const v = Object.fromEntries(new FormData(e.target)); Object.keys(v).forEach(k => { v[k] = v[k].trim(); });
-      v.start_seq = Math.max(1, Number(v.start_seq) || 1); v.terms_days = Math.max(0, Number(v.terms_days) || 0);
+      v.start_seq = Math.max(1, Number(v.start_seq) || 1); v.with_year = v.with_year !== '0'; v.digits = Math.min(8, Math.max(1, Number(v.digits) || 4)); v.terms_days = Math.max(0, Number(v.terms_days) || 0);
       ok(await db.from('fin_settings').update({ value: v, updated_at: new Date().toISOString() }).eq('id', 1));
-      cfg = v; toast('Gespeichert.');
+      cfg = v; toast('Gespeichert.'); showTab('settings');
     } catch (err) { fail(err); }
   });
 };
@@ -780,6 +801,7 @@ const ACT = {
     const inv = ok(await db.rpc('fin_issue_invoice', { p_id: id }));
     toast('Rechnung ' + inv.number + ' ausgestellt.'); return openInvoice(id);
   },
+  'draft-legacy': async () => { current.id = await saveDraft(); legacyDialog(); },
   'draft-delete': async () => {
     if (!confirm('Diesen Entwurf wirklich löschen?')) return;
     ok(await db.from('fin_invoices').delete().eq('id', current.id)); toast('Entwurf gelöscht.'); return showTab('invoices');

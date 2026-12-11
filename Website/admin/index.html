@@ -321,6 +321,16 @@
     .oitem { margin-bottom: 6px; font-size: 0.85rem; line-height: 1.45; } .oitem:last-child { margin-bottom: 0; }
     .oitem__txt { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 6px; background: #fff6e8; border: 1px solid #ecd9b5; font-weight: 700; }
     .oitem small { display: block; color: var(--color-muted); font-size: 0.76rem; }
+    .oitem--card { border: 1px solid var(--color-border); border-radius: 10px; padding: 8px 10px; background: #fff; min-width: 300px; }
+    .oitem__head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .oitem__d { display: flex; gap: 10px; align-items: flex-start; margin-top: 6px; }
+    .oitem__d table { border-collapse: collapse; } .oitem__d td { border: 0; padding: 1px 8px 1px 0; font-size: 0.78rem; vertical-align: top; background: none; }
+    .oitem__d td:first-child { color: var(--color-muted); white-space: nowrap; }
+    .odone { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 3px 9px; border: 1px solid var(--color-border); border-radius: 999px; font-size: 0.76rem; font-weight: 600; cursor: pointer; white-space: nowrap; background: #fff; }
+    .odone input { width: 16px; height: 16px; margin: 0; accent-color: #2e7d4f; }
+    .is-done { background: #f1f7f2 !important; border-color: #cfe0d4 !important; }
+    .is-done .odone { background: #2e7d4f; border-color: #2e7d4f; color: #fff; }
+    .is-done .oitem__d, .is-done .oitem__rest { opacity: .55; }
     .oage { display: block; font-size: 0.72rem; color: var(--color-muted); } .oage.late { color: var(--color-danger, #b3402e); font-weight: 700; }
     .cvnum { display: inline-flex !important; flex: none; align-items: center; gap: 6px; white-space: nowrap; font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); margin: 0 !important; }
     .cvnum input { width: 78px !important; flex: none; padding: 7px 8px !important; border: 1px solid var(--color-border); border-radius: 8px; font: inherit; font-size: 0.88rem; font-weight: 400; letter-spacing: 0; text-transform: none; background: #fff; }
@@ -3485,22 +3495,61 @@ async function loadOrdersTable() {
   const { data, error } = await db.from('orders').select('*, order_items(*)').order('created_at', { ascending: false });
   if (error) { document.getElementById('orders-table').innerHTML = '<div class="empty-state"><p>Bestellungen konnten nicht geladen werden: ' + esc(error.message) + '</p></div>'; return; }
   ordersAll = data || [];
+  // Produktdaten für die kleine Design-Vorschau in der Liste
+  try {
+    const pids = [...new Set(ordersAll.flatMap(o => (o.order_items || []).map(i => i.product_id)).filter(Boolean))];
+    if (pids.length) {
+      const [a, b] = await Promise.all([db.from('products').select('id, slug, name, positions, options').in('id', pids),
+        db.from('product_images').select('product_id, url, option_values').in('product_id', pids)]);
+      ordListProds = a.data || []; ordListImgs = b.data || [];
+    }
+  } catch (_) {}
   renderOrdersTable();
 }
 function setOrdersTab(k) { ordersTab = k; renderOrdersTable(); }
-// Was wird gestickt? Text, Motiv, Schrift, Garn – direkt in der Liste
+// Was wird gestickt? Produkt, Farbe, Text, Schrift, Garn, Motive, Stelle + Design-Vorschau – direkt in der Liste
+let ordListProds = [], ordListImgs = [], listDesigns = [];
+function orderDoneBox(i) {
+  return `<label class="odone" title="Abhaken, wenn dieses Teil fertig ist"><input type="checkbox" ${i.done_at ? 'checked' : ''} onchange="toggleItemDone('${i.id}', this.checked)"> erledigt</label>`;
+}
 function orderItemHtml(i) {
-  const o = i.options || {}, ent = Object.entries(o);
-  const pick = re => ent.filter(([k]) => re.test(k)).map(([, v]) => String(v)).filter(Boolean);
-  const texts = ent.filter(([k]) => /^(name|text|zeile)|bestickung$|– text$/i.test(k) && !/stelle|position|anordnung|größe/i.test(k)).map(([, v]) => String(v)).filter(Boolean);
-  const farbe = pick(/^farbe$/i)[0];
-  const meta = [['Motiv', pick(/^motive?$/i)], ['Schrift', pick(/^schriftart$/i)], ['Garn', pick(/^garnfarbe$/i)]].filter(([, v]) => v.length).map(([l, v]) => l + ': ' + esc(v.join(', '))).join(' · ');
-  return `<div class="oitem">${i.quantity}× <strong>${esc(i.name)}</strong>${farbe ? ' <span style="color:var(--color-muted)">(' + esc(farbe) + ')</span>' : ''}${texts.map(t => `<span class="oitem__txt">${esc(t)}</span>`).join('')}${meta ? `<small>${meta}</small>` : ''}</div>`;
+  const ctx0 = { prod: ordListProds.find(p => p.id === i.product_id) || null, imgs: ordListImgs.filter(x => x.product_id === i.product_id) };
+  const P = ordParse(i, ctx0), ctx = { ...ctx0, color: P.color };
+  const row = (k, v) => v ? `<tr><td>${k}</td><td>${v}</td></tr>` : '';
+  const blocks = P.groups.map(g => {
+    const prev = ordPreview(g, ctx, 120), idx = prev ? listDesigns.push({ g, ctx }) - 1 : -1;
+    const lines = ordTextLines(g.text), th = g.opts['Garnfarbe'], hex = ORD_THREADS[th];
+    return `<div class="oitem__d">
+      ${prev ? `<div style="flex:0 0 auto;cursor:zoom-in" title="Groß ansehen" onclick="ordZoom(${idx}, true)">${prev}</div>` : ''}
+      <table>
+        ${g.title ? row('Teil', '<strong>' + esc(g.title) + '</strong>') : ''}
+        ${row('Text', lines.length ? lines.map(t => `<span class="oitem__txt" style="margin-left:0">${esc(t)}</span>`).join(' ') : (g.label ? '<em>ohne Text</em>' : ''))}
+        ${row('Schrift', esc(g.opts['Schriftart'] || ''))}
+        ${row('Garnfarbe', th ? '<span style="white-space:nowrap">' + (hex ? `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${hex};border:1px solid rgba(0,0,0,.2);margin-right:5px"></span>` : '') + esc(th) + '</span>' : '')}
+        ${row('Motive', esc(g.opts['Motive'] || ''))}
+        ${row('Stickstelle', esc(g.place || (g.label && g.label !== 'Name' ? g.label : '')))}
+      </table></div>`;
+  }).join('');
+  const rest = P.rest.filter(([k]) => k !== 'Design-Anordnung' && k !== 'Design-Koordinaten');
+  return `<div class="oitem oitem--card ${i.done_at ? 'is-done' : ''}" data-oi="${i.id}">
+    <div class="oitem__head"><div>${i.quantity}× <strong>${esc(i.name)}</strong></div>${orderDoneBox(i)}</div>
+    ${rest.length ? `<div class="oitem__d oitem__rest" style="margin-top:2px"><table>${rest.map(([k, v]) => row(esc(k === 'Farbe' ? 'Produktfarbe' : k), esc(v))).join('')}</table></div>` : ''}
+    ${blocks}</div>`;
+}
+async function toggleItemDone(id, on) {
+  const done_at = on ? new Date().toISOString() : null;
+  const { error } = await db.from('order_items').update({ done_at }).eq('id', id);
+  if (error) { alert('Konnte nicht gespeichert werden: ' + error.message); renderOrdersTable(); return; }
+  ordersAll.forEach(o => (o.order_items || []).forEach(i => { if (i.id === id) i.done_at = done_at; }));
+  renderOrdersTable();
+  // offene Detailansicht mitziehen
+  document.querySelectorAll('#order-modal-body [data-oi="' + id + '"]').forEach(el => { el.classList.toggle('is-done', on); const c = el.querySelector('.odone input'); if (c) c.checked = on; });
 }
 function orderSearchText(o) {
   return [o.id.slice(0, 8), o.first_name, o.last_name, o.email, o.city, o.tracking_number, ...(o.order_items || []).flatMap(i => [i.name, ...Object.values(i.options || {})])].join(' ').toLowerCase();
 }
 function renderOrdersTable() {
+  listDesigns = [];
   const tabs = document.getElementById('order-tabs');
   if (tabs) tabs.innerHTML = ORDER_TABS.map(t => { const n = ordersAll.filter(t.match).length;
     return `<button type="button" class="otab ${t.key === 'todo' ? 'otab--todo' : ''} ${t.key === ordersTab ? 'on' : ''}" onclick="setOrdersTab('${t.key}')">${t.label} <b class="${n ? 'has' : ''}">${n}</b></button>`; }).join('');
@@ -3531,6 +3580,7 @@ function renderOrdersTable() {
               style="border:1px solid var(--color-border);border-radius:4px;padding:3px 6px;font-size:0.75rem;background:white;">
               ${Object.entries(STATUS).map(([v,s])=>`<option value="${v}" ${o.status===v?'selected':''}>${s.label}</option>`).join('')}
             </select>
+            ${(o.order_items || []).length ? (n => `<span class="oage" style="${n === o.order_items.length ? 'color:#2e7d4f;font-weight:700' : ''}">${n} von ${o.order_items.length} erledigt</span>`)(o.order_items.filter(i => i.done_at).length) : ''}
             ${o.senddrop_shipment_id ? '<span class="oage" style="color:#2e7d4f">✓ Label erstellt</span>' : open ? '<span class="oage">noch kein Label</span>' : ''}
           </td>
           <td>
@@ -3660,22 +3710,23 @@ function ordItemHtml(i, ctx) {
           ${ordRow('Schrift', esc(g.opts['Schriftart'] || ''))}
           ${ordRow('Garnfarbe', th ? (hex ? `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${hex};border:1px solid rgba(0,0,0,.2);vertical-align:-1px;margin-right:6px"></span>` : '') + esc(th) : '')}
           ${ordRow('Motive', esc(g.opts['Motive'] || ''))}
-          ${ordRow('Stelle', esc(g.place || ''))}
+          ${ordRow('Stickstelle', esc(g.place || ''))}
         </table>
         ${tech.length ? `<details style="margin-top:6px;font-size:0.76rem;color:var(--color-muted)"><summary style="cursor:pointer">Genaue Anordnung (für die Stickerei)</summary><div style="margin-top:4px;line-height:1.5">${tech.map(esc).join('<br>')}</div></details>` : ''}
       </div></div>`;
   }).join('');
-  return `<div style="border:1px solid var(--color-border);border-radius:12px;padding:14px;margin-bottom:12px;background:#fff">
-    <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap">
-      <div style="font-weight:700;font-size:1rem">${i.quantity}× ${esc(i.name)}</div>
+  return `<div class="${i.done_at ? 'is-done' : ''}" data-oi="${i.id}" style="border:1px solid var(--color-border);border-radius:12px;padding:14px;margin-bottom:12px;background:#fff">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+      <div style="font-weight:700;font-size:1rem;flex:1">${i.quantity}× ${esc(i.name)}</div>
+      ${orderDoneBox(i)}
       <div style="white-space:nowrap"><span style="color:var(--color-muted);font-size:0.82rem">${i.quantity > 1 ? i.quantity + ' × ' + fmt(i.price) + ' = ' : ''}</span><strong>${fmt(i.price * i.quantity)}</strong></div>
     </div>
     ${top ? `<table style="border-collapse:collapse;margin-top:6px">${top}</table>` : ''}
     ${blocks}
   </div>`;
 }
-function ordZoom(idx) {
-  const d = ordDesigns[idx]; if (!d) return;
+function ordZoom(idx, fromList) {
+  const d = (fromList ? listDesigns : ordDesigns)[idx]; if (!d) return;
   const o = document.createElement('div');
   o.style.cssText = 'position:fixed;inset:0;z-index:6000;background:rgba(20,15,12,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;cursor:zoom-out';
   o.innerHTML = ordPreview(d.g, d.ctx, Math.min(window.innerWidth - 32, 720)) + '<div style="color:#fff;font-size:0.85rem">Vorschau – Schrift und Größen sind angenähert. Klicken zum Schließen.</div>';
