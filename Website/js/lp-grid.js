@@ -12,7 +12,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function card(p) {
     const img = p.image_url ? `<div class="pcard__img" role="img" aria-label="${esc(p.name)} mit Namen bestickt" style="background-image:url('${esc(p.image_url)}')"></div>` : `<div class="pcard__img"></div>`;
-    return `<a class="pcard" href="/product.html?slug=${encodeURIComponent(p.slug)}">${img}<div class="pcard__name">${esc(p.name)}</div><div class="pcard__price">${euro(p.price)}</div></a>`;
+    return `<a class="pcard" href="/product.html?slug=${encodeURIComponent(p.slug)}">${img}<div class="pcard__name">${esc(p.name)}</div><div class="pcard__sub">Mit Namen bestickt</div><div class="pcard__price">${euro(p.price)}</div></a>`;
   }
   async function run() {
     const grids = document.querySelectorAll('[data-lp-grid]');

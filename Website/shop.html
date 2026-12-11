@@ -145,6 +145,7 @@
         <li><a href="/shop.html">Alle Produkte</a></li>
         <li><a href="/qualitaet.html">Qualität</a></li>
         <li><a href="/ueber-uns.html">Über uns</a></li>
+        <li><a href="/anfrage.html">Sonstige Anfragen</a></li>
       </ul>
       <div class="nav-icons">
         <a href="#" aria-label="Suchen" onclick="document.querySelector('.shop-toolbar').classList.add('show');document.getElementById('search-input').focus();return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></a>
@@ -469,7 +470,12 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
            onmouseenter="previewCardColor('${p.id}','${encodeURIComponent(k)}')"
            onclick="event.preventDefault();event.stopPropagation();setCardColor('${p.id}','${encodeURIComponent(k)}')"
            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();setCardColor('${p.id}','${encodeURIComponent(k)}')}"></span>`).join('')}</span>` : '';
-      return `<div class="pcard-wrap" data-pid="${p.id}"><a class="pcard" href="${href}">${img}<div class="pcard__name">${esc(p.name)}</div><div class="pcard__price">${euro(p.price)}</div>${Number(p.compare_price) > Number(p.price) ? `<div class="pcard__was"><span>Einzeln <s>${euro(p.compare_price)}</s></span><span class="pcard__save">Du sparst ${euro(p.compare_price - p.price)}</span></div>` : ''}${sw}</a></div>`;
+      // Zusatzzeile: was man bekommt + Zahl der Farben (nur echte Angaben)
+      const nCol = (Array.isArray(p.colors) ? p.colors.length : 0) || colors.length;
+      const sub = 'Mit Namen bestickt' + (nCol > 1 ? ' · ' + nCol + ' Farben' : '');
+      const sale = Number(p.compare_price) > Number(p.price);
+      const price = sale ? `<s>${euro(p.compare_price)}</s><span class="pcard__now">${euro(p.price)}</span>` : euro(p.price);
+      return `<div class="pcard-wrap" data-pid="${p.id}"><a class="pcard" href="${href}">${img}<div class="pcard__name">${esc(p.name)}</div><div class="pcard__sub">${sub}</div><div class="pcard__price">${price}</div>${sw}</a></div>`;
     }
 
     function renderGrid(list) {

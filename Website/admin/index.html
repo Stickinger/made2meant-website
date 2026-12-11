@@ -928,12 +928,21 @@
       <div id="tab-analytics" class="tab-panel">
         <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
           <h2>Analytics & Link Tracking</h2>
-          <select id="an-range" onchange="loadAnalytics()" style="padding:8px 12px;border:1px solid var(--color-border);border-radius:8px;font-family:inherit">
-            <option value="1">Heute</option>
-            <option value="7">Letzte 7 Tage</option>
-            <option value="30" selected>Letzte 30 Tage</option>
-            <option value="90">Letzte 90 Tage</option>
-          </select>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <select id="an-range" onchange="anRangeChanged()" style="padding:8px 12px;border:1px solid var(--color-border);border-radius:8px;font-family:inherit">
+              <option value="1">Heute</option>
+              <option value="7">Letzte 7 Tage</option>
+              <option value="30" selected>Letzte 30 Tage</option>
+              <option value="90">Letzte 90 Tage</option>
+              <option value="custom">Eigener Zeitraum …</option>
+            </select>
+            <span id="an-custom" style="display:none;align-items:center;gap:6px;flex-wrap:wrap">
+              <label for="an-from" style="font-size:.82rem;color:var(--color-muted)">von</label>
+              <input type="date" id="an-from" onchange="loadAnalytics()" style="padding:7px 10px;border:1px solid var(--color-border);border-radius:8px;font-family:inherit">
+              <label for="an-to" style="font-size:.82rem;color:var(--color-muted)">bis</label>
+              <input type="date" id="an-to" onchange="loadAnalytics()" style="padding:7px 10px;border:1px solid var(--color-border);border-radius:8px;font-family:inherit">
+            </span>
+          </div>
         </div>
         <p style="color:var(--color-muted);font-size:.82rem;margin:-8px 0 18px">Eigene Statistik ohne Cookies: gezählt werden Seitenaufrufe, angesehene Produkte, Klicks, Warenkorb und Kasse. Produktseiten, Warenkorb, Kasse und Klicks werden erst seit 07.11.2026 erfasst.</p>
 
@@ -5038,15 +5047,46 @@ async function saveHomeRecs() {
 // ANALYTICS
 // ══════════════════════════════════════════
 
+// Tages-Schlüssel in Ortszeit (JJJJ-MM-TT)
+function anDayKey(d) {
+  d = new Date(d);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+// Auswahl "Eigener Zeitraum" blendet die zwei Datumsfelder ein
+function anRangeChanged() {
+  const custom = document.getElementById('an-range').value === 'custom';
+  document.getElementById('an-custom').style.display = custom ? 'inline-flex' : 'none';
+  if (custom) {
+    const from = document.getElementById('an-from'), to = document.getElementById('an-to');
+    const today = anDayKey(new Date());
+    from.max = to.max = today;
+    if (!to.value) to.value = today;
+    if (!from.value) { const d = new Date(); d.setDate(d.getDate() - 29); from.value = anDayKey(d); }
+  }
+  loadAnalytics();
+}
+
 async function loadAnalytics() {
-  const days = parseInt(document.getElementById('an-range')?.value || '30', 10);
-  const since = new Date(); since.setHours(0,0,0,0); since.setDate(since.getDate() - (days - 1));
+  const range = document.getElementById('an-range')?.value || '30';
+  let since, until;
+  if (range === 'custom') {
+    let a = document.getElementById('an-from').value, b = document.getElementById('an-to').value;
+    if (!a || !b) return;
+    if (a > b) { [a, b] = [b, a]; document.getElementById('an-from').value = a; document.getElementById('an-to').value = b; }
+    since = new Date(a + 'T00:00:00'); until = new Date(b + 'T00:00:00');
+  } else {
+    until = new Date(); until.setHours(0,0,0,0);
+    since = new Date(until); since.setDate(since.getDate() - (parseInt(range, 10) - 1));
+  }
+  const days = Math.round((until - since) / 864e5) + 1;
+  const end = new Date(until); end.setDate(end.getDate() + 1);   // exklusives Ende (Folgetag 00:00)
 
   // Alle Zeilen holen (Supabase liefert max. 1000 pro Abfrage)
   const all = [];
   for (let from = 0; ; from += 1000) {
     const { data, error } = await db.from('page_views').select('page, referrer, created_at')
-      .gte('created_at', since.toISOString()).order('created_at').range(from, from + 999);
+      .gte('created_at', since.toISOString()).lt('created_at', end.toISOString()).order('created_at').range(from, from + 999);
     if (error || !data) break;
     all.push(...data);
     if (data.length < 1000) break;
@@ -5072,7 +5112,8 @@ async function loadAnalytics() {
 
   const views = all.filter(v => !String(v.page).startsWith('event:'));
   const events = all.filter(v => String(v.page).startsWith('event:'));
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKey = anDayKey(new Date());
+  const includesToday = anDayKey(until) === todayKey;
 
   // Seiten, Produkte, Herkunft, Kampagnen
   const pages = {}, prodViews = {}, prodCart = {}, sources = {}, camps = {}, clicks = {};
@@ -5111,18 +5152,19 @@ async function loadAnalytics() {
   const kpi = (label, val, sub, cls = '') => `<div class="stat-card ${cls}"><div class="stat-card__label">${label}</div><div class="stat-card__value">${val}</div><div class="stat-card__sub">${sub}</div></div>`;
   const pct = (a, b) => b ? Math.round(a / b * 100) + ' %' : '–';
   document.getElementById('an-kpis').innerHTML =
-    kpi('Seitenaufrufe', views.length, `heute: ${views.filter(v => v.created_at?.slice(0, 10) === todayKey).length}`, 'stat-card--primary') +
+    kpi('Seitenaufrufe', views.length, includesToday ? `heute: ${views.filter(v => anDayKey(v.created_at) === todayKey).length}` : `Ø ${(Math.round(views.length / days * 10) / 10).toLocaleString('de-AT')} pro Tag`, 'stat-card--primary') +
     kpi('Produkte angesehen', prodTotal, `${Object.keys(prodViews).length} verschiedene Produkte`) +
     kpi('In den Warenkorb', cartTotal, `${pct(cartTotal, prodTotal)} der Produktansichten`) +
     kpi('Kasse → Bestellung', `${checkout} → ${orders}`, `Kasse gestartet → abgeschlossen`, 'stat-card--accent');
 
   // Verlauf pro Tag
   const labels = [], data = [];
+  const perDay = {};
+  views.forEach(v => { count(perDay, anDayKey(v.created_at)); });
   for (let i = days - 1; i >= 0; i--) {
-    const d = new Date(); d.setDate(d.getDate() - i);
-    const key = d.toISOString().slice(0, 10);
+    const d = new Date(until); d.setDate(d.getDate() - i);
     labels.push(days <= 10 || i % Math.ceil(days / 8) === 0 ? d.toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit' }) : '');
-    data.push(views.filter(v => v.created_at?.slice(0, 10) === key).length);
+    data.push(perDay[anDayKey(d)] || 0);
   }
   renderChart('analytics-chart', labels, data, 'Aufrufe', '#42553d');
 
