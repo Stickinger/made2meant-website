@@ -699,7 +699,7 @@
   <script src="/js/cart.js"></script>
   <script src="/js/newsletter-popup.js"></script>
   <script src="/js/products.js"></script>
-  <script src="/js/motif-catalog.js"></script>
+  <script src="/js/motif-catalog.js?v=2"></script>
 
   <script>
     updateNav();
@@ -2152,7 +2152,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       3: { family: "Georgia, 'Times New Roman', Times, serif", weight: 700, skew: 0 },                      // Klassisch
     };
     // Freigestellte Motiv-Bilder (ohne Stoffhintergrund) – Ordner kann später durch bessere Dateien ersetzt werden
-    function motifCutout(m) { return m.code ? `/assets/motive-frei/${m.code.toLowerCase()}.webp` : m.url; }
+    function motifCutout(m) { return m.code ? `/assets/motive-frei/${m.code.toLowerCase()}.webp?v=2` : m.url; }
     const PLACE_XY = { rechts: [80, 50], links: [20, 50], ueber: [50, 20], unter: [50, 80] };
     const PLACE_ORDER = { rechts: ['rechts', 'links', 'ueber', 'unter'], links: ['links', 'rechts', 'ueber', 'unter'],
                           ueber: ['ueber', 'unter', 'rechts', 'links'], unter: ['unter', 'ueber', 'rechts', 'links'] };

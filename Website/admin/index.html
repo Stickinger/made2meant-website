@@ -1279,9 +1279,9 @@
         </div>
 
         <div class="field form-full">
-          <label>Beispielfotos im Gestalter <span style="font-weight:400;color:var(--color-muted)">— bis zu 4 Fotos „so sieht es gestickt aus", neben der Vorschau</span></label>
+          <label>Beispielfotos <span style="font-weight:400;color:var(--color-muted)">— bis zu 4 Fotos „so sieht es gestickt aus", die der Kunde beim Gestalten neben der Vorschau sieht</span></label>
           <p style="font-size:0.82rem;color:var(--color-muted);margin:2px 0 12px">
-            Hier bestimmst du, welche Fotos der Kunde beim Gestalten dieses Produkts als Beispiel sieht. Leer lassen = die Fotos aus der Motiv-Empfehlung oben, sonst unsere Standardfotos.
+            Lade hier die Fotos hoch, die bei diesem Produkt als Beispiel erscheinen sollen. Sie ersetzen die bisherigen Beispielfotos vollständig. Leer lassen = die Fotos aus der Motiv-Empfehlung, sonst unsere eingebauten Standardfotos.
           </p>
           <div id="p-examples"></div>
           <button type="button" class="btn-sm btn-sm--outline" style="margin-top:8px" onclick="addExample()">+ Beispielfoto hinzufügen</button>
@@ -1547,7 +1547,7 @@
 <script src="/js/supabase.js"></script>
 <script src="/js/auth.js"></script>
 <script src="/js/catalog.js"></script>
-<script src="/js/motif-catalog.js"></script>
+<script src="/js/motif-catalog.js?v=2"></script>
 <script src="/js/faq.js"></script>
 <script>
 
@@ -2278,7 +2278,7 @@ function openSizeEditor(i) {
   closeSizeEditor(true);
   const col = a && a.dark ? '#f3ead9' : '#1a1a1a';
   const inner = `<div id="size-name" style="position:absolute;left:40%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;line-height:1.08;color:${col}"></div>
-      <img id="size-motif" src="/assets/motive-frei/a1.webp" alt="" style="position:absolute;left:80%;top:50%;transform:translate(-50%,-50%);max-width:none;max-height:none">`;
+      <img id="size-motif" src="/assets/motive-frei/a1.webp?v=2" alt="" style="position:absolute;left:80%;top:50%;transform:translate(-50%,-50%);max-width:none;max-height:none">`;
   const stage = a
     ? `<div class="area-img"><img src="${esc(cv.photos[lbl])}" alt=""><div class="area-rect" id="size-rect" style="left:${a.x * 100}%;top:${a.y * 100}%;width:${a.w * 100}%;height:${a.h * 100}%;cursor:default;container-type:inline-size;box-shadow:0 0 0 1px rgba(0,0,0,.65)">${inner}</div></div>`
     : `<div style="position:relative;align-self:center;width:min(80vw,460px);aspect-ratio:4/3;background:#efe7da;border-radius:6px;line-height:0"><div id="size-rect" style="position:absolute;inset:8%;border:2px dashed rgba(60,45,35,.45);border-radius:10px;container-type:inline-size">${inner}</div></div>`;
@@ -2911,6 +2911,7 @@ function renderExamples() {
       <button type="button" class="btn-sm btn-sm--outline" title="Nach hinten" onclick="moveExample(${i}, 1)" ${i === exampleItems.length - 1 ? 'disabled' : ''}>↓</button>
       <button type="button" class="btn-sm btn-sm--outline" title="Entfernen" onclick="removeExample(${i})">✕</button>
     </div>`).join('') || '<p style="color:var(--color-muted);font-size:0.85rem;">Keine eigenen Beispielfotos – es werden die Fotos aus der Motiv-Empfehlung oder unsere Standardfotos gezeigt.</p>';
+  if (typeof psecStatus === 'function') { try { psecStatus(); } catch (_) {} }
 }
 async function loadRecsFor(slug) {
   try {
@@ -3727,7 +3728,7 @@ function ordPreview(g, ctx, W) {
     const st = `position:absolute;left:${e.x}%;top:${e.y}%;transform:translate(-50%,-50%) rotate(${e.r}deg)`;
     if (e.k === 'Name') return lines.length ? `<div style="${st};white-space:nowrap;text-align:center;line-height:1.08;font-family:${font[0]};font-weight:${font[1]};font-size:${(14 * e.s).toFixed(2)}cqw;color:${thread}">${lines.map(esc).join('<br>')}</div>` : '';
     const code = (/^[A-Za-z]\d+/.exec(e.k) || [''])[0].toLowerCase();
-    return code ? `<img src="/assets/motive-frei/${code}.webp" alt="${esc(e.k)}" style="${st}${e.f ? ' scaleX(-1)' : ''};width:${(21 * e.s).toFixed(2)}cqw;max-width:none">`
+    return code ? `<img src="/assets/motive-frei/${code}.webp?v=2" alt="${esc(e.k)}" style="${st}${e.f ? ' scaleX(-1)' : ''};width:${(21 * e.s).toFixed(2)}cqw;max-width:none">`
       : `<div style="${st};font:700 3.4cqw var(--font-main);border:1px dashed #999;padding:1cqw 2cqw;border-radius:1cqw;background:rgba(255,255,255,.7)">${esc(e.k)}</div>`;
   }).join('');
   if (a) {   // echtes Foto der Stickstelle, auf den Stickbereich herangezoomt
@@ -4075,7 +4076,8 @@ const PSEC = [
   { key: 'stick',  title: 'Stickstellen',            labels: ['Stickstellen'] },
   { key: 'farben', title: 'Farben & Fotos',          labels: ['Farben & Fotos'] },
   { key: 'motive', title: 'Motive',                  labels: ['Motive'] },
-  { key: 'recs',   title: 'Motiv-Empfehlung',        labels: ['★ Unsere Motiv-Empfehlung', 'Beispielfotos im Gestalter'] },
+  { key: 'recs',   title: 'Motiv-Empfehlung',        labels: ['★ Unsere Motiv-Empfehlung'] },
+  { key: 'beispiele', title: 'Beispielfotos',         labels: ['Beispielfotos'] },
   { key: 'info',   title: 'Produktdetails (Material, Maße, Pflege)', labels: ['Produktdetails'] },
   { key: 'seo',    title: 'SEO & Tags',              labels: ['SEO Titel', 'SEO Beschreibung', 'Tags'] },
 ];
@@ -4115,6 +4117,7 @@ function psecStatus() {
     farben: [many(colorVariants.length, 'Farbe', 'Farben'), colorVariants.some(c => colorStockNum(c) === 0) ? colorVariants.filter(c => colorStockNum(c) === 0).length + ' ausverkauft' : ''].filter(Boolean).join(' · '),
     motive: many(motifItems.length, 'eigenes Motiv', 'eigene Motive'),
     recs: many(recItems.length, 'Empfehlung', 'Empfehlungen'),
+    beispiele: many(exampleItems.filter(r => r.img).length, 'Foto', 'Fotos'),
     info: [v('pi-material') && 'Material', v('pi-size') && 'Maße', v('pi-care') && 'Pflege'].filter(Boolean).join(', '),
     seo: [v('p-seo-title') && 'Titel', v('p-seo-desc') && 'Beschreibung', v('p-tags') && 'Tags'].filter(Boolean).join(', '),
   };
