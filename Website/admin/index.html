@@ -2877,6 +2877,7 @@ function renderRecs() {
       </div>
       <input type="text" placeholder="Titel, z.B. Rehkitz & Wildblumen" value="${e(r.title)}" oninput="setRec(${i},'title',this.value)" style="flex:1;min-width:160px">
       <input type="text" placeholder="Motiv-Nr., z.B. A1, A9" value="${e(r.codes)}" oninput="setRec(${i},'codes',this.value.toUpperCase())" style="width:150px;text-transform:uppercase">
+      ${r.img ? `<button type="button" class="btn-sm btn-sm--outline" title="Foto um 90° nach rechts drehen" onclick="rotateRec(${i}, this)">↻ Drehen</button>` : ''}
       ${r.img ? `<button type="button" class="btn-sm btn-sm--outline" onclick="recItems[${i}].img='';renderRecs()">Foto weg</button>` : ''}
       <button type="button" class="btn-sm btn-sm--outline" onclick="removeRec(${i})">✕</button>
     </div>`).join('') || '<p style="color:var(--color-muted);font-size:0.85rem;">Keine eigenen Empfehlungen – es werden unsere Standard-Vorschläge gezeigt.</p>';
@@ -2890,6 +2891,21 @@ async function handleExamplePhoto(i, file) {
   if (!file) return;
   const url = await uploadToStorage(file);
   if (url) { exampleItems[i].img = url; renderExamples(); }
+}
+// Foto um 90° drehen (wird gedreht neu gespeichert; gilt nach „Produkt speichern")
+async function rotateExample(i, btn) {
+  const url = exampleItems[i] && exampleItems[i].img; if (!url) return;
+  if (btn) { btn.disabled = true; btn.textContent = 'Dreht …'; }
+  try { const neu = await rotateStoredImage(url); if (neu) exampleItems[i].img = neu; }
+  catch (e) { alert('Drehen hat nicht geklappt: ' + e.message); }
+  renderExamples();
+}
+async function rotateRec(i, btn) {
+  const url = recItems[i] && recItems[i].img; if (!url) return;
+  if (btn) { btn.disabled = true; btn.textContent = 'Dreht …'; }
+  try { const neu = await rotateStoredImage(url); if (neu) recItems[i].img = neu; }
+  catch (e) { alert('Drehen hat nicht geklappt: ' + e.message); }
+  renderRecs();
 }
 function renderExamples() {
   const box = document.getElementById('p-examples');
@@ -2907,6 +2923,7 @@ function renderExamples() {
         <input type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="handleExamplePhoto(${i}, this.files[0]); this.value=''">
       </div>
       <input type="text" placeholder="Kurze Beschreibung, z.B. „Emma“ mit Hase (optional)" value="${e(r.alt)}" oninput="exampleItems[${i}].alt = this.value" style="flex:1;min-width:180px">
+      ${r.img ? `<button type="button" class="btn-sm btn-sm--outline" title="Foto um 90° nach rechts drehen" onclick="rotateExample(${i}, this)">↻ Drehen</button>` : ''}
       <button type="button" class="btn-sm btn-sm--outline" title="Nach vorne" onclick="moveExample(${i}, -1)" ${i === 0 ? 'disabled' : ''}>↑</button>
       <button type="button" class="btn-sm btn-sm--outline" title="Nach hinten" onclick="moveExample(${i}, 1)" ${i === exampleItems.length - 1 ? 'disabled' : ''}>↓</button>
       <button type="button" class="btn-sm btn-sm--outline" title="Entfernen" onclick="removeExample(${i})">✕</button>
