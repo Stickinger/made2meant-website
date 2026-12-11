@@ -1994,16 +1994,20 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
     }
 
     async function loadMotifRecs(slug) {
-      let own = null;
+      let own = null, ex = null;
       try {
         const { data } = await db.from('settings').select('value').eq('key', 'site_images').maybeSingle();
         own = data && data.value && data.value.motif_recs && data.value.motif_recs[slug];
+        ex = data && data.value && data.value.example_photos && data.value.example_photos[slug];   // Admin: „Beispielfotos im Gestalter"
       } catch (_) {}
       const base = (Array.isArray(own) && own.length) ? own
         : ((MOTIF_REC_DEFAULTS.find(d => d.match.test(String(slug || '').toLowerCase())) || {}).recs || []);
       MOTIF_RECS = buildRecs(base); setTexRecs();
-      OWN_REC_PHOTOS = (Array.isArray(own) ? own : []).filter(r => r && r.img).slice(0, 4)
-        .map(r => ({ img: r.img, alt: 'Echt gestickt' + (r.title ? ': ' + r.title : '') }));
+      // Beispielfotos: zuerst das eigene Feld aus dem Admin, sonst die Fotos der Motiv-Empfehlungen (sonst die eingebauten)
+      const exOwn = (Array.isArray(ex) ? ex : []).filter(r => r && r.img).slice(0, 4);
+      OWN_REC_PHOTOS = exOwn.length ? exOwn.map(r => ({ img: r.img, alt: 'Echt gestickt' + (r.alt ? ': ' + r.alt : '') }))
+        : (Array.isArray(own) ? own : []).filter(r => r && r.img).slice(0, 4)
+          .map(r => ({ img: r.img, alt: 'Echt gestickt' + (r.title ? ': ' + r.title : '') }));
       renderMotifRecs();
       if (OWN_REC_PHOTOS.length) { try { renderDesign(); } catch (_) {} }
     }
@@ -2305,7 +2309,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
           if (R.length < 40) return;
           const med = a => a.sort((p, q) => p - q)[a.length >> 1];
           _toneCache[url] = `rgb(${med(R)},${med(G)},${med(B)})`;
-          const st = document.getElementById('dz-stage'); if (st) st.style.backgroundColor = _toneCache[url];
+          // Zeigt die Bühne das echte Produktfoto, bleibt ihr Untergrund hell wie der Foto-Hintergrund (sonst entsteht ein grauer Rahmen ums Foto)
+          const st = document.getElementById('dz-stage'); if (st && !st.classList.contains('dz__stage--product')) st.style.backgroundColor = _toneCache[url];
         } catch (_) {}
       };
       im.src = url;
@@ -2513,7 +2518,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const slug = String((part ? part.slug : currentProduct?.slug) || '').toLowerCase();
       return TEXTILE_STAGES.find(t => t.match.test(slug)) || null;
     }
-    let _texLayout = null;
+    let _texLayout = null, _texRO = null;   // _texRO: richtet das Foto neu aus, sobald sich die Größe der Bühne ändert
     window.addEventListener('resize', () => { if (_texLayout) _texLayout(); });
     // Im Admin eingestellte Stickstelle: Rahmen auf dem leeren Foto der Stickstelle, je Farbe (positions[].areas[Farbe]).
     // Hat Vorrang vor den festen Werten in TEXTILE_STAGES.
@@ -2538,6 +2543,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
     function dzToggleFull() { dzFull = !dzFull; renderDesign(); }
     function applyTextileProduct() {
       const T0 = textileStageCfg(); _texLayout = null;
+      if (_texRO) { _texRO.disconnect(); _texRO = null; }
       const part = curPart();
       const cu = customStage();
       const T = cu ? { aspect: cu.a.a, rect: { dx: 0, dy: 0, w: cu.a.w, h: cu.a.h }, pad: T0 && T0.pad, padM: T0 && T0.padM } : T0;
@@ -2571,6 +2577,9 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         st.style.backgroundPosition = `${((H.left - S.left) - R.l * bw).toFixed(1)}px ${((H.top - S.top) - R.t * bh).toFixed(1)}px`;
       };
       _texLayout(); requestAnimationFrame(() => { if (_texLayout) _texLayout(); });
+      // Beim Öffnen ändert die Bühne noch ihre Größe (Fenster blendet ein, Beispielfotos rücken zur Seite, Schrift lädt).
+      // Ohne Nachführen sitzt das Foto dann zu klein/verschoben und man sieht den hellen Untergrund.
+      if (window.ResizeObserver) { _texRO = new ResizeObserver(() => { if (_texLayout) _texLayout(); }); _texRO.observe(st); _texRO.observe(hoop); }
       if (!cfg.threadTouched) { const want = c.dark ? 'Creme' : 'Schwarz'; if (!cfg.threadColor || cfg.threadColor.name !== want) selectThread(want, true); }
       return true;
     }

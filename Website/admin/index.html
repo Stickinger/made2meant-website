@@ -1279,6 +1279,15 @@
         </div>
 
         <div class="field form-full">
+          <label>Beispielfotos im Gestalter <span style="font-weight:400;color:var(--color-muted)">— bis zu 4 Fotos „so sieht es gestickt aus", neben der Vorschau</span></label>
+          <p style="font-size:0.82rem;color:var(--color-muted);margin:2px 0 12px">
+            Hier bestimmst du, welche Fotos der Kunde beim Gestalten dieses Produkts als Beispiel sieht. Leer lassen = die Fotos aus der Motiv-Empfehlung oben, sonst unsere Standardfotos.
+          </p>
+          <div id="p-examples"></div>
+          <button type="button" class="btn-sm btn-sm--outline" style="margin-top:8px" onclick="addExample()">+ Beispielfoto hinzufügen</button>
+        </div>
+
+        <div class="field form-full">
           <label>Produktdetails <span style="font-weight:400;color:var(--color-muted)">— unten auf der Produktseite. Leer lassen = unser Standardtext (grau vorausgefüllt)</span></label>
           <label for="pi-material" style="font-size:0.8rem;margin-top:6px">Material</label>
           <textarea id="pi-material" rows="2"></textarea>
@@ -2872,11 +2881,45 @@ function renderRecs() {
       <button type="button" class="btn-sm btn-sm--outline" onclick="removeRec(${i})">✕</button>
     </div>`).join('') || '<p style="color:var(--color-muted);font-size:0.85rem;">Keine eigenen Empfehlungen – es werden unsere Standard-Vorschläge gezeigt.</p>';
 }
+// ── Beispielfotos im Gestalter je Produkt (settings.site_images.example_photos = { slug: [{img, alt}] }) ──
+let exampleItems = [], examplePhotosAll = {};
+function addExample() { if (exampleItems.length >= 4) return; exampleItems.push({ img: '', alt: '' }); renderExamples(); }
+function removeExample(i) { exampleItems.splice(i, 1); renderExamples(); }
+function moveExample(i, d) { const j = i + d; if (j < 0 || j >= exampleItems.length) return; [exampleItems[i], exampleItems[j]] = [exampleItems[j], exampleItems[i]]; renderExamples(); }
+async function handleExamplePhoto(i, file) {
+  if (!file) return;
+  const url = await uploadToStorage(file);
+  if (url) { exampleItems[i].img = url; renderExamples(); }
+}
+function renderExamples() {
+  const box = document.getElementById('p-examples');
+  if (!box) return;
+  const e = v => String(v ?? '').replace(/"/g, '&quot;');
+  box.innerHTML = exampleItems.map((r, i) => `
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap;border:1px solid var(--color-border);border-radius:var(--radius);padding:10px;">
+      ${r.img ? `<img src="${e(r.img)}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:6px;">` : ''}
+      <div class="dropzone dropzone--row" tabindex="0" role="button" aria-label="Foto hochladen"
+           onclick="this.querySelector('input[type=file]').click()"
+           ondragover="event.preventDefault();this.classList.add('dropzone--over')"
+           ondragleave="this.classList.remove('dropzone--over')"
+           ondrop="event.preventDefault();this.classList.remove('dropzone--over');handleExamplePhoto(${i}, event.dataTransfer.files[0])">
+        ${r.img ? 'Foto ersetzen' : 'Foto ziehen / klicken'}
+        <input type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="handleExamplePhoto(${i}, this.files[0]); this.value=''">
+      </div>
+      <input type="text" placeholder="Kurze Beschreibung, z.B. „Emma“ mit Hase (optional)" value="${e(r.alt)}" oninput="exampleItems[${i}].alt = this.value" style="flex:1;min-width:180px">
+      <button type="button" class="btn-sm btn-sm--outline" title="Nach vorne" onclick="moveExample(${i}, -1)" ${i === 0 ? 'disabled' : ''}>↑</button>
+      <button type="button" class="btn-sm btn-sm--outline" title="Nach hinten" onclick="moveExample(${i}, 1)" ${i === exampleItems.length - 1 ? 'disabled' : ''}>↓</button>
+      <button type="button" class="btn-sm btn-sm--outline" title="Entfernen" onclick="removeExample(${i})">✕</button>
+    </div>`).join('') || '<p style="color:var(--color-muted);font-size:0.85rem;">Keine eigenen Beispielfotos – es werden die Fotos aus der Motiv-Empfehlung oder unsere Standardfotos gezeigt.</p>';
+}
 async function loadRecsFor(slug) {
   try {
     const { data } = await db.from('settings').select('value').eq('key', 'site_images').maybeSingle();
     motifRecsAll = (data && data.value && data.value.motif_recs) || {};
-  } catch (_) { motifRecsAll = {}; }
+    examplePhotosAll = (data && data.value && data.value.example_photos) || {};
+  } catch (_) { motifRecsAll = {}; examplePhotosAll = {}; }
+  exampleItems = (examplePhotosAll[slug] || []).map(r => ({ img: r.img || '', alt: r.alt || '' }));
+  renderExamples();
   recItems = (motifRecsAll[slug] || []).map(r => ({ title: r.title || '', codes: (r.codes || []).join(', '), img: r.img || '' }));
   renderRecs();
   // Produktdetails
@@ -2909,10 +2952,14 @@ async function saveRecsFor(slug, oldSlug) {
   const mine = {};
   ['material', 'size', 'care'].forEach(k => { const v = (document.getElementById('pi-' + k)?.value || '').trim(); if (v) mine[k] = v; });
   if (Object.keys(mine).length) pinfo[slug] = mine; else delete pinfo[slug];
-  const value = { ...((cur && cur.value) || {}), motif_recs: all, product_info: pinfo };
+  const exAll = { ...examplePhotosAll };
+  if (oldSlug && oldSlug !== slug) delete exAll[oldSlug];
+  const exMine = exampleItems.filter(r => r.img).slice(0, 4).map(r => ({ img: r.img, alt: (r.alt || '').trim() }));
+  if (exMine.length) exAll[slug] = exMine; else delete exAll[slug];
+  const value = { ...((cur && cur.value) || {}), motif_recs: all, product_info: pinfo, example_photos: exAll };
   const { error } = await db.from('settings').upsert({ key: 'site_images', value, updated_at: new Date().toISOString() }, { onConflict: 'key' });
   if (error) { alert('Empfehlungen konnten nicht gespeichert werden: ' + error.message); return false; }
-  motifRecsAll = all; productInfoAll = pinfo;
+  motifRecsAll = all; productInfoAll = pinfo; examplePhotosAll = exAll;
   return true;
 }
 
@@ -3012,7 +3059,7 @@ async function openProductModal(product = null) {
   renderColorVariants();
   renderMotifs();
   recSlugAtOpen = product?.slug || '';
-  recItems = []; renderRecs(); loadRecsFor(recSlugAtOpen);
+  recItems = []; renderRecs(); exampleItems = []; renderExamples(); loadRecsFor(recSlugAtOpen);
 
   // Erweiterte Optionen befüllen (ohne die Farbe, die der Farben-Bereich verwaltet)
   document.getElementById('p-options').innerHTML = '';
@@ -4028,7 +4075,7 @@ const PSEC = [
   { key: 'stick',  title: 'Stickstellen',            labels: ['Stickstellen'] },
   { key: 'farben', title: 'Farben & Fotos',          labels: ['Farben & Fotos'] },
   { key: 'motive', title: 'Motive',                  labels: ['Motive'] },
-  { key: 'recs',   title: 'Motiv-Empfehlung',        labels: ['★ Unsere Motiv-Empfehlung'] },
+  { key: 'recs',   title: 'Motiv-Empfehlung',        labels: ['★ Unsere Motiv-Empfehlung', 'Beispielfotos im Gestalter'] },
   { key: 'info',   title: 'Produktdetails (Material, Maße, Pflege)', labels: ['Produktdetails'] },
   { key: 'seo',    title: 'SEO & Tags',              labels: ['SEO Titel', 'SEO Beschreibung', 'Tags'] },
 ];
@@ -4822,13 +4869,14 @@ async function saveSiteImages() {
     qualitySlides: (siteImages.qualitySlides || []).map(s => ({ img: (s.img || '').trim(), cap: (s.cap || '').trim() })).filter(s => s.img),
     galleryHidden: [...new Set(siteImages.galleryHidden || [])],
   };
-  // Motiv-Empfehlungen liegen im selben Eintrag (öffentlich lesbar) – nicht überschreiben
-  try {
-    const { data: cur } = await db.from('settings').select('value').eq('key', 'site_images').maybeSingle();
-    if (cur && cur.value && cur.value.motif_recs) payload.motif_recs = cur.value.motif_recs;
-    if (cur && cur.value && cur.value.product_info) payload.product_info = cur.value.product_info;
-    if (cur && cur.value && Array.isArray(cur.value.recs)) payload.recs = cur.value.recs;
-  } catch (_) {}
+  // Im selben Eintrag liegen auch Motiv-Empfehlungen, Beispielfotos, Produktdetails, Design-Empfehlungen und FAQ:
+  // alles, was diese Seite nicht selbst pflegt, bleibt unverändert erhalten.
+  {
+    const { data: cur, error: readErr } = await db.from('settings').select('value').eq('key', 'site_images').maybeSingle();
+    if (readErr) { if (msg) { msg.style.color = '#b3402e'; msg.textContent = 'Konnte nicht gespeichert werden: ' + readErr.message; } return; }
+    const keep = (cur && cur.value) || {};
+    Object.keys(keep).forEach(k => { if (!(k in payload)) payload[k] = keep[k]; });
+  }
   const { error } = await db.from('settings')
     .upsert({ key: 'site_images', value: payload, updated_at: new Date().toISOString() }, { onConflict: 'key' });
   if (error) {
