@@ -5043,7 +5043,7 @@ function setHomeRec(i, k, v, rerender) {
 function addHomeRec() { homeRecs.push({ id: hrId(), layout: null, sample: '', product: '', farbe: '', motiv: [], schrift: 1, garn: '', img: '', titel: '' }); renderHomeRecs(); }
 function removeHomeRec(i) { homeRecs.splice(i, 1); renderHomeRecs(); }
 function moveHomeRec(i, d) { const j = i + d; if (j < 0 || j >= homeRecs.length) return; [homeRecs[i], homeRecs[j]] = [homeRecs[j], homeRecs[i]]; renderHomeRecs(); }
-function addHomeRecMotif(i, code) { const r = homeRecs[i]; if (!r || !code) return; if (!r.motiv.includes(code)) r.motiv.push(code); renderHomeRecs(); }
+function addHomeRecMotif(i, code) { const r = homeRecs[i]; if (!r || !code) return; if (r.motiv.filter(c => c === code).length >= 6) return; r.motiv.push(code); renderHomeRecs(); }   // dasselbe Motiv darf mehrfach vorkommen
 function removeHomeRecMotif(i, k) { if (homeRecs[i]) { homeRecs[i].motiv.splice(k, 1); renderHomeRecs(); } }
 async function uploadHomeRec(i, file) { if (!file) return; const url = await uploadToStorage(file); if (url && homeRecs[i]) { homeRecs[i].img = url; renderHomeRecs(); } }
 // Design im echten Designer der Produktseite bearbeiten (eigenes Fenster); das Ergebnis kommt per Nachricht zurück
@@ -5267,6 +5267,15 @@ async function init() {
     window.location.href = '/admin/finanzen.html#shop-admin';
     return;
   }
+
+  // Arbeiten im Shop-Admin hält die gemeinsame Anmeldung wach (der Finanzbereich
+  // meldet sonst nach 15 Minuten ohne Eingabe alle Admin-Tabs ab).
+  { let wrote = 0; const mark = () => { const n = Date.now(); if (n - wrote > 20000) { wrote = n; try { localStorage.setItem('m2m_admin_active', String(n)); } catch (_) {} } };
+    mark(); ['pointerdown', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, mark, { passive: true })); }
+  // Wurde in einem anderen Tab abgemeldet: klar sagen, statt später beim Speichern zu scheitern
+  db.auth.onAuthStateChange(ev => {
+    if (ev === 'SIGNED_OUT') { alert('Du wurdest abgemeldet (z. B. automatisch nach 15 Minuten ohne Eingabe im Finanzbereich). Bitte melde dich neu an. Nicht gespeicherte Änderungen bitte danach noch einmal eintragen.'); window.location.href = '/login.html?next=/admin/index.html'; }
+  });
 
   // Dieses Gerät nicht in der Besucherstatistik mitzählen (siehe js/track.js)
   try { localStorage.setItem('m2m_notrack', '1'); } catch (_) {}

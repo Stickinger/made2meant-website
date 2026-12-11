@@ -147,11 +147,18 @@ async function start() {
   showTab('overview');
 }
 
-// Automatische Abmeldung nach 15 Minuten ohne Eingabe
+// Automatische Abmeldung nach 15 Minuten ohne Eingabe.
+// Die Anmeldung gilt für alle offenen Admin-Tabs gemeinsam, deshalb zählt auch,
+// ob im Shop-Admin gerade gearbeitet wird (gemeinsamer Zeitstempel m2m_admin_active).
 function watchIdle() {
-  let last = Date.now();
-  ['pointerdown', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, () => { last = Date.now(); }, { passive: true }));
-  setInterval(() => { if (Date.now() - last > 15 * 60 * 1000) logout(); }, 30000);
+  let last = Date.now(), wrote = 0;
+  const mark = () => { last = Date.now(); if (last - wrote > 20000) { wrote = last; try { localStorage.setItem('m2m_admin_active', String(last)); } catch (_) {} } };
+  mark();
+  ['pointerdown', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, mark, { passive: true }));
+  setInterval(() => {
+    let other = 0; try { other = Number(localStorage.getItem('m2m_admin_active')) || 0; } catch (_) {}
+    if (Date.now() - Math.max(last, other) > 15 * 60 * 1000) logout();
+  }, 30000);
 }
 async function logout() {
   await db.auth.signOut();

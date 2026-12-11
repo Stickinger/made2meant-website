@@ -368,6 +368,11 @@
     @media (max-width: 800px) { .howto { grid-template-columns: 1fr; gap: 20px; padding: 26px 22px; } .howto__step + .howto__step::before { display: none; } .howto__icon { flex-basis: 68px; width: 68px; height: 68px; } .howto__icon svg { width: 38px; height: 38px; } .howto__step strong { font-size: 1.12rem; } }
     /* Empfehlungen: fertige Designs, nur noch der Name fehlt */
     .recs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    /* 4, 7 oder 8 Empfehlungen: vier in einer Reihe (sonst bliebe eine Karte allein in der zweiten Reihe) */
+    @media (min-width: 901px) {
+      .recs:has(> .rec:nth-child(4):last-child), .recs:has(> .rec:nth-child(7):last-child), .recs:has(> .rec:nth-child(8):last-child) { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .recs:has(> .rec:nth-child(4):last-child) .rec__cta, .recs:has(> .rec:nth-child(7):last-child) .rec__cta, .recs:has(> .rec:nth-child(8):last-child) .rec__cta { flex: 1 1 auto; text-align: center; padding: 10px 12px; font-size: 0.86rem; }
+    }
     .rec { display: flex; flex-direction: column; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 8px 8px 18px; color: inherit; transition: border-color var(--transition), box-shadow var(--transition); }
     .rec:hover { text-decoration: none; border-color: #C9C1B4; box-shadow: 0 14px 34px rgba(40,30,22,0.10); }
     .rec__img { aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: #fff; }

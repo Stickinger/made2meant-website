@@ -1053,6 +1053,18 @@
       return t ? Object.assign({}, m, { size: t, price: MOTIF_TIER_PRICES[t] }) : m;
     }
 
+    // Dasselbe Motiv kann mehrfach gewählt werden: selectedMotifs[id] = Anzahl (true = 1).
+    // Jede weitere Kopie bekommt eine eigene Kennung „<id>#2", „<id>#3" … (für Lage/Größe im Design).
+    const MOTIF_MAX = 6;
+    function motifCount(sel, id) { const v = sel && sel[id]; return v === true ? 1 : Math.max(0, parseInt(v) || 0); }
+    function expandMotifs(sel) {
+      const out = [];
+      MOTIFS.forEach(m => { const n = motifCount(sel, m.id); for (let k = 1; k <= n; k++) out.push(k === 1 ? m : Object.assign({}, m, { id: m.id + '#' + k, base: m.id, copy: k })); });
+      return out;
+    }
+    function motifIdList(sel) { return expandMotifs(sel).map(m => m.base || m.id); }   // mit Wiederholungen
+    function motifSelFromIds(ids) { const sm = {}; (ids || []).forEach(id => { if (MOTIFS.some(m => m.id === id)) sm[id] = Math.min(MOTIF_MAX, (sm[id] || 0) + 1); }); return sm; }
+
     // Text vorhanden? / Nur-Motiv-Bestellung? (identische Regel am Server: create-checkout-session)
     const NO_TEXT_LABEL = 'Nur Motiv – ohne Text';
     function activePosIds() { return Object.keys(cfg.positions); }
@@ -1070,7 +1082,7 @@
       return POSITIONS.filter(p => p.id in cfg.positions).map(p => {
         const d = (!isMulti() || p.id === cfg.cur) ? liveDesign()
           : (cfg.designs[p.id] || { font: FONTS[0], threadColor: defaultThread(), selectedMotifs: {}, layout: null });
-        const text = String(cfg.positions[p.id].text || ''), motifs = MOTIFS.filter(m => d.selectedMotifs[m.id]).map(m => pm(m, p));
+        const text = String(cfg.positions[p.id].text || ''), motifs = expandMotifs(d.selectedMotifs).map(m => pm(m, p));
         const hasT = !!text.trim(), only = !hasT && motifs.length > 0;
         return { pos: p, c: cfg.positions[p.id], d, text, motifs, hasT, only, ready: (hasT && !!d.threadColor) || only };
       });
@@ -2070,7 +2082,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const byCode = {}; MOTIFS.forEach(m => { if (m.code) byCode[m.code] = m; });
       MOTIFS.forEach(m => { if (m.code) delete cfg.selectedMotifs[m.id]; });
       cfg.unknownMotifCodes = [];
-      tokens.forEach(t => { if (byCode[t]) cfg.selectedMotifs[byCode[t].id] = true; else cfg.unknownMotifCodes.push(t); });
+      tokens.forEach(t => { if (byCode[t]) cfg.selectedMotifs[byCode[t].id] = Math.min(MOTIF_MAX, motifCount(cfg.selectedMotifs, byCode[t].id) + 1); else cfg.unknownMotifCodes.push(t); });
       const last = tokens.map(t => byCode[t]).filter(Boolean).pop();
       if (last && cfg.motifGroup !== 'ALL') cfg.motifGroup = last.group;
       renderMotifs(); updatePrice(); checkReady();
@@ -2080,14 +2092,17 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const inp = document.getElementById('motif-codes');
       if (!inp) return;
       cfg.unknownMotifCodes = [];
-      inp.value = MOTIFS.filter(m => m.code && cfg.selectedMotifs[m.id]).map(m => m.code).join(', ');
+      inp.value = chosenMotifList().filter(m => m.code).map(m => m.code).join(', ');
     }
 
     function renderMotifChips() {
       const box = document.getElementById('motif-chosen');
       if (!box) return;
       const chosen = MOTIFS.filter(m => cfg.selectedMotifs[m.id]);
-      box.innerHTML = chosen.map(m => `<span class="mchip"><img src="${escH(m.url)}" alt="">${escH(m.label)} · + ${euro(pm(m).price)}<button type="button" class="mchip__x" aria-label="${escH(m.label)} entfernen" onclick="toggleMotif('${m.id}')">×</button></span>`).join('')
+      box.innerHTML = chosen.map(m => { const n = motifCount(cfg.selectedMotifs, m.id);
+        return `<span class="mchip"><img src="${escH(m.url)}" alt="">${n > 1 ? n + '× ' : ''}${escH(m.label)} · + ${euro(pm(m).price * n)}`
+          + `<button type="button" class="mchip__x" aria-label="${escH(m.label)} einmal weniger" title="Einmal weniger" onclick="changeMotifCount('${m.id}', -1)">${n > 1 ? '−' : '×'}</button>`
+          + (n < MOTIF_MAX ? `<button type="button" class="mchip__x" aria-label="${escH(m.label)} noch einmal hinzufügen" title="Dasselbe Motiv noch einmal" onclick="changeMotifCount('${m.id}', 1)">+</button>` : '') + `</span>`; }).join('')
         + (cfg.unknownMotifCodes || []).map(c => `<span class="mchip mchip--bad">„${escH(c)}" gibt es nicht</span>`).join('');
       renderMotifPlace(chosen);
     }
@@ -2143,7 +2158,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const id = curIds().find(k => (cfg.positions[k].text || '').trim());
       return id ? cfg.positions[id].text.trim() : '';
     }
-    function chosenMotifList() { return MOTIFS.filter(m => cfg.selectedMotifs[m.id]); }
+    function chosenMotifList() { return expandMotifs(cfg.selectedMotifs); }
 
     function presetLayout(chosen) {
       const rec = motifPlaceRec(chosen);
@@ -2165,7 +2180,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (!cfg.layout) { cfg.layout = presetLayout(chosen); return; }
       if (!cfg.layout.custom) { cfg.layout = presetLayout(chosen); return; }
       const P = presetLayout(chosen);
-      Object.keys(cfg.layout.items).forEach(id => { if (!cfg.selectedMotifs[id]) delete cfg.layout.items[id]; });
+      const keep = new Set(chosen.map(m => m.id));
+      Object.keys(cfg.layout.items).forEach(id => { if (!keep.has(id)) delete cfg.layout.items[id]; });
       chosen.forEach(m => { if (!cfg.layout.items[m.id]) cfg.layout.items[m.id] = P.items[m.id]; });
     }
     function resetLayout() { if (cfg.fixed) return; cfg.layout = null; dzSel = 'name'; renderDesign(); }
@@ -2637,7 +2653,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
             ['posinput-', 'posinput2-'].forEach(pre => { const el = document.getElementById(pre + p.id); if (el) el.value = ''; });
             c.l1 = ''; c.l2 = ''; c.text = ''; });
           updatePrice(); checkReady(); renderDesign();
-        } else { const id = dzSel; dzSel = 'name'; if (cfg.selectedMotifs[id]) toggleMotif(id); renderDesign(); }
+        } else { const id = dzSel; dzSel = 'name'; removeMotifInstance(id); renderDesign(); }
         return;
       }
       if (what === 'f') { if (dzSel === 'name') return; st.f = !st.f; dzApply(dzSel); dzChanged(); return; }
@@ -2728,10 +2744,26 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
 
     function toggleMotif(id) {
       if (cfg.selectedMotifs[id]) delete cfg.selectedMotifs[id];
-      else cfg.selectedMotifs[id] = true;
+      else cfg.selectedMotifs[id] = 1;
       syncMotifInput();
       renderMotifs();
       updatePrice(); renderCanvas(); checkReady();
+    }
+    // Dasselbe Motiv noch einmal (+1) oder einmal weniger (−1)
+    function changeMotifCount(id, delta) {
+      const n = Math.max(0, Math.min(MOTIF_MAX, motifCount(cfg.selectedMotifs, id) + delta));
+      if (n) cfg.selectedMotifs[id] = n; else delete cfg.selectedMotifs[id];
+      syncMotifInput();
+      renderMotifs();
+      updatePrice(); renderCanvas(); checkReady();
+    }
+    // Ein bestimmtes Motiv im Design entfernen (key = „<id>" oder „<id>#2"); spätere Kopien rücken nach
+    function removeMotifInstance(key) {
+      const parts = String(key).split('#'), id = parts[0], k = parseInt(parts[1]) || 1, n = motifCount(cfg.selectedMotifs, id);
+      if (!n) return;
+      const it = cfg.layout && cfg.layout.items, kk = j => j === 1 ? id : id + '#' + j;
+      if (it) { for (let j = k; j < n; j++) { if (it[kk(j + 1)]) it[kk(j)] = it[kk(j + 1)]; } delete it[kk(n)]; }
+      changeMotifCount(id, -1);
     }
 
     function setPreview(id) { cfg.previewPos = id; renderThumbs(); renderCanvas(); }
@@ -2833,7 +2865,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (cfg.step === 2) {
         if (btn) { btn.disabled = false; btn.textContent = 'In den Warenkorb'; }
         if (hint) {
-          const chosen = MOTIFS.filter(m => cfg.selectedMotifs[m.id]);
+          const chosen = chosenMotifList();
           hint.className = 'personalize-hint complete';
           hint.textContent = chosen.length
             ? `Motive: ${chosen.map(m => m.label).join(', ')}. Fertig? Ab in den Warenkorb.`
@@ -2852,7 +2884,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         const many = isMulti();
         const parts = designList().map(e => `${many ? texName(e.pos) : e.pos.label}: ${textLabel(e.text) ? '„' + textLabel(e.text) + '"' : 'nur Motiv'}${e.c.place ? ' (' + e.c.place + ')' : ''}${many && e.motifs.length ? ' + ' + e.motifs.map(m => m.code || m.label).join(', ') : ''}`);
         hint.className = 'personalize-hint complete';
-        const chosenM = many ? [] : MOTIFS.filter(m => cfg.selectedMotifs[m.id]);
+        const chosenM = many ? [] : chosenMotifList();
         hint.textContent = `Bereit — ${parts.join(' · ')}` + (!many && hasText() && cfg.threadColor ? ` · Garn: ${cfg.threadColor.name}` : '') + (chosenM.length ? ` · Motiv: ${chosenM.map(m => m.code || m.label).join(', ')}` : '');
       } else {
         hint.className = 'personalize-hint';
@@ -2863,7 +2895,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
     // Gestaltung merken, damit man sie aus dem Warenkorb heraus wieder öffnen und ändern kann
     function designSnapshot() {
       const ser = d => ({ fontNr: d.font ? d.font.nr : 1, thread: d.threadColor ? d.threadColor.name : null, threadTouched: !!d.threadTouched,
-        motifs: Object.keys(d.selectedMotifs).filter(id => d.selectedMotifs[id]), layout: d.layout ? JSON.parse(JSON.stringify(d.layout)) : null });
+        motifs: motifIdList(d.selectedMotifs), layout: d.layout ? JSON.parse(JSON.stringify(d.layout)) : null });
       const per = {}; designList().forEach(e => { per[e.pos.id] = ser(e.d); });
       return { mode: cfg.mode, capColor: cfg.capColor || null, positions: JSON.parse(JSON.stringify(cfg.positions)), ...ser(liveDesign()), per, setColors: { ...cfg.setColors } };
     }
@@ -2893,13 +2925,14 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         const co = String(o[pre + 'Design-Koordinaten'] || '').replace(/\s*\(x\/y.*$/, '');
         if (co) {
           const L = { name: { x: 50, y: 50, s: 1, r: 0 }, items: {}, custom: /^Selbst angeordnet/.test(String(o[pre + 'Design-Anordnung'] || '')) };
-          let ok = true;
+          let ok = true; const seen = {};
           co.split(' | ').forEach(part => {
             const m = part.match(/^(.*) (-?[\d.]+)\/(-?[\d.]+) (\d+) % (-?[\d.]+)°( gespiegelt)?$/); if (!m) { ok = false; return; }
             const st = { x: +m[2], y: +m[3], s: +m[4] / 100, r: +m[5] };
             if (m[1] === 'Name') { L.name = st; return; }
             const mo = motifs.find(k => (k.code || k.label) === m[1]); if (!mo) { ok = false; return; }
-            L.items[mo.id] = Object.assign(st, { f: !!m[6] });
+            const nth = seen[mo.id] = (seen[mo.id] || 0) + 1;   // dasselbe Motiv mehrfach: 2. Kopie = „<id>#2"
+            L.items[nth === 1 ? mo.id : mo.id + '#' + nth] = Object.assign(st, { f: !!m[6] });
           });
           if (ok && motifs.every(k => L.items[k.id])) layout = L;
         }
@@ -2937,8 +2970,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (isMulti() && d.per) {
         // Set: jedes Textil mit seiner eigenen Gestaltung zurückholen; nicht bestickte bleiben ohne
         cfg.designs = {}; cfg.off = {};
-        Object.keys(d.per).forEach(id => { const x = d.per[id], sm = {};
-          (x.motifs || []).forEach(m => { if (MOTIFS.some(k => k.id === m)) sm[m] = true; });
+        Object.keys(d.per).forEach(id => { const x = d.per[id], sm = motifSelFromIds(x.motifs);
           cfg.designs[id] = { font: FONTS.find(f => f.nr === x.fontNr) || FONTS[0], threadColor: THREAD_COLORS.find(t => t.name === x.thread) || null,
             threadTouched: !!x.threadTouched, selectedMotifs: sm, layout: x.layout || null }; });
         POSITIONS.forEach(p => { if (!(p.id in cfg.positions)) cfg.off[p.id] = true; });
@@ -2947,7 +2979,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       } else {
       const fi = FONTS.findIndex(f => f.nr === d.fontNr); if (fi >= 0) selectFont(fi);
       if (d.thread) selectThread(d.thread, !d.threadTouched);
-      cfg.selectedMotifs = {}; (d.motifs || []).forEach(id => { if (MOTIFS.some(m => m.id === id)) cfg.selectedMotifs[id] = true; });
+      cfg.selectedMotifs = motifSelFromIds(d.motifs);
       syncMotifInput(); renderMotifs(); updatePrice();
       cfg.layout = d.layout || null;
       }
@@ -2977,12 +3009,12 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const fi = FONTS.findIndex(f => f.nr === fontNr); if (fi >= 0) selectFont(fi);
       if (garn && THREAD_COLORS.some(t => t.name === garn)) selectThread(garn);
       cfg.selectedMotifs = {};
-      codes.forEach(c => { const m = MOTIFS.find(k => k.code === c); if (m) cfg.selectedMotifs[m.id] = true; });
+      codes.forEach(c => { const m = MOTIFS.find(k => k.code === c); if (m) cfg.selectedMotifs[m.id] = Math.min(MOTIF_MAX, motifCount(cfg.selectedMotifs, m.id) + 1); });
       syncMotifInput(); renderMotifs(); updatePrice();
       // Gespeicherte Anordnung (Motive nach Code) übernehmen
       if (rec && rec.layout && rec.layout.name) {
         const items = {};
-        Object.keys(rec.layout.items || {}).forEach(c => { const m = MOTIFS.find(k => k.code === (typeof motifCode === 'function' ? motifCode(c) : c)); if (m && cfg.selectedMotifs[m.id]) items[m.id] = { ...rec.layout.items[c] }; });
+        Object.keys(rec.layout.items || {}).forEach(c => { const cp = String(c).split('#'), nth = parseInt(cp[1]) || 1; const m = MOTIFS.find(k => k.code === (typeof motifCode === 'function' ? motifCode(cp[0]) : cp[0])); if (m && motifCount(cfg.selectedMotifs, m.id) >= nth) items[nth === 1 ? m.id : m.id + '#' + nth] = { ...rec.layout.items[c] }; });
         cfg.layout = { name: { ...rec.layout.name }, items, custom: true };
       }
       if (design) {
@@ -3047,7 +3079,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const chosen = chosenMotifList().filter(m => m.code);
       ensureLayout(chosenMotifList());
       const items = {};
-      chosen.forEach(m => { const it = cfg.layout.items[m.id]; if (it) items[m.code] = { ...it }; });
+      chosen.forEach(m => { const it = cfg.layout.items[m.id]; if (it) items[m.copy ? m.code + '#' + m.copy : m.code] = { ...it }; });
       const design = { farbe: cfg.capColor || '', motiv: chosen.map(m => m.code), schrift: cfg.font ? cfg.font.nr : 1, garn: cfg.threadColor ? cfg.threadColor.name : '',
         sample: designName().split('\n')[0], layout: cfg.layout.custom ? { name: { ...cfg.layout.name }, items } : null };
       if (window.opener && !window.opener.closed) { window.opener.postMessage({ type: 'm2m-recdesign', design }, location.origin); window.close(); }
