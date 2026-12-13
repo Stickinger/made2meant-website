@@ -35,6 +35,14 @@ function toBase64(bytes: Uint8Array) {
   return btoa(bin)
 }
 
+// Senddrop erwartet den Ländercode (AT, DE …), nicht den ausgeschriebenen Namen
+function countryCode(c: unknown) {
+  const v = String(c || '').trim()
+  if (/^[A-Za-z]{2}$/.test(v)) return v.toUpperCase()
+  const map: Record<string, string> = { 'österreich': 'AT', 'oesterreich': 'AT', 'austria': 'AT', 'deutschland': 'DE', 'germany': 'DE', 'schweiz': 'CH', 'switzerland': 'CH', 'italien': 'IT', 'italy': 'IT' }
+  return map[v.toLowerCase()] || 'AT'
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
@@ -104,7 +112,7 @@ Deno.serve(async (req) => {
           houseNumber: houseNumber || undefined,
           postalCode: order.zip || undefined,
           city: order.city || undefined,
-          country: order.country || 'AT',
+          country: countryCode(order.country),
         },
         // Absender — im Senddrop-Konto ist (noch) keine Marke/Absenderadresse hinterlegt
         senderAddress: {

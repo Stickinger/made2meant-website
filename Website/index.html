@@ -265,7 +265,10 @@
       display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700;
       color: var(--color-accent); border: 1.5px solid var(--color-accent); border-radius: 99px; padding: 6px 14px;
     }
-    @media (max-width: 800px) { .quality { grid-template-columns: 1fr; } }
+    /* Abschnitt als helle Karte abheben (wie „So funktioniert's") */
+    .quality { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl, 28px); padding: 28px; gap: 44px; }
+    .quality > div:last-child { padding: 12px 20px 12px 0; }
+    @media (max-width: 800px) { .quality { grid-template-columns: 1fr; padding: 14px; gap: 22px; } .quality > div:last-child { padding: 4px 10px 14px; } }
     /* Qualitäts-Galerie zum Durchklicken */
     .qslider__slide { position:absolute; inset:0; opacity:0; transition:opacity .45s ease; }
     .qslider__slide.active { opacity:1; }
