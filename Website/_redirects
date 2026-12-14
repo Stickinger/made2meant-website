@@ -12,3 +12,32 @@
 /product.html  slug=premium-set   /product.html?slug=kuschelset  301!
 /product       slug=standard-set  /product.html?slug=badeset     301!
 /product       slug=premium-set   /product.html?slug=kuschelset  301!
+
+# Interne Setup-Dateien (Datenbank-Skripte, Anleitungen, Funktions-Quelltext) nicht öffentlich ausliefern.
+# Die Dateien bleiben im Projekt; Besucher landen stattdessen auf der Startseite. „!“ = gilt auch, wenn die Datei existiert.
+/STRIPE-SETUP.md  /  301!
+/account-orders.sql  /  301!
+/admin-fix.sql  /  301!
+/admin-setup.sql  /  301!
+/bestellmail-setup.sql  /  301!
+/bestellung-setup.sql  /  301!
+/bundles-kategorie-setup.sql  /  301!
+/datenschutz-setup.sql  /  301!
+/discounts-setup.sql  /  301!
+/finanzen-fruehere-rechnungen.sql  /  301!
+/finanzen-setup.sql  /  301!
+/geschenksets-setup.sql  /  301!
+/motifs-setup.sql  /  301!
+/newsletter-welcome-setup.sql  /  301!
+/notify-setup.sql  /  301!
+/order-items-erledigt.sql  /  301!
+/positions-setup.sql  /  301!
+/senddrop-setup.sql  /  301!
+/shop-filter-setup.sql  /  301!
+/site-images-setup.sql  /  301!
+/storage-setup.sql  /  301!
+/stripe-setup.sql  /  301!
+/supabase-setup.sql  /  301!
+/widerruf-setup.sql  /  301!
+/supabase/*  /  301!
+/netlify/*  /  301!
