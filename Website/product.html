@@ -700,6 +700,7 @@
   <script src="/js/newsletter-popup.js"></script>
   <script src="/js/products.js"></script>
   <script src="/js/motif-catalog.js?v=3"></script>
+  <script src="/js/stitch-font.js?v=1"></script>
 
   <script>
     updateNav();
@@ -2211,6 +2212,9 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (k === 'name') {
         const fp = FONT_PREVIEW[cfg.font?.nr] || FONT_PREVIEW[1];
         const col = cfg.threadColor ? cfg.threadColor.hex : '#1A1A1A';
+        // Schrift aus echten Stickproben (js/stitch-font.js); sonst normale Schrift mit Stick-Filter
+        const sth = designName() && window.M2MStitch ? M2MStitch.html(designName(), cfg.font?.nr || 1, col) : null;
+        if (sth) return `<span style="font-size:${(14 * st.s).toFixed(2)}cqw;text-align:center">${sth}</span>`;
         return `<span style="font-family:${fp.family};font-weight:${fp.weight};font-size:${(14 * st.s).toFixed(2)}cqw;color:${col};text-align:center;line-height:1.08;transform:skewX(${fp.skew}deg);${designName() ? 'padding:.14em .36em;margin:-.14em -.36em;filter:url(#m2m-stitch)' : 'text-shadow:0 1px 0 rgba(255,255,255,.25)'}">${designName() ? escH(designName()).replace(/\n/g, '<br>') : '<i style="opacity:.6;font-style:normal;font-size:.62em;font-family:var(--font-main);font-weight:700">Hier tippen &amp; schreiben</i>'}</span>`;
       }
       const m = MOTIFS.find(x => x.id === k); if (!m) return '';
@@ -3106,7 +3110,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         chosen.forEach(m => { const st = L.items[m.id]; if (!st) return;
           els.push({ k: 'm', src: motifCutout(m), blend: !m.code, w: +((m.size === 'gross' ? 30 : 21) * st.s).toFixed(2), f: !!st.f, x: st.x, y: st.y, r: st.r || 0 }); });
         if (name) { const fp = FONT_PREVIEW[cfg.font && cfg.font.nr] || FONT_PREVIEW[1], st = L.name;
-          els.push({ k: 't', text: name, ff: fp.family, fw: fp.weight, sk: fp.skew, col: cfg.threadColor ? cfg.threadColor.hex : '#1A1A1A', fs: +(14 * st.s).toFixed(2), x: st.x, y: st.y, r: st.r || 0 }); }
+          els.push({ k: 't', text: name, fn: (cfg.font && cfg.font.nr) || 1, ff: fp.family, fw: fp.weight, sk: fp.skew, col: cfg.threadColor ? cfg.threadColor.hex : '#1A1A1A', fs: +(14 * st.s).toFixed(2), x: st.x, y: st.y, r: st.r || 0 }); }
         if (!els.length) return null;
         const out = { ar: 4 / 3, bg: fabricTone(), els };
         // Foto der Stickstelle in der gewählten Farbe (wie im Gestalter), mit etwas Stoff rundherum

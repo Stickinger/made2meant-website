@@ -1548,6 +1548,7 @@
 <script src="/js/auth.js"></script>
 <script src="/js/catalog.js"></script>
 <script src="/js/motif-catalog.js?v=3"></script>
+<script src="/js/stitch-font.js?v=1"></script>
 <script src="/js/faq.js"></script>
 <script>
 
@@ -3743,6 +3744,10 @@ function ordPreview(g, ctx, W) {
   const thread = ORD_THREADS[g.opts['Garnfarbe']] || (a && a.dark ? '#ECE1CC' : '#1A1A1A');
   const inner = els.map(e => {
     const st = `position:absolute;left:${e.x}%;top:${e.y}%;transform:translate(-50%,-50%) rotate(${e.r}deg)`;
+    if (e.k === 'Name' && lines.length && window.M2MStitch) {
+      const sth = M2MStitch.html(lines.join('\n'), fnr, thread);
+      if (sth) return `<div style="${st};white-space:nowrap;text-align:center;font-size:${(14 * e.s).toFixed(2)}cqw">${sth}</div>`;
+    }
     if (e.k === 'Name') return lines.length ? `<div style="${st};white-space:nowrap;text-align:center;line-height:1.08;font-family:${font[0]};font-weight:${font[1]};font-size:${(14 * e.s).toFixed(2)}cqw;color:${thread}">${lines.map(esc).join('<br>')}</div>` : '';
     const code = (/^[A-Za-z]\d+/.exec(e.k) || [''])[0].toLowerCase();
     return code ? `<img src="/assets/motive-frei/${code}.webp?v=3" alt="${esc(e.k)}" style="${st}${e.f ? ' scaleX(-1)' : ''};width:${(21 * e.s).toFixed(2)}cqw;max-width:none">`

@@ -198,6 +198,7 @@
   <script src="/js/supabase.js"></script>
   <script src="/js/track.js"></script>
   <script src="/js/cart.js"></script>
+  <script src="/js/stitch-font.js?v=1"></script>
   <script src="/js/products.js"></script>
   <script>
     let discNotice = ''; // Meldung, die nach dem Neu-Rendern angezeigt wird
@@ -252,6 +253,11 @@
       const ar = Math.min(3, Math.max(0.4, num(p.ar, 4 / 3)));
       const els = p.els.map(e => {
         const pos = `left:${num(e.x, 50)}%;top:${num(e.y, 50)}%;transform:translate(-50%,-50%) rotate(${num(e.r, 0)}deg)`;
+        if (e.k === 't') {
+          const fn = num(e.fn, 0) || (/Caveat/.test(e.ff || '') ? 1 : /Kinderschrift/.test(e.ff || '') ? 2 : 0);
+          const sth = window.M2MStitch ? M2MStitch.html(e.text, fn, e.col) : null;
+          if (sth) return `<div class="cdz__el" style="${pos}"><span style="font-size:${num(e.fs, 14)}cqw;filter:none">${sth}</span></div>`;
+        }
         if (e.k === 't') return `<div class="cdz__el" style="${pos}"><span style="font-family:${esc(e.ff)};font-weight:${num(e.fw, 400)};font-size:${num(e.fs, 14)}cqw;color:${esc(e.col)};transform:skewX(${num(e.sk, 0)}deg)">${esc(e.text).replace(/\n/g, '<br>')}</span></div>`;
         return `<div class="cdz__el" style="${pos}"><img src="${esc(e.src)}" ${e.blend ? 'class="blend"' : ''} style="width:${num(e.w, 21)}cqw${e.f ? ';transform:scaleX(-1)' : ''}" alt=""></div>`;
       }).join('');
