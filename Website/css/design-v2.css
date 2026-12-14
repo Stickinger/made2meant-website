@@ -328,7 +328,3 @@ body {
 .footer .footer__links a, .footer2 ul a, .footer2__bottom a { display: inline-block; padding: 2px 0; min-width: 24px; min-height: 24px; }
 .footer2__socials a { display: inline-flex; padding: 2px; }
 
-/* Fußzeile: Links zu den Themenseiten (Geschenkideen) */
-.footer__topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid rgba(43,18,14,0.12); font-size: 0.88rem; }
-.footer__topics a { display: inline-block; padding: 2px 0; min-height: 24px; color: var(--ink); }
-.footer__topics a:hover { text-decoration: underline; }
