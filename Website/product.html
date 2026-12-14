@@ -213,7 +213,7 @@
     .dz__lightbox img { display: block; width: 100%; max-height: 72vh; object-fit: contain; background: #fbfbfa; }
     .dz__lightbox figcaption { padding: 12px 16px; font-size: 0.85rem; line-height: 1.4; color: var(--color-text); }
     .dz__hoop { position: relative; aspect-ratio: 4 / 3; border: 2px dashed rgba(60,45,35,.45); border-radius: 14px; container-type: inline-size; touch-action: none; user-select: none; -webkit-user-select: none; }
-    .dz__hooplbl { position: absolute; left: 8px; top: 6px; font: 700 0.58rem var(--font-main); letter-spacing: .08em; text-transform: uppercase; color: rgba(60,45,35,.55); pointer-events: none; }
+    .dz__hooplbl { position: absolute; left: 8px; top: 6px; white-space: nowrap; font: 700 0.58rem var(--font-main); letter-spacing: .08em; text-transform: uppercase; color: rgba(60,45,35,.55); pointer-events: none; }
     .dz__guide { position: absolute; background: var(--color-accent); opacity: 0; pointer-events: none; transition: opacity .1s; }
     .dz__guide--v { left: 50%; top: 0; bottom: 0; width: 1px; }
     .dz__guide--h { top: 50%; left: 0; right: 0; height: 1px; }
@@ -871,6 +871,7 @@
         y: Number.isFinite(+p.y) ? +p.y : 0.45,
         size: Number.isFinite(+p.size) ? +p.size : 0.11,
         fix: (p.fix && +p.fix.name > 0 && +p.fix.motif > 0) ? { name: +p.fix.name, motif: +p.fix.motif } : null,   // feste Größen aus dem Admin
+        cm: (p.cm && +p.cm.w > 0 && +p.cm.h > 0) ? { w: +p.cm.w, h: +p.cm.h } : null,   // Stickrahmen in cm (Breite × Höhe), im Admin je Stickstelle
       }));
       // Design-Empfehlung (Link von der Startseite oder „Design bearbeiten" im Admin): das Design gilt für EINE Stickstelle.
       // Hat das Produkt mehrere Stickstellen, wird hier nur die erste gestaltet – sonst öffnet sich der Gestalter nicht.
@@ -2194,6 +2195,12 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
     // Feste Größen der aktuellen Stickstelle (im Admin eingestellt). Dann kann der Kunde nur verschieben und drehen.
     // Nicht im Admin-Modus „Empfehlung gestalten" und nicht bei fest vorgegebenen Empfehlungen.
     const REC_DESIGN_MODE = new URLSearchParams(location.search).get('recdesign') === '1';
+    // Maße des Stickrahmens der aktuellen Stickstelle, z.B. „ · 12 × 10 cm" (leer, wenn im Admin nichts eingetragen ist)
+    function hoopCmText() {
+      const p = POSITIONS.find(x => x.id === cfg.cur) || POSITIONS[0], c = p && p.cm; if (!c) return '';
+      const f = n => String(Math.round(n * 10) / 10).replace('.', ',');
+      return ` · ${f(c.w)} × ${f(c.h)} cm`;
+    }
     function sizeFix() {
       if (cfg.fixed || REC_DESIGN_MODE) return null;
       const p = POSITIONS.find(x => x.id === cfg.cur) || POSITIONS[0];
@@ -2263,7 +2270,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         <div class="dz__hint">${fx ? 'Name und Motive mit dem Finger oder der Maus verschieben, am runden Punkt oben drehen. Die Größe haben wir passend zum Produkt festgelegt.' : 'Name und Motive mit dem Finger oder der Maus verschieben. Am runden Punkt unten rechts vergrößern, oben drehen.'}</div>
         <div class="dz__stage" id="dz-stage" style="background-color:${bg}">
           <div class="dz__hoop" id="dz-hoop">
-            <span class="dz__hooplbl">Stickbereich</span>
+            <span class="dz__hooplbl">Stickbereich${hoopCmText()}</span>
             <i class="dz__guide dz__guide--v" id="dz-gv"></i><i class="dz__guide dz__guide--h" id="dz-gh"></i>
             ${keys.map(k => { const st = dzState(k); return `<div class="dz__el ${k === dzSel ? 'sel' : ''}" data-k="${escH(k)}" tabindex="0" role="button" aria-label="${k === 'name' ? 'Name' : 'Motiv'} verschieben" style="${dzStyle(st)}">${dzInner(k, st)}${fx ? '' : '<i class="dz__h dz__h--s" data-h="s"></i>'}<i class="dz__h dz__h--r" data-h="r"></i></div>`; }).join('')}
           </div>

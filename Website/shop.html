@@ -100,7 +100,14 @@
     .pcard__name { font-weight: 600; color: var(--color-text); font-size: 0.98rem; }
     .pcard__price { color: var(--color-text); font-weight: 700; margin-top: 2px; }
     /* Farbpunkte unter der Karte: Hover = Vorschau, Klick = Farbe wählen */
-    .pcard-wrap { display: flex; flex-direction: column; }
+    .pcard-wrap { display: flex; flex-direction: column; position: relative; }
+    /* Herz: Produkt zu den Favoriten (gespeichert im Browser, wie auf der Produktseite) */
+    .pcard__fav { position: absolute; top: 10px; right: 10px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.94); color: var(--color-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(40,30,22,.14); transition: transform .15s, color .15s; }
+    .pcard__fav:hover { color: #CB6843; transform: scale(1.08); }
+    .pcard__fav svg { width: 19px; height: 19px; }
+    .pcard__fav.on { color: #CB6843; }
+    .pcard__fav.on svg { fill: currentColor; }
+    @media (max-width: 720px) { .pcard__fav { width: 34px; height: 34px; top: 8px; right: 8px; } .pcard__fav svg { width: 17px; height: 17px; } }
     .pcard__sw { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .pcard__sw span { width: 18px; height: 18px; border-radius: 50%; cursor: pointer; display: inline-block;
       border: 1px solid rgba(0,0,0,0.18); transition: transform 0.15s; }
@@ -442,6 +449,11 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
       for (const k of filters.farbe) if (m[k]) return k;
       return null;
     }
+    function toggleFav(btn) {
+      const k = 'wish-' + btn.dataset.slug, on = localStorage.getItem(k) !== '1';
+      localStorage.setItem(k, on ? '1' : '0');
+      btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on);
+    }
     function cardEl(pid) { return document.querySelector(`.pcard-wrap[data-pid="${CSS.escape(String(pid))}"]`); }
     function rerenderCard(pid) {
       const p = allProducts.find(x => String(x.id) === String(pid));
@@ -476,7 +488,9 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
       const sub = 'Mit Namen bestickt' + (nCol > 1 ? ' · ' + nCol + ' Farben' : '');
       const sale = Number(p.compare_price) > Number(p.price);
       const price = sale ? `<s>${euro(p.compare_price)}</s><span class="pcard__now">${euro(p.price)}</span>` : euro(p.price);
-      return `<div class="pcard-wrap" data-pid="${p.id}"><a class="pcard" href="${href}">${img}<div class="pcard__name">${esc(p.name)}</div><div class="pcard__sub">${sub}</div><div class="pcard__price">${price}</div>${sw}</a></div>`;
+      const fav = localStorage.getItem('wish-' + p.slug) === '1';
+      const favBtn = `<button type="button" class="pcard__fav${fav ? ' on' : ''}" data-slug="${esc(p.slug)}" aria-pressed="${fav}" aria-label="${esc(p.name)} zu den Favoriten" title="Zu den Favoriten" onclick="toggleFav(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>`;
+      return `<div class="pcard-wrap" data-pid="${p.id}">${favBtn}<a class="pcard" href="${href}">${img}<div class="pcard__name">${esc(p.name)}</div><div class="pcard__sub">${sub}</div><div class="pcard__price">${price}</div>${sw}</a></div>`;
     }
 
     function renderGrid(list) {

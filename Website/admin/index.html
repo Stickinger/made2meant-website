@@ -2132,6 +2132,14 @@ function renderStitchPos() {
              value="${(s.placements||[]).join(', ').replace(/"/g,'&quot;')}"
              style="width:100%;font-size:0.82rem" onchange="setStitchPlacements(${i}, this.value)">
     </div>
+    <div style="margin:-6px 0 12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:0.82rem">
+      <span style="font-weight:700">Stickrahmen:</span>
+      <input type="number" step="0.1" min="1" max="100" inputmode="decimal" placeholder="Breite" value="${s.cm && s.cm.w != null ? s.cm.w : ''}" style="width:84px" onchange="setStitchCm(${i}, 'w', this.value)">
+      <span>×</span>
+      <input type="number" step="0.1" min="1" max="100" inputmode="decimal" placeholder="Höhe" value="${s.cm && s.cm.h != null ? s.cm.h : ''}" style="width:84px" onchange="setStitchCm(${i}, 'h', this.value)">
+      <span>cm</span>
+      <span style="color:var(--color-muted)">— Breite × Höhe, sieht der Kunde im Gestalter. Leer = keine Angabe.</span>
+    </div>
     <div style="margin:-6px 0 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:0.8rem">
       <button type="button" class="btn-sm btn-sm--outline" style="font-size:0.76rem;padding:3px 10px" onclick="openSizeEditor(${i})">Größen ${fixOf(s) ? 'ändern' : 'festlegen'}</button>
       ${fixOf(s) ? `<span style="color:#2e7d4f">✓ Feste Größe: Schrift ${Math.round(s.fix.name * 100)} % · Motiv ${Math.round(s.fix.motif * 100)} %</span>` : '<span style="color:var(--color-muted)">Kunde kann Schrift und Motiv noch selbst größer/kleiner machen</span>'}
@@ -2268,6 +2276,9 @@ function renderColorVariants() {
 // ── FESTE GRÖSSEN je Stickstelle (Schrift + Motiv) ───────
 // Gespeichert in positions[].fix = { name, motif } (1 = 100 %). Ist das gesetzt, kann der Kunde im Shop
 // Name und Motive nur noch verschieben und drehen – die Größe ist vorgegeben.
+// Stickrahmen-Maße in cm: nur gültig, wenn Breite und Höhe angegeben sind
+function cmOf(s) { const c = s && s.cm, w = c && parseFloat(String(c.w).replace(',', '.')), h = c && parseFloat(String(c.h).replace(',', '.')); return (w > 0 && h > 0 && w <= 100 && h <= 100) ? { w: Math.round(w * 10) / 10, h: Math.round(h * 10) / 10 } : null; }
+function setStitchCm(i, key, v) { const s = stitchPositions[i]; if (!s) return; s.cm = { ...(s.cm || {}), [key]: v }; }
 function fixOf(s) { return (s && s.fix && +s.fix.name > 0 && +s.fix.motif > 0) ? s.fix : null; }
 let sizeEdit = null;
 const SIZE_FONTS = { 1: "'Caveat', cursive", 2: "'M2M Kinderschrift', 'Comic Sans MS', sans-serif", 3: "Georgia, 'Times New Roman', serif" };
@@ -3043,6 +3054,7 @@ async function openProductModal(product = null) {
     y: Number.isFinite(+p.y) ? +p.y : 0.45,
     size: Number.isFinite(+p.size) ? +p.size : 0.11,
     fix: (p.fix && +p.fix.name > 0 && +p.fix.motif > 0) ? { name: +p.fix.name, motif: +p.fix.motif } : null,
+    cm: cmOf(p),   // Größe des Stickrahmens in cm (Breite × Höhe), wird dem Kunden im Gestalter gezeigt
   }));
   const labelSet = new Set(stitchPositions.map(s => (s.label || '').trim()).filter(Boolean));
 
@@ -3171,6 +3183,7 @@ async function saveProductInner() {
       y: Number.isFinite(+s.y) ? +s.y : 0.45,
       size: Number.isFinite(+s.size) ? +s.size : 0.11,
       ...(fixOf(s) ? { fix: { name: +s.fix.name, motif: +s.fix.motif } } : {}),
+      ...(cmOf(s) ? { cm: cmOf(s) } : {}),
     }))
     .filter(s => s.label);
   // Eingestellte Stickstellen je Farbe mitspeichern (nur wo es auch ein Foto gibt)
