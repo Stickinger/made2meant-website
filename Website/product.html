@@ -629,6 +629,7 @@
       </ul>
       <div class="nav-icons">
         <a href="/index.html#products" aria-label="Suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></a>
+        <a href="/favoriten.html" id="nav-fav" aria-label="Favoriten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a>
         <a href="/login.html" id="nav-login" aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
         <a href="/account.html" id="nav-account" style="display:none" aria-label="Mein Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
         <a href="/cart.html" class="cart-icon" aria-label="Warenkorb">
@@ -654,7 +655,7 @@
 
     <section class="ptrust">
       <div class="container ptrust__inner">
-        <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-7 10-7 10z"/></svg><div><strong>Mit Liebe personalisiert</strong><span>In 5–7 Werktagen bei dir</span></div></div>
+        <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><div><strong>Mit Liebe personalisiert</strong><span>In 5–7 Werktagen bei dir</span></div></div>
         <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><div><strong>Kostenloser Versand</strong><span>ab 69 € Bestellwert</span></div></div>
         <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg><div><strong>Fehler? Wir sticken neu</strong><span>kostenlos, wenn uns etwas misslingt</span></div></div>
       </div>
@@ -1244,8 +1245,8 @@ ${hasMotifs || POSITIONS.length > 1 ? `<div class="fld__hint">${POSITIONS.length
       document.getElementById('product-detail').innerHTML = `
         <div class="gallery">
           <div class="gallery__main">
-            <button class="gallery__wish ${wished ? 'on' : ''}" id="wish-btn" aria-label="Merken" onclick="toggleWish(this)">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.5-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-7 10-7 10z"/></svg>
+            <button class="gallery__wish ${wished ? 'on' : ''}" id="wish-btn" aria-label="Zu den Favoriten" title="Zu den Favoriten" onclick="toggleWish(this)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </button>
             <canvas id="cfg-canvas" width="600" height="600" role="img" aria-label="Produktfoto"></canvas>
             <div class="dims" id="dims" hidden></div>
@@ -1716,14 +1717,14 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
           label = pend ? 'Weiter: ' + texName(pend) + ' gestalten' : any ? 'Weiter: Anordnen & prüfen' : 'Bitte mindestens ein Textil besticken';
         } else if (last && (hasText() || motifOnly()) && !(cfg.unknownMotifCodes || []).length) {
           const bad = texUnready();
-          if (pend) { ok = true; label = 'Weiter: ' + texName(pend) + ' gestalten'; }
-          else if (bad) { ok = true; label = texName(bad) + ' ist noch nicht fertig – dorthin'; }
+          // Die zweite Stickstelle ist freiwillig: der Hauptknopf legt in den Warenkorb, sie wird über den Knopf darüber angeboten
+          if (bad) { ok = true; label = texName(bad) + ' ist noch nicht fertig – dorthin'; }
         }
       }
       renderTexTabs();
-      // Zwei Stickstellen (z.B. Kapuze vorne / Rücken hinten): die zweite darf man auch auslassen
+      // Zwei Stickstellen (z.B. Kapuze vorne / Rücken hinten): die zweite ist freiwillig und wird nur angeboten
       { const sk = document.getElementById('bld-skip'), pend = isMulti() && last && (cfg.cur in cfg.positions) && (hasText() || motifOnly()) ? texPending() : null;
-        if (sk) { sk.hidden = !pend; if (pend) sk.textContent = texName(pend) + ' überspringen – ohne Bestickung'; } }
+        if (sk) { sk.hidden = !pend; if (pend) sk.textContent = '+ Auch ' + texName(pend) + ' besticken (freiwillig)'; } }
       next.disabled = !ok; next.textContent = label;
       renderBuilderDots();
       if (last) renderBuilderSummary();
@@ -1773,7 +1774,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
     }
     function builderJump(i) { if (i === bIdx) return; if (i > bIdx && !builderCanReach(i)) return; bIdx = i; builderShow(); }
     // ── Sets: zwischen den Textilien wechseln ──
-    function skipPending() { const p = texPending(); if (!p) return; cfg.off[p.id] = true; updatePrice(); updateBuilderNav(); }
+    function skipPending() { const p = texPending(); if (p) switchTextile(p.id); }   // Knopf „Auch … besticken": zur zweiten Stickstelle wechseln
     function texPending() { return isMulti() ? (POSITIONS.find(p => !(p.id in cfg.positions) && !cfg.off[p.id]) || null) : null; }   // noch nicht angefasst
     function texUnready() { const e = designList().find(x => !x.ready); return e ? e.pos : null; }
     function saveDesign() { if (!isMulti() || !cfg.cur) return; if (cfg.cur in cfg.positions) ensureLayout(chosenMotifList()); cfg.designs[cfg.cur] = liveDesign(); }
@@ -1824,7 +1825,6 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
           switchTextile(first.pos.id, steps.length - 1); return;
         }
         if (atEnd && (hasText() || motifOnly()) && !(cfg.unknownMotifCodes || []).length) {
-          if (pend) { switchTextile(pend.id); return; }
           const bad = texUnready(); if (bad) { switchTextile(bad.id); return; }
         }
       }

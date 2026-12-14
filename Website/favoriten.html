@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#CB6843">
+  <title>Favoriten — made2meant</title>
+  <meta name="description" content="Deine gemerkten Produkte bei made2meant.">
+  <meta name="robots" content="noindex,follow">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://xqeedhnajvftvcsjzfly.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://xqeedhnajvftvcsjzfly.supabase.co">
+  <link rel="canonical" href="https://made2meant.com/favoriten.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="made2meant">
+  <meta property="og:title" content="Favoriten — made2meant">
+  <meta property="og:url" content="https://made2meant.com/favoriten.html">
+  <style>
+    .announcebar { background: var(--color-surface-2); color: var(--color-muted); font-size: 0.8rem; border-bottom: 1px solid var(--color-border); }
+    .announcebar__inner { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; padding: 9px 24px; }
+    .announcebar__item { display: inline-flex; align-items: center; gap: 7px; }
+    .announcebar__item svg { width: 15px; height: 15px; color: var(--color-accent); }
+    @media (max-width: 720px) { .announcebar__item:nth-child(n+2) { display: none; } }
+    .nav-icons { display: flex; align-items: center; gap: 20px; }
+    .nav-icons a, .nav-icons button { color: var(--color-text); display: inline-flex; }
+    .nav-icons a:hover { color: var(--color-primary); }
+    .nav-icons svg { width: 21px; height: 21px; }
+
+    .legal-hero { padding: 54px 0 6px; }
+    .legal-hero .label-style { display: block; margin-bottom: 12px; }
+    .legal-hero h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.1; }
+    .legal { max-width: 760px; margin: 0 auto; padding: 20px 0 64px; }
+    .legal__meta { color: var(--color-muted); font-size: 0.85rem; margin: 0 0 26px; }
+    .legal h2 { font-size: 1.12rem; margin: 32px 0 10px; color: var(--color-heading); line-height: 1.35; }
+    .legal h3 { font-size: 0.98rem; margin: 20px 0 8px; color: var(--color-heading); }
+    .legal p { color: var(--color-text); line-height: 1.85; margin-bottom: 12px; font-size: 0.95rem; }
+    .legal ul { margin: 0 0 14px 22px; color: var(--color-text); line-height: 1.85; font-size: 0.95rem; }
+    .legal ul li { margin-bottom: 4px; }
+    .legal a { color: var(--color-primary); }
+    .legal .idcard { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 22px 26px; margin-bottom: 26px; }
+    .legal .idcard p { margin-bottom: 6px; }
+    .legal .idcard strong { color: var(--color-heading); }
+
+    .fav { padding: 18px 0 72px; }
+    .fav__hint { color: var(--color-muted); margin: 0 0 22px; }
+    .fav__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 900px) { .fav__grid { grid-template-columns: repeat(2, 1fr); } }
+    .fav__item { position: relative; }
+    .fav__rm { position: absolute; top: 10px; right: 10px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; color: var(--terracotta, #CB6843); cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(40,30,22,.14); }
+    .fav__rm svg { width: 19px; height: 19px; fill: currentColor; }
+    .fav__empty { text-align: center; padding: 34px 20px 10px; }
+    .fav__empty svg { width: 44px; height: 44px; color: var(--terracotta, #CB6843); margin-bottom: 12px; }
+    .fav__empty p { color: var(--color-muted); margin: 0 0 20px; }
+  </style>
+  <link rel="stylesheet" href="/css/design-v2.css">
+  <script src="/js/consent.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="announcebar">
+    <div class="announcebar__inner">
+      <span class="announcebar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3s7 3 7 9-3.5 9-7 9-7-3-7-9 7-9 7-9z"/></svg>Mit Sorgfalt in Österreich bestickt</span>
+      <span class="announcebar__item shipbar" id="shipping-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span class="shipbar__label">Kostenloser Versand ab 69 €</span><span class="shipbar__track"><span class="shipbar__fill"></span></span></span>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="/index.html" class="navbar__logo">made2meant</a>
+      <ul class="navbar__links">
+        <li><a href="/shop.html">Alle Produkte</a></li>
+        <li><a href="/qualitaet.html">Qualität</a></li>
+        <li><a href="/ueber-uns.html">Über uns</a></li>
+        <li><a href="/anfrage.html">Sonstige Anfragen</a></li>
+      </ul>
+      <div class="nav-icons">
+        <a href="/shop.html" aria-label="Suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></a>
+        <a href="/favoriten.html" id="nav-fav" aria-label="Favoriten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a>
+        <a href="/login.html" id="nav-login" aria-label="Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+        <a href="/account.html" id="nav-account" style="display:none" aria-label="Mein Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+        <a href="/cart.html" class="cart-icon" aria-label="Warenkorb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20.5" r="1.3"/><circle cx="18" cy="20.5" r="1.3"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg>
+          <span id="cart-badge" style="display:none">0</span>
+        </a>
+        <button type="button" class="nav-burger" aria-label="Menü" onclick="this.closest('.navbar').classList.toggle('menu-open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="container">
+      <section class="legal-hero">
+        <span class="label-style">Deine Auswahl</span>
+        <h1>Favoriten</h1>
+      </section>
+      <div class="fav" id="fav">
+        <p class="fav__hint" id="fav-hint">Favoriten werden geladen …</p>
+        <div class="pgrid fav__grid" id="fav-grid"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copy">© 2026 Made2Meant GmbH · Made personal. Meant forever.</span>
+      <ul class="footer__links">
+        <li><a href="https://www.instagram.com/made2meant/" target="_blank" rel="noopener" aria-label="made2meant auf Instagram" style="display:inline-flex;vertical-align:middle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a></li>
+        <li><a href="/ratgeber/">Ratgeber</a></li>
+        <li><a href="/widerruf.html">Vertrag widerrufen</a></li>
+        <li><a href="/impressum.html">Impressum</a></li>
+        <li><a href="/datenschutz.html">Datenschutz</a></li>
+        <li><a href="/agb.html">AGB</a></li>
+        <li><a href="#cookie-einstellungen" data-cookie-settings>Cookie-Einstellungen</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/products.js"></script>
+  <script>
+    updateNav(); updateCartBadge();
+    // Favoriten liegen im Browser dieses Geräts (localStorage "wish-<slug>" = "1"), ohne Konto.
+    const HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+    const fEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fEuro = n => '€ ' + Number(n || 0).toFixed(2).replace('.', ',');
+    function favSlugs() { const a = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf('wish-') === 0 && localStorage.getItem(k) === '1') a.push(k.slice(5)); } return a; }
+    let favAll = [];
+    function favRemove(slug) { localStorage.setItem('wish-' + slug, '0'); favRender(); }
+    function favRender() {
+      const hint = document.getElementById('fav-hint'), grid = document.getElementById('fav-grid');
+      const list = favSlugs().map(s => favAll.find(p => p.slug === s)).filter(Boolean);
+      if (!list.length) {
+        hint.hidden = true;
+        grid.style.display = 'block';
+        grid.innerHTML = `<div class="fav__empty">${HEART}<h2>Noch keine Favoriten</h2><p>Tippe bei einem Produkt auf das Herz – dann findest du es hier wieder.</p><a class="btn btn--primary" href="/shop.html">Alle Produkte ansehen</a></div>`;
+        return;
+      }
+      hint.hidden = false; hint.textContent = list.length === 1 ? '1 gemerktes Produkt. Gespeichert auf diesem Gerät.' : list.length + ' gemerkte Produkte. Gespeichert auf diesem Gerät.';
+      grid.style.display = '';
+      grid.innerHTML = list.map(p => `<div class="fav__item"><button type="button" class="fav__rm" aria-label="${fEsc(p.name)} aus den Favoriten entfernen" title="Aus den Favoriten entfernen" onclick="favRemove('${fEsc(p.slug)}')">${HEART}</button><a class="pcard" href="/product.html?slug=${encodeURIComponent(p.slug)}"><div class="pcard__img" role="img" aria-label="${fEsc(p.name)}" style="background-image:url('${fEsc(p.image_url || '')}');background-size:cover;background-position:center"></div><div class="pcard__name">${fEsc(p.name)}</div><div class="pcard__sub">Mit Namen bestickt</div><div class="pcard__price">${fEuro(p.price)}</div></a></div>`).join('');
+    }
+    (async function () { try { favAll = await loadProducts(); } catch (_) { favAll = []; } favRender(); })();
+  </script>
+</body>
+</html>
