@@ -226,6 +226,15 @@
       font-weight: 700; font-size: 0.92rem;
     }
     .cat-tile__label svg { width: 16px; height: 16px; }
+    /* Drei Themen-Kacheln mit Produktfoto (Geburt, Babydecke, Babygeschenke) */
+    .topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .topic-card { display: flex; flex-direction: column; border-radius: var(--radius-lg); overflow: hidden; background: #fff; border: 1px solid var(--color-border); color: var(--color-text); transition: transform var(--transition); }
+    .topic-card:hover { transform: translateY(-4px); text-decoration: none; }
+    .topic-card__img { display: block; aspect-ratio: 4/3; background: linear-gradient(140deg, #EFE7DA, #E1CDB2) center/cover no-repeat; }
+    .topic-card__txt { display: block; padding: 16px 18px 18px; }
+    .topic-card__txt b { display: block; font-size: 1.08rem; line-height: 1.3; color: var(--color-heading); }
+    .topic-card__txt small { display: block; margin-top: 4px; font-size: 0.9rem; color: var(--color-muted); }
+    @media (max-width: 760px) { .topic-grid { grid-template-columns: 1fr; gap: 14px; } .topic-card { flex-direction: row; align-items: center; } .topic-card__img { flex: 0 0 38%; aspect-ratio: 1; } }
     @media (max-width: 900px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 560px) { .cat-grid { grid-template-columns: 1fr 1fr; } }
 
@@ -541,6 +550,20 @@
       </div>
     </section>
 
+    <!-- ===== DREI THEMEN (die drei größten Suchthemen aus dem Keyword-Plan) ===== -->
+    <section class="section reveal" style="padding-top:0" aria-labelledby="topics-title">
+      <div class="container">
+        <div class="sec-head">
+          <h2 id="topics-title">Wofür suchst du ein Geschenk?</h2>
+        </div>
+        <div class="topic-grid">
+          <a class="topic-card" href="/geschenke-zur-geburt"><span class="topic-card__img" role="img" aria-label="Geschenke zur Geburt" data-topic="bio-kapuzenhandtuch"></span><span class="topic-card__txt"><b>Geschenke zur Geburt</b><small>Persönlich, mit dem Namen des Babys →</small></span></a>
+          <a class="topic-card" href="/babydecke-mit-namen"><span class="topic-card__img" role="img" aria-label="Babydecken mit Namen" data-topic="bio-musselindecke"></span><span class="topic-card__txt"><b>Babydecken mit Namen</b><small>Musselin oder Strick, bestickt →</small></span></a>
+          <a class="topic-card" href="/babygeschenke-mit-namen"><span class="topic-card__img" role="img" aria-label="Personalisierte Babygeschenke" data-topic="bio-kuscheltuch"></span><span class="topic-card__txt"><b>Personalisierte Babygeschenke</b><small>Alle Geschenke für Babys im Überblick →</small></span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- Google-Bewertungen: wörtlich aus dem Google-Profil „Made2Meant GmbH" (Stand 8.12.2026: 5,0 aus 7).
          Kommen neue dazu, hier die Zahl und die Karten von Hand nachziehen. Namen nur mit Vorname + Anfangsbuchstabe. -->
     <section class="section reveal" id="bewertungen" style="padding-top:0">
@@ -649,6 +672,8 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
       <span class="footer__copy">© 2026 Made2Meant GmbH · Made personal. Meant forever.</span>
       <ul class="footer__links">
         <li><a href="https://www.instagram.com/made2meant/" target="_blank" rel="noopener" aria-label="made2meant auf Instagram" style="display:inline-flex;vertical-align:middle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a></li>
+        <li><a href="/babygeschenke-mit-namen">Babygeschenke mit Namen</a></li>
+        <li><a href="/stickerei-wien">Stickerei bei Wien</a></li>
         <li><a href="/ratgeber/">Ratgeber</a></li>
         <li><a href="/widerruf.html">Vertrag widerrufen</a></li>
         <li><a href="/impressum.html">Impressum</a></li>
@@ -1005,6 +1030,13 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
       // Bundle = Produkt in der Admin-Kategorie "Bundles" (Fallback: Name/Tags deuten auf ein Set hin,
       // für Produkte, die noch nicht umgestellt sind)
       const isBundle = p => p.category_slug === 'bundles' || /bundle|set\b|paket|geschenkset|geschenkbox/.test((p.name + ' ' + (p.tags || []).join(' ')).toLowerCase());
+
+      // Themen-Kacheln: Foto des passenden Produkts als Hintergrund
+      document.querySelectorAll('.topic-card__img[data-topic]').forEach(t => {
+        const p = products.find(x => x.slug === t.dataset.topic);
+        if (p && p.image_url) t.dataset.bg = String(p.image_url);
+      });
+      lazyBg();
 
       const fill = (id, list, empty) => {
         const el = document.getElementById(id); if (!el) return;
