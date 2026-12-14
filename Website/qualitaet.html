@@ -73,6 +73,11 @@
     .qgots li::before { content: '✓'; position: absolute; left: 0; color: var(--color-primary); font-weight: 700; }
     .qgots__note { background: var(--color-surface-2); border-radius: var(--radius-lg); padding: 18px 22px; font-size: 0.95rem; }
     .qgots__note p { margin: 0; }
+    .qgots__head { display: flex; align-items: center; gap: 22px; margin-bottom: 16px; }
+    .qgots__head h2 { margin-bottom: 0; }
+    .qgots__logo { width: 92px; height: auto; flex: none; border-radius: 6px; }
+    .qgots__vs { font-size: 0.95rem; }
+    @media (max-width: 640px) { .qgots__head { gap: 16px; } .qgots__logo { width: 68px; } }
     @media (max-width: 640px) { .qgots ul { grid-template-columns: 1fr; } }
 
     .qcta { background: var(--color-surface-2); border-radius: var(--radius-lg); text-align: center; padding: 56px 40px; margin: 40px 0 0; }
@@ -233,8 +238,13 @@
 
       <!-- GOTS -->
       <section class="qgots reveal" id="gots">
-        <div class="qrow__eyebrow">Bio-Baumwolle</div>
-        <h2>Was GOTS bedeutet</h2>
+        <div class="qgots__head">
+          <img class="qgots__logo" src="/assets/qualitaet/gots-logo.jpg" width="280" height="280" loading="lazy" alt="GOTS-Logo: weißes Hemd auf grünem Kreis mit dem Schriftzug Global Organic Textile Standard">
+          <div>
+            <div class="qrow__eyebrow">Bio-Baumwolle</div>
+            <h2>Was GOTS bedeutet</h2>
+          </div>
+        </div>
         <p>GOTS steht für „Global Organic Textile Standard“. Die Zertifizierung umfasst die gesamte Herstellungskette – vom Anbau der Bio-Baumwolle über das Färben und die Produktion bis hin zur Handhabung und Lagerung.</p>
         <p>Nur Produkte, die entlang der gesamten Herstellungskette die hohen GOTS-Anforderungen erfüllen, dürfen das GOTS-Logo zusammen mit einer eigenen Zertifizierungsnummer tragen. GOTS-zertifizierte Textilien</p>
         <ul>
@@ -247,6 +257,29 @@
         </ul>
         <div class="qgots__note">
           <p><strong>Bei uns:</strong> Unser <a href="/product.html?slug=bio-kapuzenhandtuch">Bio-Kapuzenhandtuch</a>, das <a href="/product.html?slug=bio-musselintuch">Bio-Musselintuch</a> und die <a href="/product.html?slug=bio-musselindecke">Bio-Musselindecke</a> beziehen wir unbestickt GOTS-zertifiziert vom Hersteller (GOTS-11793). Unsere Stickerei kommt danach in unserer Werkstatt dazu und ist nicht Teil dieser Zertifizierung.</p>
+        </div>
+      </section>
+
+      <!-- OEKO-TEX -->
+      <section class="qgots reveal" id="oeko-tex">
+        <div class="qgots__head">
+          <img class="qgots__logo" src="/assets/qualitaet/oeko-tex-logo.png" width="280" height="280" loading="lazy" alt="OEKO-TEX-Logo: weißer Schriftzug auf grüner Tropfenform">
+          <div>
+            <div class="qrow__eyebrow">Schadstoffgeprüft</div>
+            <h2>Was OEKO-TEX® bedeutet</h2>
+          </div>
+        </div>
+        <p>Das bekannteste OEKO-TEX®-Siegel heißt „STANDARD 100“. Es sagt: Dieses Textil wurde im Labor auf Schadstoffe geprüft. Geprüft wird nicht nur der Stoff, sondern jeder Bestandteil – also auch Nähgarn, Etiketten, Knöpfe und Füllungen.</p>
+        <p>Für Babys gibt es dabei eine eigene, besonders strenge Stufe: die Produktklasse I für Babyartikel. Textilien mit dem Siegel STANDARD 100</p>
+        <ul>
+          <li>sind auf gesundheitlich bedenkliche Stoffe geprüft,</li>
+          <li>werden in allen Bestandteilen geprüft,</li>
+          <li>werden von unabhängigen Prüfinstituten getestet,</li>
+          <li>tragen eine eigene Prüfnummer, die sich nachprüfen lässt.</li>
+        </ul>
+        <p class="qgots__vs"><strong>Der Unterschied zu GOTS:</strong> OEKO-TEX® STANDARD 100 prüft das fertige Textil auf Schadstoffe. Es sagt nichts darüber, ob die Baumwolle biologisch angebaut wurde. GOTS schaut dagegen auf die ganze Herstellung – vom Bio-Anbau bis zum fertigen Stück.</p>
+        <div class="qgots__note">
+          <p><strong>Bei uns:</strong> Ob ein Textil ein Siegel trägt und welches, steht immer direkt beim jeweiligen Produkt. Ein Siegel gilt nur für das unbestickte Textil vom Hersteller; unsere Stickerei kommt danach dazu und ist nicht Teil der Zertifizierung.</p>
         </div>
       </section>
 
