@@ -18,6 +18,7 @@
 
   /* Akzentfarben */
   --color-primary:       #CB6843;   /* Terrakotta */
+  --terracotta-text:     #B4552F;   /* dunkleres Terrakotta nur für kleine Schrift (Kontrast mind. 4,5 auf hellem Grund) */
   --color-primary-hover: #B5572F;
   --color-accent:        #89A189;   /* Salbei */
   --color-accent-hover:  #748C74;

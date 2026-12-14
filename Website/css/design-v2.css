@@ -323,3 +323,12 @@ body {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .55' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36  0 0 0 0 .24  0 0 0 0 .14  0 0 0 .2 -.1'/%3E%3C/filter%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .012' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36  0 0 0 0 .24  0 0 0 0 .14  0 0 0 .2 -.1'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23w)'/%3E%3Crect width='360' height='360' filter='url(%23v)'/%3E%3C/svg%3E");
   background-size: 240px 240px, 360px 360px;
 }
+
+/* Tippflächen in der Fußzeile: mindestens 24 px hoch, damit sie am Handy gut zu treffen sind */
+.footer .footer__links a, .footer2 ul a, .footer2__bottom a { display: inline-block; padding: 2px 0; min-width: 24px; min-height: 24px; }
+.footer2__socials a { display: inline-flex; padding: 2px; }
+
+/* Fußzeile: Links zu den Themenseiten (Geschenkideen) */
+.footer__topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid rgba(43,18,14,0.12); font-size: 0.88rem; }
+.footer__topics a { display: inline-block; padding: 2px 0; min-height: 24px; color: var(--ink); }
+.footer__topics a:hover { text-decoration: underline; }

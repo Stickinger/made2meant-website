@@ -10,6 +10,9 @@
 // eingetragenen (erkannt am Namen).
 // ============================================================
 (function () {
+  // Solange die Server-Funktion „google-reviews“ nicht eingerichtet ist (Google-Schlüssel fehlt), nicht abfragen:
+  // sonst entsteht bei jedem Seitenaufruf ein Fehler (404) in der Browser-Konsole. Nach dem Einrichten auf true stellen.
+  var ENABLED = false;
   var LS_KEY = 'm2m_google_reviews', LS_MAX = 6 * 60 * 60 * 1000;
   var BASE = (typeof SUPABASE_URL === 'string' && SUPABASE_URL) || 'https://xqeedhnajvftvcsjzfly.supabase.co';
 
@@ -62,6 +65,7 @@
   }
 
   function load() {
+    if (!ENABLED) return;
     try {
       var c = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
       if (c && c.t && Date.now() - c.t < LS_MAX) { apply(c.d); return; }

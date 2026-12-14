@@ -50,7 +50,7 @@
   .nlp-btn:hover { filter: brightness(1.06); }
   .nlp-btn:disabled { opacity: .6; cursor: default; }
   .nlp-msg { font-size: .82rem; min-height: 1.1em; margin-top: 4px; }
-  .nlp-decline { margin-top: 14px; background: none; border: none; cursor: pointer; font-size: .8rem;
+  .nlp-decline { margin-top: 10px; padding: 6px 8px; background: none; border: none; cursor: pointer; font-size: .8rem;
     color: var(--color-muted, #8a8580); text-decoration: underline; }
   .nlp-decline:hover { color: var(--color-text, #1c1c1c); }
   .nlp-fine { font-size: .72rem; color: var(--color-muted, #8a8580); margin-top: 16px; }

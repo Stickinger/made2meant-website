@@ -23,7 +23,9 @@
   <meta name="twitter:title" content="made2meant — Personalisierte Babytextilien aus Österreich">
   <meta name="twitter:description" content="Mit Namen und Motiv, liebevoll in Österreich bestickt statt bedruckt.">
   <meta name="twitter:image" content="https://made2meant.com/assets/images/og-made2meant.jpg">
+  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -141,8 +143,9 @@
     .hero-nav:hover { background: #fff; color: var(--color-primary); transform: translateY(-50%) scale(1.06); }
     .hero-nav--prev { left: 18px; }
     .hero-nav--next { right: 18px; }
-    .hero-dots { position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%); z-index: 4; display: flex; gap: 9px; }
-    .hero-dot { width: 9px; height: 9px; border-radius: 99px; background: rgba(60,50,40,0.28); border: none; cursor: pointer; padding: 0; transition: all 0.2s; }
+    .hero-dots { position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%); z-index: 4; display: flex; gap: 2px; margin: -8px 0; }
+    /* Sichtbar bleibt der 9-px-Punkt; die unsichtbare Fläche rundherum macht ihn mit dem Finger treffbar (mind. 24 px) */
+    .hero-dot { width: 9px; height: 9px; box-sizing: content-box; padding: 8px 7.5px; background-clip: content-box !important; border-radius: 99px; background: rgba(60,50,40,0.28); border: none; cursor: pointer; transition: all 0.2s; }
     .hero-dot:hover { background: rgba(60,50,40,0.5); }
     .hero-dot.active { background: var(--color-primary); width: 26px; }
     @media (max-width: 700px) {
@@ -205,6 +208,12 @@
     @media (max-width: 560px) { .trust { grid-template-columns: 1fr; } }
 
     /* ── SEKTIONS-KOPF ── */
+    /* Geschenke nach Anlass: Links zu den Themenseiten */
+    .occ { padding-top: 0; }
+    .occ__lead { color: var(--color-muted); margin: 8px 0 0; }
+    .occ__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .occ__list a { display: inline-block; padding: 11px 18px; border: 1px solid var(--color-border); border-radius: 999px; background: #fff; color: var(--color-text); font-weight: 600; font-size: 0.92rem; text-decoration: none; }
+    .occ__list a:hover { border-color: var(--color-text); text-decoration: none; }
     .sec-head { text-align: center; margin-bottom: 36px; }
     .sec-head .label-style { display: block; margin-bottom: 10px; }
     .sec-head--row { display: flex; align-items: baseline; justify-content: space-between; }
@@ -242,8 +251,8 @@
     .pcard:hover .pcard__img { box-shadow: var(--shadow-lg); }
     .pcard__img .stitch-name { font-size: 2.2rem; }
     /* Farbpunkte auf der Karte: am Computer erscheinen sie beim Drüberfahren, am Handy sind sie immer da */
-    .pcard__sw { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 0 8px; }
-    .pcard__sw span { width: 18px; height: 18px; border-radius: 50%; cursor: pointer; display: inline-block; border: 1px solid rgba(0,0,0,0.18); transition: transform 0.15s; }
+    .pcard__sw { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 0 8px; }
+    .pcard__sw span { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; display: inline-block; border: 1px solid rgba(0,0,0,0.18); transition: transform 0.15s; }
     .pcard__sw span:hover { transform: scale(1.15); }
     .pcard__sw span.on { outline: 2px solid var(--color-text); outline-offset: 2px; }
     @media (hover: hover) {
@@ -365,7 +374,7 @@
     .howto__icon { flex: 0 0 92px; width: 92px; height: 92px; border-radius: 50%; background: #F6DED8; color: #CB6843; display: flex; align-items: center; justify-content: center; }
     .howto__icon svg { width: 52px; height: 52px; }
     .howto__step strong { display: block; font-size: 1.3rem; line-height: 1.25; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text); }
-    .howto__step strong b { display: block; color: #CB6843; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; margin-bottom: 4px; }
+    .howto__step strong b { display: block; color: var(--terracotta-text, #B4552F); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; margin-bottom: 4px; }
     .howto__step span:not(.howto__icon) { display: block; color: var(--color-muted); font-size: 0.98rem; margin-top: 5px; text-transform: none; }
     @media (max-width: 1100px) { .howto { padding: 30px 28px; gap: 22px; } .howto__icon { flex-basis: 72px; width: 72px; height: 72px; } .howto__icon svg { width: 40px; height: 40px; } .howto__step strong { font-size: 1.08rem; } .howto__step { gap: 16px; } .howto__step + .howto__step::before { left: -11px; } }
     @media (max-width: 800px) { .howto { grid-template-columns: 1fr; gap: 20px; padding: 26px 22px; } .howto__step + .howto__step::before { display: none; } .howto__icon { flex-basis: 68px; width: 68px; height: 68px; } .howto__icon svg { width: 38px; height: 38px; } .howto__step strong { font-size: 1.12rem; } }
@@ -387,7 +396,7 @@
     .rec__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; flex-wrap: wrap; }
     .rec__price { font-weight: 700; color: var(--color-text); }
     .rec__price small { display: block; font-weight: 400; font-size: 0.74rem; color: var(--color-muted); }
-    .rec__cta { display: inline-block; background: #CB6843; color: #fff; font-weight: 600; font-size: 0.9rem; padding: 10px 16px; border-radius: 999px; white-space: nowrap; }
+    .rec__cta { display: inline-block; background: var(--terracotta-text, #B4552F); color: #fff; font-weight: 600; font-size: 0.9rem; padding: 10px 16px; border-radius: 999px; white-space: nowrap; }
     .recs-sub { color: var(--color-muted); margin: 10px 0 0; }
     /* So bestellst du (4 Schritte) */
     .how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; counter-reset: how; }
@@ -463,7 +472,7 @@
       </button>
       <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Bildauswahl"></div>
       <div class="container herofull__content">
-        <h1 class="herofull__kicker">Personalisierte Babygeschenke mit Namen</h1>
+        <h1 class="herofull__kicker">Personalisierte Geschenke für Babys – mit Namen bestickt</h1>
         <p class="herofull__title">Made personal.<br>Meant for <span class="hero-name" id="hero-name">Leni</span>.</p>
         <p class="herofull__text">Gestalte dein Design mit Namen und Motiv.<br>Jedes Stück einzeln in Österreich bestickt.</p>
         <div class="herofull__cta">
@@ -623,6 +632,24 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
 
 
     <!-- ===== NEWSLETTER ===== -->
+    <section class="section occ" aria-labelledby="occ-title">
+      <div class="container">
+        <div class="sec-head">
+          <h2 id="occ-title">Geschenke nach Anlass</h2>
+          <p class="occ__lead">Personalisierte Geschenke für Babys und ihre Eltern – mit Namen bestickt, für jeden Anlass:</p>
+        </div>
+        <ul class="occ__list">
+          <li><a href="/geschenke-zur-geburt">Geschenke zur Geburt</a></li>
+          <li><a href="/babyparty-geschenke">Geschenke zur Babyparty</a></li>
+          <li><a href="/taufgeschenke">Taufgeschenke</a></li>
+          <li><a href="/geschenke-1-geburtstag">Geschenke zum 1. Geburtstag</a></li>
+          <li><a href="/geschenke-fuer-junge-eltern">Geschenke für frischgebackene Eltern</a></li>
+          <li><a href="/babydecke-mit-namen">Personalisierte Babydecke</a></li>
+          <li><a href="/babygeschenke-mit-namen">Alle Babygeschenke mit Namen</a></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section reveal" style="padding-top:0">
       <div class="container">
         <div class="newsletter">
@@ -642,6 +669,15 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
+    <nav class="container footer__topics" aria-label="Geschenkideen">
+      <a href="/geschenke-zur-geburt">Geschenke zur Geburt</a>
+      <a href="/babygeschenke-mit-namen">Babygeschenke mit Namen</a>
+      <a href="/babydecke-mit-namen">Babydecke mit Namen</a>
+      <a href="/babyparty-geschenke">Babyparty</a>
+      <a href="/taufgeschenke">Taufe</a>
+      <a href="/geschenke-1-geburtstag">1. Geburtstag</a>
+      <a href="/geschenke-fuer-junge-eltern">Für Eltern</a>
+    </nav>
     <div class="container footer__inner">
       <span class="footer__copy">© 2026 Made2Meant GmbH · Made personal. Meant forever.</span>
       <ul class="footer__links">
@@ -700,10 +736,28 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
         });
       } catch (_) { /* ohne Farbfotos: Karten bleiben wie sie sind */ }
     }
+    // Hintergrundbilder (Produktkarten, Kategorien) erst laden, wenn sie in die Nähe des Bildschirms kommen.
+    // Elemente tragen die Adresse in data-bg; lazyBg() nach jedem Einfügen aufrufen.
+    function showBg(el) {
+      if (!el.dataset.bg) return;
+      el.style.backgroundImage = 'url("' + el.dataset.bg.replace(/"/g, '%22') + '")';
+      el.removeAttribute('data-bg');
+    }
+    const bgIO = ('IntersectionObserver' in window)
+      ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { bgIO.unobserve(e.target); showBg(e.target); } }), { rootMargin: '500px 0px' })
+      : null;
+    function lazyBg(root) {
+      (root || document).querySelectorAll('[data-bg]').forEach(el => {
+        const r = el.getBoundingClientRect();
+        // schon sichtbar (oder knapp darunter): sofort zeigen, damit nichts flackert
+        if (!bgIO || (r.bottom > -200 && r.top < innerHeight + 200 && r.width > 0)) showBg(el);
+        else bgIO.observe(el);
+      });
+    }
     function cardEl(pid) { return document.querySelector(`.pcard[data-pid="${CSS.escape(String(pid))}"]`); }
     function rerenderCard(pid) {
       const p = cardProducts.find(x => String(x.id) === String(pid)), el = cardEl(pid);
-      if (p && el) el.outerHTML = shopCard(p);
+      if (p && el) { const box = el.parentNode; el.outerHTML = shopCard(p); lazyBg(box); }
     }
     function setCardColor(pid, k) { cardPick[pid] = decodeURIComponent(k); rerenderCard(pid); }
     function previewCardColor(pid, k) {
@@ -742,7 +796,7 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
       const imgUrl = (ck && m[ck].url) || p.image_url;
       const href = '/product.html?slug=' + encodeURIComponent(p.slug) + (ck ? '&farbe=' + encodeURIComponent(m[ck].name) : '');
       const img = imgUrl
-        ? `<div class="pcard__img" style="background-image:url('${imgUrl}')">${p.bestseller ? '<span class="pcard__badge">Bestseller</span>' : ''}</div>`
+        ? `<div class="pcard__img" role="img" aria-label="${escC(p.name)} mit Namen bestickt${p.bestseller ? ' – Bestseller' : ''}" data-bg="${escC(imgUrl)}">${p.bestseller ? '<span class="pcard__badge">Bestseller</span>' : ''}</div>`
         : `<div class="pcard__img"><span class="stitch-name">${firstName(p)}</span></div>`;
       const colors = Object.entries(m);
       const hex = n => (typeof colorHex === 'function' ? colorHex(n) : '#d9cfc0');
@@ -819,7 +873,7 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
       const slides = picked.length ? picked : (workshopImg ? [{ img: workshopImg, cap: 'Unsere Werkstatt', alt: box.dataset.alt }] : []).concat(QUALITY_SLIDES);
       const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const isVid = u => /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(String(u || ''));   // im Admin hochgeladene Videos
-      track.innerHTML = slides.map((s, i) => `<div class="qslider__slide ${i === 0 ? 'active' : ''}">${isVid(s.img) ? `<video src="${esc(s.img)}" muted loop playsinline ${i ? 'preload="none"' : 'autoplay preload="metadata"'} aria-label="${esc(s.alt || s.cap || 'Video aus unserer Werkstatt')}"></video>` : `<img src="${esc(s.img)}" alt="${esc(s.alt || s.cap || 'Bestickte Babytextilien von made2meant')}" ${i ? 'loading="lazy"' : ''} decoding="async">`}${s.cap ? `<span class="qslider__cap">${esc(s.cap)}</span>` : ''}</div>`).join('');
+      track.innerHTML = slides.map((s, i) => `<div class="qslider__slide ${i === 0 ? 'active' : ''}">${isVid(s.img) ? `<video src="${esc(s.img)}" muted loop playsinline ${i ? 'preload="none"' : 'autoplay preload="metadata"'} aria-label="${esc(s.alt || s.cap || 'Video aus unserer Werkstatt')}"></video>` : `<img src="${esc(s.img)}" alt="${esc(s.alt || s.cap || 'Bestickte Babytextilien von made2meant')}" loading="lazy" decoding="async">`}${s.cap ? `<span class="qslider__cap">${esc(s.cap)}</span>` : ''}</div>`).join('');
       dots.innerHTML = slides.map((_, i) => `<button type="button" class="qslider__dot ${i === 0 ? 'active' : ''}" aria-label="Bild ${i + 1}" onclick="qSlide(0, ${i})"></button>`).join('');
       qIndex = 0;
       // Wischen am Handy
@@ -863,7 +917,7 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
     function setMakingBg(url, fixed) {
       const el = document.getElementById('making');
       if (!el || !url || makingBgFixed) return;
-      el.style.backgroundImage = 'url("' + String(url).replace(/"/g, '%22') + '")';
+      el.style.backgroundImage = ''; el.dataset.bg = String(url); lazyBg(el.parentNode);
       if (fixed) makingBgFixed = true;
     }
 
@@ -873,8 +927,9 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
         (data || []).forEach(c => {
           if (!c.slug || !c.image_url) return;
           const tile = document.querySelector('.cat-tile[data-cat="' + CSS.escape(c.slug) + '"]');
-          if (tile) tile.style.backgroundImage = 'url("' + String(c.image_url).replace(/"/g, '%22') + '")';
+          if (tile) tile.dataset.bg = String(c.image_url);
         });
+        lazyBg();
         const pick = (data || []).find(c => c.slug === 'geburtstag' && c.image_url) || (data || []).find(c => c.image_url);
         if (pick) setMakingBg(pick.image_url);
       } catch (_) {}
@@ -884,8 +939,14 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
     let heroSlides = [], heroIndex = 0, heroTimer = null;
 
     // Zu einem bestimmten Bild springen (0-basiert), Name + Punkte mitziehen
+    // Die Bilder 2, 3, … erst nachladen, wenn das erste steht (spart beim Start Ladezeit)
+    function heroLoadRest() {
+      document.querySelectorAll('#hero-slides img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+      document.querySelectorAll('#hero-slides [data-blur]').forEach(b => { b.style.backgroundImage = "url('" + b.dataset.blur + "')"; b.removeAttribute('data-blur'); });
+    }
     function heroGo(n) {
       if (heroSlides.length < 2) return;
+      heroLoadRest();
       heroSlides[heroIndex].classList.remove('active');
       heroIndex = (n % heroSlides.length + heroSlides.length) % heroSlides.length;
       heroSlides[heroIndex].classList.add('active');
@@ -922,8 +983,8 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
                     fill="none" stroke="#CB6843" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" opacity="0.55"/>
             </svg>
           </div>
-          <div class="herofull__blur" style="background-image:url('${s.img}')"></div>
-          <img src="${s.img}" alt="Personalisiertes Baby-Geschenk mit dem Namen ${s.name}, bestickt in Österreich" onerror="this.remove()">
+          <div class="herofull__blur" ${i === 0 ? `style="background-image:url('${s.img}')"` : `data-blur="${s.img}"`}></div>
+          <img ${i === 0 ? `src="${s.img}" fetchpriority="high"` : `data-src="${s.img}"`} decoding="async" alt="Personalisiertes Baby-Geschenk mit dem Namen ${s.name}, bestickt in Österreich" onerror="this.remove()">
         </div>`
       ).join('');
       heroSlides = [...box.children];
@@ -957,6 +1018,7 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
         document.querySelectorAll('.hero-nav, .hero-dots').forEach(el => el.style.display = 'none');
         return;
       }
+      setTimeout(heroLoadRest, 2000);
       heroAutoplay();
     }
 
@@ -980,6 +1042,7 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
       const fill = (id, list, empty) => {
         const el = document.getElementById(id); if (!el) return;
         el.innerHTML = list.length ? list.map(shopCard).join('') : `<p class="empty" style="grid-column:1/-1;color:var(--color-muted)">${empty}</p>`;
+        lazyBg(el);
       };
 
       // Alle Produkte direkt auf der Startseite (gleiche Reihenfolge wie im Shop)

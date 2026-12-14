@@ -1,8 +1,10 @@
 /* made2meant — Google-Bewertungen (Startseite + Shop). Wird VOR design-v2.css geladen. */
 /* ── BEWERTUNGEN ── */
+/* Wichtig: kein "scroll-behavior: smooth" an .revgrid. Zusammen mit dem Einrasten löst es beim Laden einen
+   Scroll aus, und Chrome hört dann auf, die Ladezeit (LCP) zu messen. Das sanfte Blättern macht revStep(). */
 /* Bewertungen als Reihe zum Durchblättern: 3 nebeneinander, am Handy eine (mit Blick auf die nächste) */
 .revwrap { position: relative; }
-.revgrid { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 4px 2px 8px; }
+.revgrid { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 8px; }
 .revgrid::-webkit-scrollbar { display: none; }
 .revgrid .revcard { flex: 0 0 calc((100% - 44px) / 3); min-width: 0; scroll-snap-align: start; }
 @media (max-width: 1000px) { .revgrid .revcard { flex-basis: calc((100% - 22px) / 2); } }
@@ -21,7 +23,7 @@
 /* Lange Bewertungen: nach 4 Zeilen „…" und „Weiterlesen" → öffnet die ganze Bewertung in einem Fenster */
 .revcard__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; flex: 0 1 auto; }
 @media (max-width: 800px) { .revcard__text { -webkit-line-clamp: 6; line-clamp: 6; } }
-.revcard__more { align-self: flex-start; margin: -8px 0 14px; padding: 0; border: 0; background: none; font: 700 0.86rem var(--font-main); color: #CB6843; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.revcard__more { align-self: flex-start; margin: -8px 0 14px; padding: 0; min-height: 24px; border: 0; background: none; font: 700 0.86rem var(--font-main); color: var(--terracotta-text, #B4552F); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .revcard__more[hidden] { display: none; }
 .revcard__who { margin-top: auto; }
 .revpop { position: fixed; inset: 0; z-index: 3500; background: rgba(30,22,18,.55); display: flex; align-items: center; justify-content: center; padding: 18px; }
@@ -34,8 +36,8 @@
 .revpop__all { font-size: .9rem; font-weight: 700; color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
 /* Karte: Sterne und Name in einer Zeile oben, beides in Terrakotta */
 .revcard { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; align-content: start; }
-.revgrid .revcard .revcard__stars { grid-column: 1; grid-row: 1; margin-bottom: 0; color: #CB6843; }
-.revgrid .revcard .revcard__who { grid-column: 2; grid-row: 1; margin-top: 0; color: #CB6843; }
+.revgrid .revcard .revcard__stars { grid-column: 1; grid-row: 1; margin-bottom: 0; color: var(--terracotta-text, #B4552F); }
+.revgrid .revcard .revcard__who { grid-column: 2; grid-row: 1; margin-top: 0; color: var(--terracotta-text, #B4552F); }
 .revcard__text { grid-column: 1 / -1; grid-row: 2; margin: 14px 0 0; }
 .revcard__more { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin: 8px 0 0; }
 .revcard__photos { grid-column: 1 / -1; grid-row: 4; display: flex; gap: 8px; margin-top: 14px; }
@@ -49,5 +51,5 @@
 .revsum__stars { color: var(--color-primary); letter-spacing: 2px; }
 .revsum__date { color: var(--color-muted); font-size: .82rem; white-space: nowrap; }
 .revmore { text-align: center; margin: 22px 0 0; font-size: .9rem; }
-.revmore a { color: var(--color-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.revmore a { display: inline-block; padding: 3px 0; color: var(--color-text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 

@@ -251,6 +251,15 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
   </main>
 
   <footer class="footer">
+    <nav class="container footer__topics" aria-label="Geschenkideen">
+      <a href="/geschenke-zur-geburt">Geschenke zur Geburt</a>
+      <a href="/babygeschenke-mit-namen">Babygeschenke mit Namen</a>
+      <a href="/babydecke-mit-namen">Babydecke mit Namen</a>
+      <a href="/babyparty-geschenke">Babyparty</a>
+      <a href="/taufgeschenke">Taufe</a>
+      <a href="/geschenke-1-geburtstag">1. Geburtstag</a>
+      <a href="/geschenke-fuer-junge-eltern">Für Eltern</a>
+    </nav>
     <div class="container footer__inner">
       <span class="footer__copy">© 2026 Made2Meant GmbH · Made personal. Meant forever.</span>
       <ul class="footer__links">
@@ -474,7 +483,7 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
       const imgUrl = (ck && m[ck].url) || p.image_url;
       const href = '/product.html?slug=' + encodeURIComponent(p.slug) + (ck ? '&farbe=' + encodeURIComponent(m[ck].name) : '');
       const img = imgUrl
-        ? `<div class="pcard__img" style="background-image:url('${imgUrl}')">${p.bestseller ? '<span class="pcard__badge">Bestseller</span>' : ''}</div>`
+        ? `<div class="pcard__img" role="img" aria-label="${esc(p.name)} mit Namen bestickt${p.bestseller ? ' – Bestseller' : ''}" style="background-image:url('${imgUrl}')">${p.bestseller ? '<span class="pcard__badge">Bestseller</span>' : ''}</div>`
         : `<div class="pcard__img"><span class="stitch-name">${esc(firstName(p))}</span></div>`;
       const colors = Object.entries(m);
       // Farbpunkte liegen in der Karte (im Link) — Klick wählt die Farbe statt zu navigieren

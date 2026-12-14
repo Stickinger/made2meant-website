@@ -127,6 +127,7 @@
   .ck-box h2 { font-family: inherit; font-size: 1rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; margin: 0 0 6px; color: #2B120E; }
   .ck-box p { margin: 0 0 14px; color: #5f544d; }
   .ck-box a { color: #2B120E; }
+  .ck-box p a { text-decoration: underline; text-underline-offset: 2px; }
   .ck-opts { display: none; border-top: 1px solid #E8E4DC; margin: 4px 0 14px; padding-top: 10px; }
   .ck-box.ck-detail .ck-opts { display: block; }
   .ck-opt { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; }
