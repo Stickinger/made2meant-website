@@ -20,7 +20,7 @@
     ga4:          '',   // Google Analytics 4, z. B. 'G-XXXXXXXXXX'    → Statistik
     googleAds:    '',   // Google Ads,         z. B. 'AW-XXXXXXXXXX'   → Marketing
     gtm:          ['GTM-NWSP4XH9', 'GTM-KS69SKHX'],   // Google Tag Manager (ein oder mehrere Container) → lädt bei jeder Einwilligung (Statistik ODER Marketing)
-    metaPixel:    '',   // Meta Pixel,         z. B. '123456789012345' → Marketing
+    metaPixel:    '2298885024012684',   // Meta Pixel → Marketing
     tiktokPixel:  '',   // TikTok Pixel,       z. B. 'CXXXXXXXXXXXXXXXXXXX' → Marketing
   };
 
