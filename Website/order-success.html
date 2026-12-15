@@ -117,6 +117,23 @@
       }
 
       const paid = ['processing','shipped','delivered'].includes(o.status);
+
+      // Kauf an den Meta Pixel melden: nur direkt nach der Bestellung (Danke-Seite),
+      // nur einmal pro Bestellung und nicht bei stornierten Bestellungen.
+      try {
+        const sent = JSON.parse(localStorage.getItem('m2m_px_orders') || '[]');
+        const onThanks = /^\/thanks_for_your_order\/?$/.test(location.pathname);
+        if (onThanks && !sent.includes(o.id) && !['cancelled','canceled','refunded'].includes(o.status)) {
+          const its = o.order_items || [];
+          m2mPixel('Purchase', {
+            value: Number(o.total) || 0, currency: 'EUR', content_type: 'product',
+            content_ids: its.map(i => String(i.product_id || i.name)),
+            num_items: its.reduce((n, i) => n + (Number(i.quantity) || 1), 0),
+          }, { eventID: 'order-' + o.id });
+          sent.push(o.id);
+          localStorage.setItem('m2m_px_orders', JSON.stringify(sent.slice(-20)));
+        }
+      } catch (e) {}
       const isTransfer = (o.notes || '').includes('Überweisung');
 
       const items = o.order_items.map(i => {

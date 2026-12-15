@@ -29,6 +29,15 @@ function cartKey(productId, options) {
   return productId + opts;
 }
 
+// Ereignis an den Meta Pixel melden (z. B. 'AddToCart', 'Purchase').
+// Gesendet wird nur mit Marketing-Einwilligung – das prüft js/consent.js.
+function m2mPixel(event, params, opts) {
+  try {
+    (window.m2mPixelQ = window.m2mPixelQ || []).push([event, params || {}, opts || {}]);
+    if (window.m2mPixelFlush) window.m2mPixelFlush();
+  } catch (e) {}
+}
+
 // Produkt hinzufügen (options z.B. {Schriftfarbe:'Grün', Polsterfarbe:'Braun'})
 function addToCart(product, options = {}) {
   const cart = getCart();
@@ -44,6 +53,10 @@ function addToCart(product, options = {}) {
 
   saveCart(cart);
   if (window.m2mTrack) m2mTrack('cart', product.slug || product.name || product.id);
+  m2mPixel('AddToCart', {
+    content_ids: [String(product.id || product.slug)], content_name: product.name || '',
+    content_type: 'product', value: Number(product.price) || 0, currency: 'EUR',
+  });
   showToast('Zum Warenkorb hinzugefügt!');
 }
 

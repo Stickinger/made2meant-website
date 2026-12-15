@@ -94,6 +94,15 @@
     window.fbq('init', TRACKING.metaPixel);
     window.fbq('track', 'PageView');
   }
+  // Ereignisse (z. B. „In den Warenkorb", „Kauf") aus js/cart.js: m2mPixel(...) legt sie in
+  // window.m2mPixelQ. Gesendet wird nur, wenn der Meta Pixel mit Einwilligung geladen ist.
+  // Ohne Einwilligung werden sie verworfen.
+  let decided = false;
+  window.m2mPixelFlush = function () {
+    const q = window.m2mPixelQ = window.m2mPixelQ || [];
+    if (!loaded.meta || !window.fbq) { if (decided) q.length = 0; return; }
+    while (q.length) { const e = q.shift(); try { window.fbq('track', e[0], e[1] || {}, e[2] || {}); } catch (_) {} }
+  };
   function loadTikTok() {
     if (loaded.tiktok || !TRACKING.tiktokPixel) return; loaded.tiktok = true;
     /* eslint-disable */
@@ -114,9 +123,12 @@
   }
   function apply(c) {
     consentModeUpdate(c);
-    if (ownDevice()) return;
-    loadGoogle(c);
-    if (c.marketing) { loadMeta(); loadTikTok(); }
+    decided = true;
+    if (!ownDevice()) {
+      loadGoogle(c);
+      if (c.marketing) { loadMeta(); loadTikTok(); }
+    }
+    window.m2mPixelFlush();
   }
 
   // ── Banner ──
@@ -222,6 +234,7 @@
     const c = readChoice();
     if (c) { apply(c); window.__m2mConsentApplied = c.statistik || c.marketing; }
     else if (anyTracker) show(false);
+    else { decided = true; window.m2mPixelFlush(); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
