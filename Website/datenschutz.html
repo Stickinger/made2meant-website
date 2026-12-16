@@ -168,7 +168,7 @@
 <h3>Datenbank und Kundenkonto-Technik (Supabase)</h3>
 <p>Bestellungen, Kundenkonten (inklusive Anmeldung), Newsletter-Anmeldungen, Produktbilder und Personalisierungsdaten speichern wir bei <strong>Supabase, Inc.</strong>, San Francisco, USA, als Auftragsverarbeiter (Art. 28 DSGVO). Rechtsgrundlage ist je nach Zweck die Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO) bzw. Ihre Einwilligung (Newsletter). Zur Übermittlung in die USA siehe <a href="#drittland">Punkt 15</a>. Die Daten liegen in einem Rechenzentrum in Frankfurt am Main (Region eu-central-1, EU).</p>
 <h3>Einfache Seitenstatistik ohne Cookies</h3>
-<p>Beim Aufruf einer Seite speichern wir in unserer Datenbank, welche Seite aufgerufen wurde und von welcher Seite Sie gekommen sind (Referrer) – ohne IP-Adresse, ohne Cookies und ohne Wiedererkennung Ihres Geräts. So sehen wir, welche Inhalte gefragt sind. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung unseres Angebots (Art. 6 Abs. 1 lit. f DSGVO).</p>
+<p>Beim Aufruf einer Seite speichern wir in unserer Datenbank, welche Seite aufgerufen wurde und von welcher Seite Sie gekommen sind (Referrer) sowie welche Schaltflächen und Links angeklickt werden (nur deren Beschriftung, keine Eingaben) – ohne IP-Adresse, ohne Cookies und ohne Wiedererkennung Ihres Geräts. So sehen wir, welche Inhalte gefragt sind. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung unseres Angebots (Art. 6 Abs. 1 lit. f DSGVO).</p>
 
 <h2 id="cookies">4. Cookies und Einwilligung</h2>
 <p>Unsere Website verwendet Cookies und vergleichbare Technologien (z.&nbsp;B. Local Storage, Pixel). Das sind kleine Datensätze, die auf Ihrem Endgerät gespeichert oder von dort ausgelesen werden.</p>
@@ -313,6 +313,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/js/supabase.js"></script>
+  <script src="/js/track.js"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/cart.js"></script>
   <script>updateNav(); updateCartBadge();</script>
