@@ -189,14 +189,14 @@
     .dz__reset { border: 1.5px solid var(--color-accent); background: #fff; color: var(--color-accent); border-radius: 99px; padding: 4px 10px; font: 700 0.68rem var(--font-main); cursor: pointer; white-space: nowrap; }
     .dz__stage { position: relative; border-radius: 12px; overflow: hidden; background-color: #efe7da; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 5px); padding: 7%; transition: background-color .3s; }
         .dz__stage.has-photo .dz__hoop { border-color: rgba(255,255,255,.85); box-shadow: 0 0 0 1px rgba(40,30,20,.35); }
-    .dz__stage.has-photo .dz__hooplbl { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+    .dz__stage .dz__hooplbl, .dz__stage.has-photo .dz__hooplbl { color: #1a0f0b; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff; }
     .dz__stage--product { padding: 13% 19% 11%; background-image: none; }
     /* Vollansicht: ganzes Produktfoto mit dem Design an der echten Stelle (letzter Schritt) */
     .dz__stage--full { margin-left: auto; margin-right: auto; }
     .dz__stage--full .dz__hoop { border-color: transparent !important; box-shadow: none !important; pointer-events: none; }
-    .dz__stage--full .dz__hooplbl, .dz__stage--full .dz__guide, .dz__stage--full .dz__h { display: none !important; }
+    .dz__stage--full .dz__hooplbl, .dz__stage--full .dz__guide, .dz__stage--full .dz__dim, .dz__stage--full .dz__cm, .dz__stage--full .dz__h { display: none !important; }
     .dz__stage--full .dz__el { outline-color: transparent !important; }
-    .dz--full .dz__tools, .dz--full .dz__warn, .dz--full .dz__hint, .dz--full .dz__examples, .dz--full .mplace__ex { display: none !important; }
+    .dz--full .dz__reset, .dz--full .dz__tools, .dz--full .dz__warn, .dz--full .dz__hint, .dz--full .dz__examples, .dz--full .mplace__ex { display: none !important; }
     .dz__fullbtn { display: none; margin: 10px auto 0; align-items: center; gap: 8px; border: 1.5px solid var(--color-primary); background: #fff; color: var(--color-primary); border-radius: 999px; padding: 9px 18px; font: 700 0.82rem var(--font-main); cursor: pointer; }
     .dz__fullbtn:hover { background: var(--color-primary); color: #fff; }
     .bld[data-last] .dz__fullbtn:not([hidden]) { display: flex; }
@@ -219,6 +219,20 @@
     .dz__guide--h { top: 50%; left: 0; right: 0; height: 1px; }
     .dz__guide.on { opacity: .8; }
     .dz__el { position: absolute; width: max-content; cursor: grab; touch-action: none; line-height: 1; white-space: nowrap; outline: 1.5px dashed transparent; outline-offset: 3px; border-radius: 4px; }
+    /* Maßpfeile am Stickbereich (Breite oben, Höhe links) und Größe des ausgewählten Elements */
+    .dz__dim { position: absolute; display: block; background: #1a0f0b; pointer-events: none; box-shadow: 0 0 0 1px rgba(255,255,255,.75); }
+    .dz__dim--w { left: 3px; right: 3px; top: -13px; height: 2px; }
+    .dz__dim--h { top: 3px; bottom: 3px; left: -13px; width: 2px; }
+    .dz__dim::before, .dz__dim::after { content: ''; position: absolute; border: 5px solid transparent; filter: drop-shadow(0 0 1px #fff); }
+    .dz__dim--w::before { left: -5px; top: -4px; border-right-color: #1a0f0b; border-left: 0; border-right-width: 8px; }
+    .dz__dim--w::after { right: -5px; top: -4px; border-left-color: #1a0f0b; border-right: 0; border-left-width: 8px; }
+    .dz__dim--h::before { top: -5px; left: -4px; border-bottom-color: #1a0f0b; border-top: 0; border-bottom-width: 8px; }
+    .dz__dim--h::after { bottom: -5px; left: -4px; border-top-color: #1a0f0b; border-bottom: 0; border-top-width: 8px; }
+    .dz__dim b, .dz__cm { font: 800 0.76rem/1 var(--font-main); color: #1a0f0b; background: #fff; border-radius: 99px; padding: 4px 8px; white-space: nowrap; }
+    .dz__dim b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .dz__dim--h b { transform: translate(-50%, -50%) rotate(-90deg); }
+    .dz__cm { position: absolute; transform: translateX(-50%); pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,.25); z-index: 2; }
+    .dz__cm:empty { display: none; }
     .dz__el:active { cursor: grabbing; }
     .dz__el.sel { outline-color: var(--color-primary); }
     .dz__el.out { outline: 1.5px solid #c0392b; }
@@ -483,7 +497,7 @@
     .bld .dz__title, .bld .dz__hint, .bld .dz__note, .bld .mplace__ex { display: none; }
     .bld .dz__head { position: absolute; right: 8px; top: 8px; z-index: 3; margin: 0; }
     .bld__preview .dz { position: relative; }
-    .bld:not([data-last]) .dz__head { display: none; }
+    .bld:not([data-last]) .dz__reset { display: none; }
     .bld .dz__which { display: none; }
     .bld .dz__tools { justify-content: center; margin-top: 8px; }
     .bld .dz__tools .dz__which { margin-right: 0; flex: 1 0 100%; text-align: center; }
@@ -2254,16 +2268,38 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         cfg.layout.items[m.id] = it;
       });
     }
+    const DZ_RESET = '<button type="button" class="dz__reset" onclick="resetLayout()">↺ Unsere Empfehlung</button>';
     function resetLayout() { if (cfg.fixed) return; cfg.layout = null; dzSel = 'name'; renderDesign(); }
 
     // Feste Größen der aktuellen Stickstelle (im Admin eingestellt). Dann kann der Kunde nur verschieben und drehen.
     // Nicht im Admin-Modus „Empfehlung gestalten" und nicht bei fest vorgegebenen Empfehlungen.
     const REC_DESIGN_MODE = new URLSearchParams(location.search).get('recdesign') === '1';
-    // Maße des Stickrahmens der aktuellen Stickstelle, z.B. „ · 12 × 10 cm" (leer, wenn im Admin nichts eingetragen ist)
-    function hoopCmText() {
-      const p = POSITIONS.find(x => x.id === cfg.cur) || POSITIONS[0], c = p && p.cm; if (!c) return '';
-      const f = n => String(Math.round(n * 10) / 10).replace('.', ',');
-      return ` · ${f(c.w)} × ${f(c.h)} cm`;
+    // Maße des Stickrahmens der aktuellen Stickstelle in cm (null, wenn im Admin nichts eingetragen ist)
+    const cmText = n => String(Math.round(n * 10) / 10).replace('.', ',');
+    function hoopCm() { const p = POSITIONS.find(x => x.id === cfg.cur) || POSITIONS[0]; return (p && p.cm) || null; }
+    function hoopDims() {
+      const c = hoopCm(); if (!c) return '';
+      return `<span class="dz__dim dz__dim--w" aria-label="Stickbereich ${cmText(c.w)} cm breit"><b>${cmText(c.w)} cm</b></span><span class="dz__dim dz__dim--h" aria-label="Stickbereich ${cmText(c.h)} cm hoch"><b>${cmText(c.h)} cm</b></span>`;
+    }
+    // Größe des ausgewählten Elements in cm (ungedreht gemessen, Breite × Höhe) – steht immer gerade unter dem Element
+    function dzSizes() {
+      const hoop = document.getElementById('dz-hoop'), out = document.getElementById('dz-cm'), c = hoopCm(); if (!hoop || !out) return;
+      out.textContent = '';
+      const el = hoop.querySelector('.dz__el.sel'), inner = el && el.firstElementChild;
+      if (!c || !inner || !hoop.clientWidth || (el.dataset.k === 'name' && !designName())) return;
+      const k = c.w / hoop.clientWidth;
+      let w = inner.offsetWidth, h = inner.offsetHeight;
+      const g = [...inner.querySelectorAll('.stt i, .stt b')];   // gestickte Buchstaben: nur die sichtbare Schrift messen
+      if (g.length) {
+        w = Math.max(...g.map(x => x.offsetLeft + x.offsetWidth)) - Math.min(...g.map(x => x.offsetLeft));
+        h = Math.max(...g.map(x => x.offsetTop + x.offsetHeight)) - Math.min(...g.map(x => x.offsetTop));
+      }
+      if (!w || !h) return;
+      out.textContent = `${cmText(w * k)} × ${cmText(h * k)} cm`;
+      const H = hoop.getBoundingClientRect(), S = hoop.parentElement.getBoundingClientRect(), E = el.getBoundingClientRect(), z = H.width / hoop.offsetWidth || 1;
+      const turned = Math.abs(dzState(el.dataset.k).r || 0) > 120 ? 28 : 0;   // Drehpunkt steht dann unten
+      const top = Math.min((E.bottom - H.top) / z + 9 + turned, (S.bottom - H.top) / z - out.offsetHeight - 5);
+      out.style.left = ((E.left + E.right) / 2 - H.left) / z - hoop.clientLeft + 'px'; out.style.top = top - hoop.clientTop + 'px';
     }
     function sizeFix() {
       if (cfg.fixed || REC_DESIGN_MODE) return null;
@@ -2329,12 +2365,11 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (!showName && dzSel === 'name') dzSel = chosen[0].id;
       box.hidden = false;
       box.innerHTML = `
-        <div class="dz__head"><span class="dz__title">${isMulti() && POSITIONS.find(p => p.id === cfg.cur) ? escH(texName(POSITIONS.find(p => p.id === cfg.cur))) : 'Dein Design'} – frei anordnen</span>
-          ${cfg.layout.custom ? `<button type="button" class="dz__reset" onclick="resetLayout()">↺ Unsere Empfehlung</button>` : ''}</div>
+        <div class="dz__head"><span class="dz__title">${isMulti() && POSITIONS.find(p => p.id === cfg.cur) ? escH(texName(POSITIONS.find(p => p.id === cfg.cur))) : 'Dein Design'} – frei anordnen</span></div>
         <div class="dz__hint">${fx ? 'Name und Motive mit dem Finger oder der Maus verschieben, am runden Punkt oben drehen. Die Größe haben wir passend zum Produkt festgelegt.' : 'Name und Motive mit dem Finger oder der Maus verschieben. Am runden Punkt unten rechts vergrößern, oben drehen.'}</div>
         <div class="dz__stage" id="dz-stage" style="background-color:${bg}">
           <div class="dz__hoop" id="dz-hoop">
-            <span class="dz__hooplbl">Stickbereich${hoopCmText()}</span>
+            <span class="dz__hooplbl">Stickbereich</span>${hoopDims()}<span class="dz__cm" id="dz-cm"></span>
             <i class="dz__guide dz__guide--v" id="dz-gv"></i><i class="dz__guide dz__guide--h" id="dz-gh"></i>
             ${keys.map(k => { const st = dzState(k); return `<div class="dz__el ${k === dzSel ? 'sel' : ''}" data-k="${escH(k)}" tabindex="0" role="button" aria-label="${k === 'name' ? 'Name' : 'Motiv'} verschieben" style="${dzStyle(st)}">${dzInner(k, st)}${fx ? '' : '<i class="dz__h dz__h--s" data-h="s"></i>'}<i class="dz__h dz__h--r" data-h="r"></i></div>`; }).join('')}
           </div>
@@ -2350,6 +2385,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
           ${chosen.length ? '<button type="button" id="dz-dup" onclick="dzDuplicate()" aria-label="Dasselbe Motiv noch einmal" title="Dasselbe Motiv noch einmal">Motiv verdoppeln</button>' : ''}
           ${showName ? '' : '<button type="button" class="dz__addtext" onclick="builderToText()">+ Text hinzufügen</button>'}
           <button type="button" class="dz__del" onclick="dzNudge('d',0)" aria-label="Entfernen" title="Ausgewähltes Element entfernen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
+          ${cfg.layout.custom ? DZ_RESET : ''}
           <span class="dz__postabs" id="dz-postabs" hidden></span>
         </div>
         <button type="button" class="dz__fullbtn" id="dz-fullbtn" hidden onclick="dzToggleFull()">${dzFull ? '← Zurück zum Anordnen' : '⤢ Ganzes Produkt ansehen'}</button>
@@ -2359,7 +2395,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         <div class="dz__warn" id="dz-warn" hidden>Ein Teil ragt über den Stickbereich – bitte etwas nach innen schieben${fx ? '' : ' oder verkleinern'}.</div>
         ${rec && rec.img ? `<div class="mplace__ex"><img class="mplace__photo" src="${escH(rec.img)}" alt="Beispiel von unseren Musterstücken" loading="lazy"><span>So sticken wir es bei unseren Musterstücken – <b>${escH((MOTIF_PLACES.find(p => p.key === rec.place) || {}).label || '')}</b>. Unsere Empfehlung ist schon voreingestellt.</span></div>` : ''}
         <div class="dz__note">Vorschau: Schrift und Größen sind angenähert. Wir sticken mit deiner gewählten Maschinenschrift und halten uns an deine Anordnung; wenn etwas technisch nicht passt, melden wir uns vorher.</div>`;
-      dzBind(); applyTextile();
+      dzBind(); applyTextile(); dzSizes();
+      { const im = box.querySelectorAll('.dz__el img'); im.forEach(i => { if (!i.complete) i.addEventListener('load', dzSizes, { once: true }); }); }
       if (builderOpen) renderTexTabs();
       dzPlaceExamples();
       if (fx) { dzFitName(fx); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { const f2 = sizeFix(); if (f2 && cfg.layout && cfg.layout.name.s >= f2.name) dzFitName(f2); }); }
@@ -2611,9 +2648,55 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         const a = key && areas[key];
         if (!a || !(a.w > 0) || !(a.h > 0) || !(a.a > 0)) continue;
         const im = imgs.find(i => { const ov = i.option_values || {}; return ov.Stelle === p.label && Object.keys(ov).some(k => k !== 'Stelle' && String(ov[k]).toLowerCase() === col); });
-        if (im && im.url) return { img: im.url, a };
+        if (im && im.url) {
+          // Sind Zentimeter eingetragen, bekommt der Rahmen genau dieses Seitenverhältnis (Mitte bleibt) – sonst stimmen die Maße nicht
+          if (p.cm && +p.cm.w > 0 && +p.cm.h > 0) { const h = Math.min(1, a.w * a.a * p.cm.h / p.cm.w); return { img: im.url, a: { ...a, h, y: Math.min(1 - h, Math.max(0, a.y + (a.h - h) / 2)) } }; }
+          return { img: im.url, a };
+        }
       }
       return null;
+    }
+    // Ganzes Produkt (Knopf „Ganzes Produkt ansehen“): Foto, auf dem das ganze Stück zu sehen ist.
+    // a = Seitenverhältnis des Fotos, x/y = Mitte des Stickbereichs im Foto, w = seine Breite (alles 0–1).
+    // stelle: gilt nur für diese Stickstelle. Ohne Eintrag und ohne WHOLE_SELF bleibt der Knopf ausgeblendet.
+    const PIMG = 'https://xqeedhnajvftvcsjzfly.supabase.co/storage/v1/object/public/product-images/';
+    const WHOLE_PHOTOS = [
+      { match: /rucksack/, colors: {
+        'hase (beige)': { img: PIMG + '1795196900580-ymmvvi.webp', a: 0.75, x: 0.49, y: 0.287, w: 0.365 },
+        'bär (grau)': { img: PIMG + '1795196928693-66vrvw.webp', a: 0.75, x: 0.49, y: 0.31, w: 0.48 },
+      } },
+      { match: /kapuzenhandtuch/, stelle: /kapuze/i, colors: {
+        'creme': { img: PIMG + 'bio-kapuzenhandtuch/farbe-creme-2611.webp', a: 1, x: 0.5, y: 0.147, w: 0.26 },
+        'braun': { img: PIMG + 'bio-kapuzenhandtuch/farbe-braun-2611.webp', a: 1, x: 0.475, y: 0.143, w: 0.248 },
+        'blaugrau': { img: PIMG + 'bio-kapuzenhandtuch/farbe-blaugrau-2611.webp', a: 1, x: 0.49, y: 0.143, w: 0.255 },
+        'salbei': { img: PIMG + 'bio-kapuzenhandtuch/farbe-salbei-2611.webp', a: 1, x: 0.49, y: 0.143, w: 0.255 },
+        'altrosa': { img: PIMG + 'bio-kapuzenhandtuch/farbe-altrosa-2611.webp', a: 1, x: 0.475, y: 0.143, w: 0.248 },
+      } },
+      { match: /musselindecke/, colors: {
+        'blütenmotiv': { img: PIMG + '1793827135795-hzfgqi.webp', a: 1.3333, x: 0.775, y: 0.871, w: 0.185 },
+        'blättermotiv': { img: PIMG + '1793827154548-yecqoi.webp', a: 1.3333, x: 0.762, y: 0.865, w: 0.166 },
+        'creme': { img: PIMG + '1793827199904-g31qv7.webp', a: 0.75, x: 0.856, y: 0.803, w: 0.237 },
+        'weiß': { img: PIMG + '1793827226544-mibq73.webp', a: 0.75, x: 0.848, y: 0.793, w: 0.232 },
+        'altrosa': { img: PIMG + '1796211453894-w075lv.webp', a: 0.75, x: 0.836, y: 0.757, w: 0.227 },
+      } },
+      { match: /musselintuch/, colors: {
+        'weiß': { img: '/assets/textil/musselintuch-ganz-weiss.webp', a: 1, x: 0.5, y: 0.69, w: 0.3 },
+        'creme': { img: '/assets/textil/musselintuch-ganz-creme.webp', a: 1, x: 0.5, y: 0.69, w: 0.3 },
+        'rosa': { img: '/assets/textil/musselintuch-ganz-rosa.webp', a: 1, x: 0.5, y: 0.69, w: 0.3 },
+      } },
+      { match: /strickdecke/, colors: {
+        'altrosa': { img: '/assets/textil/strickdecke-altrosa.webp', a: 0.75, x: 0.75, y: 0.765, w: 0.3 },
+      } },
+    ];
+    // Hier ist das Foto im Gestalter schon das ganze Produkt
+    const WHOLE_SELF = [{ match: /laetzchen|lätzchen|kuscheltuch|schmusetuch|haube/ }, { match: /poncho/, stelle: /front/i }];
+    function wholePhoto() {
+      const part = curPart(), slug = String((part ? part.slug : currentProduct?.slug) || '').toLowerCase();
+      const col = String((part ? cfg.setColors[part.slug] : cfg.capColor) || '').toLowerCase();
+      const pos = POSITIONS.find(p => p.id === cfg.cur) || POSITIONS[0], label = String((pos && pos.label) || '');
+      const fits = e => e.match.test(slug) && (!e.stelle || e.stelle.test(label));
+      for (const e of WHOLE_PHOTOS) if (fits(e) && e.colors[col]) return e.colors[col];
+      return WHOLE_SELF.some(fits) ? 'self' : null;
     }
     let dzFull = false;   // letzter Schritt: ganzes Produkt statt Nahaufnahme zeigen
     function dzToggleFull() { dzFull = !dzFull; renderDesign(); }
@@ -2631,26 +2714,36 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       { const pad = (window.innerWidth < 900 && (c.padM || T.padM)) || c.pad || T.pad; if (pad) st.style.padding = pad; }   // mehr Platz unter dem Stickbereich → die Ecke des Tuchs bleibt sichtbar
       const R = { l: c.v[0] + T.rect.dx, t: c.v[1] + T.rect.dy, w: c.w || T.rect.w, h: c.h || T.rect.h };   // rundere Lätzchen: Stickbereich etwas niedriger, damit er auf dem Stoff bleibt
       // Vollansicht: das ganze Foto füllt die Bühne, der Stickbereich sitzt an seiner echten Stelle
-      { const fb = document.getElementById('dz-fullbtn'); if (fb) fb.hidden = false;
-        const full = dzFull && document.getElementById('builder') && document.getElementById('builder').hasAttribute('data-last');
-        st.classList.toggle('dz__stage--full', !!full);
-        if (st.parentElement) st.parentElement.classList.toggle('dz--full', !!full);
-        st.style.maxWidth = '';
-        if (full) {
-          const pc = v => (Math.max(0, v) * 100).toFixed(3) + '%';
-          st.style.padding = `${pc(R.t / T.aspect)} ${pc(1 - R.l - R.w)} ${pc((1 - R.t - R.h) / T.aspect)} ${pc(R.l)}`;
-          st.style.maxWidth = `calc(${window.innerWidth < 900 ? 46 : 62}vh * ${T.aspect})`;   // hohe Fotos nicht größer als der Bildschirm
-        } }
+      const W = wholePhoto(), fb = document.getElementById('dz-fullbtn'); if (fb) fb.hidden = !W;
+      const full = !!W && dzFull && document.getElementById('builder') && document.getElementById('builder').hasAttribute('data-last');
+      const ratio = (R.w * T.aspect) / R.h;   // Seitenverhältnis des Stickbereichs bleibt in beiden Ansichten gleich
+      let photo = c.img, PA = T.aspect;
+      if (full && W !== 'self') { photo = W.img; PA = W.a; R.w = W.w; R.h = W.w * W.a / ratio; R.l = W.x - R.w / 2; R.t = W.y - R.h / 2; }
+      st.classList.toggle('dz__stage--full', !!full);
+      if (st.parentElement) st.parentElement.classList.toggle('dz--full', !!full);
+      st.style.width = ''; st.style.boxSizing = '';
+      // Das ganze Foto füllt die Bühne genau aus, höchstens so hoch wie der Bildschirm erlaubt
+      const fitFull = () => {
+        if (!full) return;
+        const ps = getComputedStyle(st.parentElement), avail = st.parentElement.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);
+        const w = Math.floor(Math.min(avail, window.innerHeight * (window.innerWidth < 900 ? 0.46 : 0.62) * PA)); if (!(w > 0)) return;
+        const px = v => Math.max(0, v * w).toFixed(1) + 'px';
+        st.style.boxSizing = 'border-box'; st.style.width = w + 'px';
+        st.style.padding = `${px(R.t / PA)} ${px(1 - R.l - R.w)} ${px((1 - R.t - R.h) / PA)} ${px(R.l)}`;
+      };
+      fitFull();
       st.classList.add('has-photo', 'dz__stage--product');
-      hoop.style.aspectRatio = String((R.w * T.aspect) / R.h);
+      hoop.style.aspectRatio = String(ratio);
       st.style.backgroundColor = '#fbfbfa';
-      st.style.backgroundImage = `url("${c.img}")`;
+      st.style.backgroundImage = `url("${photo}")`;
       st.style.backgroundRepeat = 'no-repeat';
       _texLayout = () => {
+        fitFull();
         const S = st.getBoundingClientRect(), H = hoop.getBoundingClientRect(); if (!H.width) return;
-        const bw = H.width / R.w, bh = bw / T.aspect;
+        const bw = H.width / R.w, bh = bw / PA;
         st.style.backgroundSize = `${bw.toFixed(1)}px ${bh.toFixed(1)}px`;
         st.style.backgroundPosition = `${((H.left - S.left) - R.l * bw).toFixed(1)}px ${((H.top - S.top) - R.t * bh).toFixed(1)}px`;
+        dzSizes();
       };
       _texLayout(); requestAnimationFrame(() => { if (_texLayout) _texLayout(); });
       // Beim Öffnen ändert die Bühne noch ihre Größe (Fenster blendet ein, Beispielfotos rücken zur Seite, Schrift lädt).
@@ -2709,6 +2802,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const inner = el.firstElementChild;
       if (k === 'name') inner.style.fontSize = (14 * st.s).toFixed(2) + 'cqw';
       else { const m = motifByKey(k); inner.style.width = ((m && m.size === 'gross' ? 30 : 21) * st.s).toFixed(2) + 'cqw'; inner.style.transform = st.f ? 'scaleX(-1)' : ''; }
+      dzSizes();
     }
     // Text in der Vorschau angetippt → direkt ins Textfeld (am Handy öffnet sich die Tastatur)
     function dzTextTap() {
@@ -2721,13 +2815,13 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
     function dzSelect(k) {
       dzSel = k;
       document.querySelectorAll('.dz__el').forEach(e => e.classList.toggle('sel', e.dataset.k === k));
-      dzUpdateWhich();
+      dzUpdateWhich(); dzSizes();
     }
     function dzChanged() {
       if (!cfg.layout.custom) {
         cfg.layout.custom = true;
-        const head = document.querySelector('.dz__head');
-        if (head && !head.querySelector('.dz__reset')) head.insertAdjacentHTML('beforeend', '<button type="button" class="dz__reset" onclick="resetLayout()">↺ Unsere Empfehlung</button>');
+        const del = document.querySelector('.dz__tools .dz__del');
+        if (del && !document.querySelector('.dz__tools .dz__reset')) del.insertAdjacentHTML('afterend', DZ_RESET);
       }
       dzCheckBounds();
     }
