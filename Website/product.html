@@ -355,7 +355,7 @@
     .mpal__hot { position: absolute; border: 2px solid transparent; border-radius: 10px; background: transparent; cursor: pointer; padding: 0; transition: border-color .12s, background .12s; }
     .mpal__hot:hover, .mpal__hot:focus-visible { border-color: rgba(255,255,255,.95); background: rgba(255,255,255,.18); outline: none; }
     .mpal__hot.selected { border-color: var(--color-primary); border-width: 3px; background: rgba(255,255,255,.22); box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
-    .mpal__tick { position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; border-radius: 50%; background: var(--color-primary); color: #fff; font: 800 0.8rem/24px var(--font-main); text-align: center; font-style: normal; display: none; box-shadow: 0 0 0 2px #fff; }
+    .mpal__tick { position: absolute; top: 2px; right: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--color-primary); color: #fff; font: 800 0.8rem/24px var(--font-main); text-align: center; font-style: normal; display: none; box-shadow: 0 0 0 2px #fff; }
     .mpal__hot.selected .mpal__tick { display: block; }
     .mpal__size { position: absolute; left: 3px; bottom: 3px; padding: 1px 6px; border-radius: 99px; background: rgba(255,255,255,.88); color: var(--color-text); font: 700 0.62rem/1.5 var(--font-main); font-style: normal; }
     .motiftab { padding: 6px 14px; border: 1.5px solid var(--color-border); border-radius: 99px; background: var(--color-surface); font-family: var(--font-main); font-weight: 600; font-size: 0.8rem; color: var(--color-text); cursor: pointer; }
@@ -1276,11 +1276,11 @@ ${hasMotifs || POSITIONS.length > 1 ? `<div class="fld__hint">${POSITIONS.length
       const motifBlock = !hasMotifs ? '' : `
         <div class="fld" id="motif-field">
           <span class="fld__label">Motiv <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--color-muted)">— optional</span></span>
-          <div class="fld__hint">Motiv antippen. Mit + kommt dasselbe Motiv noch einmal dazu. ${(() => { const t = tierOf(POSITIONS.find(p => p.id === cfg.cur)); return t ? 'Jedes Motiv + ' + euro(MOTIF_TIER_PRICES[t]) + '.' : 'Klein + ' + euro(MOTIF_PRICES.klein) + ', groß + ' + euro(MOTIF_PRICES.gross) + '.'; })()}</div>
+          <div class="fld__hint">Motiv antippen zum Hinzufügen. Noch einmal antippen = noch einmal dazu, mit − wieder weg. ${(() => { const t = tierOf(POSITIONS.find(p => p.id === cfg.cur)); return t ? 'Jedes Motiv + ' + euro(MOTIF_TIER_PRICES[t]) + '.' : 'Klein + ' + euro(MOTIF_PRICES.klein) + ', groß + ' + euro(MOTIF_PRICES.gross) + '.'; })()}</div>
           <input type="text" id="motif-codes" class="motif-codes" style="display:none" aria-hidden="true" tabindex="-1" oninput="setMotifCodes(this.value)">
-          <div class="motif-chosen" id="motif-chosen"></div>
           <div class="motiftabs" id="motif-tabs"></div>
           <div class="motifgrid" id="motif-grid"></div>
+          <div class="motif-chosen" id="motif-chosen"></div>
           <div id="motif-recs"></div>
         </div>`;
 
@@ -2114,11 +2114,11 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       }).join('');
       const PAL = (typeof MOTIF_PALETTES !== 'undefined') ? MOTIF_PALETTES : {};
       const card = m => `
-        <button type="button" class="motifcard ${cfg.selectedMotifs[m.id] ? 'selected' : ''}" data-id="${m.id}" onclick="toggleMotif('${m.id}')" title="${escH(m.label)}">
+        <button type="button" class="motifcard ${cfg.selectedMotifs[m.id] ? 'selected' : ''}" data-id="${m.id}" onclick="addMotif('${m.id}')" title="${escH(m.label)}">
           <img src="${escH(m.url)}" alt="${escH(m.name || m.label)}" loading="lazy">
           ${m.code && recCodes.has(m.code) ? '<span class="motifcard__star">★ Tipp</span>' : ''}
           ${m.code ? `<span class="motifcard__code">${escH(m.code)}</span><span class="motifcard__name">${escH(m.name)}</span>` : `<span class="motifcard__name">${escH(m.label)}</span>`}
-          <span class="motifcard__price">+ ${euro(pm(m).price)}</span>
+          <span class="motifcard__price">${motifCount(cfg.selectedMotifs, m.id) > 1 ? motifCount(cfg.selectedMotifs, m.id) + '× ' : ''}+ ${euro(pm(m).price)}</span>
         </button>`;
       // Je Gruppe das Foto unserer echten Stick-Palette – jedes Motiv darauf ist anklickbar
       const palette = (g, withTitle) => {
@@ -2126,7 +2126,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         const hot = P ? ms.filter(m => P.boxes[m.code]) : [], rest = ms.filter(m => !hot.includes(m));
         return (withTitle ? `<h4 class="mpal__title">${escH(g.name)}</h4>` : '')
           + (hot.length ? `<div class="mpal" style="aspect-ratio:${P.ratio}"><img src="${P.img}" alt="Unsere gestickte Motiv-Palette: ${escH(g.name)}" loading="lazy">
-              ${hot.map(m => { const b = P.boxes[m.code]; return `<button type="button" class="mpal__hot ${cfg.selectedMotifs[m.id] ? 'selected' : ''}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%" onclick="toggleMotif('${m.id}')" aria-pressed="${cfg.selectedMotifs[m.id] ? 'true' : 'false'}" aria-label="${escH(m.label)}, plus ${euro(pm(m, POSITIONS.find(p => p.id === cfg.cur)).price)}" title="${escH(m.label)} · + ${euro(pm(m, POSITIONS.find(p => p.id === cfg.cur)).price)}"><i class="mpal__tick">${motifCount(cfg.selectedMotifs, m.id) > 1 ? motifCount(cfg.selectedMotifs, m.id) + '×' : '✓'}</i></button>`; }).join('')}
+              ${hot.map(m => { const b = P.boxes[m.code]; return `<button type="button" class="mpal__hot ${cfg.selectedMotifs[m.id] ? 'selected' : ''}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%" onclick="addMotif('${m.id}')" aria-label="${escH(m.label)} hinzufügen${cfg.selectedMotifs[m.id] ? ' (' + motifCount(cfg.selectedMotifs, m.id) + '× im Design)' : ''}, plus ${euro(pm(m, POSITIONS.find(p => p.id === cfg.cur)).price)}" title="${escH(m.label)} · + ${euro(pm(m, POSITIONS.find(p => p.id === cfg.cur)).price)}"><i class="mpal__tick">${motifCount(cfg.selectedMotifs, m.id) > 1 ? motifCount(cfg.selectedMotifs, m.id) + '×' : '✓'}</i></button>`; }).join('')}
             </div>` : '')
           + (rest.length ? `<div class="motifgrid">${rest.map(card).join('')}</div>` : '');
       };
@@ -2828,12 +2828,13 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       return { text: (L.custom ? 'Selbst angeordnet: ' : 'Unsere Empfehlung: ') + parts.join('; '), coords: coords.join(' | ') + ' (x/y in % vom Stickbereich, Mitte = 50/50)' };
     }
 
-    function toggleMotif(id) {
-      if (cfg.selectedMotifs[id]) delete cfg.selectedMotifs[id];
-      else cfg.selectedMotifs[id] = 1;
-      syncMotifInput();
-      renderMotifs();
-      updatePrice(); renderCanvas(); checkReady();
+    // Jedes Antippen legt das Motiv (noch einmal) ins Design; entfernt wird mit − / × oder dem Papierkorb
+    function addMotif(id) {
+      const n = motifCount(cfg.selectedMotifs, id);
+      if (n >= MOTIF_MAX) { if (typeof showToast === 'function') showToast('Mehr als ' + MOTIF_MAX + '× dasselbe Motiv geht nicht.'); return; }
+      changeMotifCount(id, 1);
+      const key = n ? id + '#' + (n + 1) : id;
+      if (!cfg.fixed && cfg.layout && cfg.layout.items[key]) dzSelect(key);
     }
     // Dasselbe Motiv noch einmal (+1) oder einmal weniger (−1)
     function changeMotifCount(id, delta) {
