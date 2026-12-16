@@ -342,7 +342,7 @@
     .motif-chosen:empty { display: none; }
     .mchip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 4px; border: 1.5px solid var(--color-primary); border-radius: 99px; background: #fbf1ec; font-size: 0.8rem; font-weight: 600; color: var(--color-text); }
     .mchip img { width: 26px; height: 26px; border-radius: 50%; object-fit: contain; padding: 2px; background: #e9dfcf; }
-    .mchip__x { border: 0; background: none; cursor: pointer; font-size: 1rem; line-height: 1; color: var(--color-muted); padding: 0 4px; }
+    .mchip__x { width: 30px; height: 30px; flex: none; border: 1.5px solid var(--color-primary); border-radius: 50%; background: #fff; cursor: pointer; font-size: 1.1rem; font-weight: 700; line-height: 1; color: var(--color-primary); padding: 0; }
     .mchip--bad { border-color: #d9534f; background: #fdeeee; color: #a33; padding: 4px 10px; }
     .motifcard__code { font-size: 0.85rem; font-weight: 800; color: var(--color-text); letter-spacing: 0.03em; }
     .motiftabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
@@ -1127,6 +1127,8 @@
       MOTIFS.forEach(m => { const n = motifCount(sel, m.id); for (let k = 1; k <= n; k++) out.push(k === 1 ? m : Object.assign({}, m, { id: m.id + '#' + k, base: m.id, copy: k })); });
       return out;
     }
+    // Motiv zu einer Kennung im Design finden – auch für Kopien („<id>#2")
+    function motifByKey(key) { const id = String(key).split('#')[0]; return MOTIFS.find(m => m.id === id); }
     function motifIdList(sel) { return expandMotifs(sel).map(m => m.base || m.id); }   // mit Wiederholungen
     function motifSelFromIds(ids) { const sm = {}; (ids || []).forEach(id => { if (MOTIFS.some(m => m.id === id)) sm[id] = Math.min(MOTIF_MAX, (sm[id] || 0) + 1); }); return sm; }
 
@@ -1274,7 +1276,7 @@ ${hasMotifs || POSITIONS.length > 1 ? `<div class="fld__hint">${POSITIONS.length
       const motifBlock = !hasMotifs ? '' : `
         <div class="fld" id="motif-field">
           <span class="fld__label">Motiv <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--color-muted)">— optional</span></span>
-          <div class="fld__hint">Motiv antippen. ${(() => { const t = tierOf(POSITIONS.find(p => p.id === cfg.cur)); return t ? 'Jedes Motiv + ' + euro(MOTIF_TIER_PRICES[t]) + '.' : 'Klein + ' + euro(MOTIF_PRICES.klein) + ', groß + ' + euro(MOTIF_PRICES.gross) + '.'; })()}</div>
+          <div class="fld__hint">Motiv antippen. Mit + kommt dasselbe Motiv noch einmal dazu. ${(() => { const t = tierOf(POSITIONS.find(p => p.id === cfg.cur)); return t ? 'Jedes Motiv + ' + euro(MOTIF_TIER_PRICES[t]) + '.' : 'Klein + ' + euro(MOTIF_PRICES.klein) + ', groß + ' + euro(MOTIF_PRICES.gross) + '.'; })()}</div>
           <input type="text" id="motif-codes" class="motif-codes" style="display:none" aria-hidden="true" tabindex="-1" oninput="setMotifCodes(this.value)">
           <div class="motif-chosen" id="motif-chosen"></div>
           <div class="motiftabs" id="motif-tabs"></div>
@@ -2124,7 +2126,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         const hot = P ? ms.filter(m => P.boxes[m.code]) : [], rest = ms.filter(m => !hot.includes(m));
         return (withTitle ? `<h4 class="mpal__title">${escH(g.name)}</h4>` : '')
           + (hot.length ? `<div class="mpal" style="aspect-ratio:${P.ratio}"><img src="${P.img}" alt="Unsere gestickte Motiv-Palette: ${escH(g.name)}" loading="lazy">
-              ${hot.map(m => { const b = P.boxes[m.code]; return `<button type="button" class="mpal__hot ${cfg.selectedMotifs[m.id] ? 'selected' : ''}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%" onclick="toggleMotif('${m.id}')" aria-pressed="${cfg.selectedMotifs[m.id] ? 'true' : 'false'}" aria-label="${escH(m.label)}, plus ${euro(pm(m, POSITIONS.find(p => p.id === cfg.cur)).price)}" title="${escH(m.label)} · + ${euro(pm(m, POSITIONS.find(p => p.id === cfg.cur)).price)}"><i class="mpal__tick">✓</i></button>`; }).join('')}
+              ${hot.map(m => { const b = P.boxes[m.code]; return `<button type="button" class="mpal__hot ${cfg.selectedMotifs[m.id] ? 'selected' : ''}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%" onclick="toggleMotif('${m.id}')" aria-pressed="${cfg.selectedMotifs[m.id] ? 'true' : 'false'}" aria-label="${escH(m.label)}, plus ${euro(pm(m, POSITIONS.find(p => p.id === cfg.cur)).price)}" title="${escH(m.label)} · + ${euro(pm(m, POSITIONS.find(p => p.id === cfg.cur)).price)}"><i class="mpal__tick">${motifCount(cfg.selectedMotifs, m.id) > 1 ? motifCount(cfg.selectedMotifs, m.id) + '×' : '✓'}</i></button>`; }).join('')}
             </div>` : '')
           + (rest.length ? `<div class="motifgrid">${rest.map(card).join('')}</div>` : '');
       };
@@ -2242,7 +2244,15 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const P = presetLayout(chosen);
       const keep = new Set(chosen.map(m => m.id));
       Object.keys(cfg.layout.items).forEach(id => { if (!keep.has(id)) delete cfg.layout.items[id]; });
-      chosen.forEach(m => { if (!cfg.layout.items[m.id]) cfg.layout.items[m.id] = P.items[m.id]; });
+      chosen.forEach(m => {
+        if (cfg.layout.items[m.id]) return;
+        const it = P.items[m.id];
+        // Nicht genau auf ein vorhandenes Motiv legen, sonst sieht man das neue nicht
+        const taken = () => Object.values(cfg.layout.items).some(o => Math.abs(o.x - it.x) < 12 && Math.abs(o.y - it.y) < 12);
+        const free = [[80, 50], [20, 50], [50, 20], [50, 80], [80, 20], [20, 20], [80, 80], [20, 80]];
+        for (let i = 0; i < free.length && taken(); i++) { it.x = free[i][0]; it.y = free[i][1]; }
+        cfg.layout.items[m.id] = it;
+      });
     }
     function resetLayout() { if (cfg.fixed) return; cfg.layout = null; dzSel = 'name'; renderDesign(); }
 
@@ -2278,7 +2288,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         if (sth) return `<span style="font-size:${(14 * st.s).toFixed(2)}cqw;text-align:center">${sth}</span>`;
         return `<span style="font-family:${fp.family};font-weight:${fp.weight};font-size:${(14 * st.s).toFixed(2)}cqw;color:${col};text-align:center;line-height:1.08;transform:skewX(${fp.skew}deg);${designName() ? 'padding:.14em .36em;margin:-.14em -.36em;filter:url(#m2m-stitch)' : 'text-shadow:0 1px 0 rgba(255,255,255,.25)'}">${designName() ? escH(designName()).replace(/\n/g, '<br>') : '<i style="opacity:.6;font-style:normal;font-size:.62em;font-family:var(--font-main);font-weight:700">Hier tippen &amp; schreiben</i>'}</span>`;
       }
-      const m = MOTIFS.find(x => x.id === k); if (!m) return '';
+      const m = motifByKey(k); if (!m) return '';
       const w = (m.size === 'gross' ? 30 : 21) * st.s;
       return `<img src="${escH(motifCutout(m))}" ${m.code ? '' : 'class="blend"'} style="width:${w.toFixed(2)}cqw${st.f ? ';transform:scaleX(-1)' : ''}" alt="${escH(m.label)}" draggable="false">`;
     }
@@ -2337,6 +2347,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
           <button type="button" onclick="dzNudge('r',15)" aria-label="Nach rechts drehen" title="Nach rechts drehen">⟳</button>
           <button type="button" id="dz-flip" onclick="dzNudge('f',0)" aria-label="Spiegeln" title="Motiv spiegeln">⇋ <small>Spiegeln</small></button>
           <button type="button" onclick="dzNudge('c',0)">Mittig</button>
+          ${chosen.length ? '<button type="button" id="dz-dup" onclick="dzDuplicate()" aria-label="Dasselbe Motiv noch einmal" title="Dasselbe Motiv noch einmal">Motiv verdoppeln</button>' : ''}
           ${showName ? '' : '<button type="button" class="dz__addtext" onclick="builderToText()">+ Text hinzufügen</button>'}
           <button type="button" class="dz__del" onclick="dzNudge('d',0)" aria-label="Entfernen" title="Ausgewähltes Element entfernen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
           <span class="dz__postabs" id="dz-postabs" hidden></span>
@@ -2686,8 +2697,9 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
 
     function dzUpdateWhich() {
       const el = document.getElementById('dz-which'); if (!el) return;
-      const m = MOTIFS.find(x => x.id === dzSel);
+      const m = motifByKey(dzSel);
       el.textContent = 'Ausgewählt: ' + (dzSel === 'name' ? 'Text' : (m ? (m.code || m.label) : ''));
+      const du = document.getElementById('dz-dup'); if (du) du.disabled = !m || motifCount(cfg.selectedMotifs, m.id) >= MOTIF_MAX;
       const fl = document.getElementById('dz-flip'); if (fl) fl.disabled = dzSel === 'name';   // Text spiegeln ergibt keinen Sinn
     }
     function dzApply(k) {
@@ -2696,7 +2708,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       el.style.cssText = dzStyle(st);
       const inner = el.firstElementChild;
       if (k === 'name') inner.style.fontSize = (14 * st.s).toFixed(2) + 'cqw';
-      else { const m = MOTIFS.find(x => x.id === k); inner.style.width = ((m && m.size === 'gross' ? 30 : 21) * st.s).toFixed(2) + 'cqw'; inner.style.transform = st.f ? 'scaleX(-1)' : ''; }
+      else { const m = motifByKey(k); inner.style.width = ((m && m.size === 'gross' ? 30 : 21) * st.s).toFixed(2) + 'cqw'; inner.style.transform = st.f ? 'scaleX(-1)' : ''; }
     }
     // Text in der Vorschau angetippt → direkt ins Textfeld (am Handy öffnet sich die Tastatur)
     function dzTextTap() {
@@ -2830,6 +2842,15 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       syncMotifInput();
       renderMotifs();
       updatePrice(); renderCanvas(); checkReady();
+    }
+    // Ausgewähltes Motiv im Design verdoppeln (gleiche Größe, Drehung und Spiegelung)
+    function dzDuplicate() {
+      const m = dzSel === 'name' ? null : motifByKey(dzSel); if (!m || cfg.fixed) return;
+      const from = { ...dzState(dzSel) }, n = motifCount(cfg.selectedMotifs, m.id); if (n >= MOTIF_MAX) return;
+      changeMotifCount(m.id, 1);
+      const key = m.id + '#' + (n + 1), it = cfg.layout && cfg.layout.items[key]; if (!it) return;
+      if (cfg.layout.custom) { it.s = from.s; it.r = from.r; it.f = !!from.f; dzApply(key); dzCheckBounds(); }
+      dzSelect(key);
     }
     // Ein bestimmtes Motiv im Design entfernen (key = „<id>" oder „<id>#2"); spätere Kopien rücken nach
     function removeMotifInstance(key) {
