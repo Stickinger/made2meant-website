@@ -87,8 +87,10 @@ async function faqRenderPage() {
   const used = {};
   cats.forEach(c => { let id = faqSlug(c.title); while (used[id]) id += '-2'; used[id] = 1; c.id = id; });
   const contact = box.querySelector('.faq__contact');
-  const html = `<nav class="faq__nav" aria-label="Themen">${cats.map(c => `<a href="#${c.id}">${faqEsc(c.title)}</a>`).join('')}</nav>`
-    + cats.map(c => `<h2 class="faq__cat" id="${c.id}">${faqEsc(c.title)}</h2>`
+  // Nur ein Thema: keine Themen-Knöpfe und keine Überschrift, einfach die Fragen
+  const solo = cats.length === 1;
+  const html = (solo ? '' : `<nav class="faq__nav" aria-label="Themen">${cats.map(c => `<a href="#${c.id}">${faqEsc(c.title)}</a>`).join('')}</nav>`)
+    + cats.map(c => (solo ? '' : `<h2 class="faq__cat" id="${c.id}">${faqEsc(c.title)}</h2>`)
       + c.items.map(i => `<details class="qa"><summary>${faqEsc(i.q)}</summary><div class="qa__body">${faqToHtml(i.a)}</div></details>`).join('')).join('');
   box.innerHTML = html;
   if (contact) box.appendChild(contact);
