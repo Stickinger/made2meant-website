@@ -1,0 +1,5 @@
+# Testversion (made2meant.at). Bei Netlify als eigenes Projekt mit "Base directory" = Neu.
+# Der echte Shop (made2meant.com) benutzt diese Datei nicht.
+[build]
+  command = "python3 bauen.py"
+  publish = "dist"

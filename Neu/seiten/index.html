@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>made2meant – neue Startseite (Test)</title>
+<!-- Neue Startseite (Testversion). Die echte Startseite ist ../Website/index.html. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#D9CDB9">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="preload" as="image" href="/assets/entwurf/stoff.webp">
+<style>
+:root{
+  --espresso:#2B120E; --terra:#CB6843; --terra-tief:#A94F2D; --creme:#F2EDDC; --hell:#FAF9F6; --salbei:#89A189;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif; --sans:'Nunito',system-ui,sans-serif;
+  --rand:clamp(20px,4.5vw,72px); --garn:#A94F2D;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:17px;line-height:1.55;color:var(--espresso);background:var(--creme);overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+.gross{font-size:clamp(2.7rem,7.4vw,7rem)}
+.wort{display:inline-block}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:10px 14px}
+
+/* ── Kopf ── */
+.kopf{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:30px;padding:18px var(--rand);transition:transform .45s cubic-bezier(.2,.7,.2,1),color .4s;color:var(--espresso)}
+.kopf.weg{transform:translateY(-110%)}
+.kopf.hell{color:var(--creme)}
+.logo{width:112px;height:49px;background:currentColor;-webkit-mask:url(/assets/images/logo-terracotta.png) left center/contain no-repeat;mask:url(/assets/images/logo-terracotta.png) left center/contain no-repeat;margin-right:auto}
+.kopf a:not(.logo){font-weight:600;font-size:.95rem;text-decoration:none;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/0 1.5px no-repeat;transition:background-size .3s}
+.kopf a:not(.logo):hover{background-size:100% 1.5px}
+
+/* ── 1 · Stoff: hier wird gestickt ── */
+.stoff{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;overflow:hidden;background:#D9CDB9 url(/assets/entwurf/stoff.webp) center/cover}
+.stoff::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 34% 38%,transparent 45%,rgba(62,32,18,.26))}
+.stoff__name{position:relative;z-index:2;display:grid;place-items:center;padding:96px var(--rand) 0;min-height:0}
+.stoff__feld{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1fr);gap:24px 56px;align-items:end;padding:0 var(--rand) clamp(24px,4.4vh,46px)}
+.stoff h1{font-size:clamp(1.5rem,2.3vw,2.15rem);line-height:1.12;max-width:15em;font-weight:380;letter-spacing:-.015em}
+.tipp{display:block;width:min(390px,84vw)}
+.tipp span{display:block;font-weight:700;font-size:.95rem;margin-bottom:2px}
+.tipp input{width:100%;background:none;border:0;border-bottom:2px dashed var(--espresso);border-radius:0;font-family:var(--serif);font-size:1.9rem;font-weight:360;padding:4px 0 6px;outline:0}
+.tipp input:focus{border-bottom-style:solid}
+.tipp input::placeholder{color:rgba(43,18,14,.46)}
+.garne{justify-self:end;display:flex;align-items:center;gap:9px}
+.garn{width:42px;height:42px;border-radius:50%;background:var(--c) center/190%;box-shadow:0 2px 6px rgba(43,18,14,.28);transition:transform .25s}
+.garn:hover{transform:translateY(-3px)}
+.garn[aria-pressed=true]{outline:2px solid var(--espresso);outline-offset:3px}
+
+/* Stickerei */
+.stick{display:inline-block;white-space:nowrap;color:var(--c);line-height:1.25}
+.stick .stt{font-size:1em}
+.stick i,.stick b{display:inline-block}
+.nadel{position:absolute;left:0;top:0;z-index:4;width:15px;height:220px;margin:-220px 0 0 -7.5px;pointer-events:none;opacity:0;transition:opacity .25s;filter:drop-shadow(10px 8px 5px rgba(43,18,14,.28))}
+.nadel.an{opacity:1}
+.faden{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s}
+.faden.an{opacity:1}
+.faden path{fill:none;stroke:var(--garn);stroke-width:2.2;stroke-linecap:round}
+
+/* ── 2 · Satz ── */
+.satz{position:relative;padding:clamp(110px,21vh,220px) var(--rand) clamp(90px,17vh,180px)}
+.satz .gross{max-width:11em}
+.satz p:not(.gross){max-width:31em;margin:34px 0 0 auto;font-size:1.16rem}
+.naht{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.naht path{fill:none;stroke:var(--terra);stroke-width:3;stroke-linecap:round}
+
+/* ── 3 · Wer kommt mit? ── */
+.tiere{padding:0 var(--rand) clamp(100px,18vh,190px)}
+.tiere__titel{min-height:2.1em;display:flex;align-items:flex-end}
+.tiere__feld{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(14px,2.6vw,44px);margin-top:clamp(34px,6vh,64px)}
+.tier{aspect-ratio:1;display:grid;place-items:center;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s;transform:rotate(var(--r))}
+.tier img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(43,18,14,.2))}
+.tier:hover{transform:rotate(0) scale(1.14)}
+.tiere__feld.gewaehlt .tier:not([aria-pressed=true]){opacity:.36}
+.tiere__feld.gewaehlt .tier:hover{opacity:1}
+.tier[aria-pressed=true]{transform:rotate(0) scale(1.24)}
+
+/* ── 4 · Derselbe Name, fünf Stücke ── */
+.reise{position:relative;height:560vh;background:var(--bg,#CB6843);transition:background-color .7s}
+.reise__halt{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--fg,#FAF9F6);transition:color .5s}
+.stueck{position:absolute;left:0;top:0;max-width:none;opacity:0;transform-origin:var(--ox) var(--oy);transition:opacity .45s,transform .9s cubic-bezier(.2,.8,.2,1);transform:translateY(14vh) rotate(3deg);filter:drop-shadow(0 30px 34px rgba(43,18,14,.3))}
+.stueck.vorbei{transform:translateY(-14vh) rotate(-3deg)}
+.stueck.da{opacity:1;transform:none}
+.aufstueck{position:absolute;left:0;top:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:.16em;transform:translate(-50%,-50%);transition:opacity .2s}
+.aufstueck.spalte{flex-direction:column;gap:0}
+.aufstueck.spalte.oben{flex-direction:column-reverse}
+.aufstueck img{height:1.05em;width:auto;max-width:none;filter:drop-shadow(0 1px 1px rgba(43,18,14,.35))}
+.reise__text{position:absolute;z-index:3;left:var(--rand);bottom:clamp(40px,11vh,120px);width:min(34vw,470px)}
+.reise__text h3{font-size:clamp(2.5rem,5vw,4.9rem)}
+.reise__text p{margin-top:20px;font-size:1.08rem}
+.knopf{display:inline-block;margin-top:26px;padding:15px 26px 16px;font-weight:800;text-decoration:none;background:var(--kb,#2B120E);color:var(--kf,#FAF9F6);border-radius:4px;outline:1.5px dashed var(--kf,#FAF9F6);outline-offset:-6px;transition:transform .25s}
+.knopf:hover{transform:translateY(-2px)}
+.knopf:focus-visible{outline-style:solid}
+.reise__zahl{position:absolute;right:var(--rand);bottom:34px;z-index:3;display:flex;gap:7px}
+.reise__zahl i{width:20px;height:3px;border-radius:2px;background:currentColor;opacity:.32;transition:opacity .3s,width .3s}
+.reise__zahl i.an{opacity:1;width:38px}
+
+/* ── 5 · Werkstatt ── */
+.werk{position:relative;height:210vh;background:var(--espresso)}
+.werk__halt{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--hell)}
+.werk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;clip-path:inset(var(--ein,18%) var(--einx,30%) round 3px)}
+.werk__halt::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,18,14,.86),rgba(43,18,14,.1) 52%,rgba(43,18,14,.35));opacity:var(--dunkel,0)}
+.werk__text{position:absolute;z-index:2;left:var(--rand);right:var(--rand);bottom:clamp(36px,8vh,84px);display:flex;justify-content:space-between;align-items:flex-end;gap:30px 60px;opacity:var(--dunkel,0)}
+.werk__text p:last-child{max-width:25em;font-size:1.08rem}
+.ton{position:absolute}
+
+/* ── 6 · Echte Stücke ── */
+.echt{background:var(--hell);padding:clamp(100px,18vh,180px) 0}
+.echt .gross{padding:0 var(--rand);max-width:11em}
+.echt__reihe{display:flex;gap:clamp(12px,1.6vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--rand);padding:clamp(40px,7vh,76px) var(--rand) 24px;scrollbar-width:thin;scrollbar-color:var(--terra) transparent}
+.echt figure{flex:0 0 auto;width:clamp(240px,27vw,420px);scroll-snap-align:start}
+.echt figure:nth-child(even){margin-top:52px}
+.echt figure img,.echt figure video{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 58%}
+.echt figcaption{margin-top:12px}
+.zitat{padding:clamp(70px,12vh,130px) var(--rand) 0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px 70px;align-items:end}
+.zitat blockquote{font-family:var(--serif);font-weight:340;font-size:clamp(1.7rem,3.3vw,3.1rem);line-height:1.16;letter-spacing:-.02em}
+.zitat cite{display:block;font:600 1rem/1.5 var(--sans);letter-spacing:0;margin-top:22px}
+
+/* ── 7 · Kurz und praktisch ── */
+.kurz{padding:clamp(100px,17vh,170px) var(--rand)}
+.kurz dl{border-top:2px dashed var(--terra)}
+.kurz dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:6px 40px;padding:24px 0;border-bottom:2px dashed var(--terra);align-items:baseline}
+.kurz dt{font-family:var(--serif);font-weight:340;font-size:clamp(1.6rem,3vw,2.7rem);letter-spacing:-.02em;line-height:1.1}
+.kurz dd{font-size:1.08rem}
+.kurz p{margin-top:30px}
+
+/* ── 8 · Ende ── */
+.ende{position:relative;background:var(--terra-tief);color:var(--creme);padding:clamp(100px,19vh,200px) var(--rand) 34px;overflow:hidden}
+.ende__name{min-height:1.2em;font-size:clamp(5rem,19vw,19rem);line-height:1}
+.ende .gross{margin-top:8px}
+.ende .knopf{--kb:#F2EDDC;--kf:#2B120E;margin-top:40px;font-size:1.1rem}
+.fuss{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:clamp(90px,16vh,160px);font-size:.92rem}
+.fuss span{margin-right:auto}
+.fuss a{text-underline-offset:3px}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .kopf{gap:18px;padding:12px var(--rand)}.logo{width:92px;height:40px}
+  .kopf .nurgross{display:none}
+  .stoff__name{padding-top:70px}
+  .stoff__feld{grid-template-columns:1fr;gap:20px;padding-bottom:26px}
+  .stoff h1{order:-1}
+  .tipp{width:100%}
+  .garne{justify-self:start}.garn{width:44px;height:44px}
+  .satz p:not(.gross){margin-left:0}
+  .tiere__feld{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 18px}
+  .reise__text{top:74px;bottom:auto;width:auto;right:var(--rand)}
+  .reise__text h3{font-size:clamp(2.2rem,10.4vw,3.2rem)}
+  .reise__text p{margin-top:10px;font-size:1rem}
+  .reise__text .knopf{position:fixed;left:var(--rand);right:var(--rand);bottom:max(22px,env(safe-area-inset-bottom));text-align:center;margin:0}
+  .reise__halt{transform:translateZ(0)}
+  .reise__zahl{top:auto;bottom:92px;right:auto;left:var(--rand)}
+  .werk__text{display:block}.werk__text p:last-child{margin-top:16px}
+  .echt figure{width:68vw}.echt figure:nth-child(even){margin-top:0}
+  .zitat{grid-template-columns:1fr}
+  .kurz dl>div{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" id="kopf">
+  <a class="logo" href="/index.html" aria-label="made2meant, zur Startseite"></a>
+  <a href="/shop.html">Shop</a>
+  <a class="nurgross" href="/qualitaet.html">Qualität</a>
+  <a class="nurgross" href="/ueber-uns.html">Über uns</a>
+  <a href="/cart.html">Korb<span id="korbzahl"></span></a>
+</header>
+
+<main id="inhalt">
+  <section class="stoff" id="stoff">
+    <div class="stoff__name"><div class="stick" id="heldname" role="img" aria-label="Gestickter Name"></div></div>
+    <svg class="faden" id="faden" aria-hidden="true"><path/></svg>
+    <svg class="nadel" id="nadel" viewBox="0 0 15 220" aria-hidden="true">
+      <defs><linearGradient id="stahl"><stop offset="0" stop-color="#6d6a68"/><stop offset=".35" stop-color="#f7f5f2"/><stop offset=".6" stop-color="#b9b5b1"/><stop offset="1" stop-color="#5d5956"/></linearGradient></defs>
+      <path d="M2 0h11v92l-2.2 10v88L7.5 220 4.2 190v-88L2 92z" fill="url(#stahl)"/><ellipse cx="7.5" cy="188" rx="1.5" ry="6" fill="#3a2a24"/>
+    </svg>
+    <div class="stoff__feld">
+      <h1>Babygeschenke, auf denen ein Name steht. Gestickt, nicht gedruckt.</h1>
+      <label class="tipp"><span>Wie heißt das Baby?</span>
+        <input id="name" type="text" maxlength="14" placeholder="Tipp den Namen" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
+      <div class="garne" id="garne" role="group" aria-label="Garnfarbe"></div>
+    </div>
+  </section>
+
+  <section class="satz" id="satz">
+    <svg class="naht" aria-hidden="true"><defs><mask id="nahtmaske" maskUnits="userSpaceOnUse"><path id="nahtzeiger" style="stroke:#fff;stroke-width:14"/></mask></defs><path id="nahtlinie" stroke-dasharray="15 11" mask="url(#nahtmaske)"/></svg>
+    <p class="gross">Passt nur einem Kind. Genau deswegen.</p>
+    <p>Such dir Garn und Tier aus, wir sticken den Namen in Österreich auf Handtuch, Decke, Rucksack oder Gans. Danach gehört das Stück für immer genau einer Person, und die kann noch nicht einmal lesen.</p>
+  </section>
+
+  <section class="tiere" id="tiere">
+    <h2 class="gross tiere__titel"><span id="buchtitel" aria-live="polite">Und wer kommt mit?</span></h2>
+    <div class="tiere__feld" id="tierfeld" role="group" aria-label="Motiv wählen"></div>
+  </section>
+
+  <section class="reise" id="reise" aria-label="Der Name auf unseren Textilien">
+    <div class="reise__halt" id="halt">
+      <div class="aufstueck" id="aufstueck"><div class="stick" id="reisename"></div><img id="reisetier" alt="" hidden></div>
+      <div class="reise__text"><h3 id="rtitel"></h3><p id="rinfo"></p><a class="knopf" id="rlink" href="/shop.html"></a></div>
+      <div class="reise__zahl" id="rzahl" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="werk" id="werk">
+    <div class="werk__halt">
+      <video id="fridavideo" src="/assets/entwurf/frida.mp4" poster="/assets/entwurf/frida.webp" muted loop playsinline preload="none" aria-label="Unsere Stickmaschine stickt den Namen Frida auf Musselin"></video>
+      <div class="werk__text">
+        <p class="gross">Das hier wird gerade Frida.</p>
+        <p>Unsere Tajima bei der Arbeit. Der Faden geht durch den Stoff, deshalb löst sich beim Waschen nichts ab.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="echt">
+    <h2 class="gross">Theo gibt es wirklich.</h2>
+    <div class="echt__reihe" tabindex="0" role="region" aria-label="Fotos gestickter Stücke, seitlich scrollen">
+      <figure><img src="/assets/hero/theo.webp" alt="Blaugraue Haube mit gesticktem Namen Theo und Hase" loading="lazy" width="1800" height="3200"><figcaption>Theo, mit Hase auf der Haube</figcaption></figure>
+      <figure><video class="leise" src="/assets/entwurf/korb.mp4" poster="/assets/entwurf/korb.webp" muted loop playsinline preload="none" aria-label="Musselintücher mit den Namen Noah, Marie und Paul in einem Korb"></video><figcaption>Noah, Marie und Paul, noch im Korb</figcaption></figure>
+      <figure><img src="/assets/hero/amelie.webp" alt="Altrosa Musselindecke mit gesticktem Namen Amelie und Reh" loading="lazy" width="1800" height="3200"><figcaption>Amelie, mit Reh und Herz</figcaption></figure>
+      <figure><img src="/assets/hero/florian.webp" alt="Musselindecke mit gesticktem Namen Florian und Burg" loading="lazy" width="1800" height="3200"><figcaption>Florian, samt eigener Burg</figcaption></figure>
+      <figure><img src="/assets/hero/laura.webp" alt="Kapuzenhandtuch mit gesticktem Namen Laura, Reh und Hase" loading="lazy" width="1582" height="1560"><figcaption>Laura, zwischen Reh und Hase</figcaption></figure>
+    </div>
+    <div class="zitat">
+      <blockquote>„Schnell und super gemacht. Werden auch noch die 2. Decke besticken lassen.“<cite>Lisa M., Google-Bewertung mit fünf Sternen</cite></blockquote>
+      <img src="/assets/images/reviews/lisa-m-1.jpg" alt="Weiße Strickdecke mit gesticktem Namen und Schnecke, Foto von Lisa M." loading="lazy" width="1200" height="679">
+    </div>
+  </section>
+
+  <section class="kurz">
+    <dl>
+      <div><dt>9,90 €</dt><dd>kostet ein Name oder ein Motiv. Das Textil kommt dazu, den Gesamtpreis siehst du schon beim Gestalten.</dd></div>
+      <div><dt>5–7 Werktage</dt><dd>bis das Paket da ist, weil wir jedes Stück einzeln sticken.</dd></div>
+      <div><dt>3,90 € Versand</dt><dd>nach Österreich, Deutschland und in die Schweiz. Ab 69 € gratis.</dd></div>
+      <div><dt>Ä, ö, ü und ß</dt><dd>können wir. Emojis nicht.</dd></div>
+    </dl>
+    <p><a href="/faq.html">Alle Fragen und Antworten</a></p>
+  </section>
+
+  <section class="ende" id="ende">
+    <div class="stick ende__name" id="endname" role="img" aria-label="Gestickter Name"></div>
+    <p class="gross">wartet schon.</p>
+    <a class="knopf" id="endlink" href="#reise">Stück aussuchen</a>
+    <footer class="fuss"><span>© 2026 Made2Meant GmbH</span><a href="/ratgeber/">Ratgeber</a><a href="/stickerei-wien">Stickerei bei Wien</a><a href="/widerruf.html">Vertrag widerrufen</a><a href="/agb.html">AGB</a><a href="/datenschutz.html">Datenschutz</a><a href="/impressum.html">Impressum</a></footer>
+  </section>
+</main>
+
+<script src="/js/stitch-font.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/supabase.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const klein = () => innerWidth <= 860;
+  const euro = n => '€ ' + Number(n).toFixed(2).replace('.', ',');
+
+  /* ── Gemeinsamer Stand der Seite ── */
+  const st = { name: '', garn: null, tier: null };
+  const DEMO = ['Frida', 'Emil', 'Valentina', 'Theo', 'Marie'];
+  let demoNr = 0;
+  const jetzt = () => st.name || DEMO[demoNr];
+
+  const GARNE = [['Caramel', '#B06A2C', 3], ['Braun', '#4A2C1A', 4], ['Bordeauxrot', '#7B1C2E', 11], ['Waldgrün', '#456E3A', 15], ['Dunkelblau', '#1C2B4A', 9]];
+  const hex = n => (GARNE.find(g => g[0] === n) || EXTRA[n] || GARNE[0])[1];
+  const EXTRA = { Creme: ['Creme', '#ECE1CC', 2] };
+  // Artikel fürs „Buch": Emil und der Traktor
+  const TIERE = [['A1','Reh','das Reh'],['A2','Hase','der Hase'],['A24','Traktor','der Traktor'],['A4','Schlafender Fuchs','der müde Fuchs'],['A18','Drache mit Feuer','der Feuerdrache'],['A20','Elefant','der Elefant'],['A9','Schnecke','die Schnecke'],['A23','Rakete','die Rakete'],
+    ['A6','Bär auf Mond','der Mondbär'],['A13','Dackel','der Dackel'],['A21','Bagger','der Bagger'],['A11','Wal','der Wal'],['A7','Eichhörnchen','das Eichhörnchen'],['A15','T-Rex','der T-Rex'],['A22','Lok','die Lok'],['A14','Ente','die Ente']];
+  const tierBild = c => '/assets/motive-frei/' + c.toLowerCase() + '.webp';
+
+  /* ── Sticken: deckt die Buchstaben Stich für Stich auf ── */
+  const laeuft = new WeakMap();
+  function sticke(el, text, farbe, o) {
+    o = o || {};
+    const alt = laeuft.get(el); if (alt) alt.stopp = true;
+    const lauf = { stopp: false }; laeuft.set(el, lauf);
+    el.innerHTML = M2MStitch.html(text, 1, farbe) || '';
+    if (el.hasAttribute('role')) el.setAttribute('aria-label', 'Gestickt: ' + text);
+    const teile = [...el.querySelectorAll('i,b,u')], ab = o.ab || 0;
+    if (ruhig || o.sofort) { o.fertig && o.fertig(); return; }
+    teile.forEach((t, n) => { if (n >= ab) t.style.clipPath = 'inset(-30% 110% -30% -10%)'; });
+    const STICHE = o.stiche || 15, proStich = Math.min(o.tempo || 26, 2600 / (Math.max(1, teile.length - ab) * STICHE));
+    let n = ab, s = 0, start = 0, getan = 0;
+    (function weiter(zeit) {
+      if (lauf.stopp) return;
+      if (!start) start = zeit;
+      const soll = Math.floor((zeit - start) / proStich); let t = null;
+      while (getan < soll) {
+        t = teile[n];
+        if (!t) { o.nadel && o.nadel(null); o.fertig && o.fertig(); return; }
+        getan++; s++;
+        t.style.clipPath = 'inset(-30% ' + (110 - s / STICHE * 120) + '% -30% -10%)';
+        if (s >= STICHE) { t.style.clipPath = ''; s = 0; n++; }
+      }
+      if (t && o.nadel) { const r = t.getBoundingClientRect(), z = s || STICHE; o.nadel(r.left + r.width * z / STICHE, r.top + r.height * (s % 2 ? .3 : .78), s % 2); }
+      requestAnimationFrame(weiter);
+    })(performance.now());
+  }
+
+  /* ── 1 · Stoff ── */
+  const stoff = $('stoff'), held = $('heldname'), nadel = $('nadel'), faden = $('faden'), feld = $('name');
+  function fuehre(x, y, oben) {
+    const an = x !== null;
+    nadel.classList.toggle('an', an); faden.classList.toggle('an', an);
+    if (!an) return;
+    const b = stoff.getBoundingClientRect(); x -= b.left; y -= b.top;
+    nadel.style.transform = 'translate(' + x + 'px,' + (y - (oben ? 26 : 0)) + 'px)';
+    const oy = y - (oben ? 58 : 32);
+    faden.firstElementChild.setAttribute('d', 'M' + (x + 120) + ' -10 C' + (x + 130) + ' ' + oy * .5 + ' ' + (x + 34) + ' ' + (oy - 70) + ' ' + x + ' ' + oy);
+  }
+  function heldGroesse(text) {
+    // so groß wie möglich, ohne den Rand zu berühren
+    held.style.fontSize = '100px'; held.innerHTML = M2MStitch.html(text, 1, '#000000');
+    const w = held.offsetWidth || 1, platz = held.parentElement, cs = getComputedStyle(platz);
+    const bw = platz.clientWidth - parseFloat(cs.paddingLeft) * 2, bh = platz.clientHeight - parseFloat(cs.paddingTop);
+    held.style.fontSize = Math.min(100 * bw / w * .94, bh * .62, 380) + 'px';
+  }
+  let demoUhr = 0;
+  function zeigeHeld(ab) {
+    const t = jetzt(); heldGroesse(t);
+    document.documentElement.style.setProperty('--garn', hex(st.garn || 'Caramel'));
+    clearTimeout(demoUhr);
+    sticke(held, t, hex(st.garn || 'Caramel'), { ab: ab, nadel: fuehre, fertig: () => {
+      if (!st.name && !ruhig && document.activeElement !== feld) demoUhr = setTimeout(() => {
+        if (scrollY < innerHeight * .6 && !st.name) { demoNr = (demoNr + 1) % DEMO.length; zeigeHeld(0); nachName(); }
+      }, 2600);
+    } });
+  }
+  const sauber = v => v.replace(/[\u{1F000}-\u{1FFFF}☀-➿]/gu, '').replace(/\s+/g, ' ').replace(/^ /, '');
+  feld.addEventListener('input', () => {
+    const neu = sauber(feld.value); if (neu !== feld.value) feld.value = neu;
+    const vorher = jetzt(); st.name = neu.trim();
+    const t = jetzt(); let gleich = 0; while (gleich < t.length && t[gleich] === vorher[gleich]) gleich++;
+    zeigeHeld(st.name ? gleich : 0); nachName();
+  });
+  feld.addEventListener('keydown', e => { if (e.key === 'Enter') feld.blur(); });
+  $('garne').innerHTML = GARNE.map(g => '<button class="garn" type="button" style="--c:' + g[1] + ';background-image:url(/assets/garn/garn-' + String(g[2]).padStart(2, '0') + '.jpg)" aria-label="Garn ' + g[0] + '" title="' + g[0] + '" aria-pressed="false" data-g="' + g[0] + '"></button>').join('');
+  $('garne').addEventListener('click', e => {
+    const b = e.target.closest('.garn'); if (!b) return;
+    st.garn = b.dataset.g; [...$('garne').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    zeigeHeld(0); nachName();
+  });
+
+  /* ── 3 · Tiere: Titel wie ein Bilderbuch ── */
+  const tf = $('tierfeld');
+  tf.innerHTML = TIERE.map((t, n) => '<button class="tier" type="button" aria-pressed="false" data-n="' + n + '" style="--r:' + [-7, 5, -3, 8, -5, 4, -8, 6][n % 8] + 'deg" aria-label="' + t[1] + '"><img src="' + tierBild(t[0]) + '" alt="" loading="lazy"></button>').join('');
+  tf.addEventListener('click', e => {
+    const b = e.target.closest('.tier'); if (!b) return;
+    const t = TIERE[b.dataset.n]; st.tier = st.tier === t ? null : t;
+    [...tf.children].forEach(x => x.setAttribute('aria-pressed', !!st.tier && x === b));
+    tf.classList.toggle('gewaehlt', !!st.tier); nachName();
+  });
+
+  /* ── 4 · Reise ── h: Bildhöhe in Fensterhöhen, x/y/w: Stickstelle im Foto, cx/cy: wo sie im Fenster liegt; m = Handy (Breite in Fensterbreiten) */
+  const STUECKE = [
+    { k: 'tuch', a: 1, x: .49, y: .143, w: .25, h: 1.4, cx: .7, cy: .27, m: [1.5, .5, .47], bg: '#CB6843', fg: '#FAF9F6', kb: '#2B120E', kf: '#FAF9F6', garn: 'Creme', tier: 0, slug: 'bio-kapuzenhandtuch', farbe: 'Salbei', stelle: 'kapuze', titel: 'Nach dem Baden ein Hase.', was: 'Bio-Kapuzenhandtuch', preis: 29.9 },
+    { k: 'baer', a: .75, x: .49, y: .262, w: .4, h: 1.06, cx: .7, cy: .32, m: [1.02, .5, .51], lage: 'spalte oben', bg: '#2B120E', fg: '#F2EDDC', kb: '#F2EDDC', kf: '#2B120E', garn: 'Dunkelblau', tier: 7, slug: 'tierrucksack-lapidou', farbe: 'Bär (Grau)', stelle: '', titel: 'Für die ersten eigenen Steine.', was: 'Tierrucksack von Lapidou', preis: 39.9 },
+    { k: 'decke', a: .75, x: .79, y: .757, w: .27, h: 1.36, cx: .84, cy: .72, m: [1.36, .7, .74], bg: '#89A189', fg: '#2B120E', kb: '#2B120E', kf: '#FAF9F6', garn: 'Creme', tier: 3, slug: 'bio-musselindecke', farbe: 'Altrosa', stelle: 'unterkante', titel: 'Wird überallhin mitgeschleift.', was: 'Bio-Musselindecke', preis: 34.9 },
+    { k: 'gans', a: .75, x: .487, y: .49, w: .34, h: 1.3, cx: .7, cy: .52, m: [1.42, .5, .6], lage: 'spalte', bg: '#A94F2D', fg: '#F2EDDC', kb: '#2B120E', kf: '#F2EDDC', garn: 'Braun', tier: 6, slug: 'bio-kuscheltuch', farbe: 'Creme', stelle: '', titel: 'Hört zu und petzt nicht.', was: 'Bio-Kuschelgans', preis: 34.9 },
+    { k: 'latz', a: .75, x: .505, y: .7, w: .38, h: 1.12, cx: .7, cy: .68, m: [1.12, .5, .69], lage: 'spalte', bg: '#F2EDDC', fg: '#2B120E', kb: '#A94F2D', kf: '#FAF9F6', garn: 'Creme', tier: 2, slug: 'baumwoll-laetzchen', farbe: 'Senfgelb', stelle: '', titel: 'Senfgelb. Aus gutem Grund.', was: 'Baumwoll-Lätzchen', preis: 19.9 },
+  ];
+  const reise = $('reise'), halt = $('halt'), auf = $('aufstueck'), rname = $('reisename'), rtier = $('reisetier');
+  STUECKE.forEach(s => { const im = new Image(); im.className = 'stueck'; im.alt = ''; im.src = '/assets/entwurf/' + s.k + '.webp'; s.el = im; halt.insertBefore(im, auf); });
+  $('rzahl').innerHTML = STUECKE.map(() => '<i></i>').join('');
+  let akt = -1;
+  function lege() {
+    const W = halt.clientWidth, H = halt.clientHeight;
+    STUECKE.forEach(s => {
+      const bh = klein() ? s.m[0] * W / s.a : s.h * H, bw = bh * s.a;
+      s.px = (klein() ? s.m[1] : s.cx) * W; s.py = (klein() ? s.m[2] : s.cy) * H; s.pw = s.w * bw;
+      Object.assign(s.el.style, { width: bw + 'px', height: bh + 'px', left: s.px - s.x * bw + 'px', top: s.py - s.y * bh + 'px' });
+    });
+    if (akt >= 0) beschrifte(true);
+  }
+  function beschrifte(sofort) {
+    const s = STUECKE[akt]; if (!s) return;
+    const tier = st.tier || TIERE[s.tier], garn = st.garn || s.garn, spalte = /spalte/.test(s.lage || '');
+    auf.className = 'aufstueck ' + (s.lage || ''); auf.style.left = s.px + 'px'; auf.style.top = s.py + 'px';
+    rtier.hidden = false; rtier.src = tierBild(tier[0]);
+    auf.style.fontSize = '100px'; rname.innerHTML = M2MStitch.html(jetzt(), 1, '#000000');
+    const nw = rname.offsetWidth, ganz = spalte ? nw : nw + 130;   // neben dem Namen braucht das Tier noch gut einen Buchstaben Platz
+    auf.style.fontSize = Math.min(100 * s.pw / ganz, s.pw * (spalte ? .36 : .33)) + 'px';
+    sticke(rname, jetzt(), hex(garn), { sofort: sofort, tempo: 8, stiche: 6 });
+    const q = new URLSearchParams({ slug: s.slug, farbe: s.farbe, motiv: tier[0], schrift: 1, garn: garn, gestalten: 1 });
+    const l = $('rlink'); l.href = '/product.html?' + q; l.textContent = (st.name ? 'Für ' + st.name : 'Mit deinem Namen') + ' gestalten';
+    l.dataset.stelle = s.stelle;
+  }
+  function wechsle(n) {
+    if (n === akt) return; akt = n; const s = STUECKE[n];
+    STUECKE.forEach((x, k) => { x.el.classList.toggle('da', k === n); x.el.classList.toggle('vorbei', k < n); $('rzahl').children[k].classList.toggle('an', k === n); });
+    reise.style.setProperty('--bg', s.bg); halt.style.setProperty('--fg', s.fg); halt.style.setProperty('--kb', s.kb); halt.style.setProperty('--kf', s.kf);
+    $('rtitel').textContent = s.titel; $('rinfo').textContent = s.was + ', ab ' + euro(s.preis);
+    auf.style.opacity = 0; setTimeout(() => { if (akt === n) { auf.style.opacity = 1; beschrifte(false); } }, ruhig ? 0 : 420);
+  }
+  // Der Name geht nur im Browser mit (nicht in der Adresse), der Gestalter holt ihn dort ab
+  $('rlink').addEventListener('click', e => { try { sessionStorage.setItem('m2m_name', JSON.stringify({ name: st.name || '', stelle: e.currentTarget.dataset.stelle })); } catch (_) {} });
+
+  /* ── Alles, was am Namen hängt ── */
+  let endeDa = false;
+  function nachName() {
+    $('buchtitel').textContent = st.tier ? jetzt() + ' und ' + st.tier[2] + '.' : (st.name ? 'Und wer kommt mit ' + st.name + ' mit?' : 'Und wer kommt mit?');
+    if (akt >= 0) beschrifte(true);
+    if (endeDa) sticke($('endname'), jetzt(), '#F2EDDC', { sofort: true });
+    endGroesse();
+  }
+  function endGroesse() {
+    const e = $('endname'); e.style.fontSize = ''; const fs = parseFloat(getComputedStyle(e).fontSize);
+    if (!endeDa) return; const w = e.querySelector('.stt')?.offsetWidth || 1, p = klein() ? innerWidth - 40 : innerWidth * .9;
+    if (w > p) e.style.fontSize = fs * p / w + 'px';
+  }
+
+  /* ── Scrollen ── */
+  const naht = $('nahtlinie'), zeiger = $('nahtzeiger'); let nahtLang = 0;
+  function legeNaht() {
+    const s = $('satz'), w = s.clientWidth, h = s.clientHeight;
+    const d = 'M' + w * .62 + ' -10 C' + w * .62 + ' ' + h * .22 + ' ' + w * .97 + ' ' + h * .1 + ' ' + w * .95 + ' ' + h * .34 + ' S' + w * .7 + ' ' + h * .52 + ' ' + w * .5 + ' ' + h * .66 + ' S' + w * .06 + ' ' + h * .8 + ' ' + w * .08 + ' ' + (h + 10);
+    naht.setAttribute('d', d); zeiger.setAttribute('d', d); nahtLang = zeiger.getTotalLength(); zeiger.style.strokeDasharray = nahtLang;
+  }
+  const kopf = $('kopf'), werk = $('werk'), video = $('fridavideo'); let altY = scrollY, offen = false;
+  const klemm = (v, a, b) => Math.min(b, Math.max(a, v));
+  function scrolle() {
+    offen = false; const y = scrollY, H = innerHeight;
+    kopf.classList.toggle('weg', y > altY && y > 200); altY = y;
+    const ns = $('satz').getBoundingClientRect(); zeiger.style.strokeDashoffset = ruhig ? 0 : nahtLang * (1 - klemm((H * .85 - ns.top) / (ns.height + H * .1), 0, 1));
+    const r = reise.getBoundingClientRect();
+    if (r.top < H * .5) wechsle(klemm(Math.floor(-r.top / (r.height - H) * STUECKE.length), 0, STUECKE.length - 1));
+    const w = werk.getBoundingClientRect(), p = ruhig ? 1 : klemm((H * .35 - w.top) / (H * .95), 0, 1), e = 1 - Math.pow(1 - p, 3);
+    werk.style.setProperty('--ein', 18 * (1 - e) + '%'); werk.style.setProperty('--einx', (klein() ? 14 : 32) * (1 - e) + '%'); werk.style.setProperty('--dunkel', klemm((p - .6) / .4, 0, 1));
+    // Kopfzeile: auf dunklem Grund hell
+    const dunkel = [werk, $('ende')].some(x => { const b = x.getBoundingClientRect(); return b.top < 40 && b.bottom > 40; }) || (r.top < 40 && r.bottom > 40 && akt >= 0 && STUECKE[akt].fg !== '#2B120E');
+    kopf.classList.toggle('hell', dunkel);
+  }
+  addEventListener('scroll', () => { if (!offen) { offen = true; requestAnimationFrame(scrolle); } }, { passive: true });
+  let breite = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== breite) { breite = innerWidth; const l = laeuft.get(held); if (l) l.stopp = true; heldGroesse(jetzt()); zeigeHeld(99); endGroesse(); } lege(); legeNaht(); scrolle(); });
+
+  // Videos nur abspielen, solange man sie sieht
+  const vo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !ruhig) e.target.play().catch(() => {}); else e.target.pause(); }), { rootMargin: '15%' });
+  document.querySelectorAll('video').forEach(v => vo.observe(v));
+  if (ruhig) document.querySelectorAll('video').forEach(v => { v.controls = true; });
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); endeDa = true; sticke($('endname'), jetzt(), '#F2EDDC', { tempo: 18 }); endGroesse(); } }, { threshold: .6 }).observe($('endname'));
+
+  // Preise aus dem Shop (die Zahlen oben sind nur der Ersatz, falls der Shop nicht antwortet)
+  try {
+    db.from('products').select('slug,price').in('slug', STUECKE.map(s => s.slug)).then(({ data }) => {
+      (data || []).forEach(p => { const s = STUECKE.find(x => x.slug === p.slug); if (s) s.preis = p.price; });
+      if (akt >= 0) $('rinfo').textContent = STUECKE[akt].was + ', ab ' + euro(STUECKE[akt].preis);
+    });
+  } catch (_) {}
+  try { const n = JSON.parse(localStorage.getItem('cart') || '[]').length; if (n) $('korbzahl').textContent = ' (' + n + ')'; } catch (_) {}
+
+  const los = () => { lege(); legeNaht(); zeigeHeld(0); scrolle(); };
+  const probe = new Image(); probe.onload = probe.onerror = los; probe.src = '/assets/schriften/stick-schreibschrift.webp?v=1';   // erst sticken, wenn die Buchstaben da sind
+})();
+</script>
+</body>
+</html>
