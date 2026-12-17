@@ -139,6 +139,17 @@
   <script>
     const cart = getCart();
     if (cart.length === 0) window.location.href = '/cart.html';
+    // „Zur Kasse" an den Meta Pixel melden – einmal pro Besuch und Warenkorb, nicht bei jedem Neuladen
+    else try {
+      const sig = cart.map(i => (i.uid || i.key || i.id) + 'x' + i.quantity).join('|');
+      if (sessionStorage.getItem('m2m_px_checkout') !== sig) {
+        m2mPixel('InitiateCheckout', {
+          value: Math.round(getCartTotal() * 100) / 100, currency: 'EUR', content_type: 'product',
+          content_ids: cart.map(i => String(i.id || i.slug)), num_items: cart.reduce((n, i) => n + (Number(i.quantity) || 1), 0),
+        });
+        sessionStorage.setItem('m2m_px_checkout', sig);
+      }
+    } catch (e) {}
     let payMethod = 'stripe';
     let appliedDiscount = null; // { code, amount }
 

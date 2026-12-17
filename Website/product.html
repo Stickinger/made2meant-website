@@ -186,7 +186,6 @@
     .dz__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
     .dz__title { font-size: 0.78rem; font-weight: 700; color: var(--color-text); }
     .dz__hint { font-size: 0.72rem; color: var(--color-muted); margin-bottom: 8px; }
-    .dz__reset { border: 1.5px solid var(--color-accent); background: #fff; color: var(--color-accent); border-radius: 99px; padding: 4px 10px; font: 700 0.68rem var(--font-main); cursor: pointer; white-space: nowrap; }
     .dz__stage { position: relative; border-radius: 12px; overflow: hidden; background-color: #efe7da; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.07) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 5px); padding: 7%; transition: background-color .3s; }
         .dz__stage.has-photo .dz__hoop { border-color: rgba(255,255,255,.85); box-shadow: 0 0 0 1px rgba(40,30,20,.35); }
     .dz__stage .dz__hooplbl, .dz__stage.has-photo .dz__hooplbl { color: #1a0f0b; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff; }
@@ -194,12 +193,26 @@
     /* Vollansicht: ganzes Produktfoto mit dem Design an der echten Stelle (letzter Schritt) */
     .dz__stage--full { margin-left: auto; margin-right: auto; }
     .dz__stage--full .dz__hoop { border-color: transparent !important; box-shadow: none !important; pointer-events: none; }
-    .dz__stage--full .dz__hooplbl, .dz__stage--full .dz__guide, .dz__stage--full .dz__dim, .dz__stage--full .dz__cm, .dz__stage--full .dz__h { display: none !important; }
+    .dz__stage--full .dz__hooplbl, .dz__stage--full .dz__guide, .dz__stage--full .dz__dim, .dz__stage--full .dz__h { display: none !important; }
     .dz__stage--full .dz__el { outline-color: transparent !important; }
-    .dz--full .dz__reset, .dz--full .dz__tools, .dz--full .dz__warn, .dz--full .dz__hint, .dz--full .dz__examples, .dz--full .mplace__ex { display: none !important; }
+    .dz--full .dz__tools, .dz--full .dz__warn, .dz--full .dz__hint, .dz--full .dz__examples, .dz--full .mplace__ex { display: none !important; }
     .dz__fullbtn { display: none; margin: 10px auto 0; align-items: center; gap: 8px; border: 1.5px solid var(--color-primary); background: #fff; color: var(--color-primary); border-radius: 999px; padding: 9px 18px; font: 700 0.82rem var(--font-main); cursor: pointer; }
     .dz__fullbtn:hover { background: var(--color-primary); color: #fff; }
-    .bld[data-last] .dz__fullbtn:not([hidden]) { display: flex; }
+    .dz__fullbtn:not([hidden]) { display: flex; }
+    .bld--typing .dz__fullbtn:not([hidden]) { display: none; }
+    @media (max-width: 899px) { .bld:not([data-last]) .dz__fullbtn { margin-top: 7px; padding: 6px 14px; font-size: 0.76rem; } }
+    /* Letzter Blick vor dem Warenkorb: ganzes Produkt mit dem fertigen Design */
+    .rvw { position: fixed; inset: 0; z-index: 3500; background: var(--color-bg, #f3f0ea); display: flex; flex-direction: column; }
+    .rvw__head { text-align: center; padding: 18px 16px 8px; }
+    .rvw__head h2 { margin: 0; font: 800 1.25rem var(--font-main); color: var(--color-text); }
+    .rvw__head p { margin: 4px 0 0; font-size: 0.86rem; color: var(--color-muted); }
+    .rvw__body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-wrap: wrap; gap: 18px; padding: 10px 16px 16px; }
+    .rvw__item { margin: auto; max-width: 100%; text-align: center; }
+    .rvw__item figcaption { margin-top: 8px; font: 700 0.86rem var(--font-main); color: var(--color-text); }
+    .rvw__item .dz__stage { transition: none; }
+    .rvw__foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--color-surface); border-top: 1px solid var(--color-border); }
+    .rvw__foot .btn { white-space: nowrap; padding-left: 16px; padding-right: 16px; }
+    .rvw__foot .btn--primary { flex: 1 1 auto; max-width: 380px; background: #CB6843; border-color: #CB6843; color: #fff; }
     .dz--full .dz__fullbtn { border-color: var(--color-text); background: var(--color-text); color: #fff; }
     @media (max-width: 899px) { .dz__stage--product { padding: 11% 12% 12%; } }
     .dz__examples { display: flex; align-items: center; gap: 12px; margin-top: 10px; justify-content: center; }
@@ -228,11 +241,9 @@
     .dz__dim--w::after { right: -5px; top: -4px; border-left-color: #1a0f0b; border-right: 0; border-left-width: 8px; }
     .dz__dim--h::before { top: -5px; left: -4px; border-bottom-color: #1a0f0b; border-top: 0; border-bottom-width: 8px; }
     .dz__dim--h::after { bottom: -5px; left: -4px; border-top-color: #1a0f0b; border-bottom: 0; border-top-width: 8px; }
-    .dz__dim b, .dz__cm { font: 800 0.76rem/1 var(--font-main); color: #1a0f0b; background: #fff; border-radius: 99px; padding: 4px 8px; white-space: nowrap; }
+    .dz__dim b { font: 800 0.76rem/1 var(--font-main); color: #1a0f0b; background: #fff; border-radius: 99px; padding: 4px 8px; white-space: nowrap; }
     .dz__dim b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
     .dz__dim--h b { transform: translate(-50%, -50%) rotate(-90deg); }
-    .dz__cm { position: absolute; transform: translateX(-50%); pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,.25); z-index: 2; }
-    .dz__cm:empty { display: none; }
     .dz__el:active { cursor: grabbing; }
     .dz__el.sel { outline-color: var(--color-primary); }
     .dz__el.out { outline: 1.5px solid #c0392b; }
@@ -254,7 +265,7 @@
     .bld .dz__tools { gap: 5px; flex-wrap: wrap; }
     .bld .dz__tools button { min-width: 0; flex: 0 1 auto; padding: 0 9px; }
     @media (max-width: 420px) { .bld .dz__tools button small { display: none; } .bld .dz__tools button { padding: 0 8px; min-width: 36px; } }
-    .dz__postabs { display: inline-flex; gap: 5px; flex-wrap: wrap; margin-left: 4px; padding-left: 10px; border-left: 1px solid var(--color-border); }
+    .dz__postabs { display: flex; flex: 1 0 100%; justify-content: center; gap: 5px; flex-wrap: wrap; }
     .dz__postabs[hidden] { display: none; }
     .dz__tools .dz__postabs button { white-space: nowrap; }
     .dz__tools .dz__postabs button.cur { border-color: var(--color-primary); background: #fbf1ec; box-shadow: 0 0 0 1px var(--color-primary); }
@@ -497,7 +508,6 @@
     .bld .dz__title, .bld .dz__hint, .bld .dz__note, .bld .mplace__ex { display: none; }
     .bld .dz__head { position: absolute; right: 8px; top: 8px; z-index: 3; margin: 0; }
     .bld__preview .dz { position: relative; }
-    .bld:not([data-last]) .dz__reset { display: none; }
     .bld .dz__which { display: none; }
     .bld .dz__tools { justify-content: center; margin-top: 8px; }
     .bld .dz__tools .dz__which { margin-right: 0; flex: 1 0 100%; text-align: center; }
@@ -513,7 +523,7 @@
     .fixtex a small { display: block; font-weight: 400; color: var(--color-muted); margin-top: 2px; }
     .bld__fixchange { display: inline-block; margin-top: 12px; font-size: 0.82rem; color: var(--color-muted); text-decoration: underline; background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--font-main); }
     .bld--fixed .bld__step[data-step="text"] > .fld ~ .fld { display: none; }
-    .bld--fixed .dz__tools, .bld--fixed .dz__h, .bld--fixed .dz__reset, .bld--fixed .dz__warn, .bld--fixed .bld__step[data-step="fertig"] > .bld__lead:first-child { display: none !important; }
+    .bld--fixed .dz__tools, .bld--fixed .dz__h, .bld--fixed .dz__warn, .bld--fixed .bld__step[data-step="fertig"] > .bld__lead:first-child { display: none !important; }
     .bld--fixed .bld__step[data-step="text"] > .fld:first-child > .fld__hint { display: none !important; }
     .bld--fixed .dz__el { cursor: default; outline-color: transparent !important; }
     .bld__fixednote { background: #F6EFE4; border: 1px solid var(--color-border); border-radius: 12px; padding: 10px 12px; font-size: 0.82rem; line-height: 1.45; color: var(--color-text); margin-bottom: 14px; }
@@ -533,6 +543,7 @@
     .bld__foot #bld-next:hover:not(:disabled) { background: #B5572F; border-color: #B5572F; }
     .bld__foot #bld-back { flex: 0 0 auto; width: auto; padding-left: 16px; padding-right: 16px; }
     .bld__foot #bld-next { flex: 1; white-space: nowrap; letter-spacing: .04em; padding-left: 12px; padding-right: 12px; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 420px) { .bld__foot #bld-next { letter-spacing: 0; font-size: 0.8rem; padding-left: 8px; padding-right: 8px; } }
     .bld .cswatches--big .cswatch { width: 64px; height: 64px; }
     body.bld-open { overflow: hidden; }
     @media (min-width: 900px) {
@@ -917,6 +928,10 @@
       }
       document.title = currentProduct.name + ' — made2meant';
       applyProductSEO(currentProduct);
+      m2mPixel('ViewContent', {
+        content_ids: [String(currentProduct.id || currentProduct.slug)], content_name: currentProduct.name || '',
+        content_type: 'product', value: Number(currentProduct.price) || 0, currency: 'EUR',
+      });
 
       const { data: imgs } = await db.from('product_images')
         .select('url, option_values, sort_order').eq('product_id', currentProduct.id).order('sort_order');
@@ -1687,6 +1702,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       // Bestickbare Produkte: erst das geführte Fenster, danach in den Warenkorb
       if (POSITIONS.length > 0 && !personalizationReady()) { openBuilder(); return; }
       if (POSITIONS.length > 0 && cfg.mode === 'ohne') { openBuilder(); return; }
+      // Fertig gestaltet: auch von hier zuerst das ganze Stück zeigen
+      if (POSITIONS.length > 0) { openBuilder(); bIdx = builderSteps().length - 1; builderShow(); builderGo(1); return; }
       handleAddToCart();
     }
 
@@ -1730,7 +1747,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       builderOpen = false; el.hidden = true; document.body.classList.remove('bld-open'); el.classList.remove('bld--typing'); bldViewport();
       checkReady();
     }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && builderOpen) closeBuilder(); });
+    document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.getElementById('rvw')) closeReview(); else if (builderOpen) closeBuilder(); });
     // ── Handy: Fenster an den sichtbaren Bereich anpassen (Tastatur!) und beim Schreiben Platz machen ──
     function bldViewport() {
       const el = document.getElementById('builder'); if (!el) return;
@@ -1764,7 +1781,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const steps = builderSteps(), cur = steps[bIdx], last = bIdx === steps.length - 1;
       const next = document.getElementById('bld-next'), key = cur.dataset.step;
       const pr = document.getElementById('bld-price'); if (pr) pr.textContent = euro(currentPrice());
-      let ok = true, label = last ? (cfg.editUid ? 'Änderungen speichern · ' : 'In den Warenkorb · ') + euro(currentPrice() * qty) : 'Weiter: ' + steps[bIdx + 1].dataset.title;
+      let ok = true, label = last ? (cfg.editUid ? 'Speichern · ' : 'In den Warenkorb · ') + euro(currentPrice() * qty) : 'Weiter: ' + steps[bIdx + 1].dataset.title;
       if (key === 'farbe') ok = capReady();
       const hasMotifStepEl = steps.some(st => st.dataset.step === 'motiv');
       if (key === 'text') {
@@ -1796,14 +1813,14 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
           label = pend ? 'Weiter: ' + texName(pend) + ' gestalten' : any ? 'Weiter: Anordnen & prüfen' : 'Bitte mindestens ein Textil besticken';
         } else if (last && (hasText() || motifOnly()) && !(cfg.unknownMotifCodes || []).length) {
           const bad = texUnready();
-          // Die zweite Stickstelle ist freiwillig: der Hauptknopf legt in den Warenkorb, sie wird über den Knopf darüber angeboten
+          // Die zweite Stickstelle ist freiwillig: der Hauptknopf führt zum Warenkorb, sie wird über den Knopf darüber angeboten
           if (bad) { ok = true; label = texName(bad) + ' ist noch nicht fertig – dorthin'; }
         }
       }
       renderTexTabs();
       // Zwei Stickstellen (z.B. Kapuze vorne / Rücken hinten): die zweite ist freiwillig und wird nur angeboten
       { const sk = document.getElementById('bld-skip'), pend = isMulti() && last && (cfg.cur in cfg.positions) && (hasText() || motifOnly()) ? texPending() : null;
-        if (sk) { sk.hidden = !pend; if (pend) sk.textContent = '+ Auch ' + texName(pend) + ' besticken (freiwillig)'; } }
+        if (sk) { sk.hidden = !pend; if (pend) sk.textContent = '+ Auch ' + texName(pend) + ' besticken'; } }
       next.disabled = !ok; next.textContent = label;
       renderBuilderDots();
       if (last) renderBuilderSummary();
@@ -1820,7 +1837,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       POSITIONS.forEach(p => { const c = document.getElementById('poscard-' + p.id); if (c) c.classList.toggle('cur', p.id === cfg.cur); });
       renderBuilderDots();
       document.getElementById('bld-back').style.visibility = bIdx === 0 ? 'hidden' : 'visible';
-      if (bIdx === steps.length - 1) el.setAttribute('data-last', ''); else { el.removeAttribute('data-last'); dzFull = false; }
+      if (bIdx === steps.length - 1) { el.setAttribute('data-last', ''); dzFull = false; } else el.removeAttribute('data-last');
       // Text-Schritt: erste Stickstelle gleich aktivieren, damit man sofort tippen kann
       const aid = isMulti() ? cfg.cur : (POSITIONS[0] && POSITIONS[0].id);
       if (aid && !(aid in cfg.positions) && !cfg.off[aid] && (cur.dataset.step === 'text' || cur.dataset.step === 'motiv' || POSITIONS.length === 1)) {
@@ -1893,6 +1910,54 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       bIdx = step == null ? Math.max(0, ti) : step;
       updatePrice(); builderShow();
     }
+    // Letzter Blick vor dem Warenkorb: jede gestaltete Stelle noch einmal am ganzen Produkt zeigen
+    let reviewBusy = false, dzCm = {};   // dzCm: gemessene Größen je Stickstelle (für die Bestellung)
+    async function openReview() {
+      if (reviewBusy || document.getElementById('rvw')) return;
+      reviewBusy = true; dzCm = {};
+      const was = cfg.cur, figs = [];
+      try {
+        saveDesign();
+        const L = designList(), many = isMulti();
+        for (const e of L) {
+          if (many && e.pos.id !== cfg.cur) { cfg.cur = e.pos.id; loadDesign(e.pos.id); }
+          // Zuerst in der Nahansicht messen (genauer), dann das ganze Produkt zeichnen
+          dzFull = false; renderDesign(); await applyTextile();
+          await Promise.all([...document.querySelectorAll('#dz-hoop img')].map(im => Promise.race([im.decode().catch(() => {}), new Promise(ok => setTimeout(ok, 1500))])));
+          dzCm[e.pos.id] = dzMeasure();
+          dzFull = true; renderDesign(); await applyTextile(); if (_texLayout) _texLayout();
+          const st = document.getElementById('dz-stage'); if (!st) continue;
+          const cs = getComputedStyle(st), w = st.offsetWidth, pad = cs.padding, c = st.cloneNode(true);
+          c.classList.add('dz__stage--full');
+          Object.assign(c.style, { boxSizing: 'border-box', width: w + 'px', padding: pad });
+          [c, ...c.querySelectorAll('[id]')].forEach(x => x.removeAttribute('id'));
+          c.querySelectorAll('.dz__el').forEach(x => { x.removeAttribute('tabindex'); x.removeAttribute('role'); x.removeAttribute('aria-label'); x.removeAttribute('data-k'); });
+          const f = document.createElement('figure'); f.className = 'rvw__item'; f.appendChild(c);
+          if (L.length > 1) { const t = document.createElement('figcaption'); t.textContent = texName(e.pos); f.appendChild(t); }
+          figs.push(f);
+        }
+      } finally {
+        if (isMulti() && was !== cfg.cur) { cfg.cur = was; loadDesign(was); }
+        dzFull = false; updateBuilderNav(); renderDesign(); reviewBusy = false;
+      }
+      if (!builderOpen) return;
+      const o = document.createElement('div');
+      o.className = 'rvw'; o.id = 'rvw'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'rvw-t');
+      o.innerHTML = `<div class="rvw__head"><h2 id="rvw-t">So wird dein Stück</h2><p>Schau noch einmal drüber, ob alles passt.</p></div><div class="rvw__body"></div>
+        <div class="rvw__foot"><button type="button" class="btn btn--ghost" onclick="closeReview()">← Ändern</button><button type="button" class="btn btn--primary" id="rvw-ok" onclick="confirmReview()">${cfg.editUid ? 'Passt, speichern' : 'Passt, in den Warenkorb'} · ${euro(currentPrice() * qty)}</button></div>`;
+      o.querySelector('.rvw__body').append(...figs);
+      document.body.appendChild(o);
+      document.getElementById('rvw-ok').focus({ preventScroll: true });
+    }
+    function closeReview() { dzCm = {}; const o = document.getElementById('rvw'); if (o) o.remove(); const n = document.getElementById('bld-next'); if (n) n.focus({ preventScroll: true }); }
+    function confirmReview() {
+      const o = document.getElementById('rvw'); if (!o) return; o.remove();
+      const editing = !!cfg.editUid;
+      handleAddToCart(); dzCm = {}; if (editing) return;
+      closeBuilder();
+      const hint = document.getElementById('hint');
+      if (hint) { hint.className = 'personalize-hint complete'; hint.textContent = '✓ In den Warenkorb gelegt.'; }
+    }
     function builderGo(d) {
       const steps = builderSteps();
       if (d > 0 && isMulti()) {
@@ -1912,11 +1977,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (d > 0 && bIdx === steps.length - 1) {
         if (!personalizationReady()) return;
         if (cfg.recDesign) { sendRecDesign(); return; }
-        const editing = !!cfg.editUid;
-        handleAddToCart(); if (editing) return;
-        closeBuilder();
-        const hint = document.getElementById('hint');
-        if (hint) { hint.className = 'personalize-hint complete'; hint.textContent = '✓ In den Warenkorb gelegt.'; }
+        openReview();
         return;
       }
       bIdx += d; builderShow();
@@ -2268,12 +2329,6 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         cfg.layout.items[m.id] = it;
       });
     }
-    const DZ_RESET = '<button type="button" class="dz__reset" onclick="resetLayout()">↺ Unsere Empfehlung</button>';
-    function resetLayout() { if (cfg.fixed) return; cfg.layout = null; dzSel = 'name'; renderDesign(); }
-
-    // Feste Größen der aktuellen Stickstelle (im Admin eingestellt). Dann kann der Kunde nur verschieben und drehen.
-    // Nicht im Admin-Modus „Empfehlung gestalten" und nicht bei fest vorgegebenen Empfehlungen.
-    const REC_DESIGN_MODE = new URLSearchParams(location.search).get('recdesign') === '1';
     // Maße des Stickrahmens der aktuellen Stickstelle in cm (null, wenn im Admin nichts eingetragen ist)
     const cmText = n => String(Math.round(n * 10) / 10).replace('.', ',');
     function hoopCm() { const p = POSITIONS.find(x => x.id === cfg.cur) || POSITIONS[0]; return (p && p.cm) || null; }
@@ -2281,26 +2336,26 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const c = hoopCm(); if (!c) return '';
       return `<span class="dz__dim dz__dim--w" aria-label="Stickbereich ${cmText(c.w)} cm breit"><b>${cmText(c.w)} cm</b></span><span class="dz__dim dz__dim--h" aria-label="Stickbereich ${cmText(c.h)} cm hoch"><b>${cmText(c.h)} cm</b></span>`;
     }
-    // Größe des ausgewählten Elements in cm (ungedreht gemessen, Breite × Höhe) – steht immer gerade unter dem Element
-    function dzSizes() {
-      const hoop = document.getElementById('dz-hoop'), out = document.getElementById('dz-cm'), c = hoopCm(); if (!hoop || !out) return;
-      out.textContent = '';
-      const el = hoop.querySelector('.dz__el.sel'), inner = el && el.firstElementChild;
-      if (!c || !inner || !hoop.clientWidth || (el.dataset.k === 'name' && !designName())) return;
+    // Größe von Name und Motiven in cm (ungedreht, Breite × Höhe) – nur für uns in der Bestellung, der Kunde sieht nur den Rahmen
+    function dzMeasure() {
+      const hoop = document.getElementById('dz-hoop'), c = hoopCm(), out = {}; if (!hoop || !c || !hoop.clientWidth) return null;
       const k = c.w / hoop.clientWidth;
-      let w = inner.offsetWidth, h = inner.offsetHeight;
-      const g = [...inner.querySelectorAll('.stt i, .stt b')];   // gestickte Buchstaben: nur die sichtbare Schrift messen
-      if (g.length) {
-        w = Math.max(...g.map(x => x.offsetLeft + x.offsetWidth)) - Math.min(...g.map(x => x.offsetLeft));
-        h = Math.max(...g.map(x => x.offsetTop + x.offsetHeight)) - Math.min(...g.map(x => x.offsetTop));
-      }
-      if (!w || !h) return;
-      out.textContent = `${cmText(w * k)} × ${cmText(h * k)} cm`;
-      const H = hoop.getBoundingClientRect(), S = hoop.parentElement.getBoundingClientRect(), E = el.getBoundingClientRect(), z = H.width / hoop.offsetWidth || 1;
-      const turned = Math.abs(dzState(el.dataset.k).r || 0) > 120 ? 28 : 0;   // Drehpunkt steht dann unten
-      const top = Math.min((E.bottom - H.top) / z + 9 + turned, (S.bottom - H.top) / z - out.offsetHeight - 5);
-      out.style.left = ((E.left + E.right) / 2 - H.left) / z - hoop.clientLeft + 'px'; out.style.top = top - hoop.clientTop + 'px';
+      hoop.querySelectorAll('.dz__el').forEach(el => {
+        const inner = el.firstElementChild; if (!inner || (el.dataset.k === 'name' && !designName())) return;
+        let w = inner.offsetWidth, h = inner.offsetHeight;
+        const g = [...inner.querySelectorAll('.stt i, .stt b')];   // gestickte Buchstaben: nur die sichtbare Schrift messen
+        if (g.length) {
+          w = Math.max(...g.map(x => x.offsetLeft + x.offsetWidth)) - Math.min(...g.map(x => x.offsetLeft));
+          h = Math.max(...g.map(x => x.offsetTop + x.offsetHeight)) - Math.min(...g.map(x => x.offsetTop));
+        }
+        if (w && h) out[el.dataset.k] = `${cmText(w * k)} × ${cmText(h * k)} cm`;
+      });
+      out.frame = `${cmText(c.w)} × ${cmText(c.h)} cm`;
+      return out;
     }
+    // Feste Größen der aktuellen Stickstelle (im Admin eingestellt). Dann kann der Kunde nur verschieben und drehen.
+    // Nicht im Admin-Modus „Empfehlung gestalten" und nicht bei fest vorgegebenen Empfehlungen.
+    const REC_DESIGN_MODE = new URLSearchParams(location.search).get('recdesign') === '1';
     function sizeFix() {
       if (cfg.fixed || REC_DESIGN_MODE) return null;
       const p = POSITIONS.find(x => x.id === cfg.cur) || POSITIONS[0];
@@ -2369,7 +2424,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         <div class="dz__hint">${fx ? 'Name und Motive mit dem Finger oder der Maus verschieben, am runden Punkt oben drehen. Die Größe haben wir passend zum Produkt festgelegt.' : 'Name und Motive mit dem Finger oder der Maus verschieben. Am runden Punkt unten rechts vergrößern, oben drehen.'}</div>
         <div class="dz__stage" id="dz-stage" style="background-color:${bg}">
           <div class="dz__hoop" id="dz-hoop">
-            <span class="dz__hooplbl">Stickbereich</span>${hoopDims()}<span class="dz__cm" id="dz-cm"></span>
+            <span class="dz__hooplbl">Stickbereich</span>${hoopDims()}
             <i class="dz__guide dz__guide--v" id="dz-gv"></i><i class="dz__guide dz__guide--h" id="dz-gh"></i>
             ${keys.map(k => { const st = dzState(k); return `<div class="dz__el ${k === dzSel ? 'sel' : ''}" data-k="${escH(k)}" tabindex="0" role="button" aria-label="${k === 'name' ? 'Name' : 'Motiv'} verschieben" style="${dzStyle(st)}">${dzInner(k, st)}${fx ? '' : '<i class="dz__h dz__h--s" data-h="s"></i>'}<i class="dz__h dz__h--r" data-h="r"></i></div>`; }).join('')}
           </div>
@@ -2378,27 +2433,21 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
           <span class="dz__which" id="dz-which"></span>
           ${fx ? '' : `<button type="button" onclick="dzNudge('s',-0.1)" aria-label="Kleiner" title="Kleiner">−</button>
           <button type="button" onclick="dzNudge('s',0.1)" aria-label="Größer" title="Größer">+</button>`}
-          <button type="button" onclick="dzNudge('r',-15)" aria-label="Nach links drehen" title="Nach links drehen">⟲</button>
-          <button type="button" onclick="dzNudge('r',15)" aria-label="Nach rechts drehen" title="Nach rechts drehen">⟳</button>
           <button type="button" id="dz-flip" onclick="dzNudge('f',0)" aria-label="Spiegeln" title="Motiv spiegeln">⇋ <small>Spiegeln</small></button>
-          <button type="button" onclick="dzNudge('c',0)">Mittig</button>
-          ${chosen.length ? '<button type="button" id="dz-dup" onclick="dzDuplicate()" aria-label="Dasselbe Motiv noch einmal" title="Dasselbe Motiv noch einmal">Motiv verdoppeln</button>' : ''}
           ${showName ? '' : '<button type="button" class="dz__addtext" onclick="builderToText()">+ Text hinzufügen</button>'}
           <button type="button" class="dz__del" onclick="dzNudge('d',0)" aria-label="Entfernen" title="Ausgewähltes Element entfernen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
-          ${cfg.layout.custom ? DZ_RESET : ''}
           <span class="dz__postabs" id="dz-postabs" hidden></span>
         </div>
-        <button type="button" class="dz__fullbtn" id="dz-fullbtn" hidden onclick="dzToggleFull()">${dzFull ? '← Zurück zum Anordnen' : '⤢ Ganzes Produkt ansehen'}</button>
+        <button type="button" class="dz__fullbtn" id="dz-fullbtn" hidden onclick="dzToggleFull()">${dzFull ? '← Zurück zur Nahansicht' : '⤢ Ganzes Produkt ansehen'}</button>
         ${(() => { const ex = exampleList(); return ex.length ? `<div class="dz__examples">
           <div class="dz__exthumbs">${ex.map((e, i) => `<button type="button" onclick="openExampleAt(${i})" aria-label="Beispielfoto vergrößern"><img src="${escH(e.img)}" alt="${escH(e.alt)}" loading="lazy"></button>`).join('')}</div>
           <p><b>Beispielfotos</b> – so sieht es gestickt aus.</p></div>` : ''; })()}
         <div class="dz__warn" id="dz-warn" hidden>Ein Teil ragt über den Stickbereich – bitte etwas nach innen schieben${fx ? '' : ' oder verkleinern'}.</div>
         ${rec && rec.img ? `<div class="mplace__ex"><img class="mplace__photo" src="${escH(rec.img)}" alt="Beispiel von unseren Musterstücken" loading="lazy"><span>So sticken wir es bei unseren Musterstücken – <b>${escH((MOTIF_PLACES.find(p => p.key === rec.place) || {}).label || '')}</b>. Unsere Empfehlung ist schon voreingestellt.</span></div>` : ''}
         <div class="dz__note">Vorschau: Schrift und Größen sind angenähert. Wir sticken mit deiner gewählten Maschinenschrift und halten uns an deine Anordnung; wenn etwas technisch nicht passt, melden wir uns vorher.</div>`;
-      dzBind(); applyTextile(); dzSizes();
-      { const im = box.querySelectorAll('.dz__el img'); im.forEach(i => { if (!i.complete) i.addEventListener('load', dzSizes, { once: true }); }); }
+      dzBind(); applyTextile();
       if (builderOpen) renderTexTabs();
-      dzPlaceExamples();
+      dzPlaceExamples(); if (_texLayout) _texLayout();
       if (fx) { dzFitName(fx); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { const f2 = sizeFix(); if (f2 && cfg.layout && cfg.layout.name.s >= f2.name) dzFitName(f2); }); }
       dzUpdateWhich(); requestAnimationFrame(dzCheckBounds);
     }
@@ -2633,6 +2682,13 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
     }
     let _texLayout = null, _texRO = null;   // _texRO: richtet das Foto neu aus, sobald sich die Größe der Bühne ändert
     window.addEventListener('resize', () => { if (_texLayout) _texLayout(); });
+    // Sind Zentimeter eingetragen, bekommt der Rahmen genau dieses Seitenverhältnis – sonst stimmen die Maße nicht.
+    // Er bleibt dabei immer innerhalb des eingezeichneten Bereichs (Mitte bleibt), damit er nie über den Stoff ragt. A = Seitenverhältnis des Fotos.
+    function cmFit(R, A, cm) {
+      if (!cm || !(+cm.w > 0) || !(+cm.h > 0)) return { ...R, k: 1 };
+      const q = cm.w / cm.h, w = Math.min(R.w, R.h * q / A), h = w * A / q;
+      return { l: R.l + (R.w - w) / 2, t: R.t + (R.h - h) / 2, w, h, k: w / R.w };
+    }
     // Im Admin eingestellte Stickstelle: Rahmen auf dem leeren Foto der Stickstelle, je Farbe (positions[].areas[Farbe]).
     // Hat Vorrang vor den festen Werten in TEXTILE_STAGES.
     function customStage() {
@@ -2649,9 +2705,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         if (!a || !(a.w > 0) || !(a.h > 0) || !(a.a > 0)) continue;
         const im = imgs.find(i => { const ov = i.option_values || {}; return ov.Stelle === p.label && Object.keys(ov).some(k => k !== 'Stelle' && String(ov[k]).toLowerCase() === col); });
         if (im && im.url) {
-          // Sind Zentimeter eingetragen, bekommt der Rahmen genau dieses Seitenverhältnis (Mitte bleibt) – sonst stimmen die Maße nicht
-          if (p.cm && +p.cm.w > 0 && +p.cm.h > 0) { const h = Math.min(1, a.w * a.a * p.cm.h / p.cm.w); return { img: im.url, a: { ...a, h, y: Math.min(1 - h, Math.max(0, a.y + (a.h - h) / 2)) } }; }
-          return { img: im.url, a };
+          const f = cmFit({ l: a.x, t: a.y, w: a.w, h: a.h }, a.a, p.cm);
+          return { img: im.url, a: { ...a, x: f.l, y: f.t, w: f.w, h: f.h, k: f.k } };
         }
       }
       return null;
@@ -2698,7 +2753,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       for (const e of WHOLE_PHOTOS) if (fits(e) && e.colors[col]) return e.colors[col];
       return WHOLE_SELF.some(fits) ? 'self' : null;
     }
-    let dzFull = false;   // letzter Schritt: ganzes Produkt statt Nahaufnahme zeigen
+    let dzFull = false;   // ganzes Produkt statt Nahaufnahme zeigen (in jedem Schritt möglich)
     function dzToggleFull() { dzFull = !dzFull; renderDesign(); }
     function applyTextileProduct() {
       const T0 = textileStageCfg(); _texLayout = null;
@@ -2712,19 +2767,31 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (st) st.style.padding = '';
       if (!c || !st || !hoop) return false;
       { const pad = (window.innerWidth < 900 && (c.padM || T.padM)) || c.pad || T.pad; if (pad) st.style.padding = pad; }   // mehr Platz unter dem Stickbereich → die Ecke des Tuchs bleibt sichtbar
-      const R = { l: c.v[0] + T.rect.dx, t: c.v[1] + T.rect.dy, w: c.w || T.rect.w, h: c.h || T.rect.h };   // rundere Lätzchen: Stickbereich etwas niedriger, damit er auf dem Stoff bleibt
+      let R = { l: c.v[0] + T.rect.dx, t: c.v[1] + T.rect.dy, w: c.w || T.rect.w, h: c.h || T.rect.h };   // rundere Lätzchen: Stickbereich etwas niedriger, damit er auf dem Stoff bleibt
+      if (!cu) R = cmFit(R, T.aspect, hoopCm());
+      const kw = cu ? cu.a.k : R.k;   // Rahmen schmaler als eingezeichnet → auch am ganzen Produkt
       // Vollansicht: das ganze Foto füllt die Bühne, der Stickbereich sitzt an seiner echten Stelle
       const W = wholePhoto(), fb = document.getElementById('dz-fullbtn'); if (fb) fb.hidden = !W;
-      const full = !!W && dzFull && document.getElementById('builder') && document.getElementById('builder').hasAttribute('data-last');
+      const full = !!W && dzFull;
       const ratio = (R.w * T.aspect) / R.h;   // Seitenverhältnis des Stickbereichs bleibt in beiden Ansichten gleich
       let photo = c.img, PA = T.aspect;
-      if (full && W !== 'self') { photo = W.img; PA = W.a; R.w = W.w; R.h = W.w * W.a / ratio; R.l = W.x - R.w / 2; R.t = W.y - R.h / 2; }
+      if (full && W !== 'self') { photo = W.img; PA = W.a; R.w = W.w * kw; R.h = R.w * W.a / ratio; R.l = W.x - R.w / 2; R.t = W.y - R.h / 2; }
       st.classList.toggle('dz__stage--full', !!full);
       if (st.parentElement) st.parentElement.classList.toggle('dz--full', !!full);
       st.style.width = ''; st.style.boxSizing = '';
       // Das ganze Foto füllt die Bühne genau aus, höchstens so hoch wie der Bildschirm erlaubt
       const fitFull = () => {
-        if (!full) return;
+        const box = st.parentElement, pv = box.closest('.bld__preview');
+        if (!full) {
+          // Am Computer: Foto nur so groß, dass es samt Knöpfen in den freien Platz passt (sonst ragt es in die Schritt-Leiste)
+          if (!pv || window.innerWidth < 900) { box.style.maxWidth = ''; return; }
+          const cs = getComputedStyle(pv), free = pv.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (box.offsetHeight - st.offsetHeight);
+          if (!(st.offsetHeight > 0) || !(free > 0)) return;
+          const w = Math.floor(Math.max(300, Math.min(680, free * st.offsetWidth / st.offsetHeight)));
+          if (Math.abs((parseFloat(box.style.maxWidth) || 0) - w) > 2) box.style.maxWidth = w + 'px';
+          return;
+        }
+        box.style.maxWidth = '';
         const ps = getComputedStyle(st.parentElement), avail = st.parentElement.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);
         const w = Math.floor(Math.min(avail, window.innerHeight * (window.innerWidth < 900 ? 0.46 : 0.62) * PA)); if (!(w > 0)) return;
         const px = v => Math.max(0, v * w).toFixed(1) + 'px';
@@ -2743,7 +2810,6 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         const bw = H.width / R.w, bh = bw / PA;
         st.style.backgroundSize = `${bw.toFixed(1)}px ${bh.toFixed(1)}px`;
         st.style.backgroundPosition = `${((H.left - S.left) - R.l * bw).toFixed(1)}px ${((H.top - S.top) - R.t * bh).toFixed(1)}px`;
-        dzSizes();
       };
       _texLayout(); requestAnimationFrame(() => { if (_texLayout) _texLayout(); });
       // Beim Öffnen ändert die Bühne noch ihre Größe (Fenster blendet ein, Beispielfotos rücken zur Seite, Schrift lädt).
@@ -2792,8 +2858,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const el = document.getElementById('dz-which'); if (!el) return;
       const m = motifByKey(dzSel);
       el.textContent = 'Ausgewählt: ' + (dzSel === 'name' ? 'Text' : (m ? (m.code || m.label) : ''));
-      const du = document.getElementById('dz-dup'); if (du) du.disabled = !m || motifCount(cfg.selectedMotifs, m.id) >= MOTIF_MAX;
-      const fl = document.getElementById('dz-flip'); if (fl) fl.disabled = dzSel === 'name';   // Text spiegeln ergibt keinen Sinn
+      const fl = document.getElementById('dz-flip'); if (fl) fl.hidden = dzSel === 'name';   // Text spiegeln ergibt keinen Sinn
     }
     function dzApply(k) {
       const el = document.querySelector(`.dz__el[data-k="${CSS.escape(k)}"]`); if (!el) return;
@@ -2802,7 +2867,6 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const inner = el.firstElementChild;
       if (k === 'name') inner.style.fontSize = (14 * st.s).toFixed(2) + 'cqw';
       else { const m = motifByKey(k); inner.style.width = ((m && m.size === 'gross' ? 30 : 21) * st.s).toFixed(2) + 'cqw'; inner.style.transform = st.f ? 'scaleX(-1)' : ''; }
-      dzSizes();
     }
     // Text in der Vorschau angetippt → direkt ins Textfeld (am Handy öffnet sich die Tastatur)
     function dzTextTap() {
@@ -2815,13 +2879,11 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
     function dzSelect(k) {
       dzSel = k;
       document.querySelectorAll('.dz__el').forEach(e => e.classList.toggle('sel', e.dataset.k === k));
-      dzUpdateWhich(); dzSizes();
+      dzUpdateWhich();
     }
     function dzChanged() {
       if (!cfg.layout.custom) {
         cfg.layout.custom = true;
-        const del = document.querySelector('.dz__tools .dz__del');
-        if (del && !document.querySelector('.dz__tools .dz__reset')) del.insertAdjacentHTML('afterend', DZ_RESET);
       }
       dzCheckBounds();
     }
@@ -2839,9 +2901,6 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (what === 'f') { if (dzSel === 'name') return; st.f = !st.f; dzApply(dzSel); dzChanged(); return; }
       if (what === 's' && sizeFix()) return;
       if (what === 's') st.s = Math.min(2, Math.max(0.5, +(st.s + v).toFixed(2)));
-      else if (what === 'r') st.r = ((st.r + v) % 360 + 360) % 360;
-      else if (what === 'c') st.x = 50;
-      if (what === 'r' && st.r > 180) st.r -= 360;
       dzApply(dzSel); dzChanged();
     }
     function dzCheckBounds() {
@@ -2919,7 +2978,9 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         const lbl = m.code || m.label;
         parts.push(`${lbl} ${noName ? 'bei ' + Math.round(a.x) + '/' + Math.round(a.y) : rel(a)}, ${pct(a.s)}${a.r ? ', ' + a.r + '° gedreht' : ''}${a.f ? ', gespiegelt' : ''}`);
         coords.push(`${lbl} ${a.x}/${a.y} ${pct(a.s)} ${a.r}°${a.f ? ' gespiegelt' : ''}`); });
-      return { text: (L.custom ? 'Selbst angeordnet: ' : 'Unsere Empfehlung: ') + parts.join('; '), coords: coords.join(' | ') + ' (x/y in % vom Stickbereich, Mitte = 50/50)' };
+      const cm = dzCm[e.pos.id], sizes = cm ? [...(noName || !cm.name ? [] : ['Name ' + cm.name]), ...e.motifs.filter(m => cm[m.id]).map(m => (m.code || m.label) + ' ' + cm[m.id])] : [];
+      const size = sizes.length ? ` – Größe (B × H, ca.): ${sizes.join('; ')}; Rahmen ${cm.frame}` : '';
+      return { text: (L.custom ? 'Selbst angeordnet: ' : 'Unsere Empfehlung: ') + parts.join('; ') + size, coords: coords.join(' | ') + ' (x/y in % vom Stickbereich, Mitte = 50/50)' };
     }
 
     // Jedes Antippen legt das Motiv (noch einmal) ins Design; entfernt wird mit − / × oder dem Papierkorb
@@ -2937,15 +2998,6 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       syncMotifInput();
       renderMotifs();
       updatePrice(); renderCanvas(); checkReady();
-    }
-    // Ausgewähltes Motiv im Design verdoppeln (gleiche Größe, Drehung und Spiegelung)
-    function dzDuplicate() {
-      const m = dzSel === 'name' ? null : motifByKey(dzSel); if (!m || cfg.fixed) return;
-      const from = { ...dzState(dzSel) }, n = motifCount(cfg.selectedMotifs, m.id); if (n >= MOTIF_MAX) return;
-      changeMotifCount(m.id, 1);
-      const key = m.id + '#' + (n + 1), it = cfg.layout && cfg.layout.items[key]; if (!it) return;
-      if (cfg.layout.custom) { it.s = from.s; it.r = from.r; it.f = !!from.f; dzApply(key); dzCheckBounds(); }
-      dzSelect(key);
     }
     // Ein bestimmtes Motiv im Design entfernen (key = „<id>" oder „<id>#2"); spätere Kopien rücken nach
     function removeMotifInstance(key) {
@@ -3295,7 +3347,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         const T = cu ? { aspect: cu.a.a, rect: { dx: 0, dy: 0, w: cu.a.w, h: cu.a.h } } : T0;
         const c = cu ? { img: cu.img, v: [cu.a.x, cu.a.y] } : (T && T.colors && T.colors[String(cfg.capColor || '').toLowerCase()]);
         if (c && T && c.img) {
-          const R = { l: c.v[0] + T.rect.dx, t: c.v[1] + T.rect.dy, w: c.w || T.rect.w, h: c.h || T.rect.h };
+          let R = { l: c.v[0] + T.rect.dx, t: c.v[1] + T.rect.dy, w: c.w || T.rect.w, h: c.h || T.rect.h };
+          if (!cu) R = cmFit(R, T.aspect, hoopCm());
           const IN = 0.06, kx = (1 - 2 * IN) / R.w, ky = (1 - 2 * IN) / R.h;
           if (R.w > 0 && R.h > 0 && Math.abs(1 - kx) > 0.01 && Math.abs(1 - ky) > 0.01) {
             out.ar = +((R.w * T.aspect) / R.h).toFixed(4);

@@ -3773,7 +3773,12 @@ function ordPreview(g, ctx, W) {
   if (pos && pos.areas && col) {
     const key = Object.keys(pos.areas).find(k => k.toLowerCase() === col), ar = key && pos.areas[key];
     const im = (ctx.imgs || []).find(i => { const ov = i.option_values || {}; return ov.Stelle === pos.label && Object.keys(ov).some(k => k !== 'Stelle' && String(ov[k]).toLowerCase() === col); });
-    if (ar && ar.w > 0 && ar.h > 0 && ar.a > 0 && im && im.url) { a = ar; photo = im.url; }
+    if (ar && ar.w > 0 && ar.h > 0 && ar.a > 0 && im && im.url) {
+      a = ar; photo = im.url;
+      // Bestellungen mit cm-Größe: Rahmen wie im Gestalter im Seitenverhältnis der Zentimeter (cmFit in product.html)
+      const fr = /Rahmen ([\d,]+) × ([\d,]+) cm/.exec(g.opts['Design-Anordnung'] || '');
+      if (fr) { const n = t => parseFloat(t.replace(',', '.')), q = n(fr[1]) / n(fr[2]), w = Math.min(ar.w, ar.h * q / ar.a), h = w * ar.a / q; a = { ...ar, x: ar.x + (ar.w - w) / 2, y: ar.y + (ar.h - h) / 2, w, h }; }
+    }
   }
   const thread = ORD_THREADS[g.opts['Garnfarbe']] || (a && a.dark ? '#ECE1CC' : '#1A1A1A');
   const inner = els.map(e => {
@@ -3812,6 +3817,7 @@ function ordItemHtml(i, ctx) {
         <table style="border-collapse:collapse">
           ${ordRow('Text', lines.length ? '<strong style="font-size:1rem">' + lines.map(esc).join('<br>') + '</strong>' : '<em>ohne Text – nur Motiv</em>')}
           ${ordRow('Schrift', esc(g.opts['Schriftart'] || ''))}
+          ${ordRow('Größe (B × H)', esc(((/Größe \(B × H, ca\.\): (.+)$/.exec(g.opts['Design-Anordnung'] || '') || [])[1] || '').split('; ').join(' · ')))}
           ${ordRow('Garnfarbe', th ? (hex ? `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${hex};border:1px solid rgba(0,0,0,.2);vertical-align:-1px;margin-right:6px"></span>` : '') + esc(th) : '')}
           ${ordRow('Motive', esc(g.opts['Motive'] || ''))}
           ${ordRow('Stickstelle', esc(g.place || ''))}
