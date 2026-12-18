@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#D9CDB9">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/teile.css">
 <link rel="preload" as="image" href="/assets/entwurf/stoff.webp">
 <style>
 :root{
@@ -30,26 +31,18 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
 .wort{display:inline-block}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:10px 14px}
 
-/* ── Kopf ── */
-.kopf{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:30px;padding:18px var(--rand);transition:transform .45s cubic-bezier(.2,.7,.2,1),color .4s;color:var(--espresso)}
-.kopf.weg{transform:translateY(-110%)}
-.kopf.hell{color:var(--creme)}
-.logo{width:112px;height:49px;background:currentColor;-webkit-mask:url(/assets/images/logo-terracotta.png) left center/contain no-repeat;mask:url(/assets/images/logo-terracotta.png) left center/contain no-repeat;margin-right:auto}
-.kopf a:not(.logo){font-weight:600;font-size:.95rem;text-decoration:none;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/0 1.5px no-repeat;transition:background-size .3s}
-.kopf a:not(.logo):hover{background-size:100% 1.5px}
-
 /* ── 1 · Stoff: hier wird gestickt ── */
-.stoff{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;overflow:hidden;background:#D9CDB9 url(/assets/entwurf/stoff.webp) center/cover}
+.stoff{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;overflow:hidden;background:#D9CDB9 url(/assets/entwurf/stoff.webp) center/cover}
 .stoff::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 34% 38%,transparent 45%,rgba(62,32,18,.26))}
 .stoff__name{position:relative;z-index:2;display:grid;place-items:center;padding:96px var(--rand) 0;min-height:0}
-.stoff__feld{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1fr);gap:24px 56px;align-items:end;padding:0 var(--rand) clamp(24px,4.4vh,46px)}
+.stoff__feld{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:24px 56px;align-items:end;padding:0 var(--rand) clamp(24px,4.4vh,46px)}
 .stoff h1{font-size:clamp(1.5rem,2.3vw,2.15rem);line-height:1.12;max-width:15em;font-weight:380;letter-spacing:-.015em}
-.tipp{display:block;width:min(390px,84vw)}
+.tipp{display:block;width:100%;max-width:390px}
 .tipp span{display:block;font-weight:700;font-size:.95rem;margin-bottom:2px}
 .tipp input{width:100%;background:none;border:0;border-bottom:2px dashed var(--espresso);border-radius:0;font-family:var(--serif);font-size:1.9rem;font-weight:360;padding:4px 0 6px;outline:0}
 .tipp input:focus{border-bottom-style:solid}
 .tipp input::placeholder{color:rgba(43,18,14,.46)}
-.garne{justify-self:end;display:flex;align-items:center;gap:9px}
+.garne{justify-self:end;display:grid;grid-template-columns:repeat(8,42px);gap:9px}
 .garn{width:42px;height:42px;border-radius:50%;background:var(--c) center/190%;box-shadow:0 2px 6px rgba(43,18,14,.28);transition:transform .25s}
 .garn:hover{transform:translateY(-3px)}
 .garn[aria-pressed=true]{outline:2px solid var(--espresso);outline-offset:3px}
@@ -58,11 +51,11 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
 .stick{display:inline-block;white-space:nowrap;color:var(--c);line-height:1.25}
 .stick .stt{font-size:1em}
 .stick i,.stick b{display:inline-block}
-.nadel{position:absolute;left:0;top:0;z-index:4;width:15px;height:220px;margin:-220px 0 0 -7.5px;pointer-events:none;opacity:0;transition:opacity .25s;filter:drop-shadow(10px 8px 5px rgba(43,18,14,.28))}
+.nadel{position:absolute;left:0;top:0;z-index:4;width:80px;height:1210px;margin:-1200px 0 0 -40px;overflow:visible;pointer-events:none;opacity:0;transition:opacity .35s;transform-origin:40px 1200px;will-change:transform}
 .nadel.an{opacity:1}
 .faden{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s}
 .faden.an{opacity:1}
-.faden path{fill:none;stroke:var(--garn);stroke-width:2.2;stroke-linecap:round}
+.faden path{fill:none;stroke:var(--garn);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(3px 3px 2px rgba(43,18,14,.25))}
 
 /* ── 2 · Satz ── */
 .satz{position:relative;padding:clamp(110px,21vh,220px) var(--rand) clamp(90px,17vh,180px)}
@@ -88,10 +81,7 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
 .stueck{position:absolute;left:0;top:0;max-width:none;opacity:0;transform-origin:var(--ox) var(--oy);transition:opacity .45s,transform .9s cubic-bezier(.2,.8,.2,1);transform:translateY(14vh) rotate(3deg);filter:drop-shadow(0 30px 34px rgba(43,18,14,.3))}
 .stueck.vorbei{transform:translateY(-14vh) rotate(-3deg)}
 .stueck.da{opacity:1;transform:none}
-.aufstueck{position:absolute;left:0;top:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:.16em;transform:translate(-50%,-50%);transition:opacity .2s}
-.aufstueck.spalte{flex-direction:column;gap:0}
-.aufstueck.spalte.oben{flex-direction:column-reverse}
-.aufstueck img{height:1.05em;width:auto;max-width:none;filter:drop-shadow(0 1px 1px rgba(43,18,14,.35))}
+.aufstueck{z-index:2;transition:opacity .2s}
 .reise__text{position:absolute;z-index:3;left:var(--rand);bottom:clamp(40px,11vh,120px);width:min(34vw,470px)}
 .reise__text h3{font-size:clamp(2.5rem,5vw,4.9rem)}
 .reise__text p{margin-top:20px;font-size:1.08rem}
@@ -136,19 +126,15 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
 .ende__name{min-height:1.2em;font-size:clamp(5rem,19vw,19rem);line-height:1}
 .ende .gross{margin-top:8px}
 .ende .knopf{--kb:#F2EDDC;--kf:#2B120E;margin-top:40px;font-size:1.1rem}
-.fuss{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:clamp(90px,16vh,160px);font-size:.92rem}
-.fuss span{margin-right:auto}
-.fuss a{text-underline-offset:3px}
+.fuss{margin-top:clamp(90px,16vh,160px)}
 
 @media (max-width:860px){
   body{font-size:16px}
-  .kopf{gap:18px;padding:12px var(--rand)}.logo{width:92px;height:40px}
-  .kopf .nurgross{display:none}
   .stoff__name{padding-top:70px}
-  .stoff__feld{grid-template-columns:1fr;gap:20px;padding-bottom:26px}
+  .stoff__feld{grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:26px}
   .stoff h1{order:-1}
   .tipp{width:100%}
-  .garne{justify-self:start}.garn{width:44px;height:44px}
+  .garne{justify-self:stretch;min-width:0;display:flex;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--rand)*-1);padding:6px var(--rand)}.garn{flex:none}.stoff__feld>*{min-width:0}.garn{width:44px;height:44px}
   .satz p:not(.gross){margin-left:0}
   .tiere__feld{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 18px}
   .reise__text{top:74px;bottom:auto;width:auto;right:var(--rand)}
@@ -168,24 +154,27 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
 }
 </style>
 </head>
-<body>
+<body class="start">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-<header class="kopf" id="kopf">
-  <a class="logo" href="/index.html" aria-label="made2meant, zur Startseite"></a>
-  <a href="/shop.html">Shop</a>
-  <a class="nurgross" href="/qualitaet.html">Qualität</a>
-  <a class="nurgross" href="/ueber-uns.html">Über uns</a>
-  <a href="/cart.html">Korb<span id="korbzahl"></span></a>
-</header>
+<nav class="navbar"></nav>
 
 <main id="inhalt">
   <section class="stoff" id="stoff">
     <div class="stoff__name"><div class="stick" id="heldname" role="img" aria-label="Gestickter Name"></div></div>
     <svg class="faden" id="faden" aria-hidden="true"><path/></svg>
-    <svg class="nadel" id="nadel" viewBox="0 0 15 220" aria-hidden="true">
-      <defs><linearGradient id="stahl"><stop offset="0" stop-color="#6d6a68"/><stop offset=".35" stop-color="#f7f5f2"/><stop offset=".6" stop-color="#b9b5b1"/><stop offset="1" stop-color="#5d5956"/></linearGradient></defs>
-      <path d="M2 0h11v92l-2.2 10v88L7.5 220 4.2 190v-88L2 92z" fill="url(#stahl)"/><ellipse cx="7.5" cy="188" rx="1.5" ry="6" fill="#3a2a24"/>
+    <svg class="nadel" id="nadel" viewBox="-40 -1200 80 1210" aria-hidden="true">
+      <defs>
+        <linearGradient id="stahl"><stop offset="0" stop-color="#5f5b58"/><stop offset=".3" stop-color="#f7f5f2"/><stop offset=".55" stop-color="#b9b5b1"/><stop offset="1" stop-color="#55514e"/></linearGradient>
+        <linearGradient id="dunkel"><stop offset="0" stop-color="#2c2928"/><stop offset=".35" stop-color="#77726e"/><stop offset="1" stop-color="#252220"/></linearGradient>
+      </defs>
+      <g id="mfuss"><path d="M17 -1200h9v1150q0 12-7 22l-9 14h-9l10-17q6-9 6-19z" fill="url(#dunkel)"/><ellipse cx="0" cy="-4" rx="17" ry="6" fill="none" stroke="url(#stahl)" stroke-width="3.4"/></g>
+      <g id="mstange">
+        <path d="M-7.5 -1200h15v1082h-15z" fill="url(#stahl)"/>
+        <path d="M-12 -120h24v34q0 4-4 4h-16q-4 0-4-4z" fill="url(#dunkel)"/><circle cx="6.5" cy="-102" r="3.6" fill="#d9d5d0"/><path d="M4.2 -102h4.6" stroke="#3a3533" stroke-width="1.1"/>
+        <path d="M13 -112h7a4 4 0 0 1 0 8h-7z" fill="none" stroke="url(#stahl)" stroke-width="1.6"/>
+        <path d="M-2.6 -83h5.2v62L0 0l-2.6-21z" fill="url(#stahl)"/><ellipse cx="0" cy="-15" rx=".9" ry="4" fill="#3a2a24"/>
+      </g>
     </svg>
     <div class="stoff__feld">
       <h1>Babygeschenke, auf denen ein Name steht. Gestickt, nicht gedruckt.</h1>
@@ -208,7 +197,7 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
 
   <section class="reise" id="reise" aria-label="Der Name auf unseren Textilien">
     <div class="reise__halt" id="halt">
-      <div class="aufstueck" id="aufstueck"><div class="stick" id="reisename"></div><img id="reisetier" alt="" hidden></div>
+      <div class="rahmen aufstueck" id="aufstueck"><span id="reisename"></span><img id="reisetier" alt="" hidden style="left:80%"></div>
       <div class="reise__text"><h3 id="rtitel"></h3><p id="rinfo"></p><a class="knopf" id="rlink" href="/shop.html"></a></div>
       <div class="reise__zahl" id="rzahl" aria-hidden="true"></div>
     </div>
@@ -252,12 +241,14 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
   <section class="ende" id="ende">
     <div class="stick ende__name" id="endname" role="img" aria-label="Gestickter Name"></div>
     <p class="gross">wartet schon.</p>
-    <a class="knopf" id="endlink" href="#reise">Stück aussuchen</a>
-    <footer class="fuss"><span>© 2026 Made2Meant GmbH</span><a href="/ratgeber/">Ratgeber</a><a href="/stickerei-wien">Stickerei bei Wien</a><a href="/widerruf.html">Vertrag widerrufen</a><a href="/agb.html">AGB</a><a href="/datenschutz.html">Datenschutz</a><a href="/impressum.html">Impressum</a></footer>
+    <a class="knopf" id="endlink" href="/shop.html">In den Shop</a>
+    <footer><div class="fuss"></div></footer>
   </section>
 </main>
 
-<script src="/js/stitch-font.js"></script>
+<script src="/js/stitch-font.js?v=2"></script>
+<script src="/js/stickwege.js"></script>
+<script src="/js/motif-catalog.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/js/supabase.js"></script>
 <script>
@@ -268,58 +259,107 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
   const euro = n => '€ ' + Number(n).toFixed(2).replace('.', ',');
 
   /* ── Gemeinsamer Stand der Seite ── */
-  const st = { name: '', garn: null, tier: null };
+  const gemerkt = M2M.fuer(), st = { name: gemerkt.name || '', garn: gemerkt.garn || null, tier: null };
   const DEMO = ['Frida', 'Emil', 'Valentina', 'Theo', 'Marie'];
   let demoNr = 0;
   const jetzt = () => st.name || DEMO[demoNr];
 
-  const GARNE = [['Caramel', '#B06A2C', 3], ['Braun', '#4A2C1A', 4], ['Bordeauxrot', '#7B1C2E', 11], ['Waldgrün', '#456E3A', 15], ['Dunkelblau', '#1C2B4A', 9]];
-  const hex = n => (GARNE.find(g => g[0] === n) || EXTRA[n] || GARNE[0])[1];
-  const EXTRA = { Creme: ['Creme', '#ECE1CC', 2] };
-  // Artikel fürs „Buch": Emil und der Traktor
-  const TIERE = [['A1','Reh','das Reh'],['A2','Hase','der Hase'],['A24','Traktor','der Traktor'],['A4','Schlafender Fuchs','der müde Fuchs'],['A18','Drache mit Feuer','der Feuerdrache'],['A20','Elefant','der Elefant'],['A9','Schnecke','die Schnecke'],['A23','Rakete','die Rakete'],
-    ['A6','Bär auf Mond','der Mondbär'],['A13','Dackel','der Dackel'],['A21','Bagger','der Bagger'],['A11','Wal','der Wal'],['A7','Eichhörnchen','das Eichhörnchen'],['A15','T-Rex','der T-Rex'],['A22','Lok','die Lok'],['A14','Ente','die Ente']];
+  // Garne, Motive und Preise kommen aus dem echten Shop (js/daten.js, js/motif-catalog.js, Datenbank)
+  const GARNE = M2M.daten.garne, hex = n => M2M.garnHex(n) || M2M.garnHex('Caramel');
+  // Artikel fürs „Buch": Emil und der Traktor. Neue Motive ohne Eintrag stehen einfach mit ihrem Namen da
+  const ARTIKEL = { A1: 'das Reh', A2: 'der Hase', A3: 'die Katze', A4: 'der müde Fuchs', A5: 'der Löwe', A6: 'der Mondbär', A7: 'das Eichhörnchen', A8: 'der Otter', A9: 'die Schnecke', A10: 'der Delfin', A11: 'der Wal', A12: 'die Schildkröte',
+    A13: 'der Dackel', A14: 'die Ente', A15: 'der T-Rex', A16: 'der Drache', A17: 'das Dino-Ei', A18: 'der Feuerdrache', A19: 'der Teddy', A20: 'der Elefant', A21: 'der Bagger', A22: 'die Lok', A23: 'die Rakete', A24: 'der Traktor' };
+  const TIERE = MOTIF_CATALOG.map(m => [m.code, m.name, ARTIKEL[m.code] || m.name]), tierNr = c => TIERE.find(t => t[0] === c) || TIERE[0];
+  st.tier = gemerkt.tier ? tierNr(gemerkt.tier) : null;
   const tierBild = c => '/assets/motive-frei/' + c.toLowerCase() + '.webp';
 
   /* ── Sticken: deckt die Buchstaben Stich für Stich auf ── */
   const laeuft = new WeakMap();
+  // Jeder Buchstabe wird entlang seiner echten Striche aufgedeckt (js/stickwege.js). Die Nadel sticht dabei im Zickzack über die Strichbreite, wie beim Satinstich.
+  const WEGE = window.M2MWege || {}, QUER = [[0, -150, 0, 1150, 1000, -150, 1000, 1150]], ZU = 'polygon(0 0,0 0,0 0)';
   function sticke(el, text, farbe, o) {
     o = o || {};
     const alt = laeuft.get(el); if (alt) alt.stopp = true;
     const lauf = { stopp: false }; laeuft.set(el, lauf);
-    el.innerHTML = M2MStitch.html(text, 1, farbe) || '';
+    el.innerHTML = M2MStitch.html(text, 1, farbe, o.gross) || '';
     if (el.hasAttribute('role')) el.setAttribute('aria-label', 'Gestickt: ' + text);
-    const teile = [...el.querySelectorAll('i,b,u')], ab = o.ab || 0;
-    if (ruhig || o.sofort) { o.fertig && o.fertig(); return; }
-    teile.forEach((t, n) => { if (n >= ab) t.style.clipPath = 'inset(-30% 110% -30% -10%)'; });
-    const STICHE = o.stiche || 15, proStich = Math.min(o.tempo || 26, 2600 / (Math.max(1, teile.length - ab) * STICHE));
-    let n = ab, s = 0, start = 0, getan = 0;
-    (function weiter(zeit) {
+    const teile = [...el.querySelectorAll('i,b,u')], zeichen = Array.from(text.replace(/\n/g, '')), ab = o.ab || 0;
+    if (ruhig || o.sofort) { o.nadel && o.nadel(null); o.fertig && o.fertig(); return; }
+    const plan = []; let ganz = 0;
+    teile.forEach((t, n) => {
+      if (n < ab || t.tagName === 'U') return;
+      t.style.clipPath = ZU;
+      const w = t.offsetWidth || 1, h = t.offsetHeight || 1;
+      const striche = (t.tagName === 'I' && WEGE[zeichen[n]] || QUER).map(q => {
+        const L = [], R = [], weg = [0];
+        for (let i = 0; i < q.length; i += 4) { L.push([q[i] * w / 1000, q[i + 1] * h / 1000]); R.push([q[i + 2] * w / 1000, q[i + 3] * h / 1000]); }
+        for (let i = 1; i < L.length; i++) weg.push(weg[i - 1] + Math.hypot(L[i][0] + R[i][0] - L[i - 1][0] - R[i - 1][0], L[i][1] + R[i][1] - L[i - 1][1] - R[i - 1][1]) / 2);
+        return { L: L, R: R, weg: weg, lang: weg[weg.length - 1] || 1 };
+      });
+      striche.forEach(x => { ganz += x.lang; });
+      plan.push({ t: t, w: w, h: h, striche: striche });
+    });
+    if (!plan.length) { o.nadel && o.nadel(null); o.fertig && o.fertig(); return; }
+    const em = parseFloat(getComputedStyle(el.querySelector('.stt') || el).fontSize) || 100;
+    const dauer = o.dauer || Math.min(Math.max(ganz / em * 170, 1300), 3600, ab ? 750 * plan.length : 1e9), tempo = ganz / dauer, stich = Math.max(tempo * 1000 / 15, em * .05);
+    // Punkt auf einem Rand bei Strecke d
+    const bei = (x, rand, d) => { const w = x.weg; let i = 1; while (i < w.length - 1 && w[i] < d) i++; const f = Math.min(1, Math.max(0, (d - w[i - 1]) / ((w[i] - w[i - 1]) || 1))), a = rand[i - 1], b = rand[i]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
+    // Band eines Strichs bis Strecke d, etwas breiter als der Strich, damit kein Faden abgeschnitten wird
+    const band = (x, d, P) => {
+      const l = [], r = [], w = x.weg, n = w.length, breit = (a, b) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; return [[mx + (a[0] - mx) * 1.9, my + (a[1] - my) * 1.9], [mx + (b[0] - mx) * 1.9, my + (b[1] - my) * 1.9]]; };
+      const dazu = (a, b, vx, vy) => { const q = breit(a, b); l.push([q[0][0] + vx, q[0][1] + vy]); r.push([q[1][0] + vx, q[1][1] + vy]); };
+      const v0 = [(x.L[0][0] + x.R[0][0] - x.L[1][0] - x.R[1][0]) / 2, (x.L[0][1] + x.R[0][1] - x.L[1][1] - x.R[1][1]) / 2], k0 = em * .07 / (Math.hypot(v0[0], v0[1]) || 1);
+      dazu(x.L[0], x.R[0], v0[0] * k0, v0[1] * k0);
+      for (let i = 0; i < n && w[i] <= d; i++) dazu(x.L[i], x.R[i], 0, 0);
+      if (d < x.lang) dazu(bei(x, x.L, d), bei(x, x.R, d), 0, 0);
+      else { const v = [(x.L[n - 1][0] + x.R[n - 1][0] - x.L[n - 2][0] - x.R[n - 2][0]) / 2, (x.L[n - 1][1] + x.R[n - 1][1] - x.L[n - 2][1] - x.R[n - 2][1]) / 2], k = em * .07 / (Math.hypot(v[0], v[1]) || 1); dazu(x.L[n - 1], x.R[n - 1], v[0] * k, v[1] * k); }
+      const pz = q => (q[0] / P.w * 100).toFixed(1) + '% ' + (q[1] / P.h * 100).toFixed(1) + '%';
+      return l.map(pz).concat(r.reverse().map(pz), pz(l[0])).join(',');
+    };
+    let li = 0, si = 0, d = 0, zeit = 0, sprung = 0, von = null, fest = '';
+    (function weiter(jetztZeit) {
       if (lauf.stopp) return;
-      if (!start) start = zeit;
-      const soll = Math.floor((zeit - start) / proStich); let t = null;
-      while (getan < soll) {
-        t = teile[n];
-        if (!t) { o.nadel && o.nadel(null); o.fertig && o.fertig(); return; }
-        getan++; s++;
-        t.style.clipPath = 'inset(-30% ' + (110 - s / STICHE * 120) + '% -30% -10%)';
-        if (s >= STICHE) { t.style.clipPath = ''; s = 0; n++; }
+      const dt = zeit ? Math.min(120, jetztZeit - zeit) : 0; zeit = jetztZeit;
+      let P = plan[li], x = P.striche[si];
+      if (sprung > 0) sprung -= dt; else d += tempo * dt;
+      while (d >= x.lang && sprung <= 0) {   // Strich fertig: zum nächsten springen
+        fest += (fest ? ',0 0,' : '0 0,') + band(x, x.lang, P); von = bei(x, si % 2 ? x.L : x.R, x.lang); von = [von[0], von[1], P.t];
+        d = 0; si++;
+        if (si >= P.striche.length) { P.t.style.clipPath = ''; fest = ''; si = 0; li++; }
+        if (li >= plan.length) { o.nadel && o.nadel(null); o.fertig && o.fertig(); return; }
+        P = plan[li]; x = P.striche[si]; sprung = 70;
       }
-      if (t && o.nadel) { const r = t.getBoundingClientRect(), z = s || STICHE; o.nadel(r.left + r.width * z / STICHE, r.top + r.height * (s % 2 ? .3 : .78), s % 2); }
+      if (sprung <= 0) P.t.style.clipPath = 'polygon(' + (fest ? fest + ',0 0,' : '0 0,') + band(x, d, P) + ',0 0)';
+      if (o.nadel) {
+        const r = P.t.getBoundingClientRect();
+        if (sprung > 0 && von) {   // Nadel oben, Kopf fährt zum nächsten Strich
+          const a = von[2].getBoundingClientRect(), f = 1 - sprung / 70, z = x.L[0];
+          o.nadel(a.left + von[0] + (r.left + z[0] - a.left - von[0]) * f, a.top + von[1] + (r.top + z[1] - a.top - von[1]) * f, 1, null);
+        } else {
+          const nr = Math.floor(d / stich), f = d / stich - nr, A = bei(x, nr % 2 ? x.R : x.L, nr * stich), B = bei(x, nr % 2 ? x.L : x.R, Math.min(x.lang, (nr + 1) * stich)), e = f * f * (3 - 2 * f);
+          o.nadel(r.left + A[0] + (B[0] - A[0]) * e, r.top + A[1] + (B[1] - A[1]) * e, Math.sin(Math.PI * f), [r.left + A[0], r.top + A[1]]);
+        }
+      }
       requestAnimationFrame(weiter);
     })(performance.now());
   }
 
   /* ── 1 · Stoff ── */
   const stoff = $('stoff'), held = $('heldname'), nadel = $('nadel'), faden = $('faden'), feld = $('name');
-  function fuehre(x, y, oben) {
+  const mstange = $('mstange'), HUB = 30;
+  function fuehre(x, y, hub, stichpunkt) {
     const an = x !== null;
     nadel.classList.toggle('an', an); faden.classList.toggle('an', an);
     if (!an) return;
-    const b = stoff.getBoundingClientRect(); x -= b.left; y -= b.top;
-    nadel.style.transform = 'translate(' + x + 'px,' + (y - (oben ? 26 : 0)) + 'px)';
-    const oy = y - (oben ? 58 : 32);
-    faden.firstElementChild.setAttribute('d', 'M' + (x + 120) + ' -10 C' + (x + 130) + ' ' + oy * .5 + ' ' + (x + 34) + ' ' + (oy - 70) + ' ' + x + ' ' + oy);
+    const b = stoff.getBoundingClientRect(), k = Math.min(1, Math.max(.4, (parseFloat(held.style.fontSize) || 300) / 300)), h = hub * HUB; x -= b.left; y -= b.top;
+    nadel.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + k + ')';
+    nadel.style.filter = 'drop-shadow(' + (9 + hub * 9).toFixed(1) + 'px ' + (7 + hub * 8).toFixed(1) + 'px ' + (4 + hub * 3).toFixed(1) + 'px rgba(43,18,14,.3))';
+    mstange.setAttribute('transform', 'translate(0 ' + (-h).toFixed(1) + ')');
+    // Faden: von oben durch die Öse am Nadelhalter ins Nadelöhr und weiter zum letzten Stich
+    const ox = x + 20 * k, oy = y - (108 + h) * k, ey = y - (15 + h) * k;
+    let weg = 'M' + (x + 130) + ' -10 C' + (x + 150) + ' ' + (oy * .45) + ' ' + (ox + 60) + ' ' + (oy - 120) + ' ' + ox + ' ' + oy + ' Q' + (x + 12 * k) + ' ' + (ey - 30 * k) + ' ' + x + ' ' + ey;
+    if (stichpunkt) weg += ' L' + (stichpunkt[0] - b.left).toFixed(1) + ' ' + (stichpunkt[1] - b.top).toFixed(1);
+    faden.firstElementChild.setAttribute('d', weg);
   }
   function heldGroesse(text) {
     // so groß wie möglich, ohne den Rand zu berühren
@@ -328,49 +368,51 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
     const bw = platz.clientWidth - parseFloat(cs.paddingLeft) * 2, bh = platz.clientHeight - parseFloat(cs.paddingTop);
     held.style.fontSize = Math.min(100 * bw / w * .94, bh * .62, 380) + 'px';
   }
-  let demoUhr = 0;
+  let demoUhr = 0, heldNr = 0;
+  // Große Buchstaben (je eine Datei) holen, bevor gestickt wird
+  const geholt = {}, buchstaben = t => Promise.all([...new Set(t)].filter(c => M2MStitch.gross(c)).map(c => geholt[c] || (geholt[c] = new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = M2MStitch.gross(c); }))));
   function zeigeHeld(ab) {
     const t = jetzt(); heldGroesse(t);
     document.documentElement.style.setProperty('--garn', hex(st.garn || 'Caramel'));
     clearTimeout(demoUhr);
-    sticke(held, t, hex(st.garn || 'Caramel'), { ab: ab, nadel: fuehre, fertig: () => {
+    const nr = ++heldNr; buchstaben(t).then(() => { if (nr === heldNr) sticke(held, t, hex(st.garn || 'Caramel'), { gross: true, ab: ab, nadel: fuehre, fertig: () => {
       if (!st.name && !ruhig && document.activeElement !== feld) demoUhr = setTimeout(() => {
         if (scrollY < innerHeight * .6 && !st.name) { demoNr = (demoNr + 1) % DEMO.length; zeigeHeld(0); nachName(); }
       }, 2600);
-    } });
+    } }); });
   }
   const sauber = v => v.replace(/[\u{1F000}-\u{1FFFF}☀-➿]/gu, '').replace(/\s+/g, ' ').replace(/^ /, '');
   feld.addEventListener('input', () => {
     const neu = sauber(feld.value); if (neu !== feld.value) feld.value = neu;
-    const vorher = jetzt(); st.name = neu.trim();
+    const vorher = jetzt(); st.name = neu.trim(); M2M.merke({ name: st.name });
     const t = jetzt(); let gleich = 0; while (gleich < t.length && t[gleich] === vorher[gleich]) gleich++;
     zeigeHeld(st.name ? gleich : 0); nachName();
   });
   feld.addEventListener('keydown', e => { if (e.key === 'Enter') feld.blur(); });
-  $('garne').innerHTML = GARNE.map(g => '<button class="garn" type="button" style="--c:' + g[1] + ';background-image:url(/assets/garn/garn-' + String(g[2]).padStart(2, '0') + '.jpg)" aria-label="Garn ' + g[0] + '" title="' + g[0] + '" aria-pressed="false" data-g="' + g[0] + '"></button>').join('');
+  $('garne').innerHTML = GARNE.map(g => '<button class="garn" type="button" style="--c:' + g.hex + ';background-image:url(' + g.img + ')" aria-label="Garn ' + g.name + '" title="' + g.name + '" aria-pressed="' + (g.name === st.garn) + '" data-g="' + g.name + '"></button>').join('');
   $('garne').addEventListener('click', e => {
     const b = e.target.closest('.garn'); if (!b) return;
-    st.garn = b.dataset.g; [...$('garne').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    st.garn = b.dataset.g; M2M.merke({ garn: st.garn }); [...$('garne').children].forEach(x => x.setAttribute('aria-pressed', x === b));
     zeigeHeld(0); nachName();
   });
 
   /* ── 3 · Tiere: Titel wie ein Bilderbuch ── */
   const tf = $('tierfeld');
-  tf.innerHTML = TIERE.map((t, n) => '<button class="tier" type="button" aria-pressed="false" data-n="' + n + '" style="--r:' + [-7, 5, -3, 8, -5, 4, -8, 6][n % 8] + 'deg" aria-label="' + t[1] + '"><img src="' + tierBild(t[0]) + '" alt="" loading="lazy"></button>').join('');
+  tf.innerHTML = TIERE.map((t, n) => '<button class="tier" type="button" aria-pressed="' + (st.tier === t) + '" data-n="' + n + '" style="--r:' + [-7, 5, -3, 8, -5, 4, -8, 6][n % 8] + 'deg" aria-label="' + t[1] + '"><img src="' + tierBild(t[0]) + '" alt="" loading="lazy"></button>').join('');
   tf.addEventListener('click', e => {
     const b = e.target.closest('.tier'); if (!b) return;
-    const t = TIERE[b.dataset.n]; st.tier = st.tier === t ? null : t;
+    const t = TIERE[b.dataset.n]; st.tier = st.tier === t ? null : t; M2M.merke({ tier: st.tier && st.tier[0] });
     [...tf.children].forEach(x => x.setAttribute('aria-pressed', !!st.tier && x === b));
     tf.classList.toggle('gewaehlt', !!st.tier); nachName();
   });
 
-  /* ── 4 · Reise ── h: Bildhöhe in Fensterhöhen, x/y/w: Stickstelle im Foto, cx/cy: wo sie im Fenster liegt; m = Handy (Breite in Fensterbreiten) */
+  /* ── 4 · Reise ── h: Bildhöhe in Fensterhöhen, x/y/w/v: Stickrahmen wie im Gestalter (Mitte, Breite, Breite zu Höhe; aus M2M.stelle), cx/cy: wo sie im Fenster liegt; m = Handy (Breite in Fensterbreiten) */
   const STUECKE = [
-    { k: 'tuch', a: 1, x: .49, y: .143, w: .25, h: 1.4, cx: .7, cy: .27, m: [1.5, .5, .47], bg: '#CB6843', fg: '#FAF9F6', kb: '#2B120E', kf: '#FAF9F6', garn: 'Creme', tier: 0, slug: 'bio-kapuzenhandtuch', farbe: 'Salbei', stelle: 'kapuze', titel: 'Nach dem Baden ein Hase.', was: 'Bio-Kapuzenhandtuch', preis: 29.9 },
-    { k: 'baer', a: .75, x: .49, y: .262, w: .4, h: 1.06, cx: .7, cy: .32, m: [1.02, .5, .51], lage: 'spalte oben', bg: '#2B120E', fg: '#F2EDDC', kb: '#F2EDDC', kf: '#2B120E', garn: 'Dunkelblau', tier: 7, slug: 'tierrucksack-lapidou', farbe: 'Bär (Grau)', stelle: '', titel: 'Für die ersten eigenen Steine.', was: 'Tierrucksack von Lapidou', preis: 39.9 },
-    { k: 'decke', a: .75, x: .79, y: .757, w: .27, h: 1.36, cx: .84, cy: .72, m: [1.36, .7, .74], bg: '#89A189', fg: '#2B120E', kb: '#2B120E', kf: '#FAF9F6', garn: 'Creme', tier: 3, slug: 'bio-musselindecke', farbe: 'Altrosa', stelle: 'unterkante', titel: 'Wird überallhin mitgeschleift.', was: 'Bio-Musselindecke', preis: 34.9 },
-    { k: 'gans', a: .75, x: .487, y: .49, w: .34, h: 1.3, cx: .7, cy: .52, m: [1.42, .5, .6], lage: 'spalte', bg: '#A94F2D', fg: '#F2EDDC', kb: '#2B120E', kf: '#F2EDDC', garn: 'Braun', tier: 6, slug: 'bio-kuscheltuch', farbe: 'Creme', stelle: '', titel: 'Hört zu und petzt nicht.', was: 'Bio-Kuschelgans', preis: 34.9 },
-    { k: 'latz', a: .75, x: .505, y: .7, w: .38, h: 1.12, cx: .7, cy: .68, m: [1.12, .5, .69], lage: 'spalte', bg: '#F2EDDC', fg: '#2B120E', kb: '#A94F2D', kf: '#FAF9F6', garn: 'Creme', tier: 2, slug: 'baumwoll-laetzchen', farbe: 'Senfgelb', stelle: '', titel: 'Senfgelb. Aus gutem Grund.', was: 'Baumwoll-Lätzchen', preis: 19.9 },
+    { k: 'tuch', a: 1, x: .49, y: .143, w: .2067, v: 1.6, h: 1.95, cx: .7, cy: .36, m: [1.9, .5, .52], bg: '#CB6843', fg: '#FAF9F6', kb: '#2B120E', kf: '#FAF9F6', garn: 'Creme', tier: 'A1', slug: 'bio-kapuzenhandtuch', farbe: 'Salbei', stelle: 'kapuze', titel: 'Nach dem Baden ein Hase.', was: 'Bio-Kapuzenhandtuch', preis: 29.9 },
+    { k: 'baer', a: .75, x: .49, y: .31, w: .48, v: 1.2727, h: 1.22, cx: .7, cy: .4, m: [1.25, .5, .55], bg: '#2B120E', fg: '#F2EDDC', kb: '#F2EDDC', kf: '#2B120E', garn: 'Dunkelblau', tier: 'A23', slug: 'tierrucksack-lapidou', farbe: 'Bär (Grau)', stelle: '', titel: 'Für die ersten eigenen Steine.', was: 'Tierrucksack von Lapidou', preis: 39.9 },
+    { k: 'decke', a: .75, x: .836, y: .757, w: .1733, v: 1, h: 2.1, cx: .74, cy: .56, m: [2.3, .62, .62], bg: '#89A189', fg: '#2B120E', kb: '#2B120E', kf: '#FAF9F6', garn: 'Creme', tier: 'A4', slug: 'bio-musselindecke', farbe: 'Altrosa', stelle: 'unterkante', titel: 'Wird überallhin mitgeschleift.', was: 'Bio-Musselindecke', preis: 34.9 },
+    { k: 'gans', a: .75, x: .5, y: .49, w: .2667, v: 1, h: 1.7, cx: .7, cy: .56, m: [1.8, .5, .62], bg: '#A94F2D', fg: '#F2EDDC', kb: '#2B120E', kf: '#F2EDDC', garn: 'Braun', tier: 'A9', slug: 'bio-kuscheltuch', farbe: 'Creme', stelle: '', titel: 'Hört zu und petzt nicht.', was: 'Bio-Kuschelgans', preis: 34.9 },
+    { k: 'latz', a: .75, x: .5125, y: .6705, w: .2733, v: 1, h: 1.5, cx: .7, cy: .62, m: [1.2, .5, .76], bg: '#F2EDDC', fg: '#2B120E', kb: '#A94F2D', kf: '#FAF9F6', garn: 'Creme', tier: 'A24', slug: 'baumwoll-laetzchen', farbe: 'Senfgelb', stelle: '', titel: 'Senfgelb. Aus gutem Grund.', was: 'Baumwoll-Lätzchen', preis: 19.9 },
   ];
   const reise = $('reise'), halt = $('halt'), auf = $('aufstueck'), rname = $('reisename'), rtier = $('reisetier');
   STUECKE.forEach(s => { const im = new Image(); im.className = 'stueck'; im.alt = ''; im.src = '/assets/entwurf/' + s.k + '.webp'; s.el = im; halt.insertBefore(im, auf); });
@@ -380,23 +422,20 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
     const W = halt.clientWidth, H = halt.clientHeight;
     STUECKE.forEach(s => {
       const bh = klein() ? s.m[0] * W / s.a : s.h * H, bw = bh * s.a;
-      s.px = (klein() ? s.m[1] : s.cx) * W; s.py = (klein() ? s.m[2] : s.cy) * H; s.pw = s.w * bw;
+      s.px = (klein() ? s.m[1] : s.cx) * W; s.py = (klein() ? s.m[2] : s.cy) * H; s.pw = s.w * bw; s.ph = s.pw / s.v;
       Object.assign(s.el.style, { width: bw + 'px', height: bh + 'px', left: s.px - s.x * bw + 'px', top: s.py - s.y * bh + 'px' });
     });
     if (akt >= 0) beschrifte(true);
   }
   function beschrifte(sofort) {
     const s = STUECKE[akt]; if (!s) return;
-    const tier = st.tier || TIERE[s.tier], garn = st.garn || s.garn, spalte = /spalte/.test(s.lage || '');
-    auf.className = 'aufstueck ' + (s.lage || ''); auf.style.left = s.px + 'px'; auf.style.top = s.py + 'px';
+    const tier = st.tier || tierNr(s.tier), garn = st.garn || s.garn;
+    Object.assign(auf.style, { left: s.px - s.pw / 2 + 'px', top: s.py - s.ph / 2 + 'px', width: s.pw + 'px', height: s.ph + 'px' });
     rtier.hidden = false; rtier.src = tierBild(tier[0]);
-    auf.style.fontSize = '100px'; rname.innerHTML = M2MStitch.html(jetzt(), 1, '#000000');
-    const nw = rname.offsetWidth, ganz = spalte ? nw : nw + 130;   // neben dem Namen braucht das Tier noch gut einen Buchstaben Platz
-    auf.style.fontSize = Math.min(100 * s.pw / ganz, s.pw * (spalte ? .36 : .33)) + 'px';
-    sticke(rname, jetzt(), hex(garn), { sofort: sofort, tempo: 8, stiche: 6 });
-    const q = new URLSearchParams({ slug: s.slug, farbe: s.farbe, motiv: tier[0], schrift: 1, garn: garn, gestalten: 1 });
+    const L = M2M.lage(jetzt(), true); rname.style.left = L.x + '%'; rname.style.fontSize = L.fs + 'cqw';
+    sticke(rname, jetzt(), hex(garn), { sofort: sofort, dauer: 700 });
+    const q = new URLSearchParams({ slug: s.slug, farbe: s.farbe, motiv: tier[0], schrift: 1, garn: garn, gestalten: 1 }); if (s.stelle) q.set('stelle', s.stelle);
     const l = $('rlink'); l.href = '/product.html?' + q; l.textContent = (st.name ? 'Für ' + st.name : 'Mit deinem Namen') + ' gestalten';
-    l.dataset.stelle = s.stelle;
   }
   function wechsle(n) {
     if (n === akt) return; akt = n; const s = STUECKE[n];
@@ -405,15 +444,14 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
     $('rtitel').textContent = s.titel; $('rinfo').textContent = s.was + ', ab ' + euro(s.preis);
     auf.style.opacity = 0; setTimeout(() => { if (akt === n) { auf.style.opacity = 1; beschrifte(false); } }, ruhig ? 0 : 420);
   }
-  // Der Name geht nur im Browser mit (nicht in der Adresse), der Gestalter holt ihn dort ab
-  $('rlink').addEventListener('click', e => { try { sessionStorage.setItem('m2m_name', JSON.stringify({ name: st.name || '', stelle: e.currentTarget.dataset.stelle })); } catch (_) {} });
+  // Der Name steht nicht in der Adresse: js/neu.js merkt ihn im Browser, der Gestalter holt ihn dort ab
 
   /* ── Alles, was am Namen hängt ── */
   let endeDa = false;
   function nachName() {
     $('buchtitel').textContent = st.tier ? jetzt() + ' und ' + st.tier[2] + '.' : (st.name ? 'Und wer kommt mit ' + st.name + ' mit?' : 'Und wer kommt mit?');
     if (akt >= 0) beschrifte(true);
-    if (endeDa) sticke($('endname'), jetzt(), '#F2EDDC', { sofort: true });
+    if (endeDa) sticke($('endname'), jetzt(), '#F2EDDC', { gross: true, sofort: true });
     endGroesse();
   }
   function endGroesse() {
@@ -429,11 +467,11 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
     const d = 'M' + w * .62 + ' -10 C' + w * .62 + ' ' + h * .22 + ' ' + w * .97 + ' ' + h * .1 + ' ' + w * .95 + ' ' + h * .34 + ' S' + w * .7 + ' ' + h * .52 + ' ' + w * .5 + ' ' + h * .66 + ' S' + w * .06 + ' ' + h * .8 + ' ' + w * .08 + ' ' + (h + 10);
     naht.setAttribute('d', d); zeiger.setAttribute('d', d); nahtLang = zeiger.getTotalLength(); zeiger.style.strokeDasharray = nahtLang;
   }
-  const kopf = $('kopf'), werk = $('werk'), video = $('fridavideo'); let altY = scrollY, offen = false;
+  feld.value = st.name; tf.classList.toggle('gewaehlt', !!st.tier);
+  const kopf = $('kopf'), werk = $('werk'), video = $('fridavideo'); let offen = false;
   const klemm = (v, a, b) => Math.min(b, Math.max(a, v));
   function scrolle() {
-    offen = false; const y = scrollY, H = innerHeight;
-    kopf.classList.toggle('weg', y > altY && y > 200); altY = y;
+    offen = false; const H = innerHeight;
     const ns = $('satz').getBoundingClientRect(); zeiger.style.strokeDashoffset = ruhig ? 0 : nahtLang * (1 - klemm((H * .85 - ns.top) / (ns.height + H * .1), 0, 1));
     const r = reise.getBoundingClientRect();
     if (r.top < H * .5) wechsle(klemm(Math.floor(-r.top / (r.height - H) * STUECKE.length), 0, STUECKE.length - 1));
@@ -451,7 +489,7 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
   const vo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !ruhig) e.target.play().catch(() => {}); else e.target.pause(); }), { rootMargin: '15%' });
   document.querySelectorAll('video').forEach(v => vo.observe(v));
   if (ruhig) document.querySelectorAll('video').forEach(v => { v.controls = true; });
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); endeDa = true; sticke($('endname'), jetzt(), '#F2EDDC', { tempo: 18 }); endGroesse(); } }, { threshold: .6 }).observe($('endname'));
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); endeDa = true; buchstaben(jetzt()).then(() => { sticke($('endname'), jetzt(), '#F2EDDC', { gross: true }); endGroesse(); }); } }, { threshold: .6 }).observe($('endname'));
 
   // Preise aus dem Shop (die Zahlen oben sind nur der Ersatz, falls der Shop nicht antwortet)
   try {
@@ -460,10 +498,9 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
       if (akt >= 0) $('rinfo').textContent = STUECKE[akt].was + ', ab ' + euro(STUECKE[akt].preis);
     });
   } catch (_) {}
-  try { const n = JSON.parse(localStorage.getItem('cart') || '[]').length; if (n) $('korbzahl').textContent = ' (' + n + ')'; } catch (_) {}
 
   const los = () => { lege(); legeNaht(); zeigeHeld(0); scrolle(); };
-  const probe = new Image(); probe.onload = probe.onerror = los; probe.src = '/assets/schriften/stick-schreibschrift.webp?v=1';   // erst sticken, wenn die Buchstaben da sind
+  const probe = new Image(); probe.onload = probe.onerror = los; probe.src = '/assets/schriften/stick-schreibschrift.webp?v=2';   // erst sticken, wenn die Buchstaben da sind
 })();
 </script>
 </body>

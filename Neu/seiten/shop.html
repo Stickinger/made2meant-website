@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Babygeschenke mit Namen, in Österreich bestickt | made2meant</title>
+<meta name="description" content="Babydecke, Kapuzenhandtuch, Kuschelgans, Lätzchen und Rucksack mit Namen bestickt. Namen eintippen und gleich auf jedem Stück sehen.">
+<meta name="theme-color" content="#F2EDDC">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/design-v2.css">
+<style>
+.fuerwen{padding:clamp(34px,7vh,80px) var(--rand) clamp(26px,5vh,52px)}
+.fuerwen h1{font-size:clamp(2.7rem,8vw,7.6rem);line-height:1.04;margin:0}
+.fuerwen h1 input{font:inherit;letter-spacing:inherit;color:var(--terra-tief);background:none;border:0;border-bottom:.035em dashed var(--terra);border-radius:0;outline:0;padding:0 .04em;margin:0;min-width:2.2em;max-width:100%;vertical-align:baseline}
+.fuerwen h1 input:focus{border-bottom-style:solid}
+.fuerwen h1 input::placeholder{color:var(--terra-tief);opacity:.4}
+#mass{position:absolute;visibility:hidden;white-space:pre;font:340 clamp(2.7rem,8vw,7.6rem)/1 var(--serif);letter-spacing:-.025em}
+.mit{display:flex;flex-wrap:wrap;gap:10px 34px;margin:clamp(22px,4vh,40px) 0 0;font-size:1.06rem;align-items:center}
+.mit>button,.anlass button{font:inherit;color:inherit;background:none;border:0;padding:7px 0;cursor:pointer;text-decoration:underline;text-decoration-style:dashed;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.mit>button:hover,.mit>button[aria-expanded=true]{text-decoration-style:solid}
+.mit i{display:inline-block;width:26px;height:26px;border-radius:50%;background:center/190%;vertical-align:-7px;margin-right:9px;box-shadow:0 1px 3px rgba(43,18,14,.35)}
+.mit img{display:inline-block;height:38px;width:auto;vertical-align:-11px;margin-right:9px}
+.lade{display:flex;flex-wrap:wrap;gap:14px;padding:20px 0 4px}
+.lade[hidden]{display:none}
+.lade button{border:0;background:none;padding:0;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.lade button:hover{transform:translateY(-4px) rotate(-3deg)}
+.lade--garn button{width:46px;height:46px;border-radius:50%;background:var(--c) center/190%;box-shadow:0 2px 6px rgba(43,18,14,.28)}
+.lade--tier{gap:10px 18px}.lade--tier button{width:68px;height:68px}.lade--tier img{width:100%;height:100%;object-fit:contain}
+.lade button[aria-pressed=true]{outline:2px solid var(--espresso);outline-offset:4px;border-radius:50%}
+.anlass{display:flex;flex-wrap:wrap;gap:4px 26px;padding:0 var(--rand);margin-bottom:26px;border:0}
+.anlass button{text-decoration:none}.anlass button:hover,.anlass button[aria-pressed=true]{text-decoration:underline;text-decoration-style:solid}
+.regal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(44px,8vh,84px) clamp(14px,1.8vw,30px);padding:0 var(--rand);list-style:none;margin:0;align-items:start}
+.ware{grid-column:span 4;--t:4/5}
+.ware:nth-child(10n+1),.ware:nth-child(10n+7){grid-column:span 7;--t:7/6}
+.ware:nth-child(10n+2),.ware:nth-child(10n+6){grid-column:span 5;--t:5/6}
+.ware a.bild{position:relative;display:block;aspect-ratio:var(--t);overflow:hidden}
+.ware .nb img:first-child{transition:filter .4s}
+.ware .nb{transition:transform .9s cubic-bezier(.2,.7,.2,1)}.ware a.bild:hover .nb{transform:scale(1.035)}
+.ware .foto{mix-blend-mode:multiply;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ware__text{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;margin-top:16px;align-items:start}
+.ware h2{font:360 clamp(1.45rem,2.1vw,2rem)/1.12 var(--serif);letter-spacing:-.02em;margin:0;text-transform:none}
+.ware h2 a{color:inherit;text-decoration:none}.ware:hover h2 a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.ware p{margin:0}
+.ware s{opacity:.6;margin-right:.4em}
+.farben{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end;max-width:150px;margin-top:2px}
+.farben button{width:28px;height:28px;padding:5px;border:0;background:none;cursor:pointer}
+.farben button span{display:block;width:100%;height:100%;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(43,18,14,.22)}
+.farben button[aria-pressed=true] span{outline:1.5px solid var(--espresso);outline-offset:2px}
+.merk{position:absolute;right:8px;top:8px;z-index:3;width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--espresso);opacity:0;transition:opacity .2s}
+.merk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;filter:drop-shadow(0 0 3px rgba(250,249,246,.9))}
+.ware:hover .merk,.merk:focus-visible,.merk[aria-pressed=true]{opacity:1}.merk[aria-pressed=true] svg{fill:var(--terra);stroke:var(--terra)}
+.ware__rahmen{position:relative}
+.leer{grid-column:1/-1;font-size:1.1rem}
+.nachsatz{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:34px 8vw;padding:clamp(90px,16vh,170px) var(--rand) 0;align-items:end}
+.nachsatz h2{font-size:clamp(2.1rem,5vw,4.6rem);font-weight:340;text-transform:none;letter-spacing:-.025em;line-height:1.04;margin:0}
+.nachsatz p{font-size:1.08rem;margin:0}.nachsatz p+p{margin-top:16px}.nachsatz a{color:inherit;text-underline-offset:4px;text-decoration:underline}
+@media (hover:none){.merk{opacity:1}}
+@media (max-width:860px){
+  .regal{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}
+  .ware{grid-column:span 1!important;--t:4/5!important}
+  .ware:nth-child(5n+1){grid-column:span 2!important;--t:1/1!important}
+  .ware__text{grid-template-columns:minmax(0,1fr);margin-top:12px}
+  .ware h2{font-size:1.3rem}.ware:nth-child(5n+1) h2{font-size:1.8rem}
+  .ware p{font-size:.95rem}
+  .farben{justify-content:flex-start;max-width:none;margin:2px 0 0 -5px}
+  .lade--tier{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--rand)*-1);padding:20px var(--rand) 10px}.lade--tier button{flex:0 0 64px;height:64px}
+  .nachsatz{grid-template-columns:1fr}
+  .anlass{gap:2px 22px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<nav class="navbar"></nav>
+<main id="main">
+  <section class="fuerwen">
+    <h1>Babygeschenke mit Namen für <input id="name" type="text" maxlength="14" placeholder="Frida" aria-label="Name des Babys" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></h1><span id="mass" aria-hidden="true"></span>
+    <div class="mit">
+      <button type="button" id="garnauf" aria-expanded="false" aria-controls="garnlade"></button>
+      <button type="button" id="tierauf" aria-expanded="false" aria-controls="tierlade"></button>
+    </div>
+    <div class="lade lade--garn" id="garnlade" role="group" aria-label="Garnfarbe" hidden></div>
+    <div class="lade lade--tier" id="tierlade" role="group" aria-label="Motiv" hidden></div>
+  </section>
+  <div class="anlass" id="anlass" role="group" aria-label="Nach Anlass filtern"></div>
+  <ul class="regal" id="regal" aria-live="polite"><li class="leer">Einen Moment, wir räumen das Regal ein.</li></ul>
+  <section class="nachsatz">
+    <h2>Auf den Fotos nur zum Anprobieren. Danach mit Faden.</h2>
+    <div>
+      <p>Der Name auf den Fotos ist eine Vorschau. Gestickt wird jedes Stück einzeln in unserer Werkstatt in Österreich, in 5–7 Werktagen ist es bei dir. Versand 3,90 €, ab 69 € gratis.</p>
+      <p>5,0 von 5 bei 7 Bewertungen auf Google (Stand 8. Dezember 2026). <a href="https://www.google.com/maps/search/?api=1&query=Made2Meant+GmbH+Traiskirchen" target="_blank" rel="noopener">Selber nachlesen</a></p>
+    </div>
+  </section>
+</main>
+<footer class="footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/supabase.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/cart.js"></script>
+<script src="/js/products.js"></script>
+<script src="/js/catalog.js"></script>
+<script src="/js/motif-catalog.js?v=3"></script>
+<script src="/js/track.js"></script>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const euro = n => '€ ' + Number(n || 0).toFixed(2).replace('.', ',');
+  updateNav();
+  const st = { name: '', garn: null, tier: null, ...M2M.fuer() };
+  const wer = () => st.name || 'Frida';
+  const q = new URLSearchParams(location.search), liste = k => (q.get(k) || '').split(',').map(v => v.trim().toLowerCase()).filter(Boolean);
+
+  /* ── Name ── */
+  const feld = $('name'), mass = $('mass');
+  const passe = () => { mass.textContent = feld.value || feld.placeholder; feld.style.width = Math.ceil(mass.offsetWidth * 1.06 + 14) + 'px'; };
+  feld.value = st.name || '';
+  feld.addEventListener('input', () => { const v = M2M.sauber(feld.value); if (v !== feld.value) feld.value = v; st.name = v.trim(); M2M.merke({ name: st.name }); passe(); male(); });
+  feld.addEventListener('keydown', e => { if (e.key === 'Enter') feld.blur(); });
+  document.fonts.ready.then(passe); passe();
+
+  /* ── Garn und Tier ── */
+  const garne = M2M.daten.garne, tiere = MOTIF_CATALOG;
+  $('garnlade').innerHTML = garne.map(g => `<button type="button" style="--c:${g.hex};background-image:url(${g.img})" aria-label="${g.name}" title="${g.name}" data-g="${g.name}"></button>`).join('');
+  $('tierlade').innerHTML = tiere.map(t => `<button type="button" aria-label="${t.name}" title="${t.name}" data-t="${t.code}"><img src="${M2M.tierBild(t.code)}" alt="" loading="lazy"></button>`).join('');
+  function beschrifte() {
+    const g = garne.find(x => x.name === st.garn), t = tiere.find(x => x.code === st.tier);
+    $('garnauf').innerHTML = g ? `<i style="background-color:${g.hex};background-image:url(${g.img})"></i>Garn ${esc(g.name)}` : 'Garnfarbe aussuchen';
+    $('tierauf').innerHTML = t ? `<img src="${M2M.tierBild(t.code)}" alt="">${esc(t.name)} kommt mit` : 'Ein Tier dazu?';
+    document.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === st.garn));
+    document.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === st.tier));
+  }
+  [['garnauf', 'garnlade'], ['tierauf', 'tierlade']].forEach(([k, l]) => $(k).addEventListener('click', () => { const an = $(l).hidden; ['garn', 'tier'].forEach(x => { $(x + 'lade').hidden = true; $(x + 'auf').setAttribute('aria-expanded', false); }); $(l).hidden = !an; $(k).setAttribute('aria-expanded', an); }));
+  $('garnlade').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; st.garn = st.garn === b.dataset.g ? null : b.dataset.g; M2M.merke({ garn: st.garn }); beschrifte(); male(true); });
+  $('tierlade').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; st.tier = st.tier === b.dataset.t ? null : b.dataset.t; M2M.merke({ tier: st.tier }); beschrifte(); male(true); });
+  beschrifte();
+
+  /* ── Filter: Anlass als Zeile, alles andere nur über Links (?typ= ?farbe= ?preis= ?q=), gleiche Regeln wie im echten Shop ── */
+  const heu = p => (p.name + ' ' + (p.description || '') + ' ' + (p.tags || []).join(' ') + ' ' + (p.category_name || '')).toLowerCase();
+  const ANLASS = [['geburt', 'Zur Geburt', /geburt(?!stag)|newborn/], ['taufe', 'Zur Taufe', /tauf/], ['geburtstag', 'Zum Geburtstag', /geburtstag/], ['babyshower', 'Zur Babyparty', /babyshower|baby.?shower|baby.?party/], ['mama-papa', 'Für Mama & Papa', /mama|papa|eltern/]];
+  const passtAnlass = (p, k) => (p.tags || []).some(t => String(t).toLowerCase() === k) || (ANLASS.find(a => a[0] === k) || [0, 0, /$^/])[2].test(heu(p));
+  const arten = p => Array.isArray(p.product_types) && p.product_types.length ? p.product_types : p.product_type ? [p.product_type] : (t => t ? [t.key] : [])(PRODUCT_TYPES.find(t => t.match.test(heu(p))));
+  const farben = p => Array.isArray(p.colors) && p.colors.length ? p.colors : ((p.options || []).find(o => /kappe|farbe/i.test(o.name)) || {}).values || [];
+  let suche = (q.get('q') || '').toLowerCase().trim(), anlass = liste('anlass')[0] || null;
+  if (ANLASS.some(a => a[0] === suche)) { anlass = suche; suche = ''; }
+  const nur = { typ: liste('typ').map(v => PRODUCT_TYPE_ALIASES[v] || v).filter(v => v !== 'all'), farbe: liste('farbe'), preis: liste('preis') };
+  const passt = p => (!anlass || passtAnlass(p, anlass)) && (!suche || heu(p).includes(suche))
+    && (!nur.typ.length || arten(p).some(t => nur.typ.includes(t))) && (!nur.farbe.length || farben(p).some(f => nur.farbe.includes(String(f).toLowerCase())))
+    && (!nur.preis.length || nur.preis.some(k => { const r = PRICE_RANGES.find(r => r.key === k); return r && p.price >= r.min && p.price < r.max; }));
+  const eng = () => suche || nur.typ.length || nur.farbe.length || nur.preis.length;
+  function zeigeAnlass() {
+    const da = ANLASS.filter(a => alle.some(p => passtAnlass(p, a[0])));
+    $('anlass').innerHTML = `<button type="button" data-a="" aria-pressed="${!anlass && !eng()}">Alles</button>` + da.map(a => `<button type="button" data-a="${a[0]}" aria-pressed="${anlass === a[0]}">${a[1]}</button>`).join('');
+  }
+  $('anlass').addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b) return; anlass = b.dataset.a || null;
+    suche = ''; nur.typ = []; nur.farbe = []; nur.preis = [];
+    const u = new URL(location); ['q', 'typ', 'farbe', 'preis', 'anlass', 'sort'].forEach(k => u.searchParams.delete(k)); if (anlass) u.searchParams.set('anlass', anlass); history.replaceState(null, '', u);
+    raeume();
+  });
+
+  /* ── Regal ── */
+  // Startfarbe je Stück, damit nicht alles creme ist (gibt es die Farbe nicht mehr, kommt die erste mit Stickstelle)
+  const ZUERST = { 'bio-kapuzenhandtuch': 'salbei', 'bio-musselindecke': 'altrosa', 'kinderhaube': 'rosa', 'kinderponcho': 'blau', 'tierrucksack-lapidou': 'bär (grau)', 'bio-kuscheltuch': 'caramel', 'baumwoll-laetzchen': 'senfgelb', 'bio-musselintuch': 'creme', 'strickdecke': 'altrosa' };
+  let alle = [], bilder = {}; const wahl = {};
+  function farbFoto(p, f) { const k = String(f).toLowerCase(), b = (bilder[p.id] || []).find(i => { const o = i.option_values || {}, n = Object.keys(o); return n.length === 1 && /kappe|farbe/i.test(n[0]) && String(o[n[0]]).toLowerCase() === k; }); return b && b.url; }
+  function zeigbar(p) { return farben(p).map(f => ({ name: f, s: M2M.stelle(p, f, bilder[p.id]), foto: farbFoto(p, f) })).filter(f => f.s || f.foto); }
+  function link(p, f) {
+    const l = new URLSearchParams({ slug: p.slug }); if (f) l.set('farbe', f.name);
+    return '/product.html?' + l;
+  }
+  const mitName = p => ', mit Name' + (st.tier ? ' und Tier ' + euro(Number(p.price) + M2M.daten.stickpreis + M2M.daten.tierpreis) : 'n ' + euro(Number(p.price) + M2M.daten.stickpreis));
+  function kachel(p) {
+    const fs = zeigbar(p), f = wahl[p.id] || fs.find(x => x.name.toLowerCase() === nur.farbe[0]) || fs.find(x => x.name.toLowerCase() === ZUERST[p.slug]) || fs.find(x => x.s) || fs[0] || null; wahl[p.id] = f;
+    const sale = Number(p.compare_price) > Number(p.price), stick = (p.positions || []).length > 0, merk = localStorage.getItem('wish-' + p.slug) === '1';
+    return `<li class="ware" data-id="${p.id}"><div class="ware__rahmen"><a class="bild" href="${esc(link(p, f))}" tabindex="-1" aria-hidden="true">${f && f.s ? '<div class="nb"></div>' : `<img class="foto" src="${esc((f && f.foto) || p.image_url)}" alt="" loading="lazy">`}</a>
+      <button type="button" class="merk" data-slug="${esc(p.slug)}" aria-pressed="${merk}" aria-label="${esc(p.name)} auf die Merkliste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button></div>
+      <div class="ware__text"><div><h2><a href="${esc(link(p, f))}">${esc(p.name)}</a></h2>
+        <p>${sale ? `<s>${euro(p.compare_price)}</s>` : ''}${euro(p.price)}<span class="mitname">${stick ? mitName(p) : ', ohne Namen'}</span></p></div>
+        ${fs.length > 1 ? `<div class="farben" role="group" aria-label="Farbe">${fs.map((x, n) => `<button type="button" data-f="${n}" aria-pressed="${f && x.name === f.name}" aria-label="${esc(x.name)}" title="${esc(x.name)}" style="--c:${colorHex(x.name)}"><span></span></button>`).join('')}</div>` : ''}</div></li>`;
+  }
+  function setze(li, naeht) {
+    const p = alle.find(x => String(x.id) === li.dataset.id), f = wahl[p.id], box = li.querySelector('.nb'); if (!box || !f || !f.s) return;
+    const garn = st.garn || M2M.garnFuer(f.name); li.querySelector('.mitname').textContent = mitName(p);
+    M2M.zeichne(box, f.s, { name: wer(), hex: M2M.garnHex(garn), tier: st.tier, nah: .4, faul: true });
+    if (naeht) { box.classList.remove('naeht'); void box.offsetWidth; box.classList.add('naeht'); }
+  }
+  function male(naeht) { document.querySelectorAll('.ware').forEach(li => setze(li, naeht === true)); }
+  const beliebt = (a, b) => (b.bestseller ? 1 : 0) - (a.bestseller ? 1 : 0) || 0;
+  const FOLGE = ['bio-kapuzenhandtuch', 'bio-kuscheltuch', 'tierrucksack-lapidou', 'bio-musselintuch', 'kinderhaube', 'baumwoll-laetzchen', 'bio-musselindecke', 'kinderponcho', 'strickdecke', 'bio-tier-waschlappen'];   // nur die Reihenfolge im Regal; neue Produkte kommen automatisch dahinter
+  const platz = p => { const n = FOLGE.indexOf(p.slug); return n < 0 ? 99 : n; };
+  function raeume() {
+    const s = q.get('sort'), da = alle.filter(passt).sort(s === 'price-asc' ? (a, b) => a.price - b.price : s === 'price-desc' ? (a, b) => b.price - a.price : (a, b) => beliebt(a, b) || platz(a) - platz(b));
+    $('regal').innerHTML = da.length ? da.map(kachel).join('') : '<li class="leer">Dazu haben wir gerade nichts im Regal.</li>';
+    zeigeAnlass(); male(true);
+  }
+  $('regal').addEventListener('click', e => {
+    const m = e.target.closest('.merk'), f = e.target.closest('[data-f]');
+    if (m) { const k = 'wish-' + m.dataset.slug, an = localStorage.getItem(k) !== '1'; localStorage.setItem(k, an ? '1' : '0'); m.setAttribute('aria-pressed', an); return; }
+    if (f) { const li = f.closest('.ware'), p = alle.find(x => String(x.id) === li.dataset.id), n = f.dataset.f; wahl[p.id] = zeigbar(p)[n];
+      const neu = document.createElement('div'); neu.innerHTML = kachel(p); const l2 = neu.firstElementChild; li.replaceWith(l2); setze(l2, true); l2.querySelector(`[data-f="${n}"]`).focus(); }
+  });
+  let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; passe(); male(); } });
+
+  (async () => {
+    const [p, b] = await Promise.all([loadProducts(), db.from('product_images').select('product_id,url,option_values,sort_order').order('sort_order').then(r => r.data || [], () => [])]);
+    b.forEach(i => (bilder[i.product_id] = bilder[i.product_id] || []).push(i));
+    if (!p.length) { $('regal').innerHTML = '<li class="leer">Das Regal lädt gerade nicht. Bitte die Seite neu laden.</li>'; return; }
+    alle = p; raeume();
+  })();
+});
+</script>
+</body>
+</html>

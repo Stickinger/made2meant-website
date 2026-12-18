@@ -1,0 +1,53 @@
+/* Kopf, Menü, Fuß und Stickerei: gilt auf allen Seiten der neuen Version */
+:root{
+  --espresso:#2B120E; --terra:#CB6843; --terra-tief:#A94F2D; --creme:#F2EDDC; --hell:#FAF9F6; --salbei:#89A189;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif; --sans:'Nunito',system-ui,sans-serif; --rand:clamp(20px,4.5vw,72px);
+}
+.navbar.kopf{position:sticky;top:0;z-index:200;display:flex;align-items:center;gap:30px;margin:0;padding:14px var(--rand);background:var(--creme);border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--espresso);transition:transform .45s cubic-bezier(.2,.7,.2,1),color .4s}
+.start .navbar.kopf{position:fixed;left:0;right:0;background:none;padding:18px var(--rand)}
+.navbar.kopf.weg{transform:translateY(-130%)}
+.navbar.kopf.hell{color:var(--creme)}
+.kopf .logo{width:112px;height:49px;background:currentColor;-webkit-mask:url(/assets/images/logo-terracotta.png) left center/contain no-repeat;mask:url(/assets/images/logo-terracotta.png) left center/contain no-repeat;margin-right:auto}
+.kopf a:not(.logo),.kopf button{font:600 16px/1.5 var(--sans);letter-spacing:0;text-transform:none;text-decoration:none;color:inherit;padding:8px 0;border:0;cursor:pointer;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/0 1.5px no-repeat;transition:background-size .3s}
+.kopf a:not(.logo):hover,.kopf button:hover{background-size:100% 1.5px}
+.kopf #cart-badge{all:unset;margin-left:.3em}.kopf #cart-badge[style*="none"]{display:none}
+.kopf #cart-badge::before{content:'('}.kopf #cart-badge::after{content:')'}
+.kopf .nurklein{display:none}
+.menue{position:fixed;inset:0;z-index:190;background:var(--terra-tief);color:var(--creme);padding:120px var(--rand) 34px;display:flex;flex-direction:column;justify-content:space-between;overflow:auto}
+.menue[hidden]{display:none}
+.menue nav a{display:block;font:340 clamp(2.4rem,12vw,4rem)/1.14 var(--serif);letter-spacing:-.025em;color:inherit;text-decoration:none}
+.menue p{display:flex;flex-wrap:wrap;gap:8px 26px;margin:40px 0 0}.menue p a{color:inherit;padding:8px 0;text-underline-offset:4px;text-decoration:underline}
+.menue-auf{overflow:hidden}.menue-auf .navbar.kopf{background:none;color:var(--creme);transform:none}
+
+.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;line-height:1.02;font-size:clamp(2.7rem,7.4vw,7rem);text-wrap:balance}
+.knopf{display:inline-block;margin-top:26px;padding:15px 26px 16px;font:800 1rem/1.35 var(--sans);letter-spacing:0;text-transform:none;text-decoration:none;border:0;cursor:pointer;background:var(--kb,#2B120E);color:var(--kf,#FAF9F6);border-radius:4px;outline:1.5px dashed var(--kf,#FAF9F6);outline-offset:-6px;transition:transform .25s}
+.knopf:hover{transform:translateY(-2px);text-decoration:none}
+.knopf:focus-visible{outline-style:solid}
+
+footer.footer.ende{position:relative;background:var(--terra-tief);color:var(--creme);margin:clamp(80px,14vh,150px) 0 0;padding:clamp(70px,13vh,140px) var(--rand) 34px;border:0;border-radius:0;overflow:hidden}
+footer.footer.ende .gross{margin:0;color:inherit;font-size:clamp(2.4rem,6.4vw,6rem)}
+.fuss{margin-top:clamp(70px,13vh,130px);font-size:15.5px}
+.fuss p{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0}
+.fuss p+p{margin-top:18px;padding-top:20px;border-top:2px dashed rgba(242,237,220,.45)}
+.fuss p+p span{margin-right:auto;padding:4px 0}
+.fuss a{color:inherit;padding:4px 0;text-decoration:none;text-underline-offset:4px}.fuss a:hover{text-decoration:underline}
+
+.stick{display:inline-block;white-space:nowrap;line-height:1.25}
+.stick .stt{font-size:1em}.stick i,.stick b{display:inline-block}
+/* Produktfoto mit aufgesticktem Namen (js/neu.js legt Ausschnitt und Schriftgröße fest) */
+.nb{position:absolute;inset:0;overflow:hidden;background:var(--creme)}
+.nb>img{position:absolute;max-width:none;display:block;mix-blend-mode:multiply}
+.naeht .rahmen{animation:naehen .9s steps(16) both}
+@keyframes naehen{from{clip-path:inset(-30% 100% -30% -5%)}to{clip-path:inset(-30% -5% -30% -5%)}}
+
+@media (max-width:860px){
+  .navbar.kopf,.start .navbar.kopf{gap:22px;padding:12px var(--rand)}.kopf .logo{width:92px;height:40px}
+  .kopf .nurgross{display:none!important}.kopf .nurklein{display:inline-block}
+}
+@media (prefers-reduced-motion:reduce){.naeht .rahmen{animation:none}.navbar.kopf{transition:none}}
+
+.menue-auf .navbar.kopf img{filter:brightness(0) invert(.94) sepia(.12)}
+/* Stickrahmen: gleiche Maße wie im Gestalter */
+.rahmen{position:absolute;container-type:inline-size;pointer-events:none}
+.rahmen>*{position:absolute;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.rahmen img{width:21cqw;height:auto;max-width:none;filter:drop-shadow(0 1px 1px rgba(43,18,14,.35))}
