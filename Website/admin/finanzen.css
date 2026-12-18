@@ -107,38 +107,38 @@ input[type=checkbox] { width: auto; }
   #app, #gate, .dlg, .toast { display: none !important; }
   #print-area { display: block; }
 }
-.inv { font-family: 'Nunito', system-ui, sans-serif; font-size: 10.5pt; line-height: 1.55; color: #333; min-height: 264mm; display: flex; flex-direction: column;
+.inv { font-family: 'Nunito', system-ui, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #333; min-height: 265mm; display: flex; flex-direction: column;
   -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .inv p { margin: 0; }
-.inv__kopf { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 6mm; border-bottom: 1px solid #ddd; }
-.inv__kopf img { display: block; height: 17mm; width: auto; margin: -1mm 0 2mm -1mm; }
+.inv__kopf { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 5mm; border-bottom: 1px solid #ddd; }
+.inv__kopf img { display: block; height: 15mm; width: auto; margin: -1mm 0 1.5mm -1mm; }
 .inv__kopf p { font-size: 9pt; color: #777; }
 .inv__kopf strong { font-size: 13pt; font-weight: 800; letter-spacing: .02em; padding-top: 2mm; }
-.inv__sender { font-size: 8pt; color: #777; margin: 4mm 0 9mm !important; }
-.inv__top { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 9mm; }
+.inv__sender { font-size: 8pt; color: #777; margin: 3.5mm 0 7mm !important; }
+.inv__top { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 7mm; }
 .inv__an { font-size: 11.5pt; line-height: 1.6; }
 .inv__an strong { font-weight: 800; }
 .inv table { border-collapse: collapse; }
 .inv__meta { width: 80mm; font-size: 9.5pt; align-self: flex-start; }
-.inv__meta td { border: 0; padding: 1.6mm 0; }
+.inv__meta td { border: 0; padding: 1.3mm 0; }
 .inv__meta td:first-child { color: #777; font-size: 8.5pt; }
 .inv__meta td:last-child { text-align: right; }
-.inv__balken { background: #F3ECDD; color: #CB6843; font-weight: 800; border-radius: 2mm; padding: 2.6mm 3.6mm; margin-bottom: 4mm; }
-.inv__gruss { margin-bottom: 5mm !important; }
+.inv__balken { background: #F3ECDD; color: #CB6843; font-weight: 800; border-radius: 2mm; padding: 2.4mm 3.6mm; margin-bottom: 3.5mm; }
+.inv__gruss { margin-bottom: 4mm !important; }
 .inv table.pos { width: 100%; }
 .inv table.pos th { background: #F3ECDD; border: 0; color: #333; padding: 2.4mm 2.6mm; font-size: 9pt; font-weight: 800; text-align: left; vertical-align: middle; line-height: 1.25; text-transform: none; letter-spacing: 0; }
 .inv table.pos th.num { text-align: right; }
 .inv table.pos th small { display: block; font-weight: 400; font-size: 8pt; }
-.inv table.pos td { border: 0; border-bottom: 1px solid #ddd; padding: 4.4mm 2.6mm; }
+.inv table.pos td { border: 0; border-bottom: 1px solid #ddd; padding: 3.5mm 2.6mm; }
 .inv table.pos td:first-child { width: 11mm; padding-left: 3.4mm; }
 .inv table.pos tr { break-inside: avoid; }
-.inv__sum { margin: 7mm 0 0 auto; width: 88mm; break-inside: avoid; }
+.inv__sum { margin: 6mm 0 0 auto; width: 88mm; break-inside: avoid; }
 .inv__sum div { display: flex; justify-content: space-between; padding: 1.4mm 2.6mm; }
 .inv__sum span:first-child { flex: 1; text-align: right; padding-right: 10mm; }
 .inv__sum .sum { font-weight: 800; font-size: 11.5pt; background: #F3ECDD; border-radius: 2mm; margin-top: 2mm; padding: 2.8mm 2.6mm; }
-.inv__text { margin-top: 11mm; break-inside: avoid; }
-.inv__text p { margin-bottom: 2.2mm; }
+.inv__text { margin-top: 9mm; break-inside: avoid; }
+.inv__text p { margin-bottom: 1.6mm; }
 .inv__iban { font-weight: 800; font-size: 11.5pt; }
 .inv__klein { font-size: 9.5pt; }
-.inv__ende { margin-top: 5mm !important; }
-.inv__foot { margin-top: auto; padding-top: 4mm; border-top: 1px solid #CB6843; font-size: 8pt; line-height: 1.75; color: #777; display: grid; grid-template-columns: 49% 1fr; break-inside: avoid; }
+.inv__ende { margin-top: 4mm !important; }
+.inv__foot { margin-top: auto; padding-top: 4mm; border-top: 1px solid #CB6843; font-size: 8pt; line-height: 1.6; color: #777; display: grid; grid-template-columns: 49% 1fr; break-inside: avoid; }

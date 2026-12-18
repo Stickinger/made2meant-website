@@ -408,6 +408,7 @@ function renderIssued() {
 
 // ── Druckansicht (immer gleiches Layout, Daten aus der eingefrorenen Rechnung) ──
 function invoiceHtml(c) {
+  const geld = n => new Intl.NumberFormat('de-AT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0) + '\u00a0€';
   const k = c.customer_snapshot || {}, s = c.seller_snapshot || cfg;
   const isInv = c.kind === 'invoice', titel = isInv ? 'Rechnung' : 'Stornorechnung';
   const rates = {};
@@ -434,10 +435,10 @@ function invoiceHtml(c) {
     <p class="inv__gruss">Sehr geehrte Damen und Herren,<br>${isInv ? 'vielen Dank für Ihren Auftrag und Ihr Vertrauen.<br>Wir berechnen Ihnen folgende Leistungen:' : 'hiermit stornieren wir folgende Leistungen:'}</p>
     <table class="pos"><thead><tr><th>Pos.</th><th>Beschreibung</th><th class="num">Menge</th><th class="num">Einzelpreis<small>netto</small></th><th class="num">Gesamtpreis<small>netto</small></th></tr></thead>
       <tbody>${c.items.map(it => `<tr><td>${it.pos}</td><td>${esc(it.description)}</td><td class="num">${menge(it)}</td>
-        <td class="num">${eur(Number(it.quantity) ? Number(it.line_net) / Number(it.quantity) : 0)}</td><td class="num">${eur(it.line_net)}</td></tr>`).join('')}</tbody></table>
-    <div class="inv__sum"><div><span>Gesamtbetrag netto</span><span>${eur(c.net_total)}</span></div>
-      ${Object.keys(rates).sort((a, b) => b - a).map(r => `<div><span>Umsatzsteuer ${num(r)} %</span><span>${eur(rates[r])}</span></div>`).join('')}
-      <div class="sum"><span>Gesamtbetrag brutto</span><span>${eur(c.gross_total)}</span></div></div>
+        <td class="num">${geld(Number(it.quantity) ? Number(it.line_net) / Number(it.quantity) : 0)}</td><td class="num">${geld(it.line_net)}</td></tr>`).join('')}</tbody></table>
+    <div class="inv__sum"><div><span>Gesamtbetrag netto</span><span>${geld(c.net_total)}</span></div>
+      ${Object.keys(rates).sort((a, b) => b - a).map(r => `<div><span>Umsatzsteuer ${num(r)} %</span><span>${geld(rates[r])}</span></div>`).join('')}
+      <div class="sum"><span>Gesamtbetrag brutto</span><span>${geld(c.gross_total)}</span></div></div>
     <div class="inv__text">
       ${c.tax_note ? `<p>${esc(c.tax_note)}</p>` : ''}
       ${c.notes ? `<p>${esc(c.notes)}</p>` : ''}
