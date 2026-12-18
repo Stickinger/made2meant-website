@@ -408,11 +408,11 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
 
   /* ── 4 · Reise ── h: Bildhöhe in Fensterhöhen, x/y/w/v: Stickrahmen wie im Gestalter (Mitte, Breite, Breite zu Höhe; aus M2M.stelle), cx/cy: wo sie im Fenster liegt; m = Handy (Breite in Fensterbreiten) */
   const STUECKE = [
-    { k: 'tuch', a: 1, x: .49, y: .143, w: .2067, v: 1.6, h: 1.95, cx: .7, cy: .36, m: [1.9, .5, .52], bg: '#CB6843', fg: '#FAF9F6', kb: '#2B120E', kf: '#FAF9F6', garn: 'Creme', tier: 'A1', slug: 'bio-kapuzenhandtuch', farbe: 'Salbei', stelle: 'kapuze', titel: 'Nach dem Baden ein Hase.', was: 'Bio-Kapuzenhandtuch', preis: 29.9 },
-    { k: 'baer', a: .75, x: .49, y: .31, w: .48, v: 1.2727, h: 1.22, cx: .7, cy: .4, m: [1.25, .5, .55], bg: '#2B120E', fg: '#F2EDDC', kb: '#F2EDDC', kf: '#2B120E', garn: 'Dunkelblau', tier: 'A23', slug: 'tierrucksack-lapidou', farbe: 'Bär (Grau)', stelle: '', titel: 'Für die ersten eigenen Steine.', was: 'Tierrucksack von Lapidou', preis: 39.9 },
-    { k: 'decke', a: .75, x: .836, y: .757, w: .1733, v: 1, h: 2.1, cx: .74, cy: .56, m: [2.3, .62, .62], bg: '#89A189', fg: '#2B120E', kb: '#2B120E', kf: '#FAF9F6', garn: 'Creme', tier: 'A4', slug: 'bio-musselindecke', farbe: 'Altrosa', stelle: 'unterkante', titel: 'Wird überallhin mitgeschleift.', was: 'Bio-Musselindecke', preis: 34.9 },
-    { k: 'gans', a: .75, x: .5, y: .49, w: .2667, v: 1, h: 1.7, cx: .7, cy: .56, m: [1.8, .5, .62], bg: '#A94F2D', fg: '#F2EDDC', kb: '#2B120E', kf: '#F2EDDC', garn: 'Braun', tier: 'A9', slug: 'bio-kuscheltuch', farbe: 'Creme', stelle: '', titel: 'Hört zu und petzt nicht.', was: 'Bio-Kuschelgans', preis: 34.9 },
-    { k: 'latz', a: .75, x: .5125, y: .6705, w: .2733, v: 1, h: 1.5, cx: .7, cy: .62, m: [1.2, .5, .76], bg: '#F2EDDC', fg: '#2B120E', kb: '#A94F2D', kf: '#FAF9F6', garn: 'Creme', tier: 'A24', slug: 'baumwoll-laetzchen', farbe: 'Senfgelb', stelle: '', titel: 'Senfgelb. Aus gutem Grund.', was: 'Baumwoll-Lätzchen', preis: 19.9 },
+    { k: 'tuch', a: 1, x: .49, y: .143, w: .2067, v: 1.6, h: 1.7, cx: .7, cy: .36, m: [1.7, .5, .52], bg: '#CB6843', fg: '#FAF9F6', kb: '#2B120E', kf: '#FAF9F6', garn: 'Creme', tier: 'A1', slug: 'bio-kapuzenhandtuch', farbe: 'Salbei', stelle: 'kapuze', titel: 'Nach dem Baden ein Hase.', was: 'Bio-Kapuzenhandtuch', preis: 29.9 },
+    { k: 'baer', a: .75, x: .48, y: .318, w: .48, v: 1.2727, h: 1.22, cx: .7, cy: .4, m: [1.25, .5, .55], bg: '#2B120E', fg: '#F2EDDC', kb: '#F2EDDC', kf: '#2B120E', garn: 'Dunkelblau', tier: 'A23', slug: 'tierrucksack-lapidou', farbe: 'Bär (Grau)', stelle: '', titel: 'Für die ersten eigenen Steine.', was: 'Tierrucksack von Lapidou', preis: 39.9 },
+    { k: 'decke', a: .75, x: .836, y: .757, w: .1733, v: 1, h: 1.75, cx: .74, cy: .56, m: [1.9, .62, .62], bg: '#89A189', fg: '#2B120E', kb: '#2B120E', kf: '#FAF9F6', garn: 'Creme', tier: 'A4', slug: 'bio-musselindecke', farbe: 'Altrosa', stelle: 'unterkante', titel: 'Wird überallhin mitgeschleift.', was: 'Bio-Musselindecke', preis: 34.9 },
+    { k: 'gans', a: .75, x: .5, y: .44, w: .303, v: 1, h: 1.5, cx: .7, cy: .56, m: [1.6, .5, .62], bg: '#A94F2D', fg: '#F2EDDC', kb: '#2B120E', kf: '#F2EDDC', garn: 'Braun', tier: 'A9', slug: 'bio-kuscheltuch', farbe: 'Creme', stelle: '', titel: 'Hört zu und petzt nicht.', was: 'Bio-Kuschelgans', preis: 34.9 },
+    { k: 'latz', a: .75, x: .5125, y: .6705, w: .2733, v: 1, h: 1.35, cx: .7, cy: .62, m: [1.2, .5, .76], bg: '#F2EDDC', fg: '#2B120E', kb: '#A94F2D', kf: '#FAF9F6', garn: 'Creme', tier: 'A24', slug: 'baumwoll-laetzchen', farbe: 'Senfgelb', stelle: '', titel: 'Senfgelb. Aus gutem Grund.', was: 'Baumwoll-Lätzchen', preis: 19.9 },
   ];
   const reise = $('reise'), halt = $('halt'), auf = $('aufstueck'), rname = $('reisename'), rtier = $('reisetier');
   STUECKE.forEach(s => { const im = new Image(); im.className = 'stueck'; im.alt = ''; im.src = '/assets/entwurf/' + s.k + '.webp'; s.el = im; halt.insertBefore(im, auf); });
@@ -433,6 +433,7 @@ h1,h2,h3,.gross{font-family:var(--serif);font-weight:340;letter-spacing:-.025em;
     Object.assign(auf.style, { left: s.px - s.pw / 2 + 'px', top: s.py - s.ph / 2 + 'px', width: s.pw + 'px', height: s.ph + 'px' });
     rtier.hidden = false; rtier.src = tierBild(tier[0]);
     const L = M2M.lage(jetzt(), true); rname.style.left = L.x + '%'; rname.style.fontSize = L.fs + 'cqw';
+    rname.innerHTML = M2MStitch.html(jetzt(), 1, hex(garn)) || ''; M2M.passe(rname);  // erst Größe festlegen, dann sticken
     sticke(rname, jetzt(), hex(garn), { sofort: sofort, dauer: 700 });
     const q = new URLSearchParams({ slug: s.slug, farbe: s.farbe, motiv: tier[0], schrift: 1, garn: garn, gestalten: 1 }); if (s.stelle) q.set('stelle', s.stelle);
     const l = $('rlink'); l.href = '/product.html?' + q; l.textContent = (st.name ? 'Für ' + st.name : 'Mit deinem Namen') + ' gestalten';

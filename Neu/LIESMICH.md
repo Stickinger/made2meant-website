@@ -15,3 +15,8 @@ Die Buchstaben in `seiten/assets/schriften/` sind neu gezeichnet: aus den Formen
 Wo Name und Motiv auf einem Foto sitzen, rechnet `js/neu.js` (`M2M.stelle`, `M2M.lage`) genau wie der Gestalter im echten Shop.
 
 Die Stick-Animation auf der Startseite deckt jeden Buchstaben entlang seiner echten Striche auf (`js/stickwege.js`, ebenfalls aus `werkzeug/stickschrift.cpp`). Der Maschinenkopf ist eine kleine Zeichnung in `index.html` (`#nadel`).
+
+## Bilder der fünf Stücke auf der Startseite (assets/entwurf)
+- baer, gans: aus den Rohaufnahmen (4284 × 5712) freigestellt, nicht aus den Shopfotos. Stickrahmen deshalb von Hand auf das neue Foto übertragen (x/y/w in `STUECKE`).
+- tuch: `GrünFront.jpg` (2000 px). decke, latz: Shopfotos, es gibt kein größeres Original; deshalb kleiner gezeigt (`h`/`m`).
+- Lange Namen: `M2M.passe` verkleinert die Schrift, bis sie das Motiv nicht mehr berührt.

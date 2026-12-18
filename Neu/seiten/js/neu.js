@@ -38,6 +38,12 @@
 
   // Anordnung wie im Gestalter (presetLayout): Name und Tier nebeneinander, Maße in Prozent der Rahmenbreite
   M.lage = (name, tier) => ({ x: tier ? 42 : 50, fs: 14 * Math.min(1, (tier ? 8 : 11) / Math.max(4, Array.from(name).length)) });
+  // Langer Name: so weit verkleinern, dass er das Motiv (links ab 69,5 %) nicht berührt
+  M.passe = sp => {
+    const r = sp && sp.parentElement; if (!r || !r.querySelector('img:not([hidden])')) return;
+    const max = (.695 - .04 - .42) * 2 * r.clientWidth, w = sp.offsetWidth;
+    if (w > max && max > 0) sp.style.fontSize = (parseFloat(sp.style.fontSize) * max / w).toFixed(2) + 'cqw';
+  };
   M.rahmen = (name, hex, tier) => {
     const L = M.lage(name, tier);
     return `<span style="left:${L.x}%;font-size:${L.fs.toFixed(2)}cqw">${M2MStitch.html(name, 1, hex)}</span>` + (tier ? `<img src="${M.tierBild(tier)}" alt="" style="left:80%">` : '');
@@ -54,6 +60,7 @@
     if (!auf) { auf = document.createElement('div'); auf.className = 'rahmen'; box.appendChild(auf); }
     auf.style.cssText = `left:${l + (s.x - s.w / 2) * iw}px;top:${t + (s.y - s.h / 2) * ih}px;width:${s.w * iw}px;height:${s.h * ih}px`;
     auf.innerHTML = o.name ? M.rahmen(o.name, o.hex, o.tier) : '';
+    M.passe(auf.querySelector('span'));
   };
 
   /* ── Kopf: beim Runterscrollen weg, Menü am Handy ── */
