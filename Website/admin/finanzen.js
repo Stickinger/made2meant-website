@@ -246,7 +246,10 @@ VIEWS.invoices = async () => {
       </div></div>
     <div class="row" style="margin-bottom:14px">${Object.keys(f).map(k =>
       `<button class="btn btn--sm ${invFilter === k ? '' : 'btn--ghost'}" data-act="inv-filter" data-f="${k}">${labels[k]}</button>`).join('')}</div>
-    <div class="card">${invTable(inv.filter(f[invFilter]), 'Keine Rechnungen in dieser Ansicht.')}</div>`;
+    <div class="card">${invTable(inv.filter(f[invFilter]), 'Keine Rechnungen in dieser Ansicht.')}</div>
+    <label class="drop" for="old-file"><strong>Frühere Rechnung hierher ziehen</strong>
+      <span class="muted">PDF einer Rechnung, die du schon erstellt hast. Kunde, Daten und Positionen werden übernommen. Oder klicken und Datei auswählen.</span>
+      <input type="file" id="old-file" accept="application/pdf,.pdf" hidden></label>`;
 };
 
 // ══════════════════════════════════════════════════════════
@@ -275,6 +278,7 @@ function renderDraft() {
     <div class="head"><div><h1>${c.id ? 'Entwurf bearbeiten' : 'Neue Rechnung'}</h1>
       <p class="muted">Die Rechnungsnummer wird erst beim Ausstellen vergeben.</p></div>
       <div class="row"><button class="btn btn--ghost" data-act="tab" data-tab="invoices">Zurück</button></div></div>
+    ${c.alt ? `<p class="note">Übernommen aus ${esc(c.alt.file)}${c.alt.number ? ' (Rechnung ' + esc(c.alt.number) + ')' : ''}. Bitte kurz prüfen. Mit „Als frühere Rechnung eintragen“ behält sie ihre alte Nummer. Mit „Rechnung ausstellen“ wird daraus eine neue Rechnung mit neuer Nummer.</p>` : ''}
     <div class="card">
       <div class="grid">
         <div class="wide"><label for="f-cust">Kunde</label>
@@ -403,47 +407,106 @@ function renderIssued() {
 }
 
 // ── Druckansicht (immer gleiches Layout, Daten aus der eingefrorenen Rechnung) ──
-function printInvoice() {
-  const c = current, k = c.customer_snapshot || {}, s = c.seller_snapshot || cfg;
-  const isInv = c.kind === 'invoice';
+function invoiceHtml(c) {
+  const k = c.customer_snapshot || {}, s = c.seller_snapshot || cfg;
+  const isInv = c.kind === 'invoice', titel = isInv ? 'Rechnung' : 'Stornorechnung';
   const rates = {};
-  c.items.forEach(it => { const r = Number(it.tax_rate); rates[r] = rates[r] || { net: 0, tax: 0 }; rates[r].net += Number(it.line_net); rates[r].tax += Number(it.line_tax); });
-  $('#print-area').innerHTML = `<div class="inv">
+  c.items.forEach(it => { const r = Number(it.tax_rate); rates[r] = (rates[r] || 0) + Number(it.line_tax); });
+  const tage = c.due_date && c.issue_date ? Math.round((new Date(c.due_date) - new Date(c.issue_date)) / 864e5) : 0;
+  const ort = [s.zip, s.city].filter(Boolean).join(' ');
+  const zeile = (l, v) => v ? `<tr><td>${l}</td><td>${esc(v)}</td></tr>` : '';
+  const menge = it => num(it.quantity) + (it.unit && !/^stk\.?$/i.test(it.unit) ? ' ' + esc(it.unit) : '');
+  return `<div class="inv">
+    <div class="inv__kopf"><div><img src="/assets/images/logo-terracotta.png" alt="${esc(s.name || 'Made2Meant')}"><p>Made personal. Meant forever.</p></div><strong>${titel.toUpperCase()}</strong></div>
+    <p class="inv__sender">${esc([s.name, s.street, ort].filter(Boolean).join(' · '))}</p>
     <div class="inv__top">
-      <div><span class="inv__sender">${esc([s.name, s.street, [s.zip, s.city].filter(Boolean).join(' ')].filter(Boolean).join(' · '))}</span><br>
-        <strong>${esc(custName(k))}</strong><br>
+      <div class="inv__an"><strong>${esc(custName(k))}</strong><br>
         ${k.company && (k.first_name || k.last_name) ? 'z. H. ' + esc([k.first_name, k.last_name].filter(Boolean).join(' ')) + '<br>' : ''}
-        ${esc(k.street || '')}<br>${esc([k.zip, k.city].filter(Boolean).join(' '))}<br>${esc(k.country || '')}
-        ${k.uid_number ? '<br>UID: ' + esc(k.uid_number) : ''}</div>
-      <div class="inv__seller"><strong>${esc(s.name || '')}</strong><br>${esc(s.street || '')}<br>${esc([s.zip, s.city].filter(Boolean).join(' '))}<br>${esc(s.country || '')}
-        <br>${esc(s.email || '')}<br>${esc(s.phone || '')}<br>UID: ${esc(s.uid || '')}</div>
+        ${esc(k.street || '')}<br>${esc([k.zip, k.city].filter(Boolean).join(' '))}<br>${esc(k.country || '')}</div>
+      <table class="inv__meta">
+        ${zeile(isInv ? 'Rechnungsnummer' : 'Stornorechnung Nr.', c.number)}
+        ${zeile('Rechnungsdatum', dmy(c.issue_date))}
+        ${zeile('Leistungsdatum', dmy(c.delivery_date))}
+        ${zeile('Kunden-UID', k.uid_number)}
+      </table>
     </div>
-    <table class="inv__meta">
-      <tr><td>${isInv ? 'Rechnungsnummer' : 'Stornorechnung Nr.'}</td><td><strong>${esc(c.number)}</strong></td></tr>
-      <tr><td>Rechnungsdatum</td><td>${dmy(c.issue_date)}</td></tr>
-      <tr><td>Liefer-/Leistungsdatum</td><td>${dmy(c.delivery_date)}</td></tr>
-      ${isInv ? `<tr><td>Zahlbar bis</td><td>${dmy(c.due_date)}</td></tr>` : ''}
-    </table>
-    <h1>${isInv ? 'Rechnung' : 'Stornorechnung'}</h1>
-    <table class="pos"><thead><tr><th>Pos.</th><th>Beschreibung</th><th class="num">Menge</th><th class="num">Einzelpreis netto</th><th class="num">USt</th><th class="num">Netto</th></tr></thead>
-      <tbody>${c.items.map(it => `<tr><td>${it.pos}</td><td>${esc(it.description)}</td><td class="num">${num(it.quantity)} ${esc(it.unit || '')}</td>
-        <td class="num">${eur(Number(it.quantity) ? Number(it.line_net) / Number(it.quantity) : 0)}</td><td class="num">${num(it.tax_rate)} %</td><td class="num">${eur(it.line_net)}</td></tr>`).join('')}</tbody></table>
-    <div class="inv__sum"><div><span>Summe netto</span><span>${eur(c.net_total)}</span></div>
-      ${Object.keys(rates).sort((a, b) => b - a).map(r => `<div><span>${num(r)} % USt von ${eur(rates[r].net)}</span><span>${eur(rates[r].tax)}</span></div>`).join('')}
+    <div class="inv__balken">${titel} ${esc(c.number)}</div>
+    <p class="inv__gruss">Sehr geehrte Damen und Herren,<br>${isInv ? 'vielen Dank für Ihren Auftrag und Ihr Vertrauen.<br>Wir berechnen Ihnen folgende Leistungen:' : 'hiermit stornieren wir folgende Leistungen:'}</p>
+    <table class="pos"><thead><tr><th>Pos.</th><th>Beschreibung</th><th class="num">Menge</th><th class="num">Einzelpreis<small>netto</small></th><th class="num">Gesamtpreis<small>netto</small></th></tr></thead>
+      <tbody>${c.items.map(it => `<tr><td>${it.pos}</td><td>${esc(it.description)}</td><td class="num">${menge(it)}</td>
+        <td class="num">${eur(Number(it.quantity) ? Number(it.line_net) / Number(it.quantity) : 0)}</td><td class="num">${eur(it.line_net)}</td></tr>`).join('')}</tbody></table>
+    <div class="inv__sum"><div><span>Gesamtbetrag netto</span><span>${eur(c.net_total)}</span></div>
+      ${Object.keys(rates).sort((a, b) => b - a).map(r => `<div><span>Umsatzsteuer ${num(r)} %</span><span>${eur(rates[r])}</span></div>`).join('')}
       <div class="sum"><span>Gesamtbetrag brutto</span><span>${eur(c.gross_total)}</span></div></div>
     <div class="inv__text">
       ${c.tax_note ? `<p>${esc(c.tax_note)}</p>` : ''}
       ${c.notes ? `<p>${esc(c.notes)}</p>` : ''}
-      ${isInv ? `<p>Bitte überweise den Betrag bis ${dmy(c.due_date)} unter Angabe der Rechnungsnummer <strong>${esc(c.number)}</strong>${s.iban ? ` auf unser Konto:<br>
-        ${esc(s.bank || '')}${s.bank ? ' · ' : ''}IBAN ${esc(s.iban)}${s.bic ? ' · BIC ' + esc(s.bic) : ''}` : ''}.</p>` : ''}
+      ${isInv ? `<p>${tage > 0 ? `Zahlbar innerhalb von ${tage} Tagen ohne Abzug bis zum ${dmy(c.due_date)}.` : 'Zahlbar sofort ohne Abzug.'}</p>
+        ${s.iban ? `<p>Kontoinhaber: ${esc(s.holder || s.name || '')}</p><p class="inv__iban">IBAN: ${esc(s.iban)}${s.bic ? ' · BIC: ' + esc(s.bic) : ''}</p><p class="inv__klein">Verwendungszweck: ${esc(c.number)}</p>` : ''}` : ''}
       ${s.footer ? `<p>${esc(s.footer)}</p>` : ''}
+      <p class="inv__ende">Mit freundlichen Grüßen<br>Ihr Made2Meant-Team</p>
     </div>
-    <div class="inv__foot"><span>${esc(s.name || '')} · ${esc(s.street || '')} · ${esc([s.zip, s.city].filter(Boolean).join(' '))}</span>
-      <span>${esc(s.fn || '')} · ${esc(s.court || '')}</span><span>UID ${esc(s.uid || '')} · ${esc(s.web || '')}</span></div>
+    <div class="inv__foot">
+      <div>${[s.name, s.street, [ort, s.country].filter(Boolean).join(', '), s.web].filter(Boolean).map(esc).join('<br>')}</div>
+      <div>${[s.uid && 'UID: ' + s.uid, s.fn && 'Firmenbuchnummer: ' + s.fn, s.court && 'Firmenbuchgericht: ' + s.court, s.seat && 'Sitz: ' + s.seat].filter(Boolean).map(esc).join('<br>')}</div>
+    </div>
   </div>`;
-  const old = document.title; document.title = c.number;
+}
+async function printInvoice() {
+  $('#print-area').innerHTML = invoiceHtml(current);
+  const logo = $('#print-area img');
+  if (logo && !logo.complete) await new Promise(r => { logo.onload = logo.onerror = r; });
+  const old = document.title; document.title = current.number;
   window.print(); document.title = old;
 }
+
+// ── Frühere Rechnung (PDF) hineinziehen und als Entwurf übernehmen ──
+async function importOld(file) {
+  if (!file) return;
+  if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') throw new Error('Bitte eine PDF-Datei verwenden.');
+  toast('Rechnung wird gelesen …');
+  const d = await window.M2MRechnungLesen(file);
+  await loadCustomers();
+  const k = d.customer, gleich = (a, b) => a && b && String(a).replace(/\s/g, '').toLowerCase() === String(b).replace(/\s/g, '').toLowerCase();
+  const da = customers.find(c => gleich(c.uid_number, k.uid_number)) || customers.find(c => gleich(c.company, k.company));
+  const summe = r2(d.items.reduce((a, it) => a + calcLine(it).gross, 0));
+  const fehlt = [!d.number && 'Rechnungsnummer', !d.issue_date && 'Rechnungsdatum', !k.company && !da && 'Kunde', !d.items.length && 'Positionen'].filter(Boolean);
+  dialog(`<h2>Frühere Rechnung übernehmen</h2>
+    <p class="muted">${esc(file.name)}</p>
+    <table><tbody>
+      <tr><td>Rechnungsnummer</td><td><strong>${esc(d.number || '—')}</strong></td></tr>
+      <tr><td>Rechnungsdatum</td><td>${dmy(d.issue_date)}</td></tr>
+      <tr><td>Leistungsdatum</td><td>${dmy(d.delivery_date)}</td></tr>
+      <tr><td>Zahlbar bis</td><td>${dmy(d.due_date)}</td></tr>
+      <tr><td>Kunde</td><td>${da ? esc(custName(da)) + ' <span class="muted">· schon angelegt</span>' : k.company ? `${esc(k.company)}<br>${esc(k.street || '')}<br>${esc([k.zip, k.city].filter(Boolean).join(' '))}${k.uid_number ? '<br>UID: ' + esc(k.uid_number) : ''}<br><span class="muted">wird neu angelegt</span>` : '—'}</td></tr>
+      <tr><td>Positionen</td><td>${d.items.length ? d.items.map(it => `${num(it.quantity)} × ${esc(it.description)} · ${eur(it.unit_price)}`).join('<br>') : '—'}</td></tr>
+      <tr><td>Brutto</td><td>${eur(summe)}${d.gross && Math.abs(d.gross - summe) > .009 ? ` <span class="err">auf der Rechnung steht ${eur(d.gross)}</span>` : ''}</td></tr>
+    </tbody></table>
+    ${fehlt.length ? `<p class="note" style="margin-top:12px">Nicht erkannt: ${fehlt.join(', ')}. Das kannst du im nächsten Schritt von Hand eintragen.</p>` : ''}
+    <form>${dlgButtons('Übernehmen')}</form>`, async () => {
+    let id = da && da.id;
+    if (!id && k.company) {
+      id = ok(await db.from('fin_customers').insert({ type: 'firma', company: k.company, first_name: k.first_name || null, last_name: k.last_name || null,
+        street: k.street || null, zip: k.zip || null, city: k.city || null, country: k.country || null, uid_number: k.uid_number || null }).select('id').single()).id;
+      await loadCustomers();
+    }
+    current = { id: null, status: 'draft', kind: 'invoice', customer_id: id || '', delivery_date: d.delivery_date || d.issue_date || today(), due_date: d.due_date || '',
+      tax_note: '', notes: '', items: d.items.length ? d.items : [blankItem()], gross: false, alt: { number: d.number, issue_date: d.issue_date, file: file.name } };
+    $$('.side__nav a').forEach(a => a.classList.toggle('active', a.dataset.tab === 'invoices'));
+    renderDraft();
+  });
+}
+// Dateien nie versehentlich im Browser öffnen; auf der Ablagefläche übernehmen
+['dragover', 'drop'].forEach(n => document.addEventListener(n, e => {
+  if (!e.dataTransfer || ![...e.dataTransfer.types].includes('Files')) return;
+  e.preventDefault();
+  const zone = e.target.closest && e.target.closest('.drop');
+  $$('.drop').forEach(z => z.classList.toggle('drop--an', n === 'dragover' && z === zone));
+  if (n === 'drop' && zone) importOld(e.dataTransfer.files[0]).catch(fail);
+}));
+document.addEventListener('change', e => {
+  if (e.target.id === 'old-file' && e.target.files[0]) importOld(e.target.files[0]).catch(fail);
+});
 
 // ══════════════════════════════════════════════════════════
 // DIALOGE
@@ -501,8 +564,8 @@ function legacyDialog() {
   dialog(`<h2>Frühere Rechnung eintragen</h2>
     <p class="note">Nur für Rechnungen, die du schon außerhalb dieses Programms ausgestellt hast. Trage Nummer und Datum genau so ein, wie sie auf der Rechnung stehen. Danach kann der Eintrag nicht mehr geändert werden, und neue Rechnungen zählen hinter der höchsten Nummer weiter.</p>
     <form><div class="grid">
-    <div><label for="l-num">Rechnungsnummer</label><input id="l-num" name="number" placeholder="${esc(numberExample(1))}" maxlength="40" required></div>
-    <div><label for="l-date">Rechnungsdatum</label><input id="l-date" type="date" name="issue_date" max="${today()}" required></div>
+    <div><label for="l-num">Rechnungsnummer</label><input id="l-num" name="number" placeholder="${esc(numberExample(1))}" value="${esc(current.alt && current.alt.number || '')}" maxlength="40" required></div>
+    <div><label for="l-date">Rechnungsdatum</label><input id="l-date" type="date" name="issue_date" value="${esc(current.alt && current.alt.issue_date || '')}" max="${today()}" required></div>
     </div>${dlgButtons('Eintragen')}</form>`, async v => {
     const inv = ok(await db.rpc('fin_record_legacy_invoice', { p_id: current.id, p_number: v.number.trim(), p_issue_date: v.issue_date }));
     toast('Rechnung ' + inv.number + ' eingetragen.'); openInvoice(inv.id);
@@ -732,8 +795,8 @@ VIEWS.settings = async () => {
     <form id="settings-form">
       <div class="card"><h2>Firmendaten</h2><div class="grid">
         ${f('name', 'Firmenname')}${f('street', 'Straße')}${f('zip', 'PLZ')}${f('city', 'Ort')}${f('country', 'Land')}
-        ${f('uid', 'UID-Nummer')}${f('fn', 'Firmenbuchnummer')}${f('court', 'Firmenbuchgericht')}${f('email', 'E-Mail')}${f('phone', 'Telefon')}${f('web', 'Website')}</div></div>
-      <div class="card"><h2>Bankverbindung auf der Rechnung</h2><div class="grid">${f('bank', 'Bank')}${f('iban', 'IBAN')}${f('bic', 'BIC')}</div></div>
+        ${f('uid', 'UID-Nummer')}${f('fn', 'Firmenbuchnummer')}${f('court', 'Firmenbuchgericht')}${f('seat', 'Sitz der Firma')}${f('email', 'E-Mail')}${f('phone', 'Telefon')}${f('web', 'Website')}</div></div>
+      <div class="card"><h2>Bankverbindung auf der Rechnung</h2><div class="grid">${f('holder', 'Kontoinhaber')}${f('bank', 'Bank')}${f('iban', 'IBAN')}${f('bic', 'BIC')}</div></div>
       <div class="card"><h2>Rechnungen</h2><div class="grid">
         ${f('prefix', 'Vorsilbe der Rechnungsnummer')}
         <div><label for="s-with_year">Jahr in der Nummer</label><select id="s-with_year" name="with_year"><option value="1" ${cfg.with_year === false ? '' : 'selected'}>Ja, z. B. RE-2026-0001 (zählt jedes Jahr neu)</option><option value="0" ${cfg.with_year === false ? 'selected' : ''}>Nein, durchgehend zählen</option></select></div>
