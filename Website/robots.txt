@@ -2,5 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://made2meant.com/sitemap.xml
-Sitemap: https://made2meant.com/sitemap-produkte.txt
+Sitemap: https://tinkertraum.com/sitemap.xml
+Sitemap: https://tinkertraum.com/sitemap-produkte.txt

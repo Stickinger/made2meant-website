@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — Willkommens-Mail nach der Konto-Registrierung
+// Tinkertraum — Willkommens-Mail nach der Konto-Registrierung
 // Deploy:  supabase functions deploy welcome-account   (MIT JWT-Prüfung)
 // Secrets: RESEND_API_KEY, optional ORDER_FROM_EMAIL, SITE_URL, REPLY_TO_EMAIL
 //
@@ -37,13 +37,13 @@ Deno.serve(async (req) => {
 
     const apiKey = Deno.env.get('RESEND_API_KEY')
     if (!apiKey) return json({ error: 'RESEND_API_KEY fehlt' }, 500)
-    const site = (Deno.env.get('SITE_URL') || 'https://made2meant.com').replace(/\/$/, '')
+    const site = (Deno.env.get('SITE_URL') || 'https://tinkertraum.com').replace(/\/$/, '')
     const first = String(user.user_metadata?.full_name || '').trim().split(/\s+/)[0] || ''
     const hello = first ? `Hallo ${esc(first)},` : 'Hallo,'
     const btn = (href: string, label: string) =>
       `<a href="${href}" style="display:inline-block;background:#2B120E;color:#F2EDDC;padding:13px 28px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:bold">${label}</a>`
     const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;color:#1c1c1c;text-align:center">
-      <h1 style="font-size:24px;margin:0 0 14px">Willkommen bei made2meant</h1>
+      <h1 style="font-size:24px;margin:0 0 14px">Willkommen bei Tinkertraum</h1>
       <p style="font-size:15px;line-height:1.6;color:#4d4842;margin:0 auto 14px;max-width:420px">${hello}<br>schön, dass du da bist! Dein Kundenkonto ist angelegt.</p>
       <p style="font-size:15px;line-height:1.6;color:#4d4842;margin:0 auto 24px;max-width:420px">
         In deinem Konto siehst du deine Bestellungen und kannst deine Adresse speichern – so geht die nächste Bestellung noch schneller.
@@ -53,16 +53,16 @@ Deno.serve(async (req) => {
         Zu deinem Konto: <a href="${site}/account.html" style="color:#2B120E">${site.replace(/^https?:\/\//, '')}/account.html</a><br>
         Fragen? Antworte einfach auf diese E-Mail.</p>
       <p style="font-size:11px;color:#a9a49c;margin-top:28px;line-height:1.6">
-        Du erhältst diese einmalige E-Mail, weil mit dieser Adresse ein Kundenkonto bei made2meant angelegt wurde.
+        Du erhältst diese einmalige E-Mail, weil mit dieser Adresse ein Kundenkonto bei Tinkertraum angelegt wurde.
         Warst das nicht du? Dann antworte bitte kurz, wir löschen das Konto.<br>
         Made2Meant GmbH, Franz-Broschek-Platz 5a, 2514 Möllersdorf, Österreich</p></div>`
-    const text = `Willkommen bei made2meant\n\n${first ? 'Hallo ' + first + ',' : 'Hallo,'}\nschön, dass du da bist! Dein Kundenkonto ist angelegt.\n\nIn deinem Konto siehst du deine Bestellungen und kannst deine Adresse speichern: ${site}/account.html\n\nZum Shop: ${site}/shop.html\n\nDu erhältst diese einmalige E-Mail, weil mit dieser Adresse ein Kundenkonto bei made2meant angelegt wurde. Warst das nicht du? Dann antworte bitte kurz, wir löschen das Konto.\n\nMade2Meant GmbH, Franz-Broschek-Platz 5a, 2514 Möllersdorf, Österreich`
+    const text = `Willkommen bei Tinkertraum\n\n${first ? 'Hallo ' + first + ',' : 'Hallo,'}\nschön, dass du da bist! Dein Kundenkonto ist angelegt.\n\nIn deinem Konto siehst du deine Bestellungen und kannst deine Adresse speichern: ${site}/account.html\n\nZum Shop: ${site}/shop.html\n\nDu erhältst diese einmalige E-Mail, weil mit dieser Adresse ein Kundenkonto bei Tinkertraum angelegt wurde. Warst das nicht du? Dann antworte bitte kurz, wir löschen das Konto.\n\nMade2Meant GmbH, Franz-Broschek-Platz 5a, 2514 Möllersdorf, Österreich`
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: Deno.env.get('ORDER_FROM_EMAIL') || 'made2meant <onboarding@resend.dev>',
-        to: [user.email], subject: 'Willkommen bei made2meant', html, text,
+        from: Deno.env.get('ORDER_FROM_EMAIL') || 'Tinkertraum <onboarding@resend.dev>',
+        to: [user.email], subject: 'Willkommen bei Tinkertraum', html, text,
         reply_to: Deno.env.get('REPLY_TO_EMAIL') || 'office@made2meant.com',
       }),
     })

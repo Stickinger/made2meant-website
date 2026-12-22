@@ -14,7 +14,10 @@ Das Formular schickt an dieselbe Supabase-Funktion wie der Shop (`notify-inquiry
 ## Noch offen (vor dem Start)
 - Bereich „Projekte“ ist ein markierter Platzhalter. Erst mit Freigabe der Kunden füllen, sonst entfernen.
 - Die Seite ist auf „nicht bei Google zeigen“ gestellt: `<meta name="robots">` in beiden HTML-Dateien und `X-Robots-Tag` in `_headers`. Zum Start entfernen.
-- Datenschutz verlinkt auf made2meant.com/datenschutz. Wenn der Babyshop auf Tinkertraum umzieht, Links im Fuß anpassen.
+- Datenschutz verlinkt auf tinkertraum.com/datenschutz (Text des Babyshops). Für die Firmenkunden-Seite fehlt noch ein eigener Text.
 
 ## Netlify
 Neues Projekt aus demselben GitHub-Repo, „Base directory“ = `B2B`. Mehr ist nicht einzustellen (`netlify.toml` liegt hier).
+
+## Weiterleitungen
+Diese Seite läuft künftig auf made2meant.com, der Babyshop auf tinkertraum.com. `_redirects` schickt alle alten Shop-Adressen (alles, was es hier nicht als Datei gibt) mit gleichem Pfad nach tinkertraum.com.

@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — „Problem melden / Reklamation" aus dem Kundenkonto
+// Tinkertraum — „Problem melden / Reklamation" aus dem Kundenkonto
 //   1) Prüfen: eingeloggt und die Bestellung gehört dieser Person
 //   2) Meldung in Tabelle order_complaints speichern (falls die Tabelle existiert)
 //   3) E-Mail an den Shop – Antworten geht direkt an die Kundin / den Kunden
@@ -34,7 +34,7 @@ async function sendMail(payload: Record<string, unknown>) {
     method: 'POST',
     headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: Deno.env.get('ORDER_FROM_EMAIL') || 'made2meant <onboarding@resend.dev>',
+      from: Deno.env.get('ORDER_FROM_EMAIL') || 'Tinkertraum <onboarding@resend.dev>',
       reply_to: Deno.env.get('REPLY_TO_EMAIL') || 'office@made2meant.com',
       ...payload,
     }),
@@ -47,7 +47,7 @@ Deno.serve(async (req) => {
   try {
     const url = Deno.env.get('SUPABASE_URL')!
     const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
-    const site = (Deno.env.get('SITE_URL') || 'https://made2meant.com').replace(/\/$/, '')
+    const site = (Deno.env.get('SITE_URL') || 'https://tinkertraum.com').replace(/\/$/, '')
 
     // 1) Wer fragt an?
     const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')

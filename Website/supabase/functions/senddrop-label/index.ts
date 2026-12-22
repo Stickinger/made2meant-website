@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — Senddrop Versandlabel erstellen
+// Tinkertraum — Senddrop Versandlabel erstellen
 // Deploy:  supabase functions deploy senddrop-label
 //          (OHNE --no-verify-jwt, damit nur eingeloggte Nutzer aufrufen können)
 // Secret:  supabase secrets set SENDDROP_API_TOKEN=xxxxxxxx

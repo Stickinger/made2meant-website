@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — Sonstige Anfragen (Sonderwünsche, Firmenkunden)
+// Tinkertraum — Sonstige Anfragen (Sonderwünsche, Firmenkunden)
 //   Schickt die Anfrage aus dem Formular /anfrage.html per E-Mail an den Shop.
 //   Antworten auf die Mail gehen direkt an die anfragende Person (reply_to).
 //
@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
       method: 'POST',
       headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: Deno.env.get('ORDER_FROM_EMAIL') || 'made2meant <onboarding@resend.dev>',
+        from: Deno.env.get('ORDER_FROM_EMAIL') || 'Tinkertraum <onboarding@resend.dev>',
         to: recipients,
         reply_to: email,
         subject: `Neue Anfrage: ${topic}${company ? ' – ' + company : ''}`,

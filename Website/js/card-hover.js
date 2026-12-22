@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — Produktkarten: Fotos durchblättern
+// Tinkertraum — Produktkarten: Fotos durchblättern
 // • Maus über der Karte: die Fotos laufen langsam von selbst durch (weiches Überblenden).
 // • Kleine Pfeile links/rechts: der Kunde blättert selbst (auch am Handy).
 // Die Fotos kommen aus window.cardPhotos[produktId] = [{ url, color }]

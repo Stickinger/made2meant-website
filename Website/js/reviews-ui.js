@@ -1,4 +1,4 @@
-// made2meant — Bewertungs-Slider: Pfeile, „Weiterlesen" und Pop-up (Startseite + Shop)
+// Tinkertraum — Bewertungs-Slider: Pfeile, „Weiterlesen" und Pop-up (Startseite + Shop)
 // Bewertungen: „Weiterlesen" nur zeigen, wenn der Text wirklich abgeschnitten ist
 function markLongReviews() {
   document.querySelectorAll('.revcard').forEach(c => { const t = c.querySelector('.revcard__text'), b = c.querySelector('.revcard__more'); if (t && b) b.hidden = t.scrollHeight <= t.clientHeight + 2; });

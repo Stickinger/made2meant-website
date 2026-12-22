@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — Produktseite: SEO-Daten schon vom Server einsetzen
+// Tinkertraum — Produktseite: SEO-Daten schon vom Server einsetzen
 // Läuft bei Netlify (Edge Function) vor der Auslieferung von
 // /product.html?slug=… und schreibt Titel, Beschreibung, Canonical,
 // Social-Vorschau, Produktdaten für Google (JSON-LD) und eine
@@ -9,7 +9,7 @@
 // ============================================================
 const SB_URL = 'https://xqeedhnajvftvcsjzfly.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhxZWVkaG5hanZmdHZjc2p6Zmx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIzMzM4MTgsImV4cCI6MjA5NzkwOTgxOH0.Tdg6NCtiNmFwXzyRXaI5E7QX3dDdU4EToeclO0QqqTw';   // öffentlicher Anon-Key (derselbe wie in js/supabase.js)
-const SITE = 'https://made2meant.com';
+const SITE = 'https://tinkertraum.com';
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -33,13 +33,13 @@ export function detailRows(html, p, own) {
 
 export function transform(html, p, own) {
   const url = SITE + '/product.html?slug=' + encodeURIComponent(p.slug || '');
-  const title = (p.seo_title && p.seo_title.trim()) || (p.name + ' — made2meant');
+  const title = (p.seo_title && p.seo_title.trim()) || (p.name + ' — Tinkertraum');
   const desc = String((p.seo_description && p.seo_description.trim()) || p.description || (p.name + ' – personalisiert mit Namen, liebevoll in Österreich bestickt.')).slice(0, 160);
   const img = p.image_url || SITE + '/assets/images/og-made2meant.jpg';
   const ld = {
     '@context': 'https://schema.org', '@type': 'Product',
     name: p.name, description: desc, image: img, url, sku: p.slug,
-    brand: { '@type': 'Brand', name: 'made2meant' },
+    brand: { '@type': 'Brand', name: 'Tinkertraum' },
     offers: {
       '@type': 'Offer', price: (Number(p.price) || 0).toFixed(2), priceCurrency: 'EUR', url,
       availability: (p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'),

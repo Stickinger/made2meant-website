@@ -8,20 +8,20 @@
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#CB6843">
-  <title>Produkt — made2meant</title>
+  <title>Produkt — Tinkertraum</title>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="preconnect" href="https://xqeedhnajvftvcsjzfly.supabase.co" crossorigin>
   <link rel="dns-prefetch" href="https://xqeedhnajvftvcsjzfly.supabase.co">
-  <meta name="description" id="seo-desc" content="Personalisierte Babytextilien mit Namen bestickt – made2meant.">
-  <link rel="canonical" id="seo-canonical" href="https://made2meant.com/shop.html">
+  <meta name="description" id="seo-desc" content="Personalisierte Babytextilien mit Namen bestickt – Tinkertraum.">
+  <link rel="canonical" id="seo-canonical" href="https://tinkertraum.com/shop.html">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="product">
-  <meta property="og:site_name" content="made2meant">
+  <meta property="og:site_name" content="Tinkertraum">
   <meta property="og:locale" content="de_AT">
-  <meta property="og:title" id="seo-og-title" content="made2meant">
+  <meta property="og:title" id="seo-og-title" content="Tinkertraum">
   <meta property="og:description" id="seo-og-desc" content="">
-  <meta property="og:url" id="seo-og-url" content="https://made2meant.com/">
-  <meta property="og:image" id="seo-og-image" content="https://made2meant.com/assets/images/og-made2meant.jpg">
+  <meta property="og:url" id="seo-og-url" content="https://tinkertraum.com/">
+  <meta property="og:image" id="seo-og-image" content="https://tinkertraum.com/assets/images/og-made2meant.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json" id="seo-jsonld"></script>
   <style>
@@ -645,7 +645,7 @@
 
   <nav class="navbar">
     <div class="container navbar__inner">
-      <a href="/index.html" class="navbar__logo">made2meant</a>
+      <a href="/index.html" class="navbar__logo">Tinkertraum</a>
       <ul class="navbar__links">
         <li><a href="/shop.html">Alle Produkte</a></li>
         <li><a href="/beispiele.html">Beispiele</a></li>
@@ -768,7 +768,7 @@
     <div class="container footer__inner">
       <span class="footer__copy">© 2026 Made2Meant GmbH · Made personal. Meant forever.</span>
       <ul class="footer__links">
-        <li><a href="https://www.instagram.com/made2meant/" target="_blank" rel="noopener" aria-label="made2meant auf Instagram" style="display:inline-flex;vertical-align:middle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a></li>
+        <li><a href="https://www.instagram.com/made2meant/" target="_blank" rel="noopener" aria-label="Tinkertraum auf Instagram" style="display:inline-flex;vertical-align:middle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a></li>
         <li><a href="/babygeschenke-mit-namen">Babygeschenke mit Namen</a></li>
         <li><a href="/stickerei-wien">Stickerei bei Wien</a></li>
         <li><a href="/ratgeber/">Ratgeber</a></li>
@@ -893,12 +893,12 @@
 
     // SEO pro Produkt setzen (Titel, Beschreibung, Canonical, Social, Produkt-Daten für Google)
     function applyProductSEO(p) {
-      const url = 'https://made2meant.com/product.html?slug=' + encodeURIComponent(p.slug || '');
+      const url = 'https://tinkertraum.com/product.html?slug=' + encodeURIComponent(p.slug || '');
       // SEO-Felder aus dem Admin haben Vorrang; sonst Name/Beschreibung als Fallback
-      const title = (p.seo_title && p.seo_title.trim()) || (p.name + ' — made2meant');
+      const title = (p.seo_title && p.seo_title.trim()) || (p.name + ' — Tinkertraum');
       const desc = String((p.seo_description && p.seo_description.trim()) || p.description || (p.name + ' – personalisiert mit Namen, liebevoll in Österreich bestickt.')).slice(0, 160);
       document.title = title;
-      const img = p.image_url || 'https://made2meant.com/assets/images/og-made2meant.jpg';
+      const img = p.image_url || 'https://tinkertraum.com/assets/images/og-made2meant.jpg';
       const set = (id, attr, val) => { const el = document.getElementById(id); if (el) el.setAttribute(attr, val); };
       set('seo-desc', 'content', desc);
       set('seo-canonical', 'href', url);
@@ -909,7 +909,7 @@
       const ld = {
         '@context': 'https://schema.org', '@type': 'Product',
         name: p.name, description: desc, image: img, url,
-        brand: { '@type': 'Brand', name: 'made2meant' },
+        brand: { '@type': 'Brand', name: 'Tinkertraum' },
         offers: {
           '@type': 'Offer', price: (Number(p.price) || 0).toFixed(2), priceCurrency: 'EUR', url,
           availability: (p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'),
@@ -927,7 +927,7 @@
         document.getElementById('product-detail').innerHTML = '<p class="empty">Produkt nicht gefunden.</p>';
         return;
       }
-      document.title = currentProduct.name + ' — made2meant';
+      document.title = currentProduct.name + ' — Tinkertraum';
       applyProductSEO(currentProduct);
       m2mPixel('ViewContent', {
         content_ids: [String(currentProduct.id || currentProduct.slug)], content_name: currentProduct.name || '',

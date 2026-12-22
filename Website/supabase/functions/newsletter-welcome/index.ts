@@ -1,8 +1,8 @@
 // ============================================================
-// made2meant — Newsletter mit Double-Opt-in
+// Tinkertraum — Newsletter mit Double-Opt-in
 // Deploy:  supabase functions deploy newsletter-welcome --no-verify-jwt
 // Secrets: RESEND_API_KEY (schon gesetzt), optional ORDER_FROM_EMAIL,
-//          optional SITE_URL (Standard: https://made2meant.com)
+//          optional SITE_URL (Standard: https://tinkertraum.com)
 // Vorher:  datenschutz-setup.sql ausführen (neue Spalten).
 //
 // Aktionen (POST-Body):
@@ -40,7 +40,7 @@ const isUuid = (s: unknown) => typeof s === 'string' && /^[0-9a-f-]{36}$/i.test(
 async function sendMail(to: string, subject: string, html: string, text: string, unsubscribeUrl?: string) {
   const apiKey = Deno.env.get('RESEND_API_KEY')
   if (!apiKey) return { ok: false, detail: 'RESEND_API_KEY fehlt' }
-  const from = Deno.env.get('ORDER_FROM_EMAIL') || 'made2meant <onboarding@resend.dev>'
+  const from = Deno.env.get('ORDER_FROM_EMAIL') || 'Tinkertraum <onboarding@resend.dev>'
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
@@ -64,7 +64,7 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json()
     const action = body.action || 'subscribe'
-    const site = (Deno.env.get('SITE_URL') || 'https://made2meant.com').replace(/\/$/, '')
+    const site = (Deno.env.get('SITE_URL') || 'https://tinkertraum.com').replace(/\/$/, '')
     const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
     const now = new Date().toISOString()
     const ip = clientIp(req)
@@ -93,10 +93,10 @@ Deno.serve(async (req) => {
       if (error) return json({ error: error.message }, 500)
 
       const confirmUrl = `${site}/newsletter.html?bestaetigen=${token}`
-      const mail = await sendMail(email, 'Bitte bestätige deine Anmeldung bei made2meant', frame(`
+      const mail = await sendMail(email, 'Bitte bestätige deine Anmeldung bei Tinkertraum', frame(`
         <h1 style="font-size:24px;margin:0 0 12px">Fast geschafft!</h1>
         <p style="font-size:15px;line-height:1.6;color:#6b665f;margin:0 auto 26px;max-width:400px">
-          Bitte bestätige mit einem Klick, dass du den made2meant-Newsletter erhalten möchtest.
+          Bitte bestätige mit einem Klick, dass du den Tinkertraum-Newsletter erhalten möchtest.
           Danach schicken wir dir deinen Willkommensgutschein.
         </p>
         ${button(confirmUrl, 'Anmeldung bestätigen')}
@@ -104,7 +104,7 @@ Deno.serve(async (req) => {
           Du hast dich nicht angemeldet? Dann ignoriere diese E-Mail einfach – ohne Bestätigung
           erhältst du keine weiteren Nachrichten von uns.
         </p>`),
-        `Fast geschafft!\n\nBitte bestätige, dass du den made2meant-Newsletter erhalten möchtest:\n${confirmUrl}\n\nDanach schicken wir dir deinen Willkommensgutschein.\n\nDu hast dich nicht angemeldet? Dann ignoriere diese E-Mail einfach.\n\nMade2Meant GmbH, Franz-Broschek-Platz 5a, 2514 Möllersdorf, Österreich`)
+        `Fast geschafft!\n\nBitte bestätige, dass du den Tinkertraum-Newsletter erhalten möchtest:\n${confirmUrl}\n\nDanach schicken wir dir deinen Willkommensgutschein.\n\nDu hast dich nicht angemeldet? Dann ignoriere diese E-Mail einfach.\n\nMade2Meant GmbH, Franz-Broschek-Platz 5a, 2514 Möllersdorf, Österreich`)
       return json({ ok: true, emailed: mail.ok, ...(mail.ok ? {} : { detail: mail.detail }) })
     }
 
@@ -125,9 +125,9 @@ Deno.serve(async (req) => {
 
       // Gutschein nur einmal pro Adresse
       if (!sub.welcomed) {
-        const mail = await sendMail(sub.email, `Dein ${WELCOME_PCT}%-Gutschein für made2meant`, frame(`
+        const mail = await sendMail(sub.email, `Dein ${WELCOME_PCT}%-Gutschein für Tinkertraum`, frame(`
           <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7a6d64;margin:0 0 6px">Willkommensgeschenk</p>
-          <h1 style="font-size:26px;margin:0 0 10px">Willkommen bei made2meant 🤍</h1>
+          <h1 style="font-size:26px;margin:0 0 10px">Willkommen bei Tinkertraum 🤍</h1>
           <p style="font-size:15px;line-height:1.6;color:#6b665f;margin:0 auto 24px;max-width:380px">
             Schön, dass du dabei bist! Als kleines Dankeschön schenken wir dir
             <b>${WELCOME_PCT}% auf deine erste Bestellung</b>.
@@ -139,10 +139,10 @@ Deno.serve(async (req) => {
           <p style="font-size:13px;color:#8a8580;margin:6px 0 26px">Einfach an der Kasse eingeben.</p>
           ${button(site, 'Jetzt entdecken')}
           <p style="font-size:11px;color:#a9a49c;margin-top:32px;line-height:1.6">
-            Du erhältst diese E-Mail, weil du dich für den made2meant-Newsletter angemeldet hast.<br>
+            Du erhältst diese E-Mail, weil du dich für den Tinkertraum-Newsletter angemeldet hast.<br>
             <a href="${unsubscribeUrl}" style="color:#a9a49c">Newsletter abbestellen</a>
           </p>`),
-          `Willkommen bei made2meant!\n\nAls Dankeschön schenken wir dir ${WELCOME_PCT}% auf deine erste Bestellung.\nDein Gutscheincode: ${WELCOME_CODE}\nEinfach an der Kasse eingeben: ${site}\n\nNewsletter abbestellen: ${unsubscribeUrl}\n\nMade2Meant GmbH, Franz-Broschek-Platz 5a, 2514 Möllersdorf, Österreich`,
+          `Willkommen bei Tinkertraum!\n\nAls Dankeschön schenken wir dir ${WELCOME_PCT}% auf deine erste Bestellung.\nDein Gutscheincode: ${WELCOME_CODE}\nEinfach an der Kasse eingeben: ${site}\n\nNewsletter abbestellen: ${unsubscribeUrl}\n\nMade2Meant GmbH, Franz-Broschek-Platz 5a, 2514 Möllersdorf, Österreich`,
           unsubscribeUrl)
         if (mail.ok) await admin.from('newsletter_subscribers').update({ welcomed: true }).eq('id', sub.id)
       }

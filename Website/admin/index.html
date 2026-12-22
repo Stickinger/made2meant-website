@@ -4242,7 +4242,7 @@ document.querySelectorAll('.ms').forEach(ms => { msLabel(ms); new MutationObserv
 
 // ── Newsletter-Baukasten: Bausteine → E-Mail-taugliches HTML (Inline-Styles) ──
 // Die Bausteine stehen als Kommentar am Anfang des gespeicherten HTML, damit Entwürfe wieder geöffnet werden können.
-const NLB_SITE = 'https://made2meant.com';
+const NLB_SITE = 'https://tinkertraum.com';
 const NLB_NAMES = { h: 'Überschrift', t: 'Text', img: 'Bild', btn: 'Button', prod: 'Produkt', code: 'Rabattcode', hr: 'Trennlinie', html: 'Eigenes HTML' };
 let nlb = [], nlbAccent = '#CB6843', nlbEditId = null, nlbList = [], nlbProducts = null, nlbStarted = false;
 function nlbStart() { return [{ type: 't', text: 'Hallo {{name}},\n\nhier kommt dein Newsletter …', align: 'left' }]; }
@@ -4293,7 +4293,7 @@ function nlbRender() {
         <input type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="nlbPhoto(${i}, this.files[0]); this.value=''"></div>
       <input type="text" value="${esc(b.link)}" placeholder="Link beim Antippen (optional)" oninput="nlbSet(${i},'link',this.value)">`;
     else if (b.type === 'btn') f = `<input type="text" value="${esc(b.text)}" placeholder="Text auf dem Button" oninput="nlbSet(${i},'text',this.value)">
-      <input type="text" value="${esc(b.link)}" placeholder="Link, z.B. https://made2meant.com/shop.html" oninput="nlbSet(${i},'link',this.value)">${nlbAlignSel(i, b)}`;
+      <input type="text" value="${esc(b.link)}" placeholder="Link, z.B. https://tinkertraum.com/shop.html" oninput="nlbSet(${i},'link',this.value)">${nlbAlignSel(i, b)}`;
     else if (b.type === 'prod') f = `${b.img ? `<img src="${esc(nlbAbs(b.img))}" alt="">` : ''}
       <select onchange="nlbPick(${i}, this.value)"><option value="">${nlbProducts ? 'Produkt wählen …' : 'Produkte laden …'}</option>${(nlbProducts || []).map(p => `<option value="${esc(p.slug)}" ${p.slug === b.slug ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
       <input type="text" value="${esc(b.btn)}" placeholder="Text auf dem Button" oninput="nlbSet(${i},'btn',this.value)">`;
@@ -5315,7 +5315,7 @@ async function loadAnalytics() {
     if (src) count(camps, [src, q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean).join(' · '));
     // Herkunft
     let host = (v.referrer || '').replace(/^https?:\/\//, '').split('/')[0].toLowerCase();
-    if (host.endsWith('made2meant.com') || host.startsWith('localhost')) return; // interne Wechsel (alte Daten)
+    if (host.endsWith('made2meant.com') || host.endsWith('tinkertraum.com') || host.startsWith('localhost')) return; // interne Wechsel (alte Daten)
     const s = src ? src.toLowerCase() : host;
     const label = !s ? 'Direkt / unbekannt'
       : /google/.test(s) ? 'Google' : /instagram|^ig$/.test(s) ? 'Instagram' : /facebook|fb\./.test(s) ? 'Facebook'

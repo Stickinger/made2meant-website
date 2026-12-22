@@ -1,15 +1,15 @@
 // ============================================================
-// made2meant — automatische Produkt-Sitemap für Google
+// Tinkertraum — automatische Produkt-Sitemap für Google
 // Liefert alle aktiven Produkte als TEXT-Sitemap (eine URL pro Zeile,
 // von Google offiziell unterstützt). Text statt XML, weil Supabase
 // Function-Antworten immer als text/plain ausliefert.
-// Erreichbar über https://made2meant.com/sitemap-produkte.txt
+// Erreichbar über https://tinkertraum.com/sitemap-produkte.txt
 // (Netlify leitet per _redirects hierher weiter; robots.txt verweist darauf).
 // Deploy:  supabase functions deploy sitemap-products --no-verify-jwt
 // ============================================================
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 
-const SITE = 'https://made2meant.com'
+const SITE = 'https://tinkertraum.com'
 
 Deno.serve(async () => {
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!)

@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — Produktkarten auf Themen-Seiten
+// Tinkertraum — Produktkarten auf Themen-Seiten
 // Füllt jedes Element mit [data-lp-grid] mit Produktkarten.
 //   data-slugs="a,b,c"  → genau diese Produkte, in dieser Reihenfolge
 //   ohne data-slugs     → alle Einzelprodukte (keine Sets)

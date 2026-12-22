@@ -1,4 +1,4 @@
-// made2meant — eigene, cookielose Besucherstatistik
+// Tinkertraum — eigene, cookielose Besucherstatistik
 // Speichert nur: Seite (ohne persönliche Daten), Herkunfts-Website (nur Domain) und Zeitpunkt.
 // Kein Cookie, keine IP, keine Geräte-ID → keine Einwilligung nötig.
 // Aktionen (Warenkorb, Kasse) werden als „event:…“-Zeilen in derselben Tabelle gespeichert.

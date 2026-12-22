@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — Google-Bewertungen für die Startseite
+// Tinkertraum — Google-Bewertungen für die Startseite
 // Deploy:  supabase functions deploy google-reviews --no-verify-jwt
 // Secrets: GOOGLE_PLACES_API_KEY  (Pflicht – Google Cloud, „Places API (New)")
 //          GOOGLE_PLACE_ID        (optional – sonst wird das Profil über die

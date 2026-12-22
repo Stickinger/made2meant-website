@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — Newsletter-Popup mit 10%-Willkommensgutschein
+// Tinkertraum — Newsletter-Popup mit 10%-Willkommensgutschein
 // Auf gewünschten Seiten einbinden:  <script src="/js/newsletter-popup.js"></script>
 // Voraussetzung: /js/supabase.js (db) ist vorher geladen.
 // Der Code WILLKOMMEN10 muss im Admin unter Rabattcodes angelegt sein.

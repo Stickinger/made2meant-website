@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#CB6843">
-  <title>Mein Konto — made2meant</title>
+  <title>Mein Konto — Tinkertraum</title>
   <meta name="robots" content="noindex,follow">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="preconnect" href="https://xqeedhnajvftvcsjzfly.supabase.co" crossorigin>
@@ -84,7 +84,7 @@
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
   <nav class="navbar">
     <div class="container navbar__inner">
-      <a href="/index.html" class="navbar__logo">made2meant</a>
+      <a href="/index.html" class="navbar__logo">Tinkertraum</a>
       <ul class="navbar__links">
         <li><a href="/shop.html">Shop</a></li>
         <li><a href="/ueber-uns.html">Über uns</a></li>
@@ -382,7 +382,7 @@
         table{width:100%;border-collapse:collapse;margin:18px 0}th{text-align:left;font-size:12px;color:#888;border-bottom:2px solid #eee;padding-bottom:6px}
         .tot{display:flex;justify-content:space-between;font-weight:bold;font-size:16px;border-top:2px solid #eee;padding-top:8px;margin-top:8px}
         .box{margin:16px 0;font-size:14px;line-height:1.6}</style></head><body>
-        <h1>made2meant</h1><div class="muted">Made personal. Meant forever.</div>
+        <h1>Tinkertraum</h1><div class="muted">Made personal. Meant forever.</div>
         <h2 style="margin-top:24px">Beleg ${shortId(o.id)}</h2>
         <div class="muted">Datum: ${fmtDate(o.created_at)} · Status: ${STATUS_LABELS[o.status]||o.status}</div>
         <div class="box"><strong>Lieferadresse</strong><br>${esc(o.first_name||'')} ${esc(o.last_name||'')}<br>${esc(o.address||'')}<br>${esc(o.zip||'')} ${esc(o.city||'')}<br>${esc(o.country||'')}</div>
@@ -390,7 +390,7 @@
         <div style="display:flex;justify-content:space-between;font-size:14px"><span>Zwischensumme</span><span>${euro(o.subtotal)}</span></div>
         <div style="display:flex;justify-content:space-between;font-size:14px"><span>Versand</span><span>${o.shipping>0?euro(o.shipping):'Kostenlos'}</span></div>
         <div class="tot"><span>Gesamt</span><span>${euro(o.total)}</span></div>
-        <p class="muted" style="margin-top:28px">Dies ist ein Bestellbeleg. Vielen Dank für deinen Einkauf bei made2meant.</p>
+        <p class="muted" style="margin-top:28px">Dies ist ein Bestellbeleg. Vielen Dank für deinen Einkauf bei Tinkertraum.</p>
         <script>window.onload=function(){window.print()}<\/script></body></html>`);
       w.document.close();
     }

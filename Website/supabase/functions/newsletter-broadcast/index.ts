@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — Newsletter an alle bestätigten Abonnenten senden
+// Tinkertraum — Newsletter an alle bestätigten Abonnenten senden
 // Deploy:  supabase functions deploy newsletter-broadcast
 //          (OHNE --no-verify-jwt: nur eingeloggte Admins dürfen senden)
 // Secrets: RESEND_API_KEY, ORDER_FROM_EMAIL, optional REPLY_TO_EMAIL, SITE_URL
@@ -32,7 +32,7 @@ Deno.serve(async (req) => {
 
     const url = Deno.env.get('SUPABASE_URL')!
     const service = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
-    const site = (Deno.env.get('SITE_URL') || 'https://made2meant.com').replace(/\/$/, '')
+    const site = (Deno.env.get('SITE_URL') || 'https://tinkertraum.com').replace(/\/$/, '')
 
     // ── Admin-Prüfung ──
     const authHeader = req.headers.get('Authorization') || ''
@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
 
     const apiKey = Deno.env.get('RESEND_API_KEY')
     if (!apiKey) return json({ error: 'RESEND_API_KEY ist nicht gesetzt' }, 500)
-    const from = Deno.env.get('ORDER_FROM_EMAIL') || 'made2meant <onboarding@resend.dev>'
+    const from = Deno.env.get('ORDER_FROM_EMAIL') || 'Tinkertraum <onboarding@resend.dev>'
     const replyTo = Deno.env.get('REPLY_TO_EMAIL') || 'office@made2meant.com'
 
     // ── Empfänger: bestätigt UND aktiv ──
@@ -57,10 +57,10 @@ Deno.serve(async (req) => {
 
     const frame = (inner: string, unsubscribeUrl: string) => `
       <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1c1c1c">
-        <h1 style="color:#2B120E;font-size:22px;margin:0 0 16px">made2meant</h1>
+        <h1 style="color:#2B120E;font-size:22px;margin:0 0 16px">Tinkertraum</h1>
         <div style="font-size:15px;line-height:1.7;color:#2a2724">${inner}</div>
         <p style="margin:30px 0 0;font-size:11px;color:#a9a49c;line-height:1.6">
-          Du erhältst diese E-Mail, weil du den made2meant-Newsletter abonniert hast.<br>
+          Du erhältst diese E-Mail, weil du den Tinkertraum-Newsletter abonniert hast.<br>
           <a href="${unsubscribeUrl}" style="color:#a9a49c">Newsletter abbestellen</a> ·
           Made2Meant GmbH · Franz-Broschek-Platz 5a · 2514 Möllersdorf · Österreich
         </p>

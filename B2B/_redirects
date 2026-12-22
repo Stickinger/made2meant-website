@@ -1,0 +1,11 @@
+# Diese Seite läuft auf made2meant.com. Dort lag früher der Babyshop, der jetzt auf tinkertraum.com liegt.
+# Damit alte Google-Links und Lesezeichen nicht ins Leere gehen:
+
+# Die alte Anfrage-Seite war für Firmenkunden gedacht -> Formular auf dieser Seite
+/anfrage       /#anfrage  301
+/anfrage.html  /#anfrage  301
+
+# Alles andere, das es hier nicht als Datei gibt (Produkte, Shop, Korb, Ratgeber, Konto, AGB ...),
+# geht mit gleichem Pfad zum Babyshop. Angaben hinter dem Fragezeichen (z. B. ?slug=) bleiben erhalten.
+# Ohne "!" am Ende: die eigenen Seiten und Dateien dieser Seite haben Vorrang.
+/*  https://tinkertraum.com/:splat  301

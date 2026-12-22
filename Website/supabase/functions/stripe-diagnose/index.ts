@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — Stripe-Diagnose (NUR LESEND, nur für Admins)
+// Tinkertraum — Stripe-Diagnose (NUR LESEND, nur für Admins)
 // Zeigt, in welcher Umgebung der Key läuft, welche Webhooks Stripe dort
 // kennt, ob Zahlungs-Events an einen Webhook geschickt wurden und wie die
 // letzten Bestellungen in der DB stehen. Gibt KEINE Schlüssel aus.

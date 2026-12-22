@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — Stripe Checkout Session erstellen
+// Tinkertraum — Stripe Checkout Session erstellen
 // Deploy:  supabase functions deploy create-checkout-session
 // Secrets: supabase secrets set STRIPE_SECRET_KEY=sk_live_...
 // (SUPABASE_URL & SUPABASE_SERVICE_ROLE_KEY werden automatisch gesetzt)

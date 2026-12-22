@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — Stripe Webhook (setzt Bestellung auf "bezahlt")
+// Tinkertraum — Stripe Webhook (setzt Bestellung auf "bezahlt")
 // Deploy:  supabase functions deploy stripe-webhook --no-verify-jwt
 // Secrets: supabase secrets set STRIPE_SECRET_KEY=sk_live_...
 //          supabase secrets set STRIPE_WEBHOOK_SECRET=whsec_...

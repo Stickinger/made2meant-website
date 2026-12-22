@@ -1,15 +1,15 @@
 // ============================================================
-// made2meant — Bestell-Mails
+// Tinkertraum — Bestell-Mails
 //   1) Benachrichtigung an den Shop (Empfänger: Admin → Einstellungen)
 //   2) Bestellbestätigung an den Kunden
 //
 // Deploy:  supabase functions deploy notify-order --no-verify-jwt
 // Secrets: RESEND_API_KEY=re_...
-//          ORDER_FROM_EMAIL="made2meant <bestellung@made2meant.com>"
+//          ORDER_FROM_EMAIL="Tinkertraum <bestellung@made2meant.com>"
 //            (Absender — Domain muss bei Resend verifiziert sein, sonst
 //             gehen Mails nur an die eigene Resend-Konto-Adresse)
 //          optional REPLY_TO_EMAIL (Standard: office@made2meant.com)
-//          optional SITE_URL      (Standard: https://made2meant.com)
+//          optional SITE_URL      (Standard: https://tinkertraum.com)
 // Vorher:  customer_notified-Spalte + bank_details (siehe SQL im Chat /
 //          bestellmail-setup.sql)
 //
@@ -42,7 +42,7 @@ async function sendMail(payload: Record<string, unknown>) {
     method: 'POST',
     headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: Deno.env.get('ORDER_FROM_EMAIL') || 'made2meant <onboarding@resend.dev>',
+      from: Deno.env.get('ORDER_FROM_EMAIL') || 'Tinkertraum <onboarding@resend.dev>',
       reply_to: Deno.env.get('REPLY_TO_EMAIL') || 'office@made2meant.com',
       ...payload,
     }),
@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
     if (!order_id) return json({ error: 'order_id fehlt' }, 400)
 
     const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
-    const site = (Deno.env.get('SITE_URL') || 'https://made2meant.com').replace(/\/$/, '')
+    const site = (Deno.env.get('SITE_URL') || 'https://tinkertraum.com').replace(/\/$/, '')
 
     const { data: order, error } = await admin
       .from('orders').select('*, order_items(*, products(image_url))').eq('id', order_id).single()
@@ -197,7 +197,7 @@ Deno.serve(async (req) => {
 
       const mail = await sendMail({
         to: [order.email],
-        subject: `Deine Bestellung ${shortId} bei made2meant`,
+        subject: `Deine Bestellung ${shortId} bei Tinkertraum`,
         text: `Danke${order.first_name ? ', ' + order.first_name : ''}!\n\nWir haben deine Bestellung ${shortId} erhalten und freuen uns, dein Lieblingsstück mit Sorgfalt in Österreich für dich zu besticken.\n\n${payText}\n\nDeine Bestellung:\n${itemsTextFor(true)}\n\n${totalsText}\n\nLieferadresse:\n${addressText}\n\nFragen zu deiner Bestellung? Antworte einfach auf diese E-Mail.\n\nMade2Meant GmbH, Franz-Broschek-Platz 5a, 2514 Möllersdorf, Österreich\n${site}`,
         html: `
           <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1c1c1c">

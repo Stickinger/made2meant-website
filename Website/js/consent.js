@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — Cookie-Einwilligung (§ 165 Abs. 3 TKG 2021, DSGVO)
+// Tinkertraum — Cookie-Einwilligung (§ 165 Abs. 3 TKG 2021, DSGVO)
 //
 // ▸ Hier die IDs eintragen, sobald die Konten bestehen. Leere IDs =
 //   Dienst wird nie geladen. Solange ALLE leer sind, erscheint auch kein

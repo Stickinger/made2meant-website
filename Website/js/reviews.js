@@ -1,5 +1,5 @@
 // ============================================================
-// made2meant — Google-Bewertungen automatisch aktuell halten
+// Tinkertraum — Google-Bewertungen automatisch aktuell halten
 // Holt Sterne, Anzahl und die neuesten Bewertungen von der Server-Funktion
 // „google-reviews". Klappt das nicht (Funktion fehlt, kein Schlüssel, Google
 // nicht erreichbar), bleibt alles so, wie es fest auf der Seite steht.
