@@ -3685,6 +3685,7 @@ function renderOrdersTable() {
           </td>
           <td>
             <button class="btn-sm btn-sm--outline" onclick="viewOrder('${o.id}')">Details</button>
+            <button class="btn-sm btn-sm--danger" style="margin-top:6px" onclick="deleteOrder('${o.id}')">Löschen</button>
           </td>
         </tr>`; }).join('')}
       </tbody>
@@ -3710,6 +3711,21 @@ async function resendConfirmation(orderId, btn) {
   } finally {
     if (btn) btn.disabled = false;
   }
+}
+
+// Bestellung endgültig löschen (z. B. Testbestellungen). Positionen und Reklamationen dazu werden mitgelöscht.
+async function deleteOrder(id) {
+  const o = ordersAll.find(x => x.id === id); if (!o) return;
+  const nr = '#' + id.slice(0, 8).toUpperCase(), wer = [o.first_name, o.last_name].filter(Boolean).join(' ') || o.email || 'ohne Namen';
+  const bezahlt = ['processing', 'shipped', 'delivered'].includes(o.status) && Number(o.total) > 0;
+  let frage = 'Bestellung ' + nr + ' von ' + wer + ' (' + fmt(o.total) + ') endgültig löschen?\n\nDas kann nicht rückgängig gemacht werden.';
+  if (bezahlt) frage += '\n\nAchtung: Diese Bestellung ist bezahlt. Echte Bestellungen brauchst du für die Buchhaltung. Lösche nur Testbestellungen. Für echte Bestellungen nimm lieber den Status „Storniert“.';
+  if (!confirm(frage)) return;
+  const { data, error } = await db.from('orders').delete().eq('id', id).select('id');
+  if (error || !(data || []).length) { alert('Bestellung konnte nicht gelöscht werden' + (error ? ': ' + error.message : '.')); return; }
+  ordersAll = ordersAll.filter(x => x.id !== id);
+  renderOrdersTable(); closeModal('order-modal');
+  if (typeof showToast === 'function') showToast('Bestellung ' + nr + ' gelöscht');
 }
 
 async function updateOrderStatus(id, status) {
