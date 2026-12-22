@@ -1,0 +1,36 @@
+// Beispiel-Fotos: zeigt die Galerie-Fotos aller aktiven Produkte (aus der Shop-Datenbank).
+// Auf /beispiele.html als Raster mit Filter, auf der Startseite als Streifen (#bsp-strip).
+(async function () {
+  const grid = document.getElementById('bsp-grid'), chips = document.getElementById('bsp-chips'), strip = document.getElementById('bsp-strip');
+  if (!grid && !strip) return;
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fail = () => { if (grid) grid.innerHTML = '<p class="bsp-empty">Die Fotos konnten gerade nicht geladen werden. <a href="/shop.html">Zu den Produkten →</a></p>'; if (strip) { const s = strip.closest('section'); if (s) s.style.display = 'none'; } };
+  let prods;
+  try {
+    const { data, error } = await db.from('products').select('slug, name, product_images(url, option_values, sort_order)').eq('active', true).order('name');
+    if (error) throw error;
+    prods = data || [];
+  } catch (_) { return fail(); }
+  // Nur Galerie-Fotos (ohne Farb-Zuordnung) – die Farbvarianten zeigen das unbestickte Stück.
+  const leer = v => !v || !Object.keys(v).length;
+  prods = prods.map(p => ({ slug: p.slug, name: p.name, fotos: (p.product_images || []).filter(i => i.url && leer(i.option_values)).sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0)).map(i => i.url) })).filter(p => p.fotos.length);
+  if (!prods.length) return fail();
+  const item = (p, url, cls) => `<a class="${cls}" href="/product.html?slug=${encodeURIComponent(p.slug)}" data-slug="${esc(p.slug)}"><img src="${esc(url)}" alt="Beispiel: ${esc(p.name)} mit Namen bestickt" loading="lazy" decoding="async" width="260" height="260"><span>${esc(p.name)} gestalten →</span></a>`;
+
+  if (strip) {
+    // je Produkt das erste Foto, höchstens 8
+    strip.innerHTML = prods.slice(0, 8).map(p => item(p, p.fotos[0], 'bsp-tile')).join('');
+  }
+  if (grid) {
+    // Fotos reihum mischen, damit nicht zehnmal dasselbe Produkt untereinander steht
+    const alle = [], max = Math.max(...prods.map(p => p.fotos.length));
+    for (let k = 0; k < max; k++) prods.forEach(p => { if (p.fotos[k]) alle.push([p, p.fotos[k]]); });
+    let aktiv = '';
+    const zeichne = () => {
+      chips.innerHTML = [['', 'Alle']].concat(prods.map(p => [p.slug, p.name])).map(([s, n]) => `<button type="button" class="bsp-chip ${s === aktiv ? 'on' : ''}" data-f="${esc(s)}" aria-pressed="${s === aktiv}">${esc(n)}</button>`).join('');
+      grid.innerHTML = alle.filter(([p]) => !aktiv || p.slug === aktiv).map(([p, u]) => item(p, u, 'bsp-item')).join('');
+    };
+    chips.addEventListener('click', e => { const b = e.target.closest('.bsp-chip'); if (!b) return; aktiv = b.dataset.f; zeichne(); });
+    zeichne();
+  }
+})();
