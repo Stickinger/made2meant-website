@@ -1,0 +1,20 @@
+# Firmenkunden-Seite (made2meant für Firmen)
+
+Eigene, kleine Seite für Firmenkunden. Kein Bau-Schritt, kein Framework: die Dateien werden so ausgeliefert, wie sie hier liegen.
+
+- `index.html` – die ganze Seite (Einstieg, Leistungen, Stick-Probe, Ablauf, Werkstatt, Fragen, Anfrage).
+- `impressum.html` – Impressum, Angaben wie im Shop.
+- `css/b2b.css`, `js/b2b.js` – Look und Verhalten.
+- `js/stitch-font.js`, `assets/schriften/` – die Stickschrift aus dem Shop (Kopie) für die Stick-Probe.
+- `assets/bild/` – Videos und Fotos aus der eigenen Werkstatt (verkleinerte Kopien, Originale liegen in iCloud).
+
+## Anfrage
+Das Formular schickt an dieselbe Supabase-Funktion wie der Shop (`notify-inquiry`). Das Thema beginnt mit „Firmenkunde:“.
+
+## Noch offen (vor dem Start)
+- Bereich „Projekte“ ist ein markierter Platzhalter. Erst mit Freigabe der Kunden füllen, sonst entfernen.
+- Die Seite ist auf „nicht bei Google zeigen“ gestellt: `<meta name="robots">` in beiden HTML-Dateien und `X-Robots-Tag` in `_headers`. Zum Start entfernen.
+- Datenschutz verlinkt auf made2meant.com/datenschutz. Wenn der Babyshop auf Tinkertraum umzieht, Links im Fuß anpassen.
+
+## Netlify
+Neues Projekt aus demselben GitHub-Repo, „Base directory“ = `B2B`. Mehr ist nicht einzustellen (`netlify.toml` liegt hier).

@@ -1,0 +1,6 @@
+# Firmenkunden-Seite. Bei Netlify als eigenes Projekt mit "Base directory" = B2B.
+# Kein Bau nötig: die Dateien werden so ausgeliefert, wie sie hier liegen.
+[build]
+  publish = "."
+  # Nur neu ausliefern, wenn sich in diesem Ordner etwas geändert hat (spart Build-Guthaben)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
