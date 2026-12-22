@@ -31,9 +31,30 @@
   const kopf = $('#kopf'); let alt = scrollY;
   /* Ablauf: der Faden läuft bis zur Mitte des Bildschirms mit */
   const schritte = $('#schritte'), punkte = schritte ? $$('li', schritte) : [];
+  /* Tinkertraum: die Nadel fährt mit dem Scrollen über den Stoff und stickt den Namen */
+  const szene = $('#tinkertraum'), halt = $('#tthalt'), wort = $('#ttwort'), nadel = $('#ttnadel'), stange = $('#ttstange');
+  const grenze = v => Math.max(0, Math.min(1, v));
+  function wortgroesse() {   // Schriftgröße so wählen, dass der Name gut drei Viertel der Breite füllt
+    if (!wort || !wort.firstChild) return;
+    wort.style.fontSize = '100px';
+    wort.style.fontSize = (100 * Math.min(halt.clientWidth * .78, 1150) / wort.offsetWidth).toFixed(1) + 'px';
+  }
+  if (wort && window.M2MStitch) { wort.innerHTML = M2MStitch.html('Tinkertraum', 1, '#A94F2D') || 'Tinkertraum'; wortgroesse(); addEventListener('resize', wortgroesse); }
+  function sticke() {
+    if (!szene || ruhig) return;
+    const r = szene.getBoundingClientRect(), p = grenze(-r.top / (r.height - innerHeight));
+    const q = grenze((p - .04) / .62), t = grenze((p - .72) / .16);   // erst sticken, dann kommt der Text
+    halt.style.setProperty('--q', q.toFixed(4)); halt.style.setProperty('--t', t.toFixed(3));
+    const w = wort.getBoundingClientRect(), h = halt.getBoundingClientRect(), n = nadel.getBoundingClientRect();
+    const x = w.left - h.left + w.width * 1.05 * q, y = w.top - h.top + w.height * (.6 + .12 * Math.sin(q * 30));
+    nadel.style.transform = `translate(${(x - n.width / 2).toFixed(1)}px,${(y - n.height * 1200 / 1210 - t * h.height).toFixed(1)}px)`;
+    const hoch = q <= 0 || q >= 1 ? 1 : (1 + Math.sin(q * 300)) / 2;   // die Nadelstange geht auf und ab
+    stange.setAttribute('transform', 'translate(0,' + (-70 * hoch).toFixed(1) + ')');
+  }
   function rolle() {
     const y = scrollY;
     if (kopf && Math.abs(y - alt) > 4) { kopf.classList.toggle('weg', y > alt && y > 400); kopf.classList.toggle('fest', y > innerHeight * .7); alt = y; }
+    sticke();
     if (schritte) {
       const r = schritte.getBoundingClientRect(), mitte = innerHeight * .55;
       const p = Math.max(0, Math.min(1, (mitte - r.top) / r.height));

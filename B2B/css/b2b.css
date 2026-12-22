@@ -69,6 +69,17 @@ em.t{font-style:italic;color:var(--terra)}
 .band span::after{content:'';display:inline-block;width:.34em;height:.34em;border-radius:50%;background:var(--terra);margin-left:1em;vertical-align:middle}
 @keyframes band{to{transform:translateX(-50%)}}
 
+/* Tinkertraum: Szene bleibt stehen, die Nadel fährt mit dem Scrollen (--q = gestickter Anteil, --t = Text) */
+.szene{height:340vh;margin-top:var(--fuge)}
+.szene__halt{position:sticky;top:var(--fuge);height:calc(100svh - 2*var(--fuge));margin:0 var(--fuge);border-radius:var(--rund);overflow:hidden;background:#EFE6D4 url(/assets/bild/stoff.webp) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(70px,12vh,120px) var(--rand) var(--rand)}
+.szene__halt::after{content:'';position:absolute;inset:14px;border:2px dashed rgba(43,18,14,.26);border-radius:calc(var(--rund) - 8px);pointer-events:none}
+.szene__oben{color:var(--terra-tief);margin-bottom:clamp(18px,4vh,40px)}
+.szene__wort{white-space:nowrap;line-height:1;clip-path:inset(-40% calc((1 - var(--q,0))*105% - 5%) -40% -5%)}
+.szene__text{margin-top:clamp(20px,5vh,54px);max-width:40em;display:grid;justify-items:center;gap:clamp(12px,2vh,20px);opacity:var(--t,0);transform:translateY(calc((1 - var(--t,0))*26px))}
+.szene__text .knopf{margin-top:6px}
+.szene__tipp{position:absolute;left:0;right:0;bottom:clamp(30px,6vh,56px);opacity:calc(1 - var(--q,0)*8);color:var(--espresso)}
+.szene .nadel{position:absolute;left:0;top:0;height:78svh;width:auto;pointer-events:none;will-change:transform;filter:drop-shadow(6px 10px 8px rgba(43,18,14,.28))}
+
 /* Abschnitte */
 .teil{padding:clamp(80px,13vh,170px) var(--rand)}
 .teil>header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:20px 40px;margin-bottom:clamp(40px,7vh,90px);align-items:start}
@@ -208,5 +219,6 @@ em.t{font-style:italic;color:var(--terra)}
   .zeig{opacity:1;transform:none;transition:none}
   .band div{animation:none}
   .probe #stich.neu{animation:none}
+  .szene{height:auto}.szene__halt{position:relative;top:0;height:auto;min-height:70svh;--q:1;--t:1}.szene .nadel,.szene__tipp{display:none}
   .kopf{transition:none}
 }
