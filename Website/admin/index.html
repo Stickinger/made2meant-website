@@ -988,6 +988,11 @@
           <div class="admin-card__body" style="padding:0;"><div id="an-buttons"></div></div>
         </div>
 
+        <div class="admin-card" style="margin-bottom:20px">
+          <div class="admin-card__header"><h3>Produktfarben: angesehen, begonnen, gekauft</h3></div>
+          <div class="admin-card__body" style="padding:0;"><div id="an-colors"></div></div>
+        </div>
+
         <div class="grid-2">
           <div class="admin-card">
             <div class="admin-card__header"><h3>Beliebteste Seiten</h3></div>
@@ -5330,6 +5335,7 @@ async function loadAnalytics() {
 
   // Knöpfe je Seite: Klicks aus der Statistik + Liste aller Knöpfe (admin/knoepfe.json)
   await prepareButtonStats(events, views, normPath, PAGE_NAMES, nameOf);
+  renderColorStats(events, nameOf);
 
   // Kennzahlen
   const kpi = (label, val, sub, cls = '') => `<div class="stat-card ${cls}"><div class="stat-card__label">${label}</div><div class="stat-card__value">${val}</div><div class="stat-card__sub">${sub}</div></div>`;
@@ -5397,6 +5403,26 @@ async function loadAnalytics() {
 
 // ── Alle Knöpfe: geklickt oder nicht? ──
 let anButtons = null, anButtonList = null;
+// Produktfarben je Produkt: Farbe angeklickt (auf der Produktseite), Gestaltung damit begonnen, in den Warenkorb gelegt
+function renderColorStats(events, nameOf) {
+  const box = document.getElementById('an-colors'); if (!box) return;
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const clean = window.m2mButtons ? m2mButtons.clean : (t => t), rows = {};
+  const slugOf = ref => { const m = String(ref || '').match(/[?&]slug=([^&#|]+)/); return m ? decodeURIComponent(m[1]) : ''; };
+  const add = (slug, farbe, i) => { if (!slug || !farbe) return; const k = slug + '|' + farbe.toLowerCase(); (rows[k] = rows[k] || [slug, farbe, 0, 0, 0])[i]++; };
+  events.forEach(e => {
+    const p = String(e.page), ref = String(e.referrer || '');
+    if (p.startsWith('event:click:Farbe ')) add(slugOf(ref), clean(p.slice(12)).slice(6), 2);
+    else if (p.startsWith('event:farbe:start:')) add(slugOf(ref), p.slice(18), 3);
+    else if (p.startsWith('event:farbe:cart:')) add(slugOf(ref) || ref.split('|')[1] || '', p.slice(17), 4);
+  });
+  const list = Object.values(rows).sort((a, b) => (nameOf[a[0]] || a[0]).localeCompare(nameOf[b[0]] || b[0], 'de') || (b[3] + b[2]) - (a[3] + a[2]));
+  const hint = '<p style="padding:10px 16px;margin:0;font-size:.76rem;color:var(--color-muted)">„Angeklickt“ zählt Klicks auf eine Farbe auf der Produktseite. Die Farbe, die beim Öffnen schon ausgewählt ist, wird dabei nicht gezählt. „Gestaltung begonnen“ und „In den Warenkorb“ werden erst seit dem Einbau am 22.12.2026 gezählt.</p>';
+  box.innerHTML = (list.length ? `<div style="max-height:460px;overflow:auto"><table class="data-table"><thead><tr><th>Produkt</th><th>Farbe</th><th>Angeklickt</th><th>Gestaltung begonnen</th><th>In den Warenkorb</th></tr></thead><tbody>${list.map(r =>
+    `<tr><td style="font-size:.82rem">${esc(nameOf[r[0]] || r[0])}</td><td>${esc(r[1])}</td><td>${r[2] ? `<strong>${r[2]}</strong>` : '–'}</td><td>${r[3] ? `<strong>${r[3]}</strong>` : '–'}</td><td>${r[4] ? `<strong>${r[4]}</strong>` : '–'}</td></tr>`).join('')}</tbody></table></div>`
+    : '<div class="empty-state"><p>Im gewählten Zeitraum wurde noch keine Farbe gezählt.</p></div>') + hint;
+}
+
 async function prepareButtonStats(events, views, normPath, PAGE_NAMES, nameOf) {
   if (!anButtonList) {
     try { const r = await fetch('/admin/knoepfe.json', { cache: 'no-store' }); if (r.ok) anButtonList = await r.json(); } catch (_) {}

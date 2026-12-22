@@ -1742,6 +1742,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       bldViewport(); builderShow();
       loadOtherProducts();
       if (window.m2mTrack) m2mTrack('builder', 'open');
+      // Mit welcher Produktfarbe wird die Gestaltung begonnen? (Statistik im Admin → Produktfarben)
+      if (window.m2mTrack && cfg.capColor) m2mTrack('farbe', 'start:' + cfg.capColor);
     }
     function closeBuilder() {
       const el = document.getElementById('builder'); if (!el) return;

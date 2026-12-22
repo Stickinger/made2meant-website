@@ -53,6 +53,11 @@ function addToCart(product, options = {}) {
 
   saveCart(cart);
   if (window.m2mTrack) m2mTrack('cart', product.slug || product.name || product.id);
+  // Produktfarbe mitzählen (Statistik im Admin → Produktfarben)
+  try {
+    const farbe = options && typeof options === 'object' && Object.entries(options).find(([k]) => /^(farbe|kappe)/i.test(k));
+    if (farbe && window.m2mTrack) m2mTrack('farbe', 'cart:' + farbe[1], '|' + (product.slug || ''));
+  } catch (_) {}
   m2mPixel('AddToCart', {
     content_ids: [String(product.id || product.slug)], content_name: product.name || '',
     content_type: 'product', value: Number(product.price) || 0, currency: 'EUR',
