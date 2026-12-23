@@ -648,6 +648,9 @@
       <a href="#" onclick="showTab('faq',this)">
         <span class="icon">❓</span> FAQ
       </a>
+      <a href="#" onclick="showTab('b2b',this)">
+        <span class="icon">🏢</span> Firmen-Website
+      </a>
 
       <div class="admin-nav-section">Analyse</div>
       <a href="#" onclick="showTab('revenue',this)">
@@ -1108,6 +1111,28 @@
               <button class="btn-sm btn-sm--primary" onclick="saveFx(this, () => saveFaqAdmin(), 'FAQ gespeichert')">FAQ speichern</button>
               <a class="btn-sm btn-sm--outline" href="/faq.html" target="_blank" rel="noopener">FAQ-Seite ansehen</a>
               <span id="faq-msg" style="font-size:0.85rem;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════ FIRMEN-WEBSITE (B2B) ══════════ -->
+      <div id="tab-b2b" class="tab-panel">
+        <div class="page-header"><h2>Firmen-Website</h2></div>
+        <div class="admin-card" style="max-width:860px;">
+          <div class="admin-card__header">
+            <h3>Inhalte der Firmen-Website</h3>
+            <span style="font-size:0.75rem;color:var(--color-muted)">Videos, Bilder, Texte, Projekte, Katalog</span>
+          </div>
+          <div class="admin-card__body">
+            <p style="color:var(--color-muted); font-size:0.88rem; margin-bottom:18px;">
+              Hier änderst du die Inhalte der Firmen-Website (Stickerei für Firmen). Wo du nichts einträgst, bleibt der Standard der Seite stehen.
+              Geändert wird erst mit „Speichern“.
+            </p>
+            <div id="b2b-body"><p style="color:var(--color-muted);font-size:0.85rem;">Wird geladen …</p></div>
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:22px; border-top:1px solid var(--color-border); padding-top:16px;">
+              <button class="btn-sm btn-sm--primary" onclick="saveFx(this, () => saveB2b(), 'Firmen-Website gespeichert')">Speichern</button>
+              <span id="b2b-msg" style="font-size:0.85rem;"></span>
             </div>
           </div>
         </div>
@@ -1628,6 +1653,7 @@ function showTab(name, link) {
   if (name === 'images')     loadSiteImages();
   if (name === 'recs')       loadHomeRecs();
   if (name === 'faq')        loadFaqAdmin();
+  if (name === 'b2b')        loadB2b();
   if (name === 'settings')   loadSettings();
 }
 
@@ -5115,6 +5141,99 @@ async function saveFaqAdmin() {
   if (error) return say('Fehler: ' + error.message);
   document.getElementById('faq-note').textContent = '';
   return say('✓ Gespeichert – die FAQ sind jetzt live.', true);
+}
+
+// ══════════════════════════════════════════
+// FIRMEN-WEBSITE (B2B) – settings.site_images.b2b = { medien:{firma,tinkertraum,werkstatt}, texte:{…}, projekte:[{img,titel,text}], katalog:{by284:…} }
+// Liegt im selben Eintrag wie die Website-Bilder, weil nur der öffentlich lesbar ist. Die Firmen-Website lädt ihn über js/inhalt.js.
+// ══════════════════════════════════════════
+const B2B_MEDIEN = [['firma', 'Karte „Für Firmen“ (ganz oben links)'], ['tinkertraum', 'Karte „Tinkertraum“ (ganz oben rechts)'], ['werkstatt', 'Werkstatt']];
+const B2B_TEXTE = [["karte1_klein", "Karte Firmen: kleine Zeile", "Für Firmen. Ab 1 Stück."], ["karte1_titel", "Karte Firmen: Titel", "Dein Logo, gestickt"], ["karte2_klein", "Karte Tinkertraum: kleine Zeile", "Unsere Babymarke."], ["karte2_titel", "Karte Tinkertraum: Titel", "Tinkertraum"], ["satz_klein", "Einleitung: kleine Zeile", "Gestickt, nicht gedruckt"], ["satz_gross", "Einleitung: großer Satz", "Wir sticken dein Logo auf Arbeitskleidung, Handtücher und *Geschenke mit Namen.*"], ["satz_text", "Einleitung: Erklärtext", "Das Garn wird mit tausenden Stichen direkt in den Stoff gearbeitet. Deshalb löst sich nichts ab, bricht nichts und wäscht sich nichts aus. Gestickt wird in unserer eigenen Werkstatt in Möllersdorf, rund 20 Minuten südlich von Wien."], ["branchen_titel", "Branchen: Überschrift", "Für wen dürfen wir sticken? Wähl deine Branche – die Anfrage ist dann schon vorbereitet."], ["leistungen_titel", "Leistungen: Überschrift", "Vom einzelnen Polo bis zur ganzen Lieferung Handtücher: Wir sticken ab 1 Stück. Sag uns, was du brauchst – du bekommst ein eigenes Angebot."], ["katalog_titel", "Katalog: Überschrift", "Du hast noch kein Textil? Such dir eins aus – wir besticken es mit deinem Logo oder mit Namen."], ["werkstatt_titel", "Werkstatt: Überschrift", "Industrie-Maschinen. Und zwei Augen, die jedes Stück *ansehen.*"], ["projekte_titel", "Projekte: Überschrift", "Schau, für wen wir schon gestickt haben."], ["schluss_titel", "Anfrage: Überschrift", "Du hast eine Idee?"], ["schluss_text", "Anfrage: Text darunter", "Erzähl sie uns. Ein paar Zeilen reichen, wir melden uns per E-Mail mit einem Angebot."]];
+const B2B_KATALOG = [['by284','Fluffy Hoody'],['by289','Ladies Fluffy Hoody'],['by011','Heavy Hoody'],['bybb001','Basic Hoody'],['by286','Fluffy Sweatpants'],['by288','Fluffy Track Sweatpants'],['by291','Ladies Fluffy Sweatpants'],['by315','Kids Fluffy Hoody'],['by317','Kids Fluffy Sweatpants']];
+let b2b = { medien: {}, texte: {}, projekte: [], katalog: {} };
+const b2bFilm = u => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u || '');
+
+async function loadB2b() {
+  const { data, error } = await db.from('settings').select('value').eq('key', 'site_images').maybeSingle();
+  if (error) { document.getElementById('b2b-body').innerHTML = '<p style="color:#b91c1c;font-size:0.85rem;">Konnte nicht geladen werden: ' + esc(error.message) + '</p>'; return; }
+  const v = (data && data.value && data.value.b2b) || {};
+  b2b = {
+    medien: (v.medien && typeof v.medien === 'object') ? { ...v.medien } : {},
+    texte: (v.texte && typeof v.texte === 'object') ? { ...v.texte } : {},
+    projekte: Array.isArray(v.projekte) ? v.projekte.map(p => ({ img: p.img || '', titel: p.titel || '', text: p.text || '' })) : [],
+    katalog: (v.katalog && typeof v.katalog === 'object') ? { ...v.katalog } : {},
+  };
+  renderB2b();
+}
+
+// Eingaben aus den Feldern in den Zwischenstand übernehmen (vor jedem Neuzeichnen und vor dem Speichern)
+function b2bSync() {
+  document.querySelectorAll('#b2b-body [data-b2b-text]').forEach(el => { b2b.texte[el.dataset.b2bText] = el.value; });
+  document.querySelectorAll('#b2b-body [data-b2b-proj]').forEach(el => { const p = b2b.projekte[+el.dataset.b2bProj]; if (p) p[el.dataset.feld] = el.value; });
+}
+
+function b2bThumb(u) {
+  if (!u) return '<div style="width:96px;height:72px;border:1px dashed var(--color-border);border-radius:8px;display:grid;place-items:center;font-size:0.7rem;color:var(--color-muted);flex:none;">Standard</div>';
+  return b2bFilm(u)
+    ? '<video src="' + esc(u) + '" muted playsinline preload="metadata" style="width:96px;height:72px;object-fit:cover;border-radius:8px;flex:none;background:#000;"></video>'
+    : '<img src="' + esc(u) + '" alt="" style="width:96px;height:72px;object-fit:cover;border-radius:8px;flex:none;background:#fff;">';
+}
+function b2bSlot(art, key, label, u, accept) {
+  return '<div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--color-border);">' + b2bThumb(u) +
+    '<div style="flex:1;min-width:0;"><div style="font-size:0.88rem;font-weight:600;">' + esc(label) + '</div>' +
+    '<div style="font-size:0.75rem;color:var(--color-muted);">' + (u ? 'Eigene Datei hinterlegt' : 'Es gilt der Standard der Seite') + '</div></div>' +
+    '<label class="btn-sm btn-sm--outline" style="cursor:pointer;">Hochladen<input type="file" accept="' + accept + '" style="display:none" onchange="b2bUpload(\'' + art + '\',\'' + key + '\',this.files[0])"></label>' +
+    (u ? '<button type="button" class="btn-sm btn-sm--outline" onclick="b2bReset(\'' + art + '\',\'' + key + '\')">Standard</button>' : '') + '</div>';
+}
+
+function renderB2b() {
+  const feld = 'width:100%;padding:8px 10px;border:1px solid var(--color-border);border-radius:8px;font:inherit;font-size:0.88rem;';
+  const kopf = t => '<div class="isec__grp" style="margin-top:22px;">' + t + '</div>';
+  let h = kopf('Videos und Bilder') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 6px">Video (MP4, MOV) oder Bild. Hochformat passt für die zwei Karten oben am besten.</p>';
+  h += B2B_MEDIEN.map(([k, l]) => b2bSlot('medien', k, l, b2b.medien[k], 'image/*,video/*')).join('');
+  h += kopf('Texte') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 10px">Leer lassen = Standardtext (steht grau im Feld). Ein Wort zwischen zwei Sternen, z. B. *Namen*, wird in Terracotta gezeigt.</p>';
+  h += B2B_TEXTE.map(([k, l, std]) => '<label style="display:block;font-size:0.8rem;font-weight:600;margin:10px 0 4px;">' + esc(l) + '</label>' +
+    '<textarea data-b2b-text="' + k + '" rows="' + (std.length > 90 ? 3 : 1) + '" maxlength="600" placeholder="' + esc(std) + '" style="' + feld + 'resize:vertical;">' + esc(b2b.texte[k] || '') + '</textarea>').join('');
+  h += kopf('Projekte') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 10px">Fotos von Firmenaufträgen. Solange hier nichts steht, zeigt die Seite drei Platzhalter. Bitte nur Kunden zeigen, die zugestimmt haben.</p>';
+  h += b2b.projekte.map((p, i) => '<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--color-border);">' + b2bThumb(p.img) +
+    '<div style="flex:1;min-width:0;display:grid;gap:6px;">' +
+    '<input data-b2b-proj="' + i + '" data-feld="titel" maxlength="120" placeholder="Name des Kunden oder Projekts" value="' + esc(p.titel) + '" style="' + feld + '">' +
+    '<input data-b2b-proj="' + i + '" data-feld="text" maxlength="300" placeholder="Kurzer Satz, z. B. 40 Schürzen mit Logo" value="' + esc(p.text) + '" style="' + feld + '"></div>' +
+    '<div style="display:grid;gap:6px;"><label class="btn-sm btn-sm--outline" style="cursor:pointer;">Foto<input type="file" accept="image/*" style="display:none" onchange="b2bUpload(\'projekte\',' + i + ',this.files[0])"></label>' +
+    '<button type="button" class="btn-sm btn-sm--outline" onclick="b2bProjDel(' + i + ')">Entfernen</button></div></div>').join('');
+  h += '<button type="button" class="btn-sm btn-sm--outline" style="margin-top:10px" onclick="b2bProjAdd()">+ Projekt hinzufügen</button>';
+  h += kopf('Katalog-Fotos') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 6px">Eigenes Produktfoto je Textil (Hochformat, heller Hintergrund). Gilt für Startseite und Katalog-Seite, nicht für das PDF.</p>';
+  h += B2B_KATALOG.map(([k, l]) => b2bSlot('katalog', k, l + ' (' + k.toUpperCase() + ')', b2b.katalog[k], 'image/*')).join('');
+  document.getElementById('b2b-body').innerHTML = h;
+}
+
+async function b2bUpload(art, key, file) {
+  if (!file) return;
+  b2bSync();
+  const url = art === 'medien' ? await uploadSiteMedia(file) : await uploadToStorage(file);
+  if (!url) return;
+  if (art === 'projekte') { if (b2b.projekte[key]) b2b.projekte[key].img = url; } else b2b[art][key] = url;
+  renderB2b();
+}
+function b2bReset(art, key) { b2bSync(); delete b2b[art][key]; renderB2b(); }
+function b2bProjAdd() { b2bSync(); b2b.projekte.push({ img: '', titel: '', text: '' }); renderB2b(); }
+function b2bProjDel(i) { b2bSync(); b2b.projekte.splice(i, 1); renderB2b(); }
+
+async function saveB2b() {
+  const msg = document.getElementById('b2b-msg');
+  const say = (t, ok) => { msg.textContent = t; msg.style.color = ok ? '#2D8659' : '#b91c1c'; return !!ok; };
+  b2bSync();
+  const sauber = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, String(v || '').trim()]).filter(([, v]) => v));
+  const projekte = b2b.projekte.map(p => ({ img: (p.img || '').trim(), titel: (p.titel || '').trim(), text: (p.text || '').trim() })).filter(p => p.img || p.titel || p.text);
+  for (const p of projekte) if (!p.img) return say('Projekt „' + (p.titel || 'ohne Namen') + '“: Das Foto fehlt.');
+  const wert = { medien: sauber(b2b.medien), texte: sauber(b2b.texte), projekte, katalog: sauber(b2b.katalog) };
+  // Im selben Eintrag liegen auch die Website-Bilder und FAQ des Shops – alles andere unverändert lassen
+  const { data: cur, error: readErr } = await db.from('settings').select('value').eq('key', 'site_images').maybeSingle();
+  if (readErr) return say('Fehler: ' + readErr.message);
+  const value = { ...((cur && cur.value) || {}), b2b: wert };
+  const { error } = await db.from('settings').upsert({ key: 'site_images', value, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+  if (error) return say('Fehler: ' + error.message);
+  return say('✓ Gespeichert – die Firmen-Website zeigt es jetzt.', true);
 }
 
 async function loadHomeRecs() {

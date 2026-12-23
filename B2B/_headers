@@ -2,7 +2,7 @@
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://xqeedhnajvftvcsjzfly.supabase.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://xqeedhnajvftvcsjzfly.supabase.co; media-src 'self' https://xqeedhnajvftvcsjzfly.supabase.co; connect-src 'self' https://xqeedhnajvftvcsjzfly.supabase.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
   # ENTWURF: nicht bei Google zeigen. Vor dem Start diese Zeile entfernen.
   X-Robots-Tag: noindex, nofollow
 /assets/fonts/*

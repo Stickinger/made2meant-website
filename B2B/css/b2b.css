@@ -150,6 +150,11 @@ em.t{font-style:italic;color:var(--terra)}
 /* Platzhalter: klar markiert, damit nichts Erfundenes online geht */
 .platz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--fuge)}
 .platz div{aspect-ratio:4/3;border:var(--linie) dashed var(--terra-tief);border-radius:var(--rund) var(--rund) var(--rund) 0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:clamp(16px,2vw,26px);color:var(--terra-tief)}
+.projekt{margin:0;display:grid;gap:10px;align-content:start}
+.projekt img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--rund) var(--rund) var(--rund) 0}
+.projekt figcaption{display:grid;gap:2px}
+.projekt b{font:700 .95rem/1.25 var(--sans);letter-spacing:.05em;text-transform:uppercase}
+.projekt span{font-size:.95rem;opacity:.8}
 .platz span{font-size:.98rem;max-width:18em}
 
 /* Fragen */
