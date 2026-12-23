@@ -32,6 +32,7 @@
   $$('.pfeile button').forEach(b => b.addEventListener('click', () => {
     const karte = $('li', reihe); reihe.scrollBy({ left: Number(b.dataset.richtung) * (karte.offsetWidth + 12), behavior: ruhig ? 'auto' : 'smooth' });
   }));
+  $$('[data-branche]').forEach(a => a.addEventListener('click', () => { const s = $('#f-branche'); if (s) s.value = a.dataset.branche; }));
   $$('[data-thema]').forEach(a => a.addEventListener('click', () => { const s = $('#f-thema'); if (s) s.value = a.dataset.thema; }));
 
   /* ── Nadel-Szene: Der Name wird entlang der echten Striche gestickt, so weit wie gescrollt ist ── */
@@ -136,7 +137,7 @@
     if (!form.checkValidity()) { form.reportValidity(); return; }
     const d = Object.fromEntries(new FormData(form).entries());
     Object.keys(d).forEach(k => d[k] = String(d[k]).trim());
-    d.topic = 'Firmenkunde: ' + d.topic; d.elapsed = Date.now() - offen;
+    d.topic = 'Firmenkunde' + (d.branche ? ' (' + d.branche + ')' : '') + ': ' + d.topic; delete d.branche; d.elapsed = Date.now() - offen;
     knopf.disabled = true; schrift.textContent = 'Wird gesendet …'; meldung.textContent = '';
     try {
       const r = await fetch(URL_ANFRAGE, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SCHLUESSEL, Authorization: 'Bearer ' + SCHLUESSEL }, body: JSON.stringify(d) });

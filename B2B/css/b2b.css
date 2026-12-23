@@ -112,6 +112,17 @@ em.t{font-style:italic;color:var(--terra)}
 /* Abschnitt hell */
 .teil{padding:clamp(80px,13vh,160px) var(--rand)}
 .teil .vorspann{padding:0}
+/* Branchen: Kacheln im Umriss, springen zur Anfrage */
+.faecher{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--fuge)}
+.fach{position:relative;display:flex;flex-direction:column;gap:10px;height:100%;min-height:clamp(150px,19vh,190px);padding:20px 62px 20px 22px;border:var(--linie) solid var(--espresso);border-radius:var(--rund) var(--rund) var(--rund) 0;text-decoration:none;transition:background .3s,color .3s}
+.fach b{font:700 1.02rem/1.25 var(--sans);letter-spacing:.05em;text-transform:uppercase;hyphens:auto}
+.fach span{font-size:.98rem;line-height:1.45;opacity:.8}
+.fach i{position:absolute;right:14px;top:14px;width:32px;height:32px;border:var(--linie) solid currentColor;border-radius:50%;display:grid;place-items:center;transition:transform .4s var(--weich)}
+.fach i svg{width:14px;height:14px}
+.fach:hover,.fach:focus-visible{background:var(--espresso);color:var(--hell)}
+.fach:hover i{transform:rotate(-45deg)}
+@media(max-width:1100px){.faecher{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.faecher{grid-template-columns:minmax(0,1fr)}.fach{min-height:0}}
 .zeig{opacity:0;transform:translateY(30px);transition:opacity .8s var(--weich),transform .8s var(--weich);transition-delay:var(--v,0ms)}
 .zeig.da{opacity:1;transform:none}
 
