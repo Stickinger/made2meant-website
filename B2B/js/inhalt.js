@@ -26,6 +26,7 @@
       if (istFilm(u)) { v.removeAttribute('poster'); v.dataset.film = u; if (v.src) { v.src = u; v.play().catch(() => {}); } }
       else { delete v.dataset.film; v.pause(); v.removeAttribute('src'); v.poster = u; v.load(); }
     });
+    document.querySelectorAll('img[data-m]').forEach(img => { const u = medien[img.dataset.m]; if (erlaubt(u) && !istFilm(u)) img.src = u; });
     document.querySelectorAll('img[data-k]').forEach(img => { const u = katalog[img.dataset.k]; if (erlaubt(u)) img.src = u; });
     const liste = document.getElementById('projektliste');
     const projekte = (Array.isArray(b.projekte) ? b.projekte : []).filter(p => p && erlaubt(p.img)).slice(0, 12);

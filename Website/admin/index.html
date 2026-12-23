@@ -5148,6 +5148,7 @@ async function saveFaqAdmin() {
 // Liegt im selben Eintrag wie die Website-Bilder, weil nur der öffentlich lesbar ist. Die Firmen-Website lädt ihn über js/inhalt.js.
 // ══════════════════════════════════════════
 const B2B_MEDIEN = [['firma', 'Karte „Für Firmen“ (ganz oben links)'], ['tinkertraum', 'Karte „Tinkertraum“ (ganz oben rechts)'], ['werkstatt', 'Werkstatt']];
+const B2B_BILDER = [['beispiel1', 'Beispielbild 1 (unter dem Einleitungssatz)'], ['beispiel2', 'Beispielbild 2'], ['beispiel3', 'Beispielbild 3'], ['beispiel4', 'Beispielbild 4']];
 const B2B_TEXTE = [["karte1_klein", "Karte Firmen: kleine Zeile", "Für Firmen. Ab 1 Stück."], ["karte1_titel", "Karte Firmen: Titel", "Dein Logo, gestickt"], ["karte2_klein", "Karte Tinkertraum: kleine Zeile", "Unsere Babymarke."], ["karte2_titel", "Karte Tinkertraum: Titel", "Tinkertraum"], ["satz_klein", "Einleitung: kleine Zeile", "Gestickt, nicht gedruckt"], ["satz_gross", "Einleitung: großer Satz", "Wir sticken dein Logo auf Arbeitskleidung, Handtücher und *Geschenke mit Namen.*"], ["satz_text", "Einleitung: Erklärtext", "Das Garn wird mit tausenden Stichen direkt in den Stoff gearbeitet. Deshalb löst sich nichts ab, bricht nichts und wäscht sich nichts aus. Gestickt wird in unserer eigenen Werkstatt in Möllersdorf, rund 20 Minuten südlich von Wien."], ["branchen_titel", "Branchen: Überschrift", "Für wen dürfen wir sticken? Wähl deine Branche – die Anfrage ist dann schon vorbereitet."], ["leistungen_titel", "Leistungen: Überschrift", "Vom einzelnen Polo bis zur ganzen Lieferung Handtücher: Wir sticken ab 1 Stück. Sag uns, was du brauchst – du bekommst ein eigenes Angebot."], ["katalog_titel", "Katalog: Überschrift", "Du hast noch kein Textil? Such dir eins aus – wir besticken es mit deinem Logo oder mit Namen."], ["werkstatt_titel", "Werkstatt: Überschrift", "Industrie-Maschinen. Und zwei Augen, die jedes Stück *ansehen.*"], ["projekte_titel", "Projekte: Überschrift", "Schau, für wen wir schon gestickt haben."], ["schluss_titel", "Anfrage: Überschrift", "Du hast eine Idee?"], ["schluss_text", "Anfrage: Text darunter", "Erzähl sie uns. Ein paar Zeilen reichen, wir melden uns per E-Mail mit einem Angebot."]];
 const B2B_KATALOG = [['by284','Fluffy Hoody'],['by289','Ladies Fluffy Hoody'],['by011','Heavy Hoody'],['bybb001','Basic Hoody'],['by286','Fluffy Sweatpants'],['by288','Fluffy Track Sweatpants'],['by291','Ladies Fluffy Sweatpants'],['by315','Kids Fluffy Hoody'],['by317','Kids Fluffy Sweatpants']];
 let b2b = { medien: {}, texte: {}, projekte: [], katalog: {} };
@@ -5191,6 +5192,8 @@ function renderB2b() {
   const kopf = t => '<div class="isec__grp" style="margin-top:22px;">' + t + '</div>';
   let h = kopf('Videos und Bilder') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 6px">Video (MP4, MOV) oder Bild. Hochformat passt für die zwei Karten oben am besten.</p>';
   h += B2B_MEDIEN.map(([k, l]) => b2bSlot('medien', k, l, b2b.medien[k], 'image/*,video/*')).join('');
+  h += '<p style="font-size:0.8rem;color:var(--color-muted);margin:14px 0 6px">Die vier Beispielbilder unter dem Einleitungssatz: nur Bilder, am besten Hochformat.</p>';
+  h += B2B_BILDER.map(([k, l]) => b2bSlot('medien', k, l, b2b.medien[k], 'image/*')).join('');
   h += kopf('Texte') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 10px">Leer lassen = Standardtext (steht grau im Feld). Ein Wort zwischen zwei Sternen, z. B. *Namen*, wird in Terracotta gezeigt.</p>';
   h += B2B_TEXTE.map(([k, l, std]) => '<label style="display:block;font-size:0.8rem;font-weight:600;margin:10px 0 4px;">' + esc(l) + '</label>' +
     '<textarea data-b2b-text="' + k + '" rows="' + (std.length > 90 ? 3 : 1) + '" maxlength="600" placeholder="' + esc(std) + '" style="' + feld + 'resize:vertical;">' + esc(b2b.texte[k] || '') + '</textarea>').join('');
@@ -5210,7 +5213,7 @@ function renderB2b() {
 async function b2bUpload(art, key, file) {
   if (!file) return;
   b2bSync();
-  const url = art === 'medien' ? await uploadSiteMedia(file) : await uploadToStorage(file);
+  const url = (art === 'medien' && !/^beispiel/.test(key)) ? await uploadSiteMedia(file) : await uploadToStorage(file);
   if (!url) return;
   if (art === 'projekte') { if (b2b.projekte[key]) b2b.projekte[key].img = url; } else b2b[art][key] = url;
   renderB2b();

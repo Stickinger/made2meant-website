@@ -33,7 +33,7 @@
 </header>
 
 <nav class="leiste" id="leiste" aria-label="Schnellzugriff">
-  <a href="#leistungen">Leistungen</a><a href="#tinkertraum">Tinkertraum</a><a href="#anfrage">Anfrage</a>
+  <a href="#leistungen">Leistungen</a><a href="#katalog">Katalog</a><a href="#anfrage">Anfrage</a>
 </nav>
 
 <main id="inhalt">
@@ -53,10 +53,10 @@
       <div><p class="klein" data-t="karte1_klein">Für Firmen. Ab 1 Stück.</p><h2 data-t="karte1_titel">Dein Logo, gestickt</h2></div>
       <span class="knopf knopf--breit">Anfrage stellen <i><svg><use href="#pfeil"/></svg></i></span>
     </a>
-    <a class="karte" href="#tinkertraum">
+    <a class="karte" href="https://tinkertraum.com/" target="_blank" rel="noopener">
       <video muted loop playsinline preload="metadata" poster="/assets/bild/tinkertraum.webp" data-film="/assets/bild/tinkertraum.mp4" data-m="tinkertraum" aria-hidden="true"></video>
       <div><p class="klein" data-t="karte2_klein">Unsere Babymarke.</p><h2 data-t="karte2_titel">Tinkertraum</h2></div>
-      <span class="knopf knopf--breit">Mehr über Tinkertraum <i><svg><use href="#pfeil"/></svg></i></span>
+      <span class="knopf knopf--breit">Zum Babyshop <i><svg><use href="#pfeil"/></svg></i></span>
     </a>
   </section>
 
@@ -65,6 +65,12 @@
     <p class="klein zeig" data-t="satz_klein">Gestickt, nicht gedruckt</p>
     <h2 class="satz__gross zeig" data-t="satz_gross">Wir sticken dein Logo auf Arbeitskleidung, Handtücher und <em>Geschenke mit Namen.</em></h2>
     <p class="fliess zeig" style="--v:100ms" data-t="satz_text">Das Garn wird mit tausenden Stichen direkt in den Stoff gearbeitet. Deshalb löst sich nichts ab, bricht nichts und wäscht sich nichts aus. Gestickt wird in unserer eigenen Werkstatt in Möllersdorf, rund 20 Minuten südlich von Wien.</p>
+    <div class="proben" aria-label="Beispiele aus unserer Stickerei">
+      <figure class="zeig" style="--v:0ms"><img src="/assets/bild/beispiel1.webp" data-m="beispiel1" alt="Name „Florian“ mit Burg, gestickt auf Musselin" width="900" height="1125" loading="lazy"></figure>
+      <figure class="zeig" style="--v:80ms"><img src="/assets/bild/beispiel2.webp" data-m="beispiel2" alt="Stickmaschine bei der Arbeit" width="900" height="1125" loading="lazy"></figure>
+      <figure class="zeig" style="--v:160ms"><img src="/assets/bild/beispiel3.webp" data-m="beispiel3" alt="Name „Elina“ mit Reh und Hase, gestickt auf Frottee" width="900" height="1125" loading="lazy"></figure>
+      <figure class="zeig" style="--v:240ms"><img src="/assets/bild/beispiel4.webp" data-m="beispiel4" alt="Name „Theo“ mit Hase, gestickt auf einer Rippstrick-Haube" width="900" height="1125" loading="lazy"></figure>
+    </div>
   </section>
 
   <!-- Branchen -->
@@ -137,41 +143,6 @@
       <li><a class="brett" href="/katalog.html#by317"><img src="/assets/katalog/by317.webp" data-k="by317" alt="Kids Fluffy Sweatpants" width="400" height="560" loading="lazy"><b>Kids Fluffy Sweatpants</b><span>Hose · Kinder · 3 Farben</span></a></li>
     </ul>
     <p class="kat__knoepfe zeig"><a class="knopf knopf--voll" href="/katalog.html">Ganzen Katalog ansehen <i><svg><use href="#pfeil"/></svg></i></a><a class="knopf" href="/assets/katalog/made2meant-katalog.pdf" target="_blank" rel="noopener">Katalog als PDF <i><svg><use href="#pfeil"/></svg></i></a></p>
-  </section>
-
-  <!-- Tinkertraum: unsere Babymarke. Die Szene bleibt stehen, beim Scrollen stickt die Nadel den Namen. -->
-  <section class="szene" id="tinkertraum" aria-labelledby="tt-titel">
-    <div class="szene__halt" id="tthalt">
-      <div class="szene__oben">
-        <span class="marke">Unsere Babymarke</span>
-        <span class="szene__zahl" id="ttzahl" aria-hidden="true">000 %</span>
-      </div>
-      <div class="szene__mitte">
-        <div class="szene__wort" id="ttwort" role="img" aria-label="Tinkertraum"></div>
-      </div>
-      <div class="szene__unten">
-        <div>
-          <h2 id="tt-titel">Tinkertraum: für die Kleinsten, aus derselben Werkstatt.</h2>
-          <p class="fliess">Babydecken, Kapuzenhandtücher und Kuscheltiere, bestickt mit dem Namen des Kindes. Gestickt auf denselben Maschinen wie dein Logo.</p>
-        </div>
-        <a class="knopf knopf--voll" href="https://tinkertraum.com/">Zum Babyshop <i><svg><use href="#pfeil"/></svg></i></a>
-      </div>
-      <p class="klein szene__tipp" aria-hidden="true">Scroll weiter – die Nadel stickt mit</p>
-      <svg class="faden" id="ttfaden" aria-hidden="true"><path id="ttfadenweg"/></svg>
-      <svg class="nadel" id="ttnadel" viewBox="-40 -1200 80 1210" aria-hidden="true">
-        <defs>
-          <linearGradient id="stahl"><stop offset="0" stop-color="#5f5b58"/><stop offset=".3" stop-color="#f7f5f2"/><stop offset=".55" stop-color="#b9b5b1"/><stop offset="1" stop-color="#55514e"/></linearGradient>
-          <linearGradient id="stahldunkel"><stop offset="0" stop-color="#2c2928"/><stop offset=".35" stop-color="#77726e"/><stop offset="1" stop-color="#252220"/></linearGradient>
-        </defs>
-        <g><path d="M17 -1200h9v1150q0 12-7 22l-9 14h-9l10-17q6-9 6-19z" fill="url(#stahldunkel)"/><ellipse cx="0" cy="-4" rx="17" ry="6" fill="none" stroke="url(#stahl)" stroke-width="3.4"/></g>
-        <g id="ttstange">
-          <path d="M-7.5 -1200h15v1082h-15z" fill="url(#stahl)"/>
-          <path d="M-12 -120h24v34q0 4-4 4h-16q-4 0-4-4z" fill="url(#stahldunkel)"/><circle cx="6.5" cy="-102" r="3.6" fill="#d9d5d0"/><path d="M4.2 -102h4.6" stroke="#3a3533" stroke-width="1.1"/>
-          <path d="M13 -112h7a4 4 0 0 1 0 8h-7z" fill="none" stroke="url(#stahl)" stroke-width="1.6"/>
-          <path d="M-2.6 -83h5.2v62L0 0l-2.6-21z" fill="url(#stahl)"/><ellipse cx="0" cy="-15" rx=".9" ry="4" fill="#3a2a24"/>
-        </g>
-      </svg>
-    </div>
   </section>
 
   <!-- Ablauf -->
@@ -287,8 +258,6 @@
 </main>
 <p class="zuletzt">© 2026 Made2Meant GmbH</p>
 
-<script src="/js/stitch-font.js"></script>
-<script src="/js/stickwege.js"></script>
 <script src="/js/b2b.js"></script>
 <script src="/js/inhalt.js"></script>
 </body>

@@ -61,8 +61,7 @@ em.t{font-style:italic;color:var(--terra)}
 
 /* Zwei Karten: Firmen und Tinkertraum */
 .zweier{display:grid;grid-template-columns:1fr 1fr;gap:var(--fuge);padding:0 var(--fuge)}
-.karte{position:relative;min-height:clamp(440px,78vh,820px);border-radius:var(--rund) var(--rund) var(--rund) 0;overflow:hidden;background:var(--espresso);color:var(--hell);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,2.4vw,34px);text-decoration:none;isolation:isolate}
-.karte:nth-child(2){border-radius:var(--rund) var(--rund) 0 var(--rund)}
+.karte{position:relative;min-height:clamp(440px,78vh,820px);border-radius:var(--rund);overflow:hidden;isolation:isolate;transform:translateZ(0);background:var(--espresso);color:var(--hell);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,2.4vw,34px);text-decoration:none;isolation:isolate}
 .karte video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--weich)}
 .karte::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(43,18,14,.72) 0,rgba(43,18,14,.05) 38%,rgba(43,18,14,.1) 62%,rgba(43,18,14,.7) 100%)}
 .karte:hover video{transform:scale(1.04)}
@@ -70,12 +69,18 @@ em.t{font-style:italic;color:var(--terra)}
 .karte h2{font:600 clamp(1.6rem,3.3vw,3.1rem)/1.05 var(--sans);text-transform:uppercase;letter-spacing:.01em}
 
 /* Großer Satz */
-.satz{padding:clamp(70px,12vh,140px) var(--rand);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:18px clamp(30px,6vw,110px);align-items:end}
+.satz{padding:clamp(70px,12vh,140px) var(--rand) clamp(30px,5vh,60px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:18px clamp(30px,6vw,110px);align-items:end}
 .satz .klein{grid-column:1/-1;color:var(--terra-tief)}
 .satz__gross{font:500 clamp(1.8rem,3.9vw,3.6rem)/1.14 var(--sans);letter-spacing:-.012em;text-wrap:balance}
 .satz__gross em{font-style:normal;color:var(--terra)}
 .satz .fliess{max-width:30em;padding-bottom:.5em}
+.proben{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--fuge);margin-top:clamp(30px,6vh,70px)}
+.proben figure{margin:0;overflow:hidden;border-radius:var(--rund) var(--rund) var(--rund) 0}
+.proben figure:nth-child(even){margin-top:clamp(16px,3vw,44px)}
+.proben img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .9s var(--weich)}
+.proben figure:hover img{transform:scale(1.04)}
 @media(max-width:900px){.satz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.proben{grid-template-columns:repeat(2,minmax(0,1fr))}.proben figure:nth-child(even){margin-top:22px}}
 
 /* Dunkler Block */
 .dunkel{background:var(--espresso);color:var(--hell);margin:0 var(--fuge);border-radius:var(--rund);padding:clamp(60px,10vh,120px) 0}
