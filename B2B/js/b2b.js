@@ -32,6 +32,9 @@
   $$('.pfeile button').forEach(b => b.addEventListener('click', () => {
     const karte = $('li', reihe); reihe.scrollBy({ left: Number(b.dataset.richtung) * (karte.offsetWidth + 12), behavior: ruhig ? 'auto' : 'smooth' });
   }));
+  // Aus dem Katalog: gewähltes Textil in die Anfrage übernehmen
+  const artikel = new URLSearchParams(location.search).get('artikel');
+  if (artikel) { const t = $('#f-text'), th = $('#f-thema'); if (t && !t.value) t.value = 'Ich interessiere mich für: ' + artikel.slice(0, 120) + '\n'; if (th) th.value = 'Unsere eigenen Textilien besticken'; }
   $$('[data-branche]').forEach(a => a.addEventListener('click', () => { const s = $('#f-branche'); if (s) s.value = a.dataset.branche; }));
   $$('[data-thema]').forEach(a => a.addEventListener('click', () => { const s = $('#f-thema'); if (s) s.value = a.dataset.thema; }));
 

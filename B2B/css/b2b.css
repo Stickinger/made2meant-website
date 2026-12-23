@@ -41,7 +41,7 @@ em.t{font-style:italic;color:var(--terra)}
 .logo{display:block;width:96px;height:42px;background:currentColor;-webkit-mask:url(/assets/bild/logo.svg) left center/contain no-repeat;mask:url(/assets/bild/logo.svg) left center/contain no-repeat}
 .kopf nav{display:flex;gap:clamp(12px,1.6vw,30px);margin:0 auto}
 .kopf nav a,.kopf .knopf{white-space:nowrap}
-@media(max-width:1020px){.kopf nav{display:none}.kopf .knopf{margin-left:auto}}
+@media(max-width:1120px){.kopf nav{display:none}.kopf .knopf{margin-left:auto}}
 .kopf nav a{font:700 .9rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/0 var(--linie) no-repeat;transition:background-size .3s}
 .kopf nav a:hover{background-size:100% var(--linie)}
 
@@ -70,9 +70,12 @@ em.t{font-style:italic;color:var(--terra)}
 .karte h2{font:600 clamp(1.6rem,3.3vw,3.1rem)/1.05 var(--sans);text-transform:uppercase;letter-spacing:.01em}
 
 /* Großer Satz */
-.satz{padding:clamp(90px,16vh,190px) var(--rand);text-align:center;color:var(--terra-tief);display:grid;justify-items:center;gap:clamp(22px,4vh,40px)}
-.satz .laut{max-width:15em}
-.satz .fliess{max-width:38em}
+.satz{padding:clamp(70px,12vh,140px) var(--rand);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:18px clamp(30px,6vw,110px);align-items:end}
+.satz .klein{grid-column:1/-1;color:var(--terra-tief)}
+.satz__gross{font:500 clamp(1.8rem,3.9vw,3.6rem)/1.14 var(--sans);letter-spacing:-.012em;text-wrap:balance}
+.satz__gross em{font-style:normal;color:var(--terra)}
+.satz .fliess{max-width:30em;padding-bottom:.5em}
+@media(max-width:900px){.satz{grid-template-columns:minmax(0,1fr)}}
 
 /* Dunkler Block */
 .dunkel{background:var(--espresso);color:var(--hell);margin:0 var(--fuge);border-radius:var(--rund);padding:clamp(60px,10vh,120px) 0}
@@ -212,4 +215,53 @@ em.t{font-style:italic;color:var(--terra)}
   .szene{height:auto}.szene__halt{position:relative;top:0;height:auto;min-height:80svh;--q:1;--t:1}
   .szene .nadel,.szene .faden,.szene__tipp{display:none}
   .auftakt .wechsel b span,.karte video,.leiste{transition:none}
+}
+
+/* Katalog: Regal auf der Startseite, eigene Seite mit allen Textilien */
+.kat__knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,4vh,36px)}
+.regal{display:flex;gap:var(--fuge);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--rand)*-1);padding:0 var(--rand) 8px;scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding-left:var(--rand)}
+.regal::-webkit-scrollbar{display:none}
+.regal li{flex:none;width:clamp(190px,21vw,270px);scroll-snap-align:start}
+.brett{display:grid;gap:4px;text-decoration:none}
+.brett img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#fff;border:var(--linie) solid var(--espresso);border-radius:var(--rund) var(--rund) var(--rund) 0;padding:14px;margin-bottom:8px;transition:transform .5s var(--weich)}
+.brett:hover img{transform:translateY(-6px)}
+.brett b{font:700 .95rem/1.25 var(--sans);letter-spacing:.05em;text-transform:uppercase}
+.brett span{font-size:.92rem;opacity:.75}
+.kat__auftakt{padding:clamp(50px,10vh,110px) var(--rand) clamp(40px,7vh,80px);display:grid;gap:20px;justify-items:start}
+.kat__auftakt .laut{font-size:clamp(2rem,5vw,4.6rem);max-width:14em}
+.kat__auftakt .kat__knoepfe{margin-top:6px}
+.kat__teil{padding:0 var(--rand) clamp(60px,10vh,120px)}
+.kat__titel{font-size:clamp(1.5rem,3vw,2.6rem);color:var(--terra-tief);padding-top:clamp(26px,5vh,50px);margin-bottom:clamp(18px,3vh,30px);border-top:var(--linie) solid var(--espresso)}
+.kat__vor{margin-bottom:26px}
+.waren{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--fuge);margin-bottom:clamp(30px,6vh,60px)}
+.ware{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(16px,2vw,28px);padding:clamp(14px,1.6vw,22px);border:var(--linie) solid var(--espresso);border-radius:var(--rund) var(--rund) var(--rund) 0;scroll-margin-top:20px;break-inside:avoid}
+.ware__bild{background:#fff;border-radius:calc(var(--rund) - 8px);padding:12px;display:grid;place-items:center;align-self:start}
+.ware__bild img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
+.ware__text{display:grid;gap:10px;align-content:start;justify-items:start}
+.ware__text .klein{opacity:.75}
+.ware__text .mittel{font-size:clamp(1.3rem,1.9vw,1.8rem)}
+.ware__text .knopf{margin-top:6px}
+.tupfer{display:flex;flex-wrap:wrap;gap:6px}
+.tupfer li{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 6px;border:1px solid rgba(43,18,14,.22);border-radius:999px;font-size:.84rem;line-height:1.2}
+.tupfer i{width:15px;height:15px;border-radius:50%;background:var(--f);border:1px solid rgba(43,18,14,.25);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.saetze{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--fuge)}
+.satzkarte{display:grid;gap:10px;align-content:start;justify-items:start;padding:clamp(18px,2vw,26px);background:var(--creme);border-radius:var(--rund) var(--rund) var(--rund) 0;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.satzkarte .mittel{font-size:clamp(1.3rem,1.9vw,1.8rem)}
+.satzkarte .klein{opacity:.75}
+.kat__wissen dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(20px,4vw,60px)}
+.kat__wissen dt{font:700 .8rem/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--terra-tief);margin-bottom:6px}
+@media(max-width:1100px){.waren{grid-template-columns:minmax(0,1fr)}.saetze{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.ware{grid-template-columns:minmax(0,1fr)}.ware__bild{max-width:260px}.saetze,.kat__wissen dl{grid-template-columns:minmax(0,1fr)}.regal li{width:62vw}}
+.nurdruck{display:none}
+@media print{
+  .nurdruck{display:block;padding:6mm 0 0;font-weight:700}.zuletzt{display:none}
+  @page{size:A4;margin:14mm 12mm}
+  body{background:#fff;font-size:11pt}
+  .kat .kopf nav,.kat .kopf .knopf,.kat .knopf,.kat__knoepfe,.zuletzt a{display:none!important}
+  .kat .kopf{border:0;margin:0;padding:0 0 6mm}
+  .kat__auftakt{padding:0 0 8mm}.kat__auftakt .laut{font-size:30pt}
+  .kat__teil{padding:0 0 8mm}.kat__titel{font-size:18pt;break-after:avoid}
+  .waren{grid-template-columns:minmax(0,1fr);gap:5mm}.ware{grid-template-columns:42mm minmax(0,1fr)}
+  .saetze{grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm}
+  .satzkarte a{text-decoration:none}
 }
