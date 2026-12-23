@@ -2,10 +2,11 @@
 
 Eigene, kleine Seite für Firmenkunden. Kein Bau-Schritt, kein Framework: die Dateien werden so ausgeliefert, wie sie hier liegen.
 
-- `index.html` – die ganze Seite (Einstieg, Leistungen, Stick-Probe, Ablauf, Werkstatt, Fragen, Anfrage).
+- `index.html` – die ganze Seite (Einstieg mit Wechselwort, zwei Karten Firmen/Tinkertraum, Leistungen, Nadel-Szene Tinkertraum, Ablauf, Werkstatt, Projekte-Platzhalter, Fragen, Anfrage). Ansprache: „du“.
 - `impressum.html` – Impressum, Angaben wie im Shop.
 - `css/b2b.css`, `js/b2b.js` – Look und Verhalten.
-- `js/stitch-font.js`, `assets/schriften/` – die Stickschrift aus dem Shop (Kopie) für die Stick-Probe.
+- `js/stitch-font.js`, `js/stickwege.js`, `assets/schriften/` – die Stickschrift und ihre Strichführung (Kopien aus `Website/` und `Neu/`) für die Nadel-Szene.
+- `assets/bild/firma.mp4`, `werkstatt.mp4` – eigene Werkstatt-Videos, entsättigt; `tinkertraum.mp4` – Kopie aus `Neu/`. Schrift: nur Nunito.
 - `assets/bild/` – Videos und Fotos aus der eigenen Werkstatt (verkleinerte Kopien, Originale liegen in iCloud).
 
 ## Anfrage

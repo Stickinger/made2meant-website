@@ -35,7 +35,7 @@ export function transform(html, p, own) {
   const url = SITE + '/product.html?slug=' + encodeURIComponent(p.slug || '');
   const title = (p.seo_title && p.seo_title.trim()) || (p.name + ' — Tinkertraum');
   const desc = String((p.seo_description && p.seo_description.trim()) || p.description || (p.name + ' – personalisiert mit Namen, liebevoll in Österreich bestickt.')).slice(0, 160);
-  const img = p.image_url || SITE + '/assets/images/og-made2meant.jpg';
+  const img = p.image_url || SITE + '/assets/images/og-tinkertraum.jpg';
   const ld = {
     '@context': 'https://schema.org', '@type': 'Product',
     name: p.name, description: desc, image: img, url, sku: p.slug,

@@ -18,11 +18,11 @@
   <meta property="og:title" content="Tinkertraum — Personalisierte Babytextilien & Geschenke aus Österreich">
   <meta property="og:description" content="Personalisierte Babytextilien & Geschenke mit Namen und Motiv, liebevoll in Österreich bestickt statt bedruckt.">
   <meta property="og:url" content="https://tinkertraum.com/">
-  <meta property="og:image" content="https://tinkertraum.com/assets/images/og-made2meant.jpg">
+  <meta property="og:image" content="https://tinkertraum.com/assets/images/og-tinkertraum.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tinkertraum — Personalisierte Babytextilien aus Österreich">
   <meta name="twitter:description" content="Mit Namen und Motiv, liebevoll in Österreich bestickt statt bedruckt.">
-  <meta name="twitter:image" content="https://tinkertraum.com/assets/images/og-made2meant.jpg">
+  <meta name="twitter:image" content="https://tinkertraum.com/assets/images/og-tinkertraum.jpg">
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -32,8 +32,8 @@
     "@type": "Store",
     "name": "Tinkertraum",
     "url": "https://tinkertraum.com/",
-    "logo": "https://tinkertraum.com/assets/images/logo-terracotta.png",
-    "image": "https://tinkertraum.com/assets/images/og-made2meant.jpg",
+    "logo": "https://tinkertraum.com/assets/images/logo-tinkertraum.png",
+    "image": "https://tinkertraum.com/assets/images/og-tinkertraum.jpg",
     "description": "Personalisierte Babytextilien und Geschenke, liebevoll in Österreich bestickt.",
     "slogan": "Made personal. Meant forever.",
     "email": "office@made2meant.com",
@@ -345,7 +345,7 @@
     /* ── RICH FOOTER ── */
     .footer2 { background: var(--color-surface-2); border-top: 1px solid var(--color-border); padding: 56px 0 28px; margin-top: 72px; }
     .footer2__top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
-    .footer2__brand-logo { display: block; width: 130px; height: 44px; background: url('/assets/images/logo-terracotta.png') left center/contain no-repeat; text-indent: -9999px; overflow: hidden; margin-bottom: 14px; }
+    .footer2__brand-logo { display: block; width: 130px; height: 44px; background: url('/assets/images/logo-tinkertraum.png') left center/contain no-repeat; text-indent: -9999px; overflow: hidden; margin-bottom: 14px; }
     .footer2__brand p { font-size: 0.86rem; color: var(--color-muted); max-width: 240px; }
     .footer2__socials { display: flex; gap: 12px; margin-top: 16px; }
     .footer2__socials a { color: var(--color-muted); }
@@ -474,12 +474,8 @@
       <div class="herofull__bg"></div>
       <div class="herofull__slides" id="hero-slides"></div>
       <div class="herofull__scrim"></div>
-      <button class="hero-nav hero-nav--prev" aria-label="Vorheriges Bild" onclick="heroStep(-1)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <button class="hero-nav hero-nav--next" aria-label="Nächstes Bild" onclick="heroStep(1)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
+      <button class="hero-nav hero-nav--prev" aria-label="Vorheriges Bild" onclick="heroStep(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="hero-nav hero-nav--next" aria-label="Nächstes Bild" onclick="heroStep(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Bildauswahl"></div>
       <div class="container herofull__content">
         <h1 class="herofull__kicker">Personalisierte Geschenke für Babys – mit Namen bestickt</h1>
@@ -541,8 +537,8 @@
         <div class="quality">
           <div class="quality__img qslider" id="qslider" style="position:relative;overflow:hidden" data-alt="Werkstatt von Tinkertraum in Wien" aria-roledescription="Bildergalerie">
             <div class="qslider__track" id="qslider-track"></div>
-            <button type="button" class="qslider__btn qslider__btn--prev" aria-label="Vorheriges Bild" onclick="qSlide(-1)">&#8249;</button>
-            <button type="button" class="qslider__btn qslider__btn--next" aria-label="Nächstes Bild" onclick="qSlide(1)">&#8250;</button>
+            <button type="button" class="qslider__btn qslider__btn--prev" aria-label="Vorheriges Bild" onclick="qSlide(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="qslider__btn qslider__btn--next" aria-label="Nächstes Bild" onclick="qSlide(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             <div class="qslider__dots" id="qslider-dots"></div>
           </div>
           <div>
@@ -592,7 +588,7 @@
           <p class="revsum"><span class="revsum__stars" aria-hidden="true">★★★★★</span> <strong>5,0 von 5</strong> · 7 Bewertungen auf Google <span class="revsum__date">(Stand 8. Dezember 2026)</span></p>
         </div>
         <div class="revwrap">
-          <button type="button" class="revnav revnav--prev" aria-label="Vorherige Bewertungen" onclick="revStep(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="revnav revnav--prev" aria-label="Vorherige Bewertungen" onclick="revStep(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <div class="revgrid" id="revgrid" tabindex="0" aria-label="Bewertungen, mit den Pfeilen weiterblättern">
           <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Wir haben eine personalisierte Bestellung aufgegeben und leider wurde diese zunächst in der falschen Farbe bestickt. Der Kundenservice hat aber sofort und unkompliziert reagiert und uns eine komplett neue Bestellung in der gewünschten Farbe kostenlos angefertigt.
 
@@ -616,7 +612,7 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
           <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Perfektes, freundliches Team auf der Baby Expo Wr. Neustadt. Sehr bemüht“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Susanne K.</figcaption></figure>
           <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote class="revcard__text">„Super Qualität und freundliches Personal!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Weiterlesen</button><figcaption class="revcard__who">Luca R.</figcaption></figure>
         </div>
-          <button type="button" class="revnav revnav--next" aria-label="Weitere Bewertungen" onclick="revStep(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button type="button" class="revnav revnav--next" aria-label="Weitere Bewertungen" onclick="revStep(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
         <p class="revmore"><a href="https://www.google.com/maps/search/?api=1&query=Made2Meant+GmbH+Traiskirchen" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen →</a></p>
       </div>

@@ -1,88 +1,130 @@
-// made2meant für Firmen: Einstieg, Einblenden, Faden im Ablauf, Stick-Probe, Anfrage.
+// made2meant für Firmen: Wechselwort, Videos, Einblenden, Leistungs-Karten, Nadel-Szene, Ablauf, Anfrage.
 (function () {
-  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-
-  /* Überschrift: jedes Wort einzeln einblenden */
-  $$('[data-worte]').forEach(h => {
-    const text = h.textContent.trim();
-    h.setAttribute('aria-label', text);
-    h.innerHTML = text.split(' ').map((w, i) => `<span class="wort" aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ');
-  });
-
-  /* Film im Einstieg: quer am Bildschirm, hoch am Handy */
-  const film = $('#film');
-  if (film) {
-    const basis = matchMedia('(max-aspect-ratio: 4/5)').matches ? film.dataset.hoch : film.dataset.quer;
-    film.poster = basis + '.webp';
-    if (!ruhig) { film.src = basis + '.mp4'; film.play().catch(() => {}); }
-  }
-
-  /* Einblenden beim Scrollen, Videos erst laden, wenn sie in Sicht kommen */
-  const sicht = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const el = e.target; el.classList.add('da'); sicht.unobserve(el);
-    const v = el.querySelector && el.querySelector('video[data-faul]');
-    if (v && !ruhig) { v.src = v.dataset.faul; v.play().catch(() => {}); }
-  }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.zeig').forEach(el => sicht.observe(el));
-
-  /* Kopf: beim Runterscrollen weg, beim Hochscrollen wieder da */
-  const kopf = $('#kopf'); let alt = scrollY;
-  /* Ablauf: der Faden läuft bis zur Mitte des Bildschirms mit */
-  const schritte = $('#schritte'), punkte = schritte ? $$('li', schritte) : [];
-  /* Tinkertraum: die Nadel fährt mit dem Scrollen über den Stoff und stickt den Namen */
-  const szene = $('#tinkertraum'), halt = $('#tthalt'), wort = $('#ttwort'), nadel = $('#ttnadel'), stange = $('#ttstange');
+  const $ = (s, w) => (w || document).querySelector(s), $$ = (s, w) => [...(w || document).querySelectorAll(s)];
+  const ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const grenze = v => Math.max(0, Math.min(1, v));
-  function wortgroesse() {   // Schriftgröße so wählen, dass der Name gut drei Viertel der Breite füllt
-    if (!wort || !wort.firstChild) return;
-    wort.style.fontSize = '100px';
-    wort.style.fontSize = (100 * Math.min(halt.clientWidth * .78, 1150) / wort.offsetWidth).toFixed(1) + 'px';
-  }
-  if (wort && window.M2MStitch) { wort.innerHTML = M2MStitch.html('Tinkertraum', 1, '#A94F2D') || 'Tinkertraum'; wortgroesse(); addEventListener('resize', wortgroesse); }
-  function sticke() {
-    if (!szene || ruhig) return;
-    const r = szene.getBoundingClientRect(), p = grenze(-r.top / (r.height - innerHeight));
-    const q = grenze((p - .04) / .62), t = grenze((p - .72) / .16);   // erst sticken, dann kommt der Text
-    halt.style.setProperty('--q', q.toFixed(4)); halt.style.setProperty('--t', t.toFixed(3));
-    const w = wort.getBoundingClientRect(), h = halt.getBoundingClientRect(), n = nadel.getBoundingClientRect();
-    const x = w.left - h.left + w.width * 1.05 * q, y = w.top - h.top + w.height * (.6 + .12 * Math.sin(q * 30));
-    nadel.style.transform = `translate(${(x - n.width / 2).toFixed(1)}px,${(y - n.height * 1200 / 1210 - t * h.height).toFixed(1)}px)`;
-    const hoch = q <= 0 || q >= 1 ? 1 : (1 + Math.sin(q * 300)) / 2;   // die Nadelstange geht auf und ab
-    stange.setAttribute('transform', 'translate(0,' + (-70 * hoch).toFixed(1) + ')');
-  }
-  function rolle() {
-    const y = scrollY;
-    if (kopf && Math.abs(y - alt) > 4) { kopf.classList.toggle('weg', y > alt && y > 400); kopf.classList.toggle('fest', y > innerHeight * .7); alt = y; }
-    sticke();
-    if (schritte) {
-      const r = schritte.getBoundingClientRect(), mitte = innerHeight * .55;
-      const p = Math.max(0, Math.min(1, (mitte - r.top) / r.height));
-      schritte.style.setProperty('--faden', (p * 100).toFixed(1) + '%');
-      punkte.forEach(li => li.classList.toggle('an', li.getBoundingClientRect().top < mitte));
-    }
-  }
-  addEventListener('scroll', rolle, { passive: true }); addEventListener('resize', rolle); rolle();
 
-  /* Stick-Probe: Name in echter Stickschrift */
-  const feld = $('#probe-name'), stich = $('#stich'), stoff = stich && stich.parentElement;
-  if (feld && stich && window.M2MStitch) {
-    let garn = '#2B120E';
-    const sticke = () => {
-      const name = feld.value.replace(/[^A-Za-zÄÖÜäöü ]/g, '').replace(/\s+/g, ' ').replace(/^ /, '');
-      if (name !== feld.value) feld.value = name;
-      stich.innerHTML = M2MStitch.html(name.trim() || 'Eure Firma', 1, garn) || '';
-      stich.setAttribute('aria-label', 'Gestickte Vorschau: ' + (name.trim() || 'Eure Firma'));
-      const max = stoff.clientWidth * .8, w = stich.offsetWidth;   // langer Name: verkleinern, bis er auf den Stoff passt
-      stich.style.setProperty('--k', w > max ? (max / w).toFixed(3) : 1);
-      stich.classList.remove('neu'); void stich.offsetWidth; stich.classList.add('neu');
-    };
-    feld.addEventListener('input', sticke);
-    $$('.garne button').forEach(b => b.addEventListener('click', () => {
-      $$('.garne button').forEach(x => x.setAttribute('aria-pressed', x === b)); garn = b.dataset.g; sticke();
-    }));
-    addEventListener('resize', sticke); sticke();
+  /* Wechselwort im Einstieg */
+  const wechsel = $('#wechsel');
+  if (wechsel && !ruhig) {
+    const worte = $$('span', wechsel); wechsel.appendChild(worte[0].cloneNode(true));
+    const alle = $$('span', wechsel); let nr = 0;
+    const setze = weich => alle.forEach(s => { s.style.transition = weich ? '' : 'none'; s.style.transform = 'translateY(' + (-nr * 100) + '%)'; });
+    setInterval(() => {
+      nr++; setze(true);
+      if (nr === worte.length) setTimeout(() => { nr = 0; setze(false); }, 800);   // unbemerkt zurück an den Anfang
+    }, 2200);
   }
+
+  /* Videos erst laden, wenn sie zu sehen sind; außerhalb des Bilds pausieren */
+  const filme = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src && !ruhig) v.src = v.dataset.film; if (!ruhig) v.play().catch(() => {}); } else if (v.src) v.pause();
+  }), { rootMargin: '200px' });
+  $$('video[data-film]').forEach(v => filme.observe(v));
+
+  /* Einblenden */
+  const zeig = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('da'); zeig.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.zeig').forEach(el => zeig.observe(el));
+
+  /* Leistungs-Karten: Pfeile schieben eine Karte weiter; Knopf wählt das Thema im Formular vor */
+  const reihe = $('#reihe');
+  $$('.pfeile button').forEach(b => b.addEventListener('click', () => {
+    const karte = $('li', reihe); reihe.scrollBy({ left: Number(b.dataset.richtung) * (karte.offsetWidth + 12), behavior: ruhig ? 'auto' : 'smooth' });
+  }));
+  $$('[data-thema]').forEach(a => a.addEventListener('click', () => { const s = $('#f-thema'); if (s) s.value = a.dataset.thema; }));
+
+  /* ── Nadel-Szene: Der Name wird entlang der echten Striche gestickt, so weit wie gescrollt ist ── */
+  const szene = $('#tinkertraum'), halt = $('#tthalt'), wort = $('#ttwort'), nadel = $('#ttnadel'), stange = $('#ttstange'), faden = $('#ttfaden'), fadenweg = $('#ttfadenweg'), zahl = $('#ttzahl');
+  const WEGE = window.M2MWege || {}, QUER = [[0, -150, 0, 1150, 1000, -150, 1000, 1150]], ZU = 'polygon(0 0,0 0,0 0)', TEXT = 'Tinkertraum';
+  let plan = [], ganz = 0, em = 100, stich = 8;
+
+  function baue() {
+    if (!wort || !window.M2MStitch) return;
+    const mitte = wort.parentElement;
+    wort.style.fontSize = '100px'; wort.innerHTML = M2MStitch.html(TEXT, 1, '#A94F2D') || '';
+    const k = Math.min(mitte.clientWidth * .84 / (wort.offsetWidth || 1), mitte.clientHeight * .5 / (wort.offsetHeight || 1));
+    wort.style.fontSize = Math.max(34, 100 * k).toFixed(1) + 'px';
+    em = parseFloat(getComputedStyle($('.stt', wort) || wort).fontSize) || 100; stich = em * .075;
+    const zeichen = Array.from(TEXT); plan = []; ganz = 0;
+    $$('i,b,u', wort).forEach((t, n) => {
+      if (t.tagName === 'U') return;
+      const w = t.offsetWidth || 1, h = t.offsetHeight || 1;
+      const striche = (t.tagName === 'I' && WEGE[zeichen[n]] || QUER).map(q => {
+        const L = [], R = [], weg = [0];
+        for (let i = 0; i < q.length; i += 4) { L.push([q[i] * w / 1000, q[i + 1] * h / 1000]); R.push([q[i + 2] * w / 1000, q[i + 3] * h / 1000]); }
+        for (let i = 1; i < L.length; i++) weg.push(weg[i - 1] + Math.hypot(L[i][0] + R[i][0] - L[i - 1][0] - R[i - 1][0], L[i][1] + R[i][1] - L[i - 1][1] - R[i - 1][1]) / 2);
+        const x = { L: L, R: R, weg: weg, lang: weg[weg.length - 1] || 1, ab: ganz }; ganz += x.lang; return x;
+      });
+      plan.push({ t: t, w: w, h: h, striche: striche, ab: striche[0].ab, bis: ganz });
+    });
+  }
+  // Punkt auf einem Rand bei Strecke d
+  const bei = (x, rand, d) => { const w = x.weg; let i = 1; while (i < w.length - 1 && w[i] < d) i++; const f = grenze((d - w[i - 1]) / ((w[i] - w[i - 1]) || 1)), a = rand[i - 1], b = rand[i]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
+  // Fläche eines Strichs bis Strecke d, etwas breiter als der Strich, damit kein Faden abgeschnitten wird
+  function band(x, d, P) {
+    const l = [], r = [], w = x.weg, n = w.length;
+    const dazu = (a, b, vx, vy) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; l.push([mx + (a[0] - mx) * 1.9 + vx, my + (a[1] - my) * 1.9 + vy]); r.push([mx + (b[0] - mx) * 1.9 + vx, my + (b[1] - my) * 1.9 + vy]); };
+    const kappe = (i, j) => { const v = [(x.L[i][0] + x.R[i][0] - x.L[j][0] - x.R[j][0]) / 2, (x.L[i][1] + x.R[i][1] - x.L[j][1] - x.R[j][1]) / 2], k = em * .07 / (Math.hypot(v[0], v[1]) || 1); dazu(x.L[i], x.R[i], v[0] * k, v[1] * k); };
+    kappe(0, 1);
+    for (let i = 0; i < n && w[i] <= d; i++) dazu(x.L[i], x.R[i], 0, 0);
+    if (d < x.lang) dazu(bei(x, x.L, d), bei(x, x.R, d), 0, 0); else kappe(n - 1, n - 2);
+    const pz = q => (q[0] / P.w * 100).toFixed(1) + '% ' + (q[1] / P.h * 100).toFixed(1) + '%';
+    return l.map(pz).concat(r.reverse().map(pz), pz(l[0])).join(',');
+  }
+  function sticke() {
+    if (!szene || !plan.length) return;
+    const r = szene.getBoundingClientRect(), p = grenze(-r.top / ((r.height - innerHeight) || 1));
+    const q = ruhig ? 1 : grenze((p - .03) / .66), t = ruhig ? 1 : grenze((p - .74) / .14), d = q * ganz;
+    halt.style.setProperty('--q', q.toFixed(4)); halt.style.setProperty('--t', t.toFixed(3));
+    if (zahl) zahl.textContent = String(Math.round(q * 100)).padStart(3, '0') + ' %';
+    let ort = null;
+    plan.forEach(P => {
+      if (d >= P.bis) { P.t.style.clipPath = ''; return; }
+      if (d <= P.ab) { P.t.style.clipPath = ZU; if (!ort && d === 0 && P === plan[0]) ort = [P, P.striche[0], 0]; return; }
+      const teile = [];
+      P.striche.forEach(x => {
+        if (d >= x.ab + x.lang) teile.push(band(x, x.lang, P));
+        else if (d > x.ab) { teile.push(band(x, d - x.ab, P)); ort = [P, x, d - x.ab]; }
+      });
+      if (!ort) { const x = P.striche.find(s => s.ab >= d) || P.striche[P.striche.length - 1]; ort = [P, x, 0]; }
+      P.t.style.clipPath = 'polygon(0 0,' + teile.join(',0 0,') + ',0 0)';
+    });
+    const an = !ruhig && p > .005 && t < 1 && r.bottom > 0 && r.top < innerHeight;
+    nadel.classList.toggle('an', an); faden.classList.toggle('an', an && t < .3);
+    if (!an) return;
+    if (!ort) { const P = plan[plan.length - 1], x = P.striche[P.striche.length - 1]; ort = [P, x, x.lang]; }
+    // Die Nadel sticht im Zickzack über die Strichbreite, wie beim Satinstich
+    const P = ort[0], x = ort[1], s = ort[2], b = P.t.getBoundingClientRect(), h0 = halt.getBoundingClientRect();
+    const nr = Math.floor(s / stich), f = s / stich - nr, A = bei(x, nr % 2 ? x.R : x.L, nr * stich), B = bei(x, nr % 2 ? x.L : x.R, Math.min(x.lang, (nr + 1) * stich)), e = f * f * (3 - 2 * f);
+    const nx = b.left - h0.left + A[0] + (B[0] - A[0]) * e, ny = b.top - h0.top + A[1] + (B[1] - A[1]) * e - t * t * h0.height * 1.2;
+    const hub = q >= 1 ? 1 : Math.sin(Math.PI * f), K = Math.min(1, Math.max(.45, em / 190)) * .85, h = hub * 30;
+    nadel.style.transform = 'translate(' + nx.toFixed(1) + 'px,' + ny.toFixed(1) + 'px) scale(' + (K / .85).toFixed(3) + ')';
+    nadel.style.filter = 'drop-shadow(' + (8 + hub * 8).toFixed(1) + 'px ' + (6 + hub * 8).toFixed(1) + 'px ' + (4 + hub * 3).toFixed(1) + 'px rgba(43,18,14,.3))';
+    stange.setAttribute('transform', 'translate(0 ' + (-h).toFixed(1) + ')');
+    // Faden: von oben durch die Öse am Nadelhalter ins Nadelöhr und weiter zum letzten Stich
+    const ox = nx + 20 * K, oy = ny - (108 + h) * K, ey = ny - (15 + h) * K;
+    fadenweg.setAttribute('d', 'M' + (nx + 130).toFixed(1) + ' -10 C' + (nx + 150).toFixed(1) + ' ' + (oy * .45).toFixed(1) + ' ' + (ox + 60).toFixed(1) + ' ' + (oy - 120).toFixed(1) + ' ' + ox.toFixed(1) + ' ' + oy.toFixed(1)
+      + ' Q' + (nx + 12 * K).toFixed(1) + ' ' + (ey - 30 * K).toFixed(1) + ' ' + nx.toFixed(1) + ' ' + ey.toFixed(1)
+      + ' L' + (b.left - h0.left + A[0]).toFixed(1) + ' ' + (b.top - h0.top + A[1]).toFixed(1));
+  }
+
+  /* Scrollen: Leiste unten, Nadel-Szene, Linien im Ablauf */
+  const leiste = $('#leiste'), anfrage = $('#anfrage'), punkte = $$('#schritte li');
+  let wartet = false;
+  function rolle() {
+    wartet = false;
+    const sz = szene ? szene.getBoundingClientRect() : null, inSzene = sz && sz.top < innerHeight * .5 && sz.bottom > innerHeight * .5;   // in der Nadel-Szene stört die Leiste
+    if (leiste) leiste.classList.toggle('da', scrollY > 500 && !inSzene && (!anfrage || anfrage.getBoundingClientRect().top > innerHeight * .6));
+    sticke();
+    punkte.forEach(li => li.classList.toggle('an', li.getBoundingClientRect().bottom < innerHeight * .78));
+  }
+  const bald = () => { if (!wartet) { wartet = true; requestAnimationFrame(rolle); } };
+  addEventListener('scroll', bald, { passive: true });
+  addEventListener('resize', () => { baue(); rolle(); });
+  baue(); rolle();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { baue(); rolle(); });
+  addEventListener('load', () => { baue(); rolle(); });
 
   /* Anfrage: geht an dieselbe Stelle wie das Formular im Shop (Supabase-Funktion notify-inquiry) */
   const URL_ANFRAGE = 'https://xqeedhnajvftvcsjzfly.supabase.co/functions/v1/notify-inquiry';
@@ -90,24 +132,24 @@
   const form = $('#formular'), offen = Date.now();
   if (form) form.addEventListener('submit', async e => {
     e.preventDefault();
-    const knopf = $('#senden'), meldung = $('#meldung');
+    const knopf = $('#senden'), schrift = $('span', knopf), meldung = $('#meldung');
     if (!form.checkValidity()) { form.reportValidity(); return; }
     const d = Object.fromEntries(new FormData(form).entries());
     Object.keys(d).forEach(k => d[k] = String(d[k]).trim());
     d.topic = 'Firmenkunde: ' + d.topic; d.elapsed = Date.now() - offen;
-    knopf.disabled = true; knopf.textContent = 'Wird gesendet …'; meldung.textContent = '';
+    knopf.disabled = true; schrift.textContent = 'Wird gesendet …'; meldung.textContent = '';
     try {
       const r = await fetch(URL_ANFRAGE, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SCHLUESSEL, Authorization: 'Bearer ' + SCHLUESSEL }, body: JSON.stringify(d) });
       const a = await r.json().catch(() => ({}));
       if (!r.ok || a.error) throw new Error(a.error || 'Fehler');
-      form.reset(); knopf.textContent = 'Gesendet';
-      meldung.textContent = 'Danke, eure Anfrage ist bei uns angekommen. Wir melden uns per E-Mail.';
+      form.reset(); schrift.textContent = 'Gesendet';
+      meldung.textContent = 'Danke, deine Anfrage ist bei uns angekommen. Wir melden uns per E-Mail.';
     } catch (_) {
       // Ersatzweg per E-Mail, damit keine Anfrage verloren geht
       const zeilen = ['Name: ' + d.name, d.company ? 'Firma: ' + d.company : null, 'E-Mail: ' + d.email, d.phone ? 'Telefon: ' + d.phone : null, 'Thema: ' + d.topic, d.quantity ? 'Stückzahl: ' + d.quantity : null, d.wish_date ? 'Wunschtermin: ' + d.wish_date : null, '', d.message].filter(z => z !== null);
       const post = 'mailto:office@made2meant.com?subject=' + encodeURIComponent('Anfrage: ' + d.topic) + '&body=' + encodeURIComponent(zeilen.join('\n'));
-      meldung.innerHTML = 'Das Senden hat gerade nicht funktioniert. Bitte schickt uns die Anfrage per E-Mail: <a href="' + post + '">Anfrage per E-Mail senden</a>.';
-      knopf.disabled = false; knopf.textContent = 'Anfrage senden';
+      meldung.innerHTML = 'Das Senden hat gerade nicht funktioniert. Bitte schick uns die Anfrage per E-Mail: <a href="' + post + '">Anfrage per E-Mail senden</a>.';
+      knopf.disabled = false; schrift.textContent = 'Anfrage senden';
     }
   });
 })();
