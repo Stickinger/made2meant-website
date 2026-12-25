@@ -1,0 +1,74 @@
+[
+ [
+  "<title>Registrieren — MADE2MEANT</title>",
+  "<title>Create account — MADE2MEANT</title>"
+ ],
+ [
+  "<h2>Konto erstellen</h2>",
+  "<h2>Create account</h2>"
+ ],
+ [
+  ">Vollständiger Name</label>",
+  ">Full name</label>"
+ ],
+ [
+  "placeholder=\"Max Mustermann\"",
+  "placeholder=\"Jane Doe\""
+ ],
+ [
+  ">E-Mail</label>",
+  ">Email</label>"
+ ],
+ [
+  "placeholder=\"deine@email.com\"",
+  "placeholder=\"your@email.com\""
+ ],
+ [
+  ">Passwort</label>",
+  ">Password</label>"
+ ],
+ [
+  "placeholder=\"Min. 8 Zeichen\"",
+  "placeholder=\"Min. 8 characters\""
+ ],
+ [
+  ">Passwort wiederholen</label>",
+  ">Repeat password</label>"
+ ],
+ [
+  "class=\"btn btn--primary\">Konto erstellen</button>",
+  "class=\"btn btn--primary\">Create account</button>"
+ ],
+ [
+  "Bereits registriert? <a href=\"/login.html\">Einloggen</a>",
+  "Already registered? <a href=\"/login.html\">Sign in</a>"
+ ],
+ [
+  "<h2>Fast geschafft!</h2>",
+  "<h2>Almost there!</h2>"
+ ],
+ [
+  "Wir haben dir eine Bestätigungs-E-Mail geschickt.<br>",
+  "We have sent you a confirmation email.<br>"
+ ],
+ [
+  "Bitte klick den Link darin um dein Konto zu aktivieren.",
+  "Please click the link in it to activate your account."
+ ],
+ [
+  ">Zum Login</a>",
+  ">Go to sign in</a>"
+ ],
+ [
+  "'Die Passwörter stimmen nicht überein.'",
+  "'The passwords do not match.'"
+ ],
+ [
+  "'Bitte warten...'",
+  "'Please wait...'"
+ ],
+ [
+  "btn.textContent = 'Konto erstellen'",
+  "btn.textContent = 'Create account'"
+ ]
+]

@@ -1,0 +1,50 @@
+[
+ [
+  "box.setAttribute('aria-label', 'Cookie-Einstellungen')",
+  "box.setAttribute('aria-label', 'Cookie settings')"
+ ],
+ [
+  "'<p><em>Derzeit setzen wir nur technisch notwendige Cookies ein.</em></p>'",
+  "'<p><em>At present we only use technically necessary cookies.</em></p>'"
+ ],
+ [
+  "<h2>Cookies &amp; Datenschutz</h2>",
+  "<h2>Cookies &amp; privacy</h2>"
+ ],
+ [
+  "<p>Wir verwenden technisch notwendige Cookies, damit Warenkorb, Konto und Bezahlung funktionieren.\n      Mit deiner Einwilligung nutzen wir außerdem Dienste für Statistik und Werbung (Google, Meta, TikTok) –\n      dabei können Daten auch in die USA übermittelt werden. Du kannst deine Auswahl jederzeit über\n      „Cookie-Einstellungen“ in der Fußzeile ändern. Mehr in der <a href=\"/datenschutz.html#cookies\">Datenschutzerklärung</a>.</p>",
+  "<p>We use technically necessary cookies so that the basket, your account and payment work.\n      With your consent we also use services for statistics and advertising (Google, Meta, TikTok) –\n      data may also be transferred to the USA in the process. You can change your choice at any time via\n      “Cookie settings” in the footer. More in the <a href=\"/datenschutz.html#cookies\">privacy policy</a>.</p>"
+ ],
+ [
+  "<strong>Notwendig</strong><span>Warenkorb, Anmeldung, Zahlung, Speichern dieser Auswahl. Immer aktiv.</span>",
+  "<strong>Necessary</strong><span>Basket, sign-in, payment, saving this choice. Always active.</span>"
+ ],
+ [
+  "<strong>Statistik</strong><span>Google Analytics 4 – anonyme Auswertung, wie unsere Seite genutzt wird.</span>",
+  "<strong>Statistics</strong><span>Google Analytics 4 – anonymous analysis of how our site is used.</span>"
+ ],
+ [
+  "<span>Google Ads, Meta Pixel (Facebook/Instagram), TikTok Pixel – Erfolgsmessung und passende Werbung.</span>",
+  "<span>Google Ads, Meta Pixel (Facebook/Instagram), TikTok Pixel – performance measurement and relevant advertising.</span>"
+ ],
+ [
+  ">Nur notwendige</button>",
+  ">Necessary only</button>"
+ ],
+ [
+  ">Alle akzeptieren</button>",
+  ">Accept all</button>"
+ ],
+ [
+  ">Auswahl speichern</button>",
+  ">Save selection</button>"
+ ],
+ [
+  ">Einstellungen anpassen</button>",
+  ">Adjust settings</button>"
+ ],
+ [
+  "<a href=\"/impressum.html\">Impressum</a> · <a href=\"/datenschutz.html\">Datenschutz</a> · <a href=\"/agb.html\">AGB</a> · <a href=\"#cookie-einstellungen\" data-cookie-settings>Cookie-Einstellungen</a>",
+  "<a href=\"/impressum.html\">Legal notice</a> · <a href=\"/datenschutz.html\">Privacy</a> · <a href=\"/agb.html\">Terms</a> · <a href=\"#cookie-einstellungen\" data-cookie-settings>Cookie settings</a>"
+ ]
+]

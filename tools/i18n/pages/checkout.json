@@ -1,0 +1,194 @@
+[
+ [
+  "<title>Kasse — Tinkertraum</title>",
+  "<title>Checkout — Tinkertraum</title>"
+ ],
+ [
+  ">← Warenkorb</a>",
+  ">← Basket</a>"
+ ],
+ [
+  "<h1 style=\"margin:8px 0 24px;\">Kasse</h1>",
+  "<h1 style=\"margin:8px 0 24px;\">Checkout</h1>"
+ ],
+ [
+  "<h3>Kontakt</h3>",
+  "<h3>Contact</h3>"
+ ],
+ [
+  ">E-Mail</label>",
+  ">Email</label>"
+ ],
+ [
+  "placeholder=\"deine@email.com\"",
+  "placeholder=\"your@email.com\""
+ ],
+ [
+  "<h3>Lieferadresse</h3>",
+  "<h3>Delivery address</h3>"
+ ],
+ [
+  "placeholder=\"Max\"",
+  "placeholder=\"Jane\""
+ ],
+ [
+  "placeholder=\"Mustermann\"",
+  "placeholder=\"Doe\""
+ ],
+ [
+  "placeholder=\"Musterstraße 1\"",
+  "placeholder=\"Example Street 1\""
+ ],
+ [
+  "placeholder=\"Wien\"",
+  "placeholder=\"Vienna\""
+ ],
+ [
+  ">Vorname</label>",
+  ">First name</label>"
+ ],
+ [
+  ">Nachname</label>",
+  ">Last name</label>"
+ ],
+ [
+  ">Straße & Hausnummer</label>",
+  ">Street & house number</label>"
+ ],
+ [
+  ">PLZ</label>",
+  ">Postcode</label>"
+ ],
+ [
+  ">Stadt</label>",
+  ">City</label>"
+ ],
+ [
+  ">Land</label>",
+  ">Country</label>"
+ ],
+ [
+  ">Österreich</option>",
+  ">Austria</option>"
+ ],
+ [
+  ">Deutschland</option>",
+  ">Germany</option>"
+ ],
+ [
+  ">Schweiz</option>",
+  ">Switzerland</option>"
+ ],
+ [
+  "<span>Ja, der Paketdienst darf meine E-Mail-Adresse (und ggf. Telefonnummer) erhalten, um mich über die Zustellung zu informieren (z.&nbsp;B. Sendungsverfolgung, Zustelltermin). Freiwillig, jederzeit widerrufbar. <a href=\"/datenschutz.html#versand\" target=\"_blank\" rel=\"noopener\">Mehr dazu</a></span>",
+  "<span>Yes, the parcel carrier may receive my email address (and phone number, where applicable) to keep me informed about the delivery (e.g. tracking, delivery date). Voluntary, can be withdrawn at any time. <a href=\"/datenschutz.html#versand\" target=\"_blank\" rel=\"noopener\">Find out more</a></span>"
+ ],
+ [
+  "<h3>Zahlung</h3>",
+  "<h3>Payment</h3>"
+ ],
+ [
+  "<strong>Kredit-/Debitkarte · Klarna · Apple Pay</strong><span>Sichere Zahlung über Stripe — du wirst zur Bezahlseite weitergeleitet.</span>",
+  "<strong>Credit/debit card · Klarna · Apple Pay</strong><span>Secure payment via Stripe — you will be redirected to the payment page.</span>"
+ ],
+ [
+  "<strong>Überweisung (Vorkasse)</strong><span>Du erhältst die Bankdaten nach der Bestellung. Wir starten, sobald die Zahlung da ist.</span>",
+  "<strong>Bank transfer (payment in advance)</strong><span>You will receive the bank details after ordering. We start as soon as the payment has arrived.</span>"
+ ],
+ [
+  "Wir verarbeiten deine Angaben zur Abwicklung der Bestellung. Mehr in unserer <a href=\"/datenschutz.html\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung</a>.",
+  "We process your details in order to handle your order. More in our <a href=\"/datenschutz.html\" target=\"_blank\" rel=\"noopener\">Privacy policy</a>."
+ ],
+ [
+  "Mit Klick auf „Zahlungspflichtig bestellen“ akzeptierst du unsere <a href=\"/agb.html\" target=\"_blank\" rel=\"noopener\">AGB</a> und hast die <a href=\"/agb.html#widerruf\" target=\"_blank\" rel=\"noopener\">Widerrufsbelehrung</a> gelesen. <strong>Hinweis:</strong> Personalisierte (mit Namen bestickte) Artikel werden eigens für dich angefertigt und sind daher vom Rücktrittsrecht ausgenommen (§ 18 Abs 1 Z 3 FAGG).",
+  "By clicking “Order and pay” you accept our <a href=\"/agb.html\" target=\"_blank\" rel=\"noopener\">Terms and Conditions</a> and confirm that you have read the <a href=\"/agb.html#widerruf\" target=\"_blank\" rel=\"noopener\">withdrawal policy</a>. <strong>Please note:</strong> Personalised items (embroidered with a name) are made specially for you and are therefore excluded from the right of withdrawal (Section 18(1)(3) FAGG)."
+ ],
+ [
+  "Zahlungspflichtig bestellen",
+  "Order and pay"
+ ],
+ [
+  "            Sichere, verschlüsselte Bezahlung",
+  "            Secure, encrypted payment"
+ ],
+ [
+  ">Deine Bestellung</h3>",
+  ">Your order</h3>"
+ ],
+ [
+  "placeholder=\"Rabattcode\"",
+  "placeholder=\"Discount code\""
+ ],
+ [
+  "onclick=\"applyDiscount()\">Einlösen</button>",
+  "onclick=\"applyDiscount()\">Apply</button>"
+ ],
+ [
+  "'€ ' + Number(n).toFixed(2).replace('.', ',')",
+  "'€' + Number(n).toFixed(2)"
+ ],
+ [
+  "'Prüfe…'",
+  "'Checking…'"
+ ],
+ [
+  "'Prüfung fehlgeschlagen. Bitte später erneut versuchen.'",
+  "'Check failed. Please try again later.'"
+ ],
+ [
+  "'Code ungültig.'",
+  "'Invalid code.'"
+ ],
+ [
+  "'Code „' + data.code + '“ angewendet: − ' + euro(data.amount)",
+  "'Code “' + data.code + '” applied: − ' + euro(data.amount)"
+ ],
+ [
+  "{ 'Garnfarbe': 'Garn', 'Schriftart': 'Schrift', 'Motive': 'Motiv' }",
+  "{ 'Garnfarbe': 'Thread', 'Schriftart': 'Font', 'Motive': 'Motif' }"
+ ],
+ [
+  "<span>Zwischensumme</span>",
+  "<span>Subtotal</span>"
+ ],
+ [
+  "<span>Rabatt (${appliedDiscount.code})</span>",
+  "<span>Discount (${appliedDiscount.code})</span>"
+ ],
+ [
+  "<span>Versand</span>",
+  "<span>Delivery</span>"
+ ],
+ [
+  "'Kostenlos'",
+  "'Free'"
+ ],
+ [
+  "<span>Gesamt</span>",
+  "<span>Total</span>"
+ ],
+ [
+  "'Bestellung konnte nicht gespeichert werden.'",
+  "'The order could not be saved.'"
+ ],
+ [
+  "'Bitte warten…'",
+  "'Please wait…'"
+ ],
+ [
+  "'Die Kartenzahlung ist noch nicht eingerichtet. Bitte wähle „Überweisung\" oder versuch es später.'",
+  "'Card payment is not set up yet. Please choose “Bank transfer” or try again later.'"
+ ],
+ [
+  "'Die Bestellung konnte gerade nicht gespeichert werden. Bitte versuch es gleich noch einmal oder schreib uns an office@made2meant.com.'",
+  "'Your order could not be saved just now. Please try again in a moment or email us at office@made2meant.com.'"
+ ],
+ [
+  "'Fehler beim Aufgeben der Bestellung. Bitte versuch es erneut.'",
+  "'Something went wrong while placing your order. Please try again.'"
+ ],
+ [
+  "notes: payMethod === 'stripe' ? 'Zahlung: Stripe' : 'Zahlung: Überweisung',",
+  "notes: (payMethod === 'stripe' ? 'Zahlung: Stripe' : 'Zahlung: Überweisung') + ' · Sprache: Englisch',"
+ ]
+]

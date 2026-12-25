@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#CB6843">
+  <title>Checkout — Tinkertraum</title>
+  <meta name="robots" content="noindex,follow">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://xqeedhnajvftvcsjzfly.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://xqeedhnajvftvcsjzfly.supabase.co">
+  <style>
+    .co-layout { display: grid; grid-template-columns: 1fr 380px; gap: 48px; padding: 36px 0 70px; align-items: start; }
+    @media (max-width: 860px) { .co-layout { grid-template-columns: 1fr; } }
+    .co-section { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 26px; margin-bottom: 20px; }
+    .co-section h3 { font-family: var(--font-main); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+
+    .pay-opt { display: flex; align-items: flex-start; gap: 12px; border: 1.5px solid var(--color-border); border-radius: var(--radius); padding: 15px 16px; margin-bottom: 12px; cursor: pointer; transition: border-color var(--transition), background var(--transition); }
+    .pay-opt:hover { border-color: var(--color-primary); }
+    .pay-opt.sel { border-color: var(--color-primary); background: #fbf1ec; }
+    .pay-opt input { margin-top: 3px; accent-color: var(--color-primary); }
+    .pay-opt__body strong { display: block; font-size: 0.95rem; }
+    .pay-opt__body span { font-size: 0.82rem; color: var(--color-muted); }
+
+    .summary { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 24px; position: sticky; top: 88px; }
+    .summary__item { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-border); font-size: 0.9rem; }
+    .summary__item:last-of-type { border-bottom: none; }
+    .summary__opts { color: var(--color-muted); font-size: 0.8rem; }
+    .summary__row { display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.92rem; }
+    .summary__row--total { font-weight: 800; font-size: 1.1rem; border-top: 1px solid var(--color-border); padding-top: 12px; margin-top: 12px; }
+    .co-secure { display: flex; align-items: center; gap: 8px; justify-content: center; color: var(--color-muted); font-size: 0.82rem; margin-top: 14px; }
+    .co-secure svg { width: 15px; height: 15px; }
+
+    .disc-box { display: flex; gap: 8px; margin: 16px 0 4px; }
+    .disc-box input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: 0.04em; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); font: inherit; font-size: 0.9rem; }
+    .summary__item > span:last-child { white-space: nowrap; }
+    .disc-box input::placeholder { text-transform: none; letter-spacing: normal; }
+    .disc-box button { padding: 0 16px; white-space: nowrap; font-size: 0.85rem; }
+    #disc-msg { font-size: 0.8rem; min-height: 1.1em; margin-bottom: 4px; }
+  </style>
+  <style>
+    .co-consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 6px; font-size: 0.82rem; line-height: 1.55; color: var(--color-muted); cursor: pointer; }
+    .co-consent input { width: 17px; height: 17px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--color-text); }
+    .co-consent a, .co-privacy a { color: var(--color-text); }
+    .co-privacy { font-size: 0.78rem; color: var(--color-muted); margin: 0 0 12px; }
+  </style>
+  <link rel="stylesheet" href="/css/design-v2.css">
+  <script src="/en/js/consent.js" defer></script>
+  <script src="/js/en-data.js"></script>
+  <script src="/js/lang.js"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="/en/index.html" class="navbar__logo">Tinkertraum</a>
+      <ul class="navbar__links"><li><a href="/en/cart.html">← Basket</a></li></ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="container">
+      <h1 style="margin:8px 0 24px;">Checkout</h1>
+      <div class="co-layout">
+        <form id="checkout-form">
+          <div class="co-section">
+            <h3>Contact</h3>
+            <div class="form-group"><label for="email">Email</label><input type="email" id="email" placeholder="your@email.com" required></div>
+          </div>
+
+          <div class="co-section">
+            <h3>Delivery address</h3>
+            <div class="form-row">
+              <div class="form-group"><label for="first-name">First name</label><input type="text" id="first-name" placeholder="Jane" required></div>
+              <div class="form-group"><label for="last-name">Last name</label><input type="text" id="last-name" placeholder="Doe" required></div>
+            </div>
+            <div class="form-group"><label for="address">Street & house number</label><input type="text" id="address" placeholder="Example Street 1" required></div>
+            <div class="form-row">
+              <div class="form-group"><label for="zip">Postcode</label><input type="text" id="zip" placeholder="1010" required></div>
+              <div class="form-group"><label for="city">City</label><input type="text" id="city" placeholder="Vienna" required></div>
+            </div>
+            <div class="form-group"><label for="country">Country</label><select id="country" required><option value="AT">Austria</option><option value="DE">Germany</option><option value="CH">Switzerland</option></select></div>
+            <label class="co-consent">
+              <input type="checkbox" id="ship-notify">
+              <span>Yes, the parcel carrier may receive my email address (and phone number, where applicable) to keep me informed about the delivery (e.g. tracking, delivery date). Voluntary, can be withdrawn at any time. <a href="/en/datenschutz.html#versand" target="_blank" rel="noopener">Find out more</a></span>
+            </label>
+          </div>
+
+          <div class="co-section">
+            <h3>Payment</h3>
+            <label class="pay-opt sel" id="opt-stripe">
+              <input type="radio" name="pay" value="stripe" checked onchange="selectPay('stripe')">
+              <span class="pay-opt__body"><strong>Credit/debit card · Klarna · Apple Pay</strong><span>Secure payment via Stripe — you will be redirected to the payment page.</span></span>
+            </label>
+            <label class="pay-opt" id="opt-transfer">
+              <input type="radio" name="pay" value="transfer" onchange="selectPay('transfer')">
+              <span class="pay-opt__body"><strong>Bank transfer (payment in advance)</strong><span>You will receive the bank details after ordering. We start as soon as the payment has arrived.</span></span>
+            </label>
+          </div>
+
+          <p class="co-privacy">We process your details in order to handle your order. More in our <a href="/en/datenschutz.html" target="_blank" rel="noopener">Privacy policy</a>.</p>
+          <div class="form-error" id="error-msg"></div>
+          <p class="co-privacy" id="co-legal">By clicking “Order and pay” you accept our <a href="/en/agb.html" target="_blank" rel="noopener">Terms and Conditions</a> and confirm that you have read the <a href="/en/agb.html#widerruf" target="_blank" rel="noopener">withdrawal policy</a>. <strong>Please note:</strong> Personalised items (embroidered with a name) are made specially for you and are therefore excluded from the right of withdrawal (Section 18(1)(3) FAGG).</p>
+          <button type="submit" class="btn btn--primary" style="width:100%; padding:16px; font-size:1rem;" id="submit-btn">
+            Order and pay
+          </button>
+          <div class="co-secure">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Secure, encrypted payment
+          </div>
+        </form>
+
+        <div>
+          <div class="summary">
+            <h3 style="margin-bottom:16px;">Your order</h3>
+            <div id="summary-items"></div>
+            <div class="disc-box">
+              <input type="text" id="disc-input" placeholder="Discount code" autocomplete="off" oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter'){event.preventDefault();applyDiscount();}">
+              <button type="button" class="btn btn--ghost" id="disc-btn" onclick="applyDiscount()">Apply</button>
+            </div>
+            <div id="disc-msg"></div>
+            <div id="summary-totals"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/track.js"></script>
+  <script src="/en/js/auth.js"></script>
+  <script src="/en/js/cart.js"></script>
+  <script>
+    const cart = getCart();
+    if (cart.length === 0) window.location.href = '/en/cart.html';
+    // „Zur Kasse" an den Meta Pixel melden – einmal pro Besuch und Warenkorb, nicht bei jedem Neuladen
+    else try {
+      const sig = cart.map(i => (i.uid || i.key || i.id) + 'x' + i.quantity).join('|');
+      if (sessionStorage.getItem('m2m_px_checkout') !== sig) {
+        m2mPixel('InitiateCheckout', {
+          value: Math.round(getCartTotal() * 100) / 100, currency: 'EUR', content_type: 'product',
+          content_ids: cart.map(i => String(i.id || i.slug)), num_items: cart.reduce((n, i) => n + (Number(i.quantity) || 1), 0),
+        });
+        sessionStorage.setItem('m2m_px_checkout', sig);
+      }
+    } catch (e) {}
+    let payMethod = 'stripe';
+    let appliedDiscount = null; // { code, amount }
+
+    function euro(n) { return '€' + Number(n).toFixed(2); }
+    function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    async function applyDiscount() {
+      const msg = document.getElementById('disc-msg');
+      const btn = document.getElementById('disc-btn');
+      const code = document.getElementById('disc-input').value.trim().toUpperCase();
+      const setMsg = (t, c) => { msg.textContent = t; msg.style.color = c; };
+
+      if (!code) { appliedDiscount = null; clearDiscount(); setMsg('', ''); renderSummary(); return; }
+      btn.disabled = true; setMsg('Checking…', 'var(--color-muted)');
+
+      const total = getCartTotal();
+      const invalid = (t) => { appliedDiscount = null; clearDiscount(); setMsg(t, '#b23c17'); btn.disabled = false; renderSummary(); };
+
+      const { data, error } = await db.rpc('validate_discount', { p_code: code, p_subtotal: total });
+      if (error) return invalid('Check failed. Please try again later.');
+      if (!data || !data.valid) return invalid(data?.message || 'Invalid code.');
+
+      appliedDiscount = { code: data.code, amount: Number(data.amount) };
+      setDiscountCode(data.code);
+      setMsg('Code “' + data.code + '” applied: − ' + euro(data.amount), 'var(--color-accent)');
+      btn.disabled = false;
+      renderSummary();
+    }
+
+    function selectPay(m) {
+      payMethod = m;
+      document.getElementById('opt-stripe').classList.toggle('sel', m === 'stripe');
+      document.getElementById('opt-transfer').classList.toggle('sel', m === 'transfer');
+      document.getElementById('submit-btn').textContent = 'Order and pay';
+    }
+
+    // Optionen fürs Anzeigen ordnen: Sets werden je Textil gruppiert (Überschrift + kurze Zeilen).
+    function optGroups(options) {
+      const SHORT = { 'Garnfarbe': 'Thread', 'Schriftart': 'Font', 'Motive': 'Motif' };
+      const entries = Object.entries(options || {}).filter(([k]) => !/Design-(Koordinaten|Anordnung)$/.test(k));
+      const parsed = entries.map(([k, v]) => {
+        const key = String(k).replace(/ Bestickung – Stelle$/, ' – Stelle').replace(/ Bestickung$/, ' – Text');
+        const m = key.match(/^(.+?) – (.+)$/);
+        return { key, group: m ? m[1] : '', label: m ? m[2] : key, value: String(v).replace(/^(Selbst angeordnet|Unsere Empfehlung): /, '$1 – ') };
+      });
+      // Nur echte Set-Teile gruppieren (erkennbar an Farbe/Tier/Garnfarbe/Schriftart/Motive je Teil)
+      const isPart = {};
+      parsed.forEach(p => { if (p.group && /^(Farbe|Tier|Garnfarbe|Schriftart|Motive)$/.test(p.label)) isPart[p.group] = true; });
+      const out = [], byName = {};
+      parsed.forEach(p => {
+        if (p.group && isPart[p.group]) {
+          if (!byName[p.group]) { byName[p.group] = { title: p.group, rows: [] }; out.push(byName[p.group]); }
+          byName[p.group].rows.push([SHORT[p.label] || p.label, p.value]);
+        } else {
+          let g = out[out.length - 1];
+          if (!g || g.title) { g = { title: '', rows: [] }; out.push(g); }
+          g.rows.push([p.key, p.value]);
+        }
+      });
+      return out;
+    }
+
+    function renderSummary() {
+      const items = cart.map(item => `
+        <div class="summary__item">
+          <span>${esc(item.name)}${item.options && Object.keys(item.options).length ? '<br><span class="summary__opts">' + optGroups(item.options).map(g => (g.title ? '<strong>' + esc(g.title) + ':</strong> ' + g.rows.map(([k,v]) => esc(v)).join(' · ') : g.rows.map(([k,v]) => `${esc(k)}: ${esc(v)}`).join(' · '))).join('<br>') + '</span>' : ''} × ${item.quantity}</span>
+          <span>${euro(item.price * item.quantity)}</span>
+        </div>`).join('');
+      const total = getCartTotal();
+      const shipping = total >= ((typeof FREE_SHIPPING_THRESHOLD === 'number') ? FREE_SHIPPING_THRESHOLD : 69) ? 0 : 3.90;   // Grenze aus js/cart.js
+      const disc = appliedDiscount ? appliedDiscount.amount : 0;
+      const grand = Math.max(0, total - disc) + shipping;
+      document.getElementById('summary-items').innerHTML = items;
+      document.getElementById('summary-totals').innerHTML = `
+        <div class="summary__row"><span>Subtotal</span><span>${euro(total)}</span></div>
+        ${disc > 0 ? `<div class="summary__row" style="color:var(--color-accent);"><span>Discount (${appliedDiscount.code})</span><span>− ${euro(disc)}</span></div>` : ''}
+        <div class="summary__row"><span>Delivery</span><span>${shipping === 0 ? 'Free' : euro(shipping)}</span></div>
+        <div class="summary__row summary__row--total"><span>Total</span><span>${euro(grand)}</span></div>`;
+    }
+
+    async function prefillUser() {
+      const user = await getUser();
+      if (user) document.getElementById('email').value = user.email;
+    }
+
+    async function placeOrder(f) {
+      const user = await getUser();
+      const total = getCartTotal();
+      const shipping = total >= ((typeof FREE_SHIPPING_THRESHOLD === 'number') ? FREE_SHIPPING_THRESHOLD : 69) ? 0 : 3.90;   // Grenze aus js/cart.js
+      const disc = appliedDiscount ? appliedDiscount.amount : 0;
+      const row = {
+        user_id: user?.id || null,
+        email: f.email, first_name: f.firstName, last_name: f.lastName,
+        address: f.address, zip: f.zip, city: f.city, country: f.country,
+        subtotal: total, shipping,
+        discount_code: appliedDiscount?.code || null,
+        discount_amount: disc,
+        total: Math.max(0, total - disc) + shipping,
+        status: 'pending',
+        notes: (payMethod === 'stripe' ? 'Zahlung: Stripe' : 'Zahlung: Überweisung') + ' · Sprache: Englisch',
+        shipping_notify_consent: !!f.shipNotify,
+      };
+      const itemsForOrder = cart.map(i => ({
+        product_id: (typeof i.id === 'string' && i.id.length === 36) ? i.id : null,
+        name: i.name, price: i.price, quantity: i.quantity, options: i.options || {},
+      }));
+
+      // Normalfall: geschützte Datenbank-Funktion (klappt auch für Gäste,
+      // ohne dass Bestellungen für Fremde lesbar werden) — bestellung-setup.sql
+      const { data: newId, error: rpcErr } = await db.rpc('place_order', { p_order: row, p_items: itemsForOrder });
+      if (!rpcErr && newId) return { id: newId };
+      // Kein direkter Tabellen-Zugriff mehr (Sicherheit) – Bestellungen nur über place_order
+      throw rpcErr || new Error('The order could not be saved.');
+    }
+
+    document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('error-msg');
+      err.classList.remove('visible');
+      const btn = document.getElementById('submit-btn');
+      const orig = btn.textContent;
+      btn.textContent = 'Please wait…'; btn.disabled = true;
+
+      const f = {
+        email: document.getElementById('email').value,
+        firstName: document.getElementById('first-name').value,
+        lastName: document.getElementById('last-name').value,
+        address: document.getElementById('address').value,
+        zip: document.getElementById('zip').value,
+        city: document.getElementById('city').value,
+        country: document.getElementById('country').value,
+        shipNotify: document.getElementById('ship-notify').checked,
+      };
+
+      try {
+        const order = await placeOrder(f);
+        if (window.m2mTrack) m2mTrack('checkout', payMethod);
+
+        // Danke-Seite hat immer dieselbe Adresse; die Bestellnummer merkt sich der Browser
+        try { localStorage.setItem('m2m_last_order', order.id); } catch (_) {}
+
+        // Meldet der Server „ausverkauft / nur noch N× verfügbar" (Status 409)? Dann diesen Text zeigen.
+        async function stockError(data, error) {
+          try {
+            if (error && error.context && error.context.status === 409) { const j = await error.context.json(); return (j && j.error) || ''; }
+          } catch (_) {}
+          return '';
+        }
+        if (payMethod === 'stripe') {
+          const { data, error } = await db.functions.invoke('create-checkout-session', {
+            body: {
+              order_id: order.id,
+              success_url: location.origin + '/en/thanks_for_your_order?id=' + order.id,
+              cancel_url: location.origin + '/en/checkout.html',
+            },
+          });
+          const stockMsg = await stockError(data, error);
+          if (stockMsg) throw new Error(stockMsg);
+          if (error || !data?.url) {
+            throw new Error('Card payment is not set up yet. Please choose “Bank transfer” or try again later.');
+          }
+          // Warenkorb NICHT hier leeren — erst auf der Danke-Seite, wenn die
+          // Bestellung wirklich abgeschlossen ist. So bleibt der Korb erhalten,
+          // falls der Kunde die Bezahlung bei Stripe abbricht und zurückgeht.
+          window.location.href = data.url;
+        } else {
+          // Vorkasse: Beträge serverseitig nachrechnen lassen (wie bei Stripe),
+          // danach den Betreiber benachrichtigen (Stripe-Bestellungen werden
+          // erst nach erfolgreicher Zahlung im Webhook gemeldet).
+          let transferStock = '';
+          try {
+            const r = await db.functions.invoke('create-checkout-session', { body: { order_id: order.id, transfer: true } });
+            transferStock = await stockError(r.data, r.error);
+          } catch (_) { /* Bestellung ist angelegt — Nachrechnen darf sie nicht blockieren */ }
+          if (transferStock) throw new Error(transferStock);   // Farbe ausverkauft / zu wenig auf Lager
+          try {
+            await db.functions.invoke('notify-order', { body: { order_id: order.id } });
+          } catch (_) {}
+          window.location.href = '/en/thanks_for_your_order';
+        }
+      } catch (ex) {
+        console.error(ex);
+        err.textContent = /row-level security|permission|policy/i.test(ex.message || '')
+          ? 'Your order could not be saved just now. Please try again in a moment or email us at office@made2meant.com.'
+          : (ex.message || 'Something went wrong while placing your order. Please try again.');
+        err.classList.add('visible');
+        btn.textContent = orig; btn.disabled = false;
+      }
+    });
+
+    prefillUser();
+    renderSummary();
+
+    // Im Warenkorb eingegebenen Rabattcode automatisch übernehmen
+    (function initDiscount() {
+      const stored = getDiscountCode();
+      if (stored) {
+        document.getElementById('disc-input').value = stored;
+        applyDiscount();
+      }
+    })();
+  </script>
+
+</body>
+</html>

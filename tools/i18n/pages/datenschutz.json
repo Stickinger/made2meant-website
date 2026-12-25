@@ -1,0 +1,558 @@
+[
+ [
+  "<h1>Datenschutzerklärung</h1>",
+  "<h1>Privacy Policy</h1>\n        <p style=\"color:var(--color-muted);margin-top:10px\">This English translation is provided for convenience only. The German version is legally binding.</p>"
+ ],
+ [
+  "<p class=\"legal__meta\">Stand: September 2026</p>",
+  "<p class=\"legal__meta\">Last updated: September 2026</p>"
+ ],
+ [
+  "<p>Der Schutz Ihrer personenbezogenen Daten ist uns wichtig. Wir verarbeiten Ihre Daten ausschließlich auf Grundlage der gesetzlichen Bestimmungen, insbesondere der Datenschutz-Grundverordnung (DSGVO), des österreichischen Datenschutzgesetzes (DSG) und des Telekommunikationsgesetzes 2021 (TKG 2021). In dieser Erklärung informieren wir Sie darüber, welche Daten wir erheben, wofür wir sie verwenden, an wen wir sie weitergeben und welche Rechte Sie haben.</p>",
+  "<p>The protection of your personal data is important to us. We process your data exclusively on the basis of the statutory provisions, in particular the General Data Protection Regulation (GDPR), the Austrian Data Protection Act (DSG) and the Telecommunications Act 2021 (TKG 2021). In this policy we inform you about which data we collect, what we use it for, to whom we pass it on and which rights you have.</p>"
+ ],
+ [
+  "<nav class=\"legal-toc\" aria-label=\"Inhalt\">",
+  "<nav class=\"legal-toc\" aria-label=\"Contents\">"
+ ],
+ [
+  "<li><a href=\"#verantwortlicher\">Verantwortlicher</a></li>",
+  "<li><a href=\"#verantwortlicher\">Controller</a></li>"
+ ],
+ [
+  "<li><a href=\"#grundlagen\">Rechtsgrundlagen</a></li>",
+  "<li><a href=\"#grundlagen\">Legal bases</a></li>"
+ ],
+ [
+  "<li><a href=\"#hosting\">Hosting, Datenbank und Server-Logfiles</a></li>",
+  "<li><a href=\"#hosting\">Hosting, database and server log files</a></li>"
+ ],
+ [
+  "<li><a href=\"#cookies\">Cookies und Einwilligung</a></li>",
+  "<li><a href=\"#cookies\">Cookies and consent</a></li>"
+ ],
+ [
+  "<li><a href=\"#kundenkonto\">Kundenkonto</a></li>",
+  "<li><a href=\"#kundenkonto\">Customer account</a></li>"
+ ],
+ [
+  "<li><a href=\"#bestellung\">Bestellung und Personalisierung</a></li>",
+  "<li><a href=\"#bestellung\">Order and personalisation</a></li>"
+ ],
+ [
+  "<li><a href=\"#zahlung\">Zahlung über Stripe</a></li>",
+  "<li><a href=\"#zahlung\">Payment via Stripe</a></li>"
+ ],
+ [
+  "<li><a href=\"#versand\">Versand</a></li>",
+  "<li><a href=\"#versand\">Delivery</a></li>"
+ ],
+ [
+  "<li><a href=\"#kontakt\">Kontakt per E-Mail oder Telefon</a></li>",
+  "<li><a href=\"#kontakt\">Contact by e-mail or telephone</a></li>"
+ ],
+ [
+  "<li><a href=\"#google\">Google Analytics und Google Ads</a></li>",
+  "<li><a href=\"#google\">Google Analytics and Google Ads</a></li>"
+ ],
+ [
+  "<li><a href=\"#social\">Links zu sozialen Netzwerken</a></li>",
+  "<li><a href=\"#social\">Links to social networks</a></li>"
+ ],
+ [
+  "<li><a href=\"#drittland\">Übermittlung in Drittländer</a></li>",
+  "<li><a href=\"#drittland\">Transfers to third countries</a></li>"
+ ],
+ [
+  "<li><a href=\"#speicherdauer\">Speicherdauer</a></li>",
+  "<li><a href=\"#speicherdauer\">Retention period</a></li>"
+ ],
+ [
+  "<li><a href=\"#empfaenger\">Weitere Empfänger</a></li>",
+  "<li><a href=\"#empfaenger\">Other recipients</a></li>"
+ ],
+ [
+  "<li><a href=\"#rechte\">Ihre Rechte</a></li>",
+  "<li><a href=\"#rechte\">Your rights</a></li>"
+ ],
+ [
+  "<li><a href=\"#sicherheit\">Datensicherheit</a></li>",
+  "<li><a href=\"#sicherheit\">Data security</a></li>"
+ ],
+ [
+  "<li><a href=\"#aenderungen\">Änderungen</a></li>",
+  "<li><a href=\"#aenderungen\">Changes</a></li>"
+ ],
+ [
+  "<h2 id=\"verantwortlicher\">1. Verantwortlicher</h2>",
+  "<h2 id=\"verantwortlicher\">1. Controller</h2>"
+ ],
+ [
+  "<p>E-Mail: <a href=\"mailto:leonard@made2meant.com\">leonard@made2meant.com</a><br>",
+  "<p>E-mail: <a href=\"mailto:leonard@made2meant.com\">leonard@made2meant.com</a><br>"
+ ],
+ [
+  "Telefon: <a href=\"tel:+4367761429936\">+43 677 61429936</a></p>",
+  "Telephone: <a href=\"tel:+4367761429936\">+43 677 61429936</a></p>"
+ ],
+ [
+  "<p>Firmenbuchnummer: FN 684401 y<br>",
+  "<p>Company register number: FN 684401 y<br>"
+ ],
+ [
+  "Firmenbuchgericht: Landesgericht Wiener Neustadt<br>",
+  "Company register court: Wiener Neustadt Regional Court (Landesgericht Wiener Neustadt)<br>"
+ ],
+ [
+  "UID-Nummer: ATU83641329</p>",
+  "VAT identification number: ATU83641329</p>"
+ ],
+ [
+  "<p>Für alle Fragen zum Datenschutz und zur Ausübung Ihrer Rechte erreichen Sie uns unter den oben genannten Kontaktdaten. Wir sind nicht zur Bestellung eines Datenschutzbeauftragten verpflichtet und haben keinen bestellt.</p>",
+  "<p>For all questions about data protection and to exercise your rights, you can reach us using the contact details above. We are not obliged to appoint a data protection officer and have not appointed one.</p>"
+ ],
+ [
+  "<h2 id=\"grundlagen\">2. Rechtsgrundlagen der Verarbeitung</h2>",
+  "<h2 id=\"grundlagen\">2. Legal bases for processing</h2>"
+ ],
+ [
+  "<p>Wir verarbeiten personenbezogene Daten auf folgenden Rechtsgrundlagen:</p>",
+  "<p>We process personal data on the following legal bases:</p>"
+ ],
+ [
+  "<li><strong>Einwilligung</strong> (Art. 6 Abs. 1 lit. a DSGVO, für Cookies und ähnliche Technologien zusätzlich § 165 Abs. 3 TKG 2021) – etwa für Newsletter, Analyse- und Marketing-Tools.</li>",
+  "<li><strong>Consent</strong> (Art. 6(1)(a) GDPR, and additionally Section 165(3) TKG 2021 for cookies and similar technologies) – for example for the newsletter and for analytics and marketing tools.</li>"
+ ],
+ [
+  "<li><strong>Vertragserfüllung und vorvertragliche Maßnahmen</strong> (Art. 6 Abs. 1 lit. b DSGVO) – etwa für die Abwicklung Ihrer Bestellung oder die Führung Ihres Kundenkontos.</li>",
+  "<li><strong>Performance of a contract and pre-contractual measures</strong> (Art. 6(1)(b) GDPR) – for example for processing your order or maintaining your customer account.</li>"
+ ],
+ [
+  "<li><strong>Rechtliche Verpflichtung</strong> (Art. 6 Abs. 1 lit. c DSGVO) – etwa steuer- und unternehmensrechtliche Aufbewahrungspflichten.</li>",
+  "<li><strong>Legal obligation</strong> (Art. 6(1)(c) GDPR) – for example retention obligations under tax and company law.</li>"
+ ],
+ [
+  "<li><strong>Berechtigtes Interesse</strong> (Art. 6 Abs. 1 lit. f DSGVO) – etwa der sichere und stabile Betrieb unserer Website oder die Beantwortung allgemeiner Anfragen.</li>",
+  "<li><strong>Legitimate interest</strong> (Art. 6(1)(f) GDPR) – for example the secure and stable operation of our website or answering general enquiries.</li>"
+ ],
+ [
+  "<p>Die Bereitstellung Ihrer Daten ist weder gesetzlich noch vertraglich vorgeschrieben. Ohne die im Bestellprozess als Pflichtfelder gekennzeichneten Angaben können wir einen Vertrag jedoch nicht abschließen oder erfüllen. Eine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne von Art. 22 DSGVO findet nicht statt.</p>",
+  "<p>The provision of your data is neither a statutory nor a contractual requirement. However, without the details marked as mandatory fields in the ordering process, we cannot conclude or perform a contract. No automated decision-making, including profiling within the meaning of Art. 22 GDPR, takes place.</p>"
+ ],
+ [
+  "<h2 id=\"hosting\">3. Hosting, Datenbank und Server-Logfiles</h2>",
+  "<h2 id=\"hosting\">3. Hosting, database and server log files</h2>"
+ ],
+ [
+  "<p>Unsere Website wird bei <strong>Netlify, Inc.</strong>, San Francisco, USA, gehostet. Beim Aufruf der Website werden automatisch technische Daten verarbeitet, die Ihr Browser übermittelt:</p>",
+  "<p>Our website is hosted by <strong>Netlify, Inc.</strong>, San Francisco, USA. When the website is accessed, technical data transmitted by your browser is processed automatically:</p>"
+ ],
+ [
+  "<li>IP-Adresse</li>",
+  "<li>IP address</li>"
+ ],
+ [
+  "<li>Datum und Uhrzeit des Zugriffs</li>",
+  "<li>date and time of access</li>"
+ ],
+ [
+  "<li>aufgerufene Seite bzw. Datei und übertragene Datenmenge</li>",
+  "<li>page or file accessed and volume of data transferred</li>"
+ ],
+ [
+  "<li>Referrer-URL (zuvor besuchte Seite)</li>",
+  "<li>referrer URL (previously visited page)</li>"
+ ],
+ [
+  "<li>Browsertyp, Browserversion und Betriebssystem</li>",
+  "<li>browser type, browser version and operating system</li>"
+ ],
+ [
+  "<p>Diese Verarbeitung ist technisch erforderlich, um die Website auszuliefern, ihre Stabilität und Sicherheit zu gewährleisten und Angriffe abzuwehren. Rechtsgrundlage ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Mit Netlify besteht ein Auftragsverarbeitungsvertrag gemäß Art. 28 DSGVO. Zur Übermittlung in die USA siehe <a href=\"#drittland\">Punkt 15</a>.</p>",
+  "<p>This processing is technically necessary in order to deliver the website, to ensure its stability and security and to defend against attacks. The legal basis is our legitimate interest (Art. 6(1)(f) GDPR). A data processing agreement pursuant to Art. 28 GDPR is in place with Netlify. For the transfer to the USA, see <a href=\"#drittland\">section 15</a>.</p>"
+ ],
+ [
+  "<h3>Datenbank und Kundenkonto-Technik (Supabase)</h3>",
+  "<h3>Database and customer account technology (Supabase)</h3>"
+ ],
+ [
+  "<p>Bestellungen, Kundenkonten (inklusive Anmeldung), Newsletter-Anmeldungen, Produktbilder und Personalisierungsdaten speichern wir bei <strong>Supabase, Inc.</strong>, San Francisco, USA, als Auftragsverarbeiter (Art. 28 DSGVO). Rechtsgrundlage ist je nach Zweck die Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO) bzw. Ihre Einwilligung (Newsletter). Zur Übermittlung in die USA siehe <a href=\"#drittland\">Punkt 15</a>. Die Daten liegen in einem Rechenzentrum in Frankfurt am Main (Region eu-central-1, EU).</p>",
+  "<p>We store orders, customer accounts (including sign-in), newsletter sign-ups, product images and personalisation data with <strong>Supabase, Inc.</strong>, San Francisco, USA, as a processor (Art. 28 GDPR). Depending on the purpose, the legal basis is the performance of a contract (Art. 6(1)(b) GDPR) or your consent (newsletter). For the transfer to the USA, see <a href=\"#drittland\">section 15</a>. The data is located in a data centre in Frankfurt am Main (region eu-central-1, EU).</p>"
+ ],
+ [
+  "<h3>Einfache Seitenstatistik ohne Cookies</h3>",
+  "<h3>Simple page statistics without cookies</h3>"
+ ],
+ [
+  "<p>Beim Aufruf einer Seite speichern wir in unserer Datenbank, welche Seite aufgerufen wurde und von welcher Seite Sie gekommen sind (Referrer) sowie welche Schaltflächen und Links angeklickt werden (nur deren Beschriftung, keine Eingaben) – ohne IP-Adresse, ohne Cookies und ohne Wiedererkennung Ihres Geräts. So sehen wir, welche Inhalte gefragt sind. Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung unseres Angebots (Art. 6 Abs. 1 lit. f DSGVO).</p>",
+  "<p>When a page is accessed, we store in our database which page was accessed and from which page you came (referrer), as well as which buttons and links are clicked (only their label, no entries) – without IP address, without cookies and without recognising your device. This shows us which content is in demand. The legal basis is our legitimate interest in improving our offering (Art. 6(1)(f) GDPR).</p>"
+ ],
+ [
+  "<h2 id=\"cookies\">4. Cookies und Einwilligung</h2>",
+  "<h2 id=\"cookies\">4. Cookies and consent</h2>"
+ ],
+ [
+  "<p>Unsere Website verwendet Cookies und vergleichbare Technologien (z.&nbsp;B. Local Storage, Pixel). Das sind kleine Datensätze, die auf Ihrem Endgerät gespeichert oder von dort ausgelesen werden.</p>",
+  "<p>Our website uses cookies and comparable technologies (e.g.&nbsp;local storage, pixels). These are small data records which are stored on your device or read from it.</p>"
+ ],
+ [
+  "<h3>Technisch notwendige Cookies</h3>",
+  "<h3>Technically necessary cookies</h3>"
+ ],
+ [
+  "<p>Einige Cookies sind unbedingt erforderlich, damit die Website funktioniert – etwa für den Warenkorb, die Anmeldung im Kundenkonto, die sichere Zahlungsabwicklung und die Speicherung Ihrer Cookie-Auswahl. Diese setzen wir ohne Einwilligung ein (§ 165 Abs. 3 TKG 2021; Art. 6 Abs. 1 lit. b bzw. f DSGVO).</p>",
+  "<p>Some cookies are strictly necessary for the website to work – for example for the basket, signing in to your customer account, secure payment processing and saving your cookie selection. We use these without consent (Section 165(3) TKG 2021; Art. 6(1)(b) or (f) GDPR).</p>"
+ ],
+ [
+  "<h3>Analyse- und Marketing-Cookies</h3>",
+  "<h3>Analytics and marketing cookies</h3>"
+ ],
+ [
+  "<p>Alle anderen Cookies und Tracking-Technologien – insbesondere Google Analytics, Google Ads, Meta Pixel und TikTok Pixel – setzen wir <strong>nur mit Ihrer ausdrücklichen Einwilligung</strong> ein, die Sie über unser Cookie-Banner erteilen (Art. 6 Abs. 1 lit. a DSGVO, § 165 Abs. 3 TKG 2021). Vor Ihrer Einwilligung werden diese Dienste nicht geladen.</p>",
+  "<p>We use all other cookies and tracking technologies – in particular Google Analytics, Google Ads, Meta Pixel and TikTok Pixel – <strong>only with your express consent</strong>, which you give via our cookie banner (Art. 6(1)(a) GDPR, Section 165(3) TKG 2021). These services are not loaded before you have given your consent.</p>"
+ ],
+ [
+  "<p>Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen oder anpassen, und zwar über den Link <a href=\"#cookie-einstellungen\" data-cookie-settings>„Cookie-Einstellungen“</a> in der Fußzeile jeder Seite. Außerdem können Sie Cookies in Ihrem Browser löschen oder blockieren; dann stehen unter Umständen nicht alle Funktionen der Website zur Verfügung.</p>",
+  "<p>You can withdraw or adjust your consent at any time with effect for the future, via the <a href=\"#cookie-einstellungen\" data-cookie-settings>“Cookie settings”</a> link in the footer of every page. You can also delete or block cookies in your browser; in that case not all functions of the website may be available.</p>"
+ ],
+ [
+  "<h2 id=\"kundenkonto\">5. Kundenkonto</h2>",
+  "<h2 id=\"kundenkonto\">5. Customer account</h2>"
+ ],
+ [
+  "<p>Sie können bei uns ein Kundenkonto anlegen. Dabei verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse, Ihr Passwort (ausschließlich verschlüsselt gespeichert) sowie freiwillig hinterlegte Liefer- und Rechnungsadressen und Ihre Bestellhistorie. Das Konto erleichtert Ihnen Nachbestellungen und den Überblick über Ihre Aufträge.</p>",
+  "<p>You can create a customer account with us. In doing so we process your name, your e-mail address, your password (stored only in encrypted form) and any delivery and billing addresses you voluntarily save, as well as your order history. The account makes it easier for you to reorder and to keep track of your orders.</p>"
+ ],
+ [
+  "<p>Rechtsgrundlage ist die Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO). Sie können Ihr Konto jederzeit löschen lassen – per E-Mail an uns oder, sofern verfügbar, direkt in den Kontoeinstellungen. Daten, die wir aus gesetzlichen Gründen aufbewahren müssen (z.&nbsp;B. Rechnungen), werden bis zum Ablauf der Aufbewahrungsfrist gesperrt und danach gelöscht. Eine Bestellung ist auch ohne Kundenkonto möglich.</p>",
+  "<p>The legal basis is the performance of a contract (Art. 6(1)(b) GDPR). You can have your account deleted at any time – by e-mail to us or, where available, directly in the account settings. Data which we must retain for legal reasons (e.g.&nbsp;invoices) is blocked until the retention period expires and then deleted. You can also order without a customer account.</p>"
+ ],
+ [
+  "<h2 id=\"bestellung\">6. Bestellung und Personalisierung</h2>",
+  "<h2 id=\"bestellung\">6. Order and personalisation</h2>"
+ ],
+ [
+  "<p>Für die Abwicklung Ihrer Bestellung verarbeiten wir:</p>",
+  "<p>To process your order we process:</p>"
+ ],
+ [
+  "<li>Vor- und Nachname, Liefer- und Rechnungsadresse</li>",
+  "<li>first and last name, delivery and billing address</li>"
+ ],
+ [
+  "<li>E-Mail-Adresse und – optional – Telefonnummer</li>",
+  "<li>e-mail address and – optionally – telephone number</li>"
+ ],
+ [
+  "<li>Bestelldaten (Artikel, Mengen, Preise, Zahlungsart, Bestellzeitpunkt)</li>",
+  "<li>order data (items, quantities, prices, payment method, time of order)</li>"
+ ],
+ [
+  "<li><strong>Personalisierungsdaten</strong>, also die Texte, Namen, Daten und Motive, die wir für Sie sticken sollen</li>",
+  "<li><strong>personalisation data</strong>, meaning the texts, names, dates and motifs we are to embroider for you</li>"
+ ],
+ [
+  "<li>von Ihnen <strong>hochgeladene Dateien</strong> wie Logos, Bilder oder Grafiken</li>",
+  "<li><strong>files uploaded</strong> by you, such as logos, images or graphics</li>"
+ ],
+ [
+  "<p>Rechtsgrundlage ist die Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO). Rechnungsdaten bewahren wir aufgrund gesetzlicher Pflichten auf (Art. 6 Abs. 1 lit. c DSGVO iVm § 132 BAO und § 212 UGB).</p>",
+  "<p>The legal basis is the performance of a contract (Art. 6(1)(b) GDPR). We retain invoice data due to statutory obligations (Art. 6(1)(c) GDPR in conjunction with Section 132 BAO and Section 212 UGB).</p>"
+ ],
+ [
+  "<h3>Daten anderer Personen</h3>",
+  "<h3>Data of other people</h3>"
+ ],
+ [
+  "<p>Personalisierungen enthalten häufig Daten anderer Personen, etwa den Namen, das Geburtsdatum, die Geburtsgröße oder das Geburtsgewicht eines Kindes. Wir verwenden diese Angaben ausschließlich, um Ihren Auftrag auszuführen, und geben sie nicht an Dritte weiter, außer soweit dies für die Vertragsabwicklung nötig ist. Bitte geben Sie nur Daten an, zu deren Weitergabe Sie berechtigt sind.</p>",
+  "<p>Personalisations often contain data of other people, such as a child’s name, date of birth, birth length or birth weight. We use these details exclusively to carry out your order and do not pass them on to third parties, except insofar as this is necessary to perform the contract. Please only provide data that you are entitled to pass on.</p>"
+ ],
+ [
+  "<h3>Hochgeladene Dateien</h3>",
+  "<h3>Uploaded files</h3>"
+ ],
+ [
+  "<p>Hochgeladene Dateien nutzen wir nur zur Prüfung, Vorbereitung und Ausführung Ihres Stickauftrags. Mit dem Upload bestätigen Sie, dass Sie die erforderlichen Rechte an den Inhalten besitzen. Wir löschen Uploads und Personalisierungsdaten nach Ablauf der gesetzlichen Gewährleistungsfrist (zwei Jahre ab Lieferung), soweit sie nicht als Teil einer Rechnung länger aufbewahrt werden müssen. Veröffentlichen, etwa als Referenz auf Instagram, werden wir Ihr personalisiertes Produkt nur mit Ihrer gesonderten Einwilligung.</p>",
+  "<p>We use uploaded files only to check, prepare and carry out your embroidery order. By uploading, you confirm that you hold the necessary rights to the content. We delete uploads and personalisation data after the statutory warranty period has expired (two years from delivery), unless they have to be retained for longer as part of an invoice. We will only publish your personalised product, for example as a reference on Instagram, with your separate consent.</p>"
+ ],
+ [
+  "<h2 id=\"zahlung\">7. Zahlung über Stripe</h2>",
+  "<h2 id=\"zahlung\">7. Payment via Stripe</h2>"
+ ],
+ [
+  "<p>Die Zahlungsabwicklung erfolgt über <strong>Stripe Payments Europe, Ltd.</strong>, 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Irland („Stripe“). Je nach gewählter Zahlungsart (z.&nbsp;B. Kreditkarte, Apple Pay, Google Pay oder weitere über Stripe angebotene Methoden) übermitteln wir bzw. übermitteln Sie direkt an Stripe: Name, E-Mail-Adresse, Rechnungsadresse, Zahlungsbetrag, Bestellnummer sowie die Zahlungsdaten. Ihre vollständigen Karten- oder Kontodaten erhalten wir nicht.</p>",
+  "<p>Payments are processed by <strong>Stripe Payments Europe, Ltd.</strong>, 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Ireland (“Stripe”). Depending on the payment method chosen (e.g.&nbsp;credit card, Apple Pay, Google Pay or other methods offered via Stripe), we transmit, or you transmit directly, to Stripe: name, e-mail address, billing address, payment amount, order number and the payment data. We do not receive your complete card or account details.</p>"
+ ],
+ [
+  "<p>Stripe verarbeitet außerdem Geräte- und Verbindungsdaten und setzt dafür technisch notwendige Cookies, um Betrug zu verhindern und die Zahlung sicher abzuwickeln. Rechtsgrundlage ist die Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO) sowie unser berechtigtes Interesse an der Betrugsprävention (Art. 6 Abs. 1 lit. f DSGVO). Stripe ist für die Zahlungsabwicklung teilweise eigenständig verantwortlich und kann Daten an die Stripe, Inc. in den USA übermitteln (siehe <a href=\"#drittland\">Punkt 15</a>). Weitere Informationen: <a href=\"https://stripe.com/at/privacy\" target=\"_blank\" rel=\"noopener\">stripe.com/at/privacy</a>.</p>",
+  "<p>Stripe also processes device and connection data and sets technically necessary cookies for this purpose in order to prevent fraud and process the payment securely. The legal basis is the performance of a contract (Art. 6(1)(b) GDPR) and our legitimate interest in fraud prevention (Art. 6(1)(f) GDPR). Stripe is in part independently responsible for payment processing and may transfer data to Stripe, Inc. in the USA (see <a href=\"#drittland\">section 15</a>). Further information: <a href=\"https://stripe.com/at/privacy\" target=\"_blank\" rel=\"noopener\">stripe.com/at/privacy</a>.</p>"
+ ],
+ [
+  "<h2 id=\"versand\">8. Versand</h2>",
+  "<h2 id=\"versand\">8. Delivery</h2>"
+ ],
+ [
+  "<p>Zur Zustellung Ihrer Bestellung geben wir Ihren Namen und Ihre Lieferadresse an das von uns beauftragte Versandunternehmen weiter (Art. 6 Abs. 1 lit. b DSGVO). Für die Erstellung der Versandetiketten nutzen wir die Versandsoftware <strong>SendDrop</strong> der SendDrop GmbH, Fürstenweg 12, 83395 Freilassing, Deutschland, die diese Daten als unser Auftragsverarbeiter an das Versandunternehmen weiterleitet.</p>",
+  "<p>To deliver your order, we pass on your name and delivery address to the delivery company commissioned by us (Art. 6(1)(b) GDPR). To create the delivery labels we use the shipping software <strong>SendDrop</strong> of SendDrop GmbH, Fürstenweg 12, 83395 Freilassing, Germany, which forwards this data to the delivery company as our processor.</p>"
+ ],
+ [
+  "<p>Ihre E-Mail-Adresse oder Telefonnummer übermitteln wir nur, wenn Sie im Bestellprozess ausdrücklich eingewilligt haben, damit das Versandunternehmen Sie über die Zustellung informieren kann (Art. 6 Abs. 1 lit. a DSGVO). Diese Einwilligung können Sie jederzeit widerrufen.</p>",
+  "<p>We only transmit your e-mail address or telephone number if you have expressly consented to this in the ordering process, so that the delivery company can inform you about the delivery (Art. 6(1)(a) GDPR). You can withdraw this consent at any time.</p>"
+ ],
+ [
+  "<h2 id=\"kontakt\">9. Kontakt per E-Mail oder Telefon</h2>",
+  "<h2 id=\"kontakt\">9. Contact by e-mail or telephone</h2>"
+ ],
+ [
+  "<p>Wenn Sie uns per E-Mail, telefonisch oder über das Reklamationsformular in Ihrem Kundenkonto kontaktieren, verarbeiten wir die von Ihnen angegebenen Daten (z.&nbsp;B. Name, E-Mail-Adresse, Telefonnummer, Inhalt der Anfrage), um Ihre Anfrage zu beantworten. Bezieht sich die Anfrage auf einen Vertrag oder ein Angebot, ist Rechtsgrundlage Art. 6 Abs. 1 lit. b DSGVO, sonst unser berechtigtes Interesse an der Beantwortung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen diese Daten, sobald die Anfrage abschließend bearbeitet ist, spätestens nach sechs Monaten, sofern keine gesetzlichen Aufbewahrungspflichten bestehen oder daraus ein Vertrag entsteht.</p>",
+  "<p>If you contact us by e-mail, by telephone or via the complaint form in your customer account, we process the data you provide (e.g.&nbsp;name, e-mail address, telephone number, content of the enquiry) in order to answer your enquiry. If the enquiry relates to a contract or an offer, the legal basis is Art. 6(1)(b) GDPR, otherwise our legitimate interest in answering enquiries (Art. 6(1)(f) GDPR). We delete this data as soon as the enquiry has been conclusively dealt with, at the latest after six months, unless there are statutory retention obligations or a contract arises from it.</p>"
+ ],
+ [
+  "<h2 id=\"newsletter\">10. Newsletter</h2>",
+  "<h2 id=\"newsletter\">10. Newsletter</h2>"
+ ],
+ [
+  "<p>Mit Ihrer Einwilligung senden wir Ihnen unseren Newsletter mit Neuigkeiten, Angeboten und Aktionen. Für die Anmeldung benötigen wir nur Ihre E-Mail-Adresse. Wir verwenden das Double-Opt-in-Verfahren: Nach der Anmeldung erhalten Sie eine E-Mail, in der Sie die Anmeldung bestätigen müssen. Erst danach sind Sie angemeldet und erhalten Ihren Willkommensgutschein. Wir protokollieren Anmeldung und Bestätigung (Zeitpunkt, IP-Adresse), um die Einwilligung nachweisen zu können.</p>",
+  "<p>With your consent, we send you our newsletter with news, offers and promotions. To sign up we only need your e-mail address. We use the double opt-in procedure: after signing up you will receive an e-mail in which you have to confirm your registration. Only then are you signed up and receive your welcome voucher. We log the sign-up and confirmation (time, IP address) so that we can prove that consent was given.</p>"
+ ],
+ [
+  "<p>Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 174 TKG 2021). Sie können den Newsletter jederzeit über den Abmeldelink in jeder Ausgabe oder per E-Mail an uns abbestellen. Nach der Abmeldung löschen wir Ihre E-Mail-Adresse aus dem Verteiler; den Nachweis der früheren Einwilligung bewahren wir bis zu drei Jahre auf, um uns gegen Ansprüche verteidigen zu können (Art. 6 Abs. 1 lit. f DSGVO).</p>",
+  "<p>The legal basis is your consent (Art. 6(1)(a) GDPR, Section 174 TKG 2021). You can unsubscribe from the newsletter at any time via the unsubscribe link in every issue or by e-mail to us. After you unsubscribe, we delete your e-mail address from the mailing list; we retain the proof of the earlier consent for up to three years in order to be able to defend ourselves against claims (Art. 6(1)(f) GDPR).</p>"
+ ],
+ [
+  "<p>Für den Versand des Newsletters und unserer übrigen E-Mails (z.&nbsp;B. Bestellbenachrichtigungen) setzen wir <strong>Resend, Inc.</strong>, San Francisco, USA, als Auftragsverarbeiter ein (Art. 28 DSGVO). Wir werten nicht aus, ob ein Newsletter geöffnet oder ein Link darin angeklickt wurde. Zur Übermittlung in die USA siehe <a href=\"#drittland\">Punkt 15</a>.</p>",
+  "<p>For sending the newsletter and our other e-mails (e.g.&nbsp;order notifications) we use <strong>Resend, Inc.</strong>, San Francisco, USA, as a processor (Art. 28 GDPR). We do not analyse whether a newsletter has been opened or a link in it clicked. For the transfer to the USA, see <a href=\"#drittland\">section 15</a>.</p>"
+ ],
+ [
+  "<h2 id=\"meta\">11. Meta Pixel (Facebook und Instagram)</h2>",
+  "<h2 id=\"meta\">11. Meta Pixel (Facebook and Instagram)</h2>"
+ ],
+ [
+  "<p>Nur mit Ihrer Einwilligung setzen wir das Meta Pixel der <strong>Meta Platforms Ireland Limited</strong>, Merrion Road, Dublin 4, D04 X2K5, Irland („Meta“) ein. Damit können wir messen, wie wirksam unsere Werbeanzeigen auf Facebook und Instagram sind, und Anzeigen gezielt Personen ausspielen, die sich für unsere Produkte interessiert haben (Remarketing).</p>",
+  "<p>Only with your consent do we use the Meta Pixel of <strong>Meta Platforms Ireland Limited</strong>, Merrion Road, Dublin 4, D04 X2K5, Ireland (“Meta”). This allows us to measure how effective our advertisements on Facebook and Instagram are and to show advertisements specifically to people who have shown an interest in our products (remarketing).</p>"
+ ],
+ [
+  "<p>Dabei werden insbesondere Ihre IP-Adresse, Geräte- und Browserinformationen, die aufgerufenen Seiten und Ihre Aktionen auf unserer Website (z.&nbsp;B. „In den Warenkorb“, „Kauf abgeschlossen“) an Meta übermittelt. Sind Sie bei Facebook oder Instagram angemeldet, kann Meta diese Informationen Ihrem Konto zuordnen.</p>",
+  "<p>In particular, your IP address, device and browser information, the pages accessed and your actions on our website (e.g.&nbsp;“Add to basket”, “Purchase completed”) are transmitted to Meta. If you are logged in to Facebook or Instagram, Meta can assign this information to your account.</p>"
+ ],
+ [
+  "<p>Für die Erhebung und Übermittlung der Daten an Meta sind wir gemeinsam mit Meta verantwortlich (Art. 26 DSGVO). Die dazu geschlossene Vereinbarung finden Sie unter <a href=\"https://www.facebook.com/legal/controller_addendum\" target=\"_blank\" rel=\"noopener\">facebook.com/legal/controller_addendum</a>. Für die weitere Verarbeitung ist Meta allein verantwortlich. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 165 Abs. 3 TKG 2021). Meta kann Daten an die Meta Platforms, Inc. in den USA übermitteln (siehe <a href=\"#drittland\">Punkt 15</a>). Weitere Informationen: <a href=\"https://www.facebook.com/privacy/policy\" target=\"_blank\" rel=\"noopener\">facebook.com/privacy/policy</a>.</p>",
+  "<p>We are jointly responsible with Meta for the collection and transmission of the data to Meta (Art. 26 GDPR). You can find the agreement concluded for this purpose at <a href=\"https://www.facebook.com/legal/controller_addendum\" target=\"_blank\" rel=\"noopener\">facebook.com/legal/controller_addendum</a>. Meta alone is responsible for further processing. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 165(3) TKG 2021). Meta may transfer data to Meta Platforms, Inc. in the USA (see <a href=\"#drittland\">section 15</a>). Further information: <a href=\"https://www.facebook.com/privacy/policy\" target=\"_blank\" rel=\"noopener\">facebook.com/privacy/policy</a>.</p>"
+ ],
+ [
+  "<h2 id=\"google\">12. Google Analytics, Google Ads und Google Tag Manager</h2>",
+  "<h2 id=\"google\">12. Google Analytics, Google Ads and Google Tag Manager</h2>"
+ ],
+ [
+  "<p>Nur mit Ihrer Einwilligung nutzen wir Dienste der <strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irland („Google“):</p>",
+  "<p>Only with your consent do we use services of <strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Ireland (“Google”):</p>"
+ ],
+ [
+  "<li><strong>Google Analytics 4</strong> – zur statistischen Auswertung, wie Besucherinnen und Besucher unsere Website nutzen (z.&nbsp;B. aufgerufene Seiten, Verweildauer, Herkunft, Gerätetyp, ungefährer Standort). IP-Adressen werden von Google Analytics 4 nicht gespeichert.</li>",
+  "<li><strong>Google Analytics 4</strong> – for statistical analysis of how visitors use our website (e.g.&nbsp;pages accessed, time spent, origin, device type, approximate location). IP addresses are not stored by Google Analytics 4.</li>"
+ ],
+ [
+  "<li><strong>Google Ads Conversion-Tracking und Remarketing</strong> – um den Erfolg unserer Anzeigen zu messen und Ihnen auf Google und Partnerseiten passende Anzeigen zu zeigen.</li>",
+  "<li><strong>Google Ads conversion tracking and remarketing</strong> – to measure the success of our advertisements and to show you relevant advertisements on Google and partner sites.</li>"
+ ],
+ [
+  "<li><strong>Google Tag Manager</strong> – zur Verwaltung dieser Dienste. Der Tag Manager selbst setzt keine Cookies, verarbeitet beim Laden aber Ihre IP-Adresse.</li>",
+  "<li><strong>Google Tag Manager</strong> – to manage these services. The Tag Manager itself does not set any cookies, but processes your IP address when loading.</li>"
+ ],
+ [
+  "<p>Wir nutzen den Google Consent Mode: Ohne Ihre Einwilligung werden keine Analyse- oder Werbe-Cookies gesetzt. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 165 Abs. 3 TKG 2021). Google kann Daten an die Google LLC in den USA übermitteln (siehe <a href=\"#drittland\">Punkt 15</a>). Die Daten in Google Analytics werden nach 14 Monaten gelöscht. Weitere Informationen: <a href=\"https://policies.google.com/privacy?hl=de\" target=\"_blank\" rel=\"noopener\">policies.google.com/privacy</a>.</p>",
+  "<p>We use Google Consent Mode: without your consent, no analytics or advertising cookies are set. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 165(3) TKG 2021). Google may transfer data to Google LLC in the USA (see <a href=\"#drittland\">section 15</a>). The data in Google Analytics is deleted after 14 months. Further information: <a href=\"https://policies.google.com/privacy?hl=de\" target=\"_blank\" rel=\"noopener\">policies.google.com/privacy</a>.</p>"
+ ],
+ [
+  "<p>Nur mit Ihrer Einwilligung setzen wir das TikTok Pixel der <strong>TikTok Technology Limited</strong>, 10 Earlsfort Terrace, Dublin, D02 T380, Irland („TikTok“) ein. Es dient dazu, den Erfolg unserer Werbeanzeigen auf TikTok zu messen und Anzeigen gezielt auszuspielen. Dabei werden insbesondere Ihre IP-Adresse, Geräte- und Browserinformationen, aufgerufene Seiten und Aktionen auf unserer Website (z.&nbsp;B. Käufe) an TikTok übermittelt und können Ihrem TikTok-Konto zugeordnet werden.</p>",
+  "<p>Only with your consent do we use the TikTok Pixel of <strong>TikTok Technology Limited</strong>, 10 Earlsfort Terrace, Dublin, D02 T380, Ireland (“TikTok”). It serves to measure the success of our advertisements on TikTok and to deliver advertisements in a targeted manner. In particular, your IP address, device and browser information, pages accessed and actions on our website (e.g.&nbsp;purchases) are transmitted to TikTok and can be assigned to your TikTok account.</p>"
+ ],
+ [
+  "<p>Für die Erhebung und Übermittlung der Daten sind wir gemeinsam mit TikTok verantwortlich (Art. 26 DSGVO); für die weitere Verarbeitung ist TikTok allein verantwortlich. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 165 Abs. 3 TKG 2021). TikTok kann Daten auch in Länder außerhalb der EU übermitteln, darunter Länder ohne Angemessenheitsbeschluss der EU-Kommission; TikTok stützt sich dafür auf Standardvertragsklauseln (siehe <a href=\"#drittland\">Punkt 15</a>). Weitere Informationen: <a href=\"https://www.tiktok.com/legal/privacy-policy-eea?lang=de\" target=\"_blank\" rel=\"noopener\">tiktok.com/legal/privacy-policy-eea</a>.</p>",
+  "<p>We are jointly responsible with TikTok for the collection and transmission of the data (Art. 26 GDPR); TikTok alone is responsible for further processing. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 165(3) TKG 2021). TikTok may also transfer data to countries outside the EU, including countries without an adequacy decision of the EU Commission; TikTok relies on standard contractual clauses for this (see <a href=\"#drittland\">section 15</a>). Further information: <a href=\"https://www.tiktok.com/legal/privacy-policy-eea?lang=de\" target=\"_blank\" rel=\"noopener\">tiktok.com/legal/privacy-policy-eea</a>.</p>"
+ ],
+ [
+  "<h2 id=\"social\">14. Links zu sozialen Netzwerken</h2>",
+  "<h2 id=\"social\">14. Links to social networks</h2>"
+ ],
+ [
+  "<p>Auf unserer Website verlinken wir auf unseren Instagram-Auftritt und gegebenenfalls weitere soziale Netzwerke. Es handelt sich um einfache Links, nicht um eingebettete Inhalte: Erst wenn Sie einen Link anklicken, werden Sie zur Plattform weitergeleitet, und erst dann erhält der Betreiber Daten von Ihnen. Für die Verarbeitung auf der Plattform gilt die Datenschutzerklärung des jeweiligen Betreibers.</p>",
+  "<p>On our website we link to our Instagram presence and, where applicable, other social networks. These are simple links, not embedded content: only when you click a link are you redirected to the platform, and only then does the operator receive data from you. The privacy policy of the respective operator applies to processing on the platform.</p>"
+ ],
+ [
+  "<h2 id=\"drittland\">15. Übermittlung in Drittländer</h2>",
+  "<h2 id=\"drittland\">15. Transfers to third countries</h2>"
+ ],
+ [
+  "<p>Einige der genannten Anbieter haben ihren Sitz in den USA oder übermitteln Daten dorthin bzw. in andere Länder außerhalb der EU und des EWR. Für die USA hat die EU-Kommission einen Angemessenheitsbeschluss erlassen (EU-U.S. Data Privacy Framework, Art. 45 DSGVO). Übermittlungen an Unternehmen, die danach zertifiziert sind, sind auf dieser Grundlage zulässig. Soweit keine Zertifizierung besteht oder Daten in andere Drittländer gelangen, erfolgt die Übermittlung auf Grundlage von Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO).</p>",
+  "<p>Some of the providers mentioned are based in the USA or transfer data there or to other countries outside the EU and the EEA. For the USA, the EU Commission has issued an adequacy decision (EU-U.S. Data Privacy Framework, Art. 45 GDPR). Transfers to companies certified under it are permissible on this basis. Where there is no certification or data reaches other third countries, the transfer is made on the basis of standard contractual clauses of the EU Commission (Art. 46(2)(c) GDPR).</p>"
+ ],
+ [
+  "<p>Bitte beachten Sie: In Drittländern kann trotz dieser Garantien ein niedrigeres Datenschutzniveau bestehen als in der EU, insbesondere können Behörden unter Umständen auf Daten zugreifen, ohne dass Ihnen wirksame Rechtsbehelfe zur Verfügung stehen.</p>",
+  "<p>Please note: despite these safeguards, third countries may have a lower level of data protection than the EU; in particular, authorities may under certain circumstances access data without effective legal remedies being available to you.</p>"
+ ],
+ [
+  "<h2 id=\"speicherdauer\">16. Speicherdauer im Überblick</h2>",
+  "<h2 id=\"speicherdauer\">16. Retention periods at a glance</h2>"
+ ],
+ [
+  "<p>Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck erforderlich ist oder gesetzliche Aufbewahrungsfristen bestehen.</p>",
+  "<p>We only store personal data for as long as is necessary for the respective purpose or as long as statutory retention periods apply.</p>"
+ ],
+ [
+  "<thead><tr><th>Daten</th><th>Speicherdauer</th></tr></thead>",
+  "<thead><tr><th>Data</th><th>Retention period</th></tr></thead>"
+ ],
+ [
+  "<tr><td>Rechnungen und Buchhaltungsunterlagen</td><td>7 Jahre ab Ende des Kalenderjahres (§ 132 BAO, § 212 UGB), länger, solange ein Verfahren anhängig ist</td></tr>",
+  "<tr><td>Invoices and accounting records</td><td>7 years from the end of the calendar year (Section 132 BAO, Section 212 UGB), longer as long as proceedings are pending</td></tr>"
+ ],
+ [
+  "<tr><td>Personalisierungsdaten und Uploads</td><td>bis zum Ablauf der Gewährleistungsfrist (2 Jahre ab Lieferung), soweit nicht Teil der Rechnung</td></tr>",
+  "<tr><td>Personalisation data and uploads</td><td>until the warranty period expires (2 years from delivery), unless part of the invoice</td></tr>"
+ ],
+ [
+  "<tr><td>Kundenkonto</td><td>bis zur Löschung durch Sie; danach nur die gesetzlich aufzubewahrenden Daten</td></tr>",
+  "<tr><td>Customer account</td><td>until you delete it; thereafter only the data which must be retained by law</td></tr>"
+ ],
+ [
+  "<tr><td>Kontaktanfragen</td><td>bis zur Erledigung, höchstens 6 Monate, sofern kein Vertrag entsteht</td></tr>",
+  "<tr><td>Contact enquiries</td><td>until dealt with, at most 6 months, unless a contract arises</td></tr>"
+ ],
+ [
+  "<tr><td>Newsletter</td><td>bis zur Abmeldung; Einwilligungsnachweis bis zu 3 Jahre danach</td></tr>",
+  "<tr><td>Newsletter</td><td>until you unsubscribe; proof of consent for up to 3 years thereafter</td></tr>"
+ ],
+ [
+  "<tr><td>Server-Logfiles</td><td>entsprechend den Vorgaben des Hosting-Anbieters, in der Regel wenige Wochen</td></tr>",
+  "<tr><td>Server log files</td><td>in accordance with the hosting provider’s specifications, usually a few weeks</td></tr>"
+ ],
+ [
+  "<tr><td>Cookies</td><td>je nach Cookie bis zum Ende der Sitzung oder bis zu 24 Monate; Ihre Cookie-Auswahl speichern wir 12 Monate</td></tr>",
+  "<tr><td>Cookies</td><td>depending on the cookie, until the end of the session or up to 24 months; we store your cookie selection for 12 months</td></tr>"
+ ],
+ [
+  "<h2 id=\"empfaenger\">17. Weitere Empfänger</h2>",
+  "<h2 id=\"empfaenger\">17. Other recipients</h2>"
+ ],
+ [
+  "<p>Neben den oben genannten Dienstleistern können Ihre Daten im erforderlichen Umfang an folgende Empfänger gehen:</p>",
+  "<p>In addition to the service providers mentioned above, your data may, to the extent necessary, be passed on to the following recipients:</p>"
+ ],
+ [
+  "<li>IT-, Hosting- und E-Mail-Dienstleister, die als Auftragsverarbeiter für uns tätig sind (Netlify, Supabase, Resend, Senddrop – siehe oben)</li>",
+  "<li>IT, hosting and e-mail service providers acting for us as processors (Netlify, Supabase, Resend, Senddrop – see above)</li>"
+ ],
+ [
+  "<li>unsere Steuerberatung zur Erfüllung steuerlicher und buchhalterischer Pflichten</li>",
+  "<li>our tax advisers, to fulfil tax and accounting obligations</li>"
+ ],
+ [
+  "<li>Behörden und Gerichte, soweit wir gesetzlich dazu verpflichtet sind</li>",
+  "<li>authorities and courts, insofar as we are legally obliged to do so</li>"
+ ],
+ [
+  "<li>Rechtsvertretung und Inkassodienstleister, soweit das zur Durchsetzung oder Abwehr von Ansprüchen nötig ist</li>",
+  "<li>legal representatives and debt collection service providers, insofar as this is necessary to enforce or defend claims</li>"
+ ],
+ [
+  "<p>Eine Weitergabe zu Werbezwecken an Dritte oder ein Verkauf Ihrer Daten findet nicht statt.</p>",
+  "<p>Your data is not passed on to third parties for advertising purposes, nor is it sold.</p>"
+ ],
+ [
+  "<h2 id=\"rechte\">18. Ihre Rechte</h2>",
+  "<h2 id=\"rechte\">18. Your rights</h2>"
+ ],
+ [
+  "<p>Ihnen stehen folgende Rechte zu:</p>",
+  "<p>You have the following rights:</p>"
+ ],
+ [
+  "<li><strong>Auskunft</strong> über die von uns verarbeiteten Daten (Art. 15 DSGVO)</li>",
+  "<li><strong>Access</strong> to the data we process (Art. 15 GDPR)</li>"
+ ],
+ [
+  "<li><strong>Berichtigung</strong> unrichtiger Daten (Art. 16 DSGVO)</li>",
+  "<li><strong>Rectification</strong> of inaccurate data (Art. 16 GDPR)</li>"
+ ],
+ [
+  "<li><strong>Löschung</strong> (Art. 17 DSGVO)</li>",
+  "<li><strong>Erasure</strong> (Art. 17 GDPR)</li>"
+ ],
+ [
+  "<li><strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO)</li>",
+  "<li><strong>Restriction of processing</strong> (Art. 18 GDPR)</li>"
+ ],
+ [
+  "<li><strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO)</li>",
+  "<li><strong>Data portability</strong> (Art. 20 GDPR)</li>"
+ ],
+ [
+  "<li><strong>Widerspruch</strong> gegen Verarbeitungen, die auf unserem berechtigten Interesse beruhen (Art. 21 DSGVO)</li>",
+  "<li><strong>Objection</strong> to processing based on our legitimate interest (Art. 21 GDPR)</li>"
+ ],
+ [
+  "<li><strong>Widerruf einer Einwilligung</strong> jederzeit mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO); die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung bleibt unberührt</li>",
+  "<li><strong>Withdrawal of consent</strong> at any time with effect for the future (Art. 7(3) GDPR); the lawfulness of processing carried out up to that point remains unaffected</li>"
+ ],
+ [
+  "<p>Um Ihre Rechte auszuüben, genügt eine formlose Nachricht an die in <a href=\"#verantwortlicher\">Punkt 1</a> genannten Kontaktdaten. Wir antworten innerhalb eines Monats. Zum Schutz Ihrer Daten können wir Sie bitten, Ihre Identität nachzuweisen.</p>",
+  "<p>To exercise your rights, an informal message to the contact details given in <a href=\"#verantwortlicher\">section 1</a> is sufficient. We reply within one month. To protect your data, we may ask you to prove your identity.</p>"
+ ],
+ [
+  "<h3>Beschwerderecht</h3>",
+  "<h3>Right to lodge a complaint</h3>"
+ ],
+ [
+  "<p>Wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer Daten gegen das Datenschutzrecht verstößt, können Sie sich bei der Aufsichtsbehörde beschweren. In Österreich ist das die</p>",
+  "<p>If you believe that the processing of your data breaches data protection law, you can lodge a complaint with the supervisory authority. In Austria this is the</p>"
+ ],
+ [
+  "<p><strong>Österreichische Datenschutzbehörde</strong></p>",
+  "<p><strong>Austrian Data Protection Authority (Österreichische Datenschutzbehörde)</strong></p>"
+ ],
+ [
+  "Telefon: +43 1 52 152-0<br>",
+  "Telephone: +43 1 52 152-0<br>"
+ ],
+ [
+  "E-Mail: <a href=\"mailto:dsb@dsb.gv.at\">dsb@dsb.gv.at</a><br>",
+  "E-mail: <a href=\"mailto:dsb@dsb.gv.at\">dsb@dsb.gv.at</a><br>"
+ ],
+ [
+  "<p>Wir freuen uns aber, wenn Sie sich zuerst an uns wenden, damit wir Ihr Anliegen klären können.</p>",
+  "<p>However, we would be pleased if you contacted us first so that we can resolve your concern.</p>"
+ ],
+ [
+  "<h2 id=\"sicherheit\">19. Datensicherheit</h2>",
+  "<h2 id=\"sicherheit\">19. Data security</h2>"
+ ],
+ [
+  "<p>Wir treffen angemessene technische und organisatorische Maßnahmen, um Ihre Daten gegen Verlust, Manipulation und unberechtigten Zugriff zu schützen. Unsere Website wird ausschließlich verschlüsselt über HTTPS (TLS) übertragen. Passwörter speichern wir nur in verschlüsselter (gehashter) Form.</p>",
+  "<p>We take appropriate technical and organisational measures to protect your data against loss, manipulation and unauthorised access. Our website is transmitted exclusively in encrypted form via HTTPS (TLS). We only store passwords in encrypted (hashed) form.</p>"
+ ],
+ [
+  "<h2 id=\"aenderungen\">20. Änderungen dieser Datenschutzerklärung</h2>",
+  "<h2 id=\"aenderungen\">20. Changes to this privacy policy</h2>"
+ ],
+ [
+  "<p>Wir passen diese Datenschutzerklärung an, wenn sich unsere Website, unsere Dienste oder die Rechtslage ändern. Es gilt die jeweils auf dieser Seite veröffentlichte Fassung.</p>",
+  "<p>We amend this privacy policy if our website, our services or the legal situation change. The version published on this page at any given time applies.</p>"
+ ],
+ [
+  "<title>Datenschutzerklärung — Tinkertraum</title>",
+  "<title>Privacy Policy — Tinkertraum</title>"
+ ],
+ [
+  "content=\"Datenschutzerklärung — Tinkertraum\"",
+  "content=\"Privacy Policy — Tinkertraum\""
+ ],
+ [
+  "content=\"Datenschutzerklärung der Made2Meant GmbH gemäß DSGVO, DSG und TKG 2021.\"",
+  "content=\"Privacy policy of Made2Meant GmbH in accordance with the GDPR, the DSG and the TKG 2021.\""
+ ],
+ [
+  "<span class=\"label-style\">Rechtliches</span>",
+  "<span class=\"label-style\">Legal</span>"
+ ]
+]

@@ -1,0 +1,18 @@
+[
+ [
+  "Die Fotos konnten gerade nicht geladen werden. <a href=\"/shop.html\">Zu den Produkten →</a>",
+  "The photos couldn’t be loaded just now. <a href=\"/shop.html\">To the products →</a>"
+ ],
+ [
+  "alt=\"Beispiel: ${esc(p.name)} mit Namen bestickt\"",
+  "alt=\"Example: ${esc(p.name)} embroidered with a name\""
+ ],
+ [
+  "<span>${esc(p.name)} gestalten →</span>",
+  "<span>Personalise ${esc(p.name)} →</span>"
+ ],
+ [
+  "[['', 'Alle']]",
+  "[['', 'All']]"
+ ]
+]

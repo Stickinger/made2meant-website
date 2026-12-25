@@ -1,0 +1,10 @@
+[
+ [
+  "aria-label=\"Themen\"",
+  "aria-label=\"Topics\""
+ ],
+ [
+  "const f = data && data.value && data.value.faqs;",
+  "const f = data && data.value && data.value.faqs_en;"
+ ]
+]

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    // Danke-Seite: Adresse ist immer /thanks_for_your_order (ohne Bestellnummer).
+    // Die Nummer kommt aus dem Link (?id=…, z. B. nach der Bezahlung oder aus der E-Mail)
+    // oder aus dem Browser-Speicher und wird sofort aus der Adresszeile entfernt.
+    (function () {
+      var id = null;
+      try { id = new URLSearchParams(location.search).get('id'); } catch (_) {}
+      var thanks = /^\/en\/thanks_for_your_order\/?$/.test(location.pathname);
+      try {
+        if (id && thanks) localStorage.setItem('m2m_last_order', id);
+        if (!id && thanks) id = localStorage.getItem('m2m_last_order');
+      } catch (_) {}
+      window.M2M_ORDER_ID = id || null;
+      if (thanks && location.search) {
+        try { history.replaceState(null, '', '/en/thanks_for_your_order'); } catch (_) {}
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#CB6843">
+  <title>Order successful — Tinkertraum</title>
+  <meta name="robots" content="noindex,follow">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://xqeedhnajvftvcsjzfly.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://xqeedhnajvftvcsjzfly.supabase.co">
+  <style>
+    .success-wrap { max-width: 640px; margin: 0 auto; padding: 50px 0 70px; }
+    .success-hero { text-align: center; margin-bottom: 34px; }
+    .success-hero .icon { color: var(--color-accent); margin-bottom: 18px; }
+    .success-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 26px; margin-bottom: 20px; }
+    .success-card h3 { font-family: var(--font-main); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 16px; }
+    .s-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-border); font-size: 0.92rem; }
+    .s-item:last-child { border-bottom: none; }
+    .s-item__img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; border: 1px solid var(--color-border); flex: none; }
+    .s-item__main { flex: 1; }
+    .s-item__opts { color: var(--color-muted); font-size: 0.8rem; }
+    .track-btn { display: inline-block; margin-top: 12px; }
+    .track-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 0.92rem; }
+    .s-row { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.92rem; }
+    .s-row--total { font-weight: 800; font-size: 1.05rem; border-top: 1px solid var(--color-border); padding-top: 10px; margin-top: 10px; }
+    .bank-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border); font-size: 0.92rem; }
+    .bank-row:last-child { border-bottom: none; }
+    .paybox { background: #fbf1ec; border: 1px solid #f0ddd4; border-radius: var(--radius); padding: 20px; margin-bottom: 20px; }
+    .paidbox { background: #eef4ef; border: 1px solid #cfe0d4; border-radius: var(--radius); padding: 18px; margin-bottom: 20px; color: var(--color-accent); font-weight: 600; }
+  </style>
+  <link rel="stylesheet" href="/css/design-v2.css">
+  <script src="/en/js/consent.js" defer></script>
+  <script src="/js/en-data.js"></script>
+  <script src="/js/lang.js"></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="/en/index.html" class="navbar__logo">Tinkertraum</a>
+      <ul class="navbar__links"><li><a href="/en/shop.html">Continue shopping</a></li></ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="container">
+      <div class="success-wrap" id="success-wrap">
+        <p class="loading">Loading order…</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/js/track.js"></script>
+  <script src="/en/js/cart.js"></script>
+  <script>
+    // Bankdaten kommen aus dem Admin (Einstellungen → Bankdaten), über get_order_summary
+    const BANK_FALLBACK = { empfaenger: 'Made2Meant GmbH', iban: '', bic: '', bank: '' };
+
+    function euro(n) { return '€' + Number(n || 0).toFixed(2); }
+    function shortId(id) { return '#' + id.slice(0, 8).toUpperCase(); }
+    function esc(s) { return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    async function init() {
+      updateCartBadge();
+      const id = window.M2M_ORDER_ID;
+      const wrap = document.getElementById('success-wrap');
+      if (!id) { wrap.innerHTML = '<p class="empty">No order found.</p>'; return; }
+
+      // Warenkorb + Rabattcode leeren — aber nur EINMAL pro Bestellung, damit
+      // ein späterer Besuch dieser Seite einen neu befüllten Korb nicht löscht.
+      try {
+        const cleared = JSON.parse(localStorage.getItem('cleared_orders') || '[]');
+        if (!cleared.includes(id)) {
+          clearCart();
+          cleared.push(id);
+          localStorage.setItem('cleared_orders', JSON.stringify(cleared.slice(-20)));
+        }
+      } catch (e) {}
+
+      // Über die geschützte Funktion (klappt auch für Gäste); Fallback: direktes Lesen
+      // (nur für angemeldete Kunden, solange bestellung-setup.sql noch fehlt)
+      let o = null;
+      try {
+        const { data, error } = await db.rpc('get_order_summary', { p_id: id });
+        if (!error && data) o = data;
+      } catch (_) {}
+      if (!o) {
+        const { data } = await db.from('orders').select('*, order_items(*, products(image_url))').eq('id', id).maybeSingle();
+        o = data;
+      }
+      if (!o) {
+        wrap.innerHTML = `<div class="success-hero"><h1>Thank you for your order!</h1><p style="color:var(--color-muted)">We have received your order.</p><a href="/en/shop.html" class="btn btn--primary" style="margin-top:20px">Continue shopping</a></div>`;
+        return;
+      }
+
+      const paid = ['processing','shipped','delivered'].includes(o.status);
+
+      // Kauf an den Meta Pixel melden: nur direkt nach der Bestellung (Danke-Seite),
+      // nur einmal pro Bestellung und nicht bei stornierten Bestellungen.
+      try {
+        const sent = JSON.parse(localStorage.getItem('m2m_px_orders') || '[]');
+        const onThanks = /^\/en\/thanks_for_your_order\/?$/.test(location.pathname);
+        if (onThanks && !sent.includes(o.id) && !['cancelled','canceled','refunded'].includes(o.status)) {
+          const its = o.order_items || [];
+          m2mPixel('Purchase', {
+            value: Number(o.total) || 0, currency: 'EUR', content_type: 'product',
+            content_ids: its.map(i => String(i.product_id || i.name)),
+            num_items: its.reduce((n, i) => n + (Number(i.quantity) || 1), 0),
+          }, { eventID: 'order-' + o.id });
+          sent.push(o.id);
+          localStorage.setItem('m2m_px_orders', JSON.stringify(sent.slice(-20)));
+        }
+      } catch (e) {}
+      const isTransfer = (o.notes || '').includes('Überweisung');
+
+      const items = o.order_items.map(i => {
+        const img = i.image || i.image_url || (i.products && i.products.image_url) || '';
+        return `
+        <div class="s-item">
+          ${img ? `<img class="s-item__img" src="${esc(img)}" alt="" loading="lazy">` : ''}
+          <div class="s-item__main"><strong>${esc(i.name)}</strong> × ${i.quantity}${i.options && Object.keys(i.options).length ? `<div class="s-item__opts">${Object.entries(i.options).filter(([k]) => !/Design-(Koordinaten|Anordnung)$/.test(k)).map(([k,v]) => esc(k)+': '+esc(String(v))).join(' · ')}</div>` : ''}</div>
+          <div>${euro(i.price * i.quantity)}</div>
+        </div>`; }).join('');
+
+      // Sendungsverfolgung (sobald ein Label erstellt wurde)
+      const trackHtml = (o.tracking_link || o.tracking_number) ? `
+        <div class="success-card">
+          <h3>Tracking</h3>
+          ${o.shipping_carrier ? `<div class="track-row"><span>Delivery</span><strong>${esc(String(o.shipping_carrier))}</strong></div>` : ''}
+          ${o.tracking_number ? `<div class="track-row"><span>Tracking number</span><strong>${esc(String(o.tracking_number))}</strong></div>` : ''}
+          ${o.tracking_link ? `<a href="${esc(o.tracking_link)}" target="_blank" rel="noopener" class="btn btn--primary track-btn">📦 Track your parcel</a>` : ''}
+        </div>` : '';
+
+      let payHtml = '';
+      if (paid) {
+        payHtml = `<div class="paidbox">✓ Payment received — we are getting started on your order.</div>`;
+      } else if (isTransfer) {
+        const ref = shortId(o.id);
+        const BANK = { ...BANK_FALLBACK, ...(o.bank || {}) };
+        if (!BANK.empfaenger) BANK.empfaenger = BANK_FALLBACK.empfaenger;
+        const rows = BANK.iban
+          ? `<div class="bank-row"><span>Recipient</span><strong>${esc(BANK.empfaenger)}</strong></div>
+             <div class="bank-row"><span>IBAN</span><strong>${esc(BANK.iban)}</strong></div>
+             ${BANK.bic ? `<div class="bank-row"><span>BIC</span><strong>${esc(BANK.bic)}</strong></div>` : ''}
+             <div class="bank-row"><span>Amount</span><strong>${euro(o.total)}</strong></div>
+             <div class="bank-row"><span>Payment reference</span><strong>${ref}</strong></div>`
+          : `<p style="color:var(--color-muted);font-size:0.9rem;">We will email you the payment details. Please quote <strong>${ref}</strong> as the payment reference when you make the transfer.</p>`;
+        payHtml = `<div class="paybox"><h3 style="margin-bottom:12px">Please transfer the amount</h3>${rows}</div>`;
+      } else {
+        payHtml = `<div class="paybox">Your payment is still being processed. You can complete it in your account at any time.</div>`;
+      }
+
+      wrap.innerHTML = `
+        <div class="success-hero">
+          <div class="icon"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
+          <h1>Thank you for your order!</h1>
+          <p style="color:var(--color-muted); margin-top:8px;">Order number <strong>${shortId(o.id)}</strong> · a confirmation is on its way to ${esc(o.email || 'your email address')}.</p>
+        </div>
+
+        ${payHtml}
+
+        ${trackHtml}
+
+        <div class="success-card">
+          <h3>Order summary</h3>
+          ${items}
+          <div class="s-row"><span>Subtotal</span><span>${euro(o.subtotal)}</span></div>
+          ${o.discount_amount > 0 ? `<div class="s-row" style="color:var(--color-accent)"><span>Discount${o.discount_code ? ' (' + esc(o.discount_code) + ')' : ''}</span><span>− ${euro(o.discount_amount)}</span></div>` : ''}
+          <div class="s-row"><span>Delivery</span><span>${o.shipping > 0 ? euro(o.shipping) : 'Free'}</span></div>
+          <div class="s-row s-row--total"><span>Total</span><span>${euro(o.total)}</span></div>
+        </div>
+
+        <div class="success-card">
+          <h3>Delivery address</h3>
+          <div style="font-size:0.92rem; line-height:1.6;">${esc(o.first_name||'')} ${esc(o.last_name||'')}<br>${esc(o.address||'')}<br>${esc(o.zip||'')} ${esc(o.city||'')}<br>${esc(o.country||'')}</div>
+        </div>
+
+        <div style="text-align:center; margin-top:24px;">
+          <a href="/en/account.html" class="btn btn--secondary">My orders</a>
+          <a href="/en/shop.html" class="btn btn--primary" style="margin-left:8px;">Continue shopping</a>
+        </div>
+      `;
+    }
+
+    init();
+  </script>
+
+</body>
+</html>

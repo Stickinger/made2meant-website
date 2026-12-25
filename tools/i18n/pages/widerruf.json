@@ -1,0 +1,126 @@
+[
+ [
+  "<span class=\"label-style\">Widerrufsfunktion</span>",
+  "<span class=\"label-style\">Withdrawal function</span>"
+ ],
+ [
+  "<h1>Vertrag widerrufen</h1>",
+  "<h1>Withdraw from contract</h1>\n        <p style=\"color:var(--color-muted);margin-top:10px\">This English translation is provided for convenience only. The German version is legally binding.</p>"
+ ],
+ [
+  "<title>Vertrag widerrufen — Tinkertraum</title>",
+  "<title>Withdraw from contract — Tinkertraum</title>"
+ ],
+ [
+  "content=\"Vertrag widerrufen — Tinkertraum\"",
+  "content=\"Withdraw from contract — Tinkertraum\""
+ ],
+ [
+  "content=\"Widerrufe deinen Kaufvertrag bei Tinkertraum online: Formular ausfüllen, absenden – du bekommst eine Bestätigung des Eingangs.\"",
+  "content=\"Withdraw from your purchase contract with Tinkertraum online: fill in the form, send it – you will receive a confirmation of receipt.\""
+ ],
+ [
+  "Mit diesem Formular kannst du deinen Kaufvertrag widerrufen. Fülle die Felder aus und sende ab – du erhältst eine Bestätigung des Eingangs.",
+  "You can use this form to withdraw from your purchase contract. Fill in the fields and send it – you will receive a confirmation of receipt."
+ ],
+ [
+  "Bitte beachte: Artikel, die eigens für dich personalisiert wurden (z.&nbsp;B. mit Namen oder Motiv bestickt), sind gesetzlich vom Rücktrittsrecht ausgenommen. Für Artikel ohne Personalisierung gilt die 14-tägige Frist. Alle Details in unserer <a href=\"/agb.html\">Widerrufsbelehrung</a>.",
+  "Please note: items which have been personalised specially for you (e.g.&nbsp;embroidered with a name or motif) are excluded by law from the right of withdrawal. For items without personalisation, the 14-day period applies. All details are in our <a href=\"/agb.html\">withdrawal policy</a>."
+ ],
+ [
+  ">Bestellnummer *<",
+  ">Order number *<"
+ ],
+ [
+  "placeholder=\"z.B. #A1B2C3D4\"",
+  "placeholder=\"e.g. #A1B2C3D4\""
+ ],
+ [
+  ">Vorname *<",
+  ">First name *<"
+ ],
+ [
+  ">Nachname *<",
+  ">Last name *<"
+ ],
+ [
+  ">E-Mail-Adresse *<",
+  ">E-mail address *<"
+ ],
+ [
+  "placeholder=\"deine@email.com\"",
+  "placeholder=\"your@email.com\""
+ ],
+ [
+  ">Bestellt am<",
+  ">Ordered on<"
+ ],
+ [
+  ">Erhalten am<",
+  ">Received on<"
+ ],
+ [
+  ">Betroffene Artikel / Anmerkung<",
+  ">Items concerned / comment<"
+ ],
+ [
+  "placeholder=\"Welche Artikel möchtest du widerrufen? (optional)\"",
+  "placeholder=\"Which items would you like to withdraw from? (optional)\""
+ ],
+ [
+  ">Widerruf bestätigen<",
+  ">Confirm withdrawal<"
+ ],
+ [
+  "'Widerruf bestätigen'",
+  "'Confirm withdrawal'"
+ ],
+ [
+  "'Wird gesendet…'",
+  "'Sending…'"
+ ],
+ [
+  "'<strong>Dein Widerruf ist bei uns eingegangen.</strong><br>Wir haben ihn erfasst und melden uns per E-Mail. Danke!'",
+  "'<strong>We have received your withdrawal.</strong><br>We have recorded it and will get back to you by e-mail. Thank you!'"
+ ],
+ [
+  "'Gesendet ✓'",
+  "'Sent ✓'"
+ ],
+ [
+  "'Widerruf ' + body.order_ref",
+  "'Withdrawal ' + body.order_ref"
+ ],
+ [
+  "'Hiermit widerrufe ich meinen Kaufvertrag.'",
+  "'I hereby withdraw from my purchase contract.'"
+ ],
+ [
+  "'Bestellnummer: '",
+  "'Order number: '"
+ ],
+ [
+  "'E-Mail: '",
+  "'E-mail: '"
+ ],
+ [
+  "'Bestellt am: '",
+  "'Ordered on: '"
+ ],
+ [
+  "'Erhalten am: '",
+  "'Received on: '"
+ ],
+ [
+  "'Anmerkung: '",
+  "'Comment: '"
+ ],
+ [
+  "'Die automatische Übermittlung hat gerade nicht funktioniert. Bitte sende deinen Widerruf per E-Mail: '",
+  "'The automatic transmission did not work just now. Please send your withdrawal by e-mail: '"
+ ],
+ [
+  ">Widerruf per E-Mail senden</a>",
+  ">Send withdrawal by e-mail</a>"
+ ]
+]

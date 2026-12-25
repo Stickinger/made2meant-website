@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#CB6843">
+  <title>Tinkertraum — Personalised baby textiles & gifts, embroidered in Austria</title>
+  <meta name="description" content="Personalised baby textiles & gifts with name and motif – hooded towels, muslin cloths, baby blankets & more, lovingly embroidered in Austria rather than printed.">
+  <link rel="canonical" href="https://tinkertraum.com/en/">
+  <link rel="alternate" hreflang="de" href="https://tinkertraum.com/">
+  <link rel="alternate" hreflang="en" href="https://tinkertraum.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://tinkertraum.com/">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tinkertraum">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Tinkertraum — Personalised baby textiles & gifts from Austria">
+  <meta property="og:description" content="Personalised baby textiles & gifts with name and motif, lovingly embroidered in Austria rather than printed.">
+  <meta property="og:url" content="https://tinkertraum.com/en/">
+  <meta property="og:image" content="https://tinkertraum.com/assets/images/og-tinkertraum.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tinkertraum — Personalised baby textiles from Austria">
+  <meta name="twitter:description" content="With name and motif, lovingly embroidered in Austria rather than printed.">
+  <meta name="twitter:image" content="https://tinkertraum.com/assets/images/og-tinkertraum.jpg">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Tinkertraum",
+    "url": "https://tinkertraum.com/en/",
+    "logo": "https://tinkertraum.com/assets/images/logo-tinkertraum.png",
+    "image": "https://tinkertraum.com/assets/images/og-tinkertraum.jpg",
+    "description": "Personalised baby textiles and gifts, lovingly embroidered in Austria.",
+    "slogan": "Made personal. Meant forever.",
+    "email": "office@made2meant.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Franz Broschek-Platz 5a",
+      "postalCode": "2514",
+      "addressLocality": "Möllersdorf",
+      "addressCountry": "AT"
+    },
+    "areaServed": ["AT", "DE"],
+    "sameAs": ["https://www.instagram.com/made2meant/"]
+  }
+  </script>
+  <link rel="preconnect" href="https://xqeedhnajvftvcsjzfly.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://xqeedhnajvftvcsjzfly.supabase.co">
+  <style>
+    /* ── ANKÜNDIGUNGSLEISTE ── */
+    .announcebar {
+      background: var(--color-surface-2);
+      color: var(--color-muted);
+      font-size: 0.8rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .announcebar__inner {
+      display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+      padding: 9px 24px; text-align: center;
+    }
+    .announcebar__item { display: inline-flex; align-items: center; gap: 7px; }
+    .announcebar__item svg { width: 15px; height: 15px; color: var(--color-accent); }
+    @media (max-width: 720px) { .announcebar__item:nth-child(n+2) { display: none; } }
+
+    /* ── NAV-ICONS ── */
+    .navbar { border-bottom: 1px solid var(--color-border); }
+    .nav-icons { display: flex; align-items: center; gap: 20px; }
+    .nav-icons a { color: var(--color-text); display: inline-flex; }
+    .nav-icons a:hover { color: var(--color-primary); }
+    .nav-icons svg { width: 21px; height: 21px; }
+
+    /* ── HERO (randloses Foto + Text-Overlay links) ── */
+    .herofull {
+      position: relative; min-height: clamp(440px, 60vh, 620px);
+      display: flex; align-items: center; overflow: hidden;
+    }
+    .herofull__bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(120deg, #EFE7DA 0%, #E4D3BE 60%, #D8C3A8 100%);
+    }
+    .herofull__photo {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 68% center;
+    }
+    .herofull__scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg,
+        rgba(246,243,238,0.96) 0%, rgba(246,243,238,0.88) 24%,
+        rgba(246,243,238,0.45) 46%, rgba(246,243,238,0) 64%);
+    }
+    /* Bild-Diashow: gestapelte Bilder, sanftes Überblenden */
+    .herofull__slides { position: absolute; inset: 0; }
+    .herofull__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
+    .herofull__slide.active { opacity: 1; }
+    .herofull__fallback { position: absolute; inset: 0; }
+    .hero-deco { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .herofull__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 68% center); display: block; }
+    /* Geteilter Hero (Hochformat-Fotos): Computer = Foto rechts scharf, dahinter dasselbe Foto weich als Fläche · Handy = Foto oben, Text darunter */
+    .herofull__blur { display: none; }
+    .herofull.herofull--split .herofull__fallback { display: none; }
+    @media (min-width: 901px) {
+      .herofull.herofull--split { --hh: clamp(560px, 90vh, 860px); --pw: 58%; height: var(--hh); min-height: 0; }
+      .herofull.herofull--split .herofull__blur { display: block; position: absolute; inset: -60px; background-size: cover; background-position: center; filter: blur(34px) saturate(1.05); transform: scale(1.05); }
+      .herofull.herofull--split .herofull__scrim { background: linear-gradient(90deg, rgba(30,14,10,0.55) 0%, rgba(30,14,10,0.4) 26%, rgba(30,14,10,0.16) 44%, rgba(30,14,10,0) 60%); right: 0; }
+      .herofull.herofull--split .herofull__slide img { left: auto; right: 0; width: calc(var(--pw) + 12%); object-position: var(--pos, 50% 50%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.5) 14%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.5) 14%, #000 30%); }
+      .herofull.herofull--split .hero-dots { left: calc(100% - var(--pw) / 2); bottom: 20px; transform: translateX(-50%); }
+      .herofull.herofull--split .hero-nav--prev { left: calc(100% - var(--pw) + 18px); }
+      .herofull.herofull--split .herofull__content { max-width: calc(100% - var(--pw) - 24px); padding-left: clamp(32px, 4vw, 72px); }
+      .herofull.herofull--split .herofull__title { font-size: clamp(1.9rem, 3.3vw, 3.4rem); }
+    }
+    @media (max-width: 900px) {
+      .herofull.herofull--split { --sh: min(70vh, 150vw); min-height: 0; display: block; }
+      .herofull.herofull--split .herofull__bg { background: #F6F3EE; }
+      .herofull.herofull--split .herofull__scrim { display: none; }
+      .herofull.herofull--split .herofull__title { color: var(--color-text); margin-bottom: 10px; }
+      .herofull.herofull--split .herofull__kicker { color: var(--color-muted); margin-bottom: 8px; }
+      .herofull.herofull--split .hero-name { color: var(--color-primary); }
+      .herofull.herofull--split .herofull__text { color: var(--color-muted); margin-bottom: 18px; }
+      .herofull.herofull--split .btn--cream { background: var(--color-text); color: #fff; border-color: var(--color-text); }
+      .herofull.herofull--split .btn--line { color: var(--color-text); border-color: var(--color-text); }
+      .herofull.herofull--split .herofull__slides { position: relative; inset: auto; height: var(--sh); }
+      .herofull.herofull--split .herofull__slide img { object-position: var(--posm, 50% 50%); }
+      .herofull.herofull--split .herofull__content { padding: 22px 20px 30px; }
+      .herofull.herofull--split .hero-dots { top: calc(var(--sh) - 24px); bottom: auto; }
+      .herofull.herofull--split .hero-nav { top: calc(var(--sh) / 2); }
+    }
+    .hero-name { color: var(--color-primary); transition: opacity 0.35s ease; }
+    .hero-name.swap { opacity: 0; }
+
+    /* Slideshow-Steuerung: Pfeile + Punkte */
+    .hero-nav {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255,255,255,0.82); border: 1px solid var(--color-border);
+      box-shadow: var(--shadow); cursor: pointer; color: var(--color-text);
+      display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+    }
+    .hero-nav svg { width: 22px; height: 22px; }
+    .hero-nav:hover { background: #fff; color: var(--color-primary); transform: translateY(-50%) scale(1.06); }
+    .hero-nav--prev { left: 18px; }
+    .hero-nav--next { right: 18px; }
+    .hero-dots { position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%); z-index: 4; display: flex; gap: 2px; margin: -8px 0; }
+    /* Sichtbar bleibt der 9-px-Punkt; die unsichtbare Fläche rundherum macht ihn mit dem Finger treffbar (mind. 24 px) */
+    .hero-dot { width: 9px; height: 9px; box-sizing: content-box; padding: 8px 7.5px; background-clip: content-box !important; border-radius: 99px; background: rgba(60,50,40,0.28); border: none; cursor: pointer; transition: all 0.2s; }
+    .hero-dot:hover { background: rgba(60,50,40,0.5); }
+    .hero-dot.active { background: var(--color-primary); width: 26px; }
+    @media (max-width: 700px) {
+      .hero-nav { display: none; }
+      .hero-dots { bottom: 14px; }
+    }
+    .herofull__content { position: relative; z-index: 2; max-width: 560px; padding: 48px 0; }
+    .herofull__title { font-size: clamp(2.1rem, 4.2vw, 3.3rem); line-height: 1.14; margin-bottom: 16px; }
+    /* Hauptüberschrift für Google: kleine Zeile über dem Slogan */
+    .herofull__kicker { font-family: var(--font-main); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.4; margin: 0 0 12px; }
+    .herofull__text { font-size: 1.08rem; color: var(--color-text); max-width: 400px; margin-bottom: 26px; }
+    .herofull__cta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .herofull__cta .btn--line { background: transparent; color: #f5f1ea; border: 1.5px solid rgba(245,241,234,.75); }
+    .herofull__cta .btn--line:hover { background: rgba(255,255,255,.12); text-decoration: none; }
+    /* „Jetzt gestalten": Textil aussuchen */
+    .dpick { position: fixed; inset: 0; z-index: 3000; background: rgba(30,22,18,.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .dpick[hidden] { display: none; }
+    .dpick__box { background: var(--color-bg, #f6f3ee); border-radius: 20px; width: min(100%, 860px); max-height: 92vh; overflow: auto; padding: 22px 22px 26px; position: relative; }
+    .dpick__close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(0,0,0,.06); font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--color-text); }
+    .dpick__title { font-family: var(--font-head); font-size: 1.35rem; margin: 0 44px 4px 0; }
+    .dpick__sub { color: var(--color-muted); font-size: 0.9rem; margin: 0 0 16px; }
+    .dpick__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .dpick__item { display: block; background: #fff; border-radius: 14px; overflow: hidden; color: var(--color-text); text-decoration: none; border: 1.5px solid transparent; transition: border-color .2s ease, transform .2s ease; }
+    .dpick__item:hover { border-color: var(--color-primary); text-decoration: none; transform: translateY(-2px); }
+    .dpick__item i { display: block; aspect-ratio: 1; background: #eee center/cover no-repeat; }
+    .dpick__item b { display: block; font-weight: 700; font-size: 0.88rem; padding: 9px 10px 2px; line-height: 1.25; }
+    .dpick__item small { display: block; color: var(--color-muted); font-size: 0.8rem; padding: 0 10px 10px; }
+    @media (max-width: 520px) { .dpick__grid { grid-template-columns: 1fr 1fr; } .dpick__box { padding: 18px 14px 20px; } }
+    @media (max-width: 700px) {
+      .herofull { min-height: 78vh; align-items: flex-end; }
+      .herofull__photo { object-position: 62% top; }
+      .herofull__slide img { object-position: var(--posm, 62% top); }
+      .herofull__scrim { background: linear-gradient(180deg, rgba(246,243,238,0.5) 0%, rgba(246,243,238,0.2) 30%, rgba(246,243,238,0.85) 72%, rgba(246,243,238,0.98) 100%); }
+      .herofull__content { padding: 24px 0 40px; }
+    }
+
+    .stitch-name {
+      font-family: 'Caveat', cursive; font-size: clamp(3rem, 6vw, 5rem); font-weight: 700;
+      color: #9c6a4a; position: relative; z-index: 1; transform: rotate(-4deg);
+      text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .stitch-name small { display: block; text-align: center; font-size: 0.4em; margin-top: -0.2em; }
+
+    /* Trust-Leiste überlappt den Hero-Unterrand */
+    .trust.trust-wrap { position: relative; z-index: 3; margin-top: -44px; }
+    @media (max-width: 700px) { .trust.trust-wrap { margin-top: 20px; } }
+
+    /* ── TRUST-LEISTE ── */
+    .trust {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg); padding: 26px 32px; box-shadow: var(--shadow);
+      margin: 8px auto 0;
+    }
+    .trust__item { display: flex; align-items: center; gap: 14px; }
+    .trust__item svg { width: 30px; height: 30px; color: var(--color-accent); flex: 0 0 auto; }
+    .trust__item strong { display: block; font-size: 0.92rem; font-weight: 700; color: var(--color-text); }
+    .trust__item span { font-size: 0.82rem; color: var(--color-muted); }
+    @media (max-width: 900px) { .trust { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .trust { grid-template-columns: 1fr; } }
+
+    /* ── SEKTIONS-KOPF ── */
+    .sec-head { text-align: center; margin-bottom: 36px; }
+    .sec-head .label-style { display: block; margin-bottom: 10px; }
+    .sec-head--row { display: flex; align-items: baseline; justify-content: space-between; }
+
+    /* ── KATEGORIE-KACHELN ── */
+    .cat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+    .cat-tile {
+      position: relative; aspect-ratio: 3/3.6; border-radius: var(--radius-lg); overflow: hidden;
+      display: flex; align-items: flex-end; padding: 16px;
+      color: #fff; transition: transform var(--transition);
+    }
+    .cat-tile:hover { transform: translateY(-4px); text-decoration: none; }
+    .cat-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(40,30,22,0.42), transparent 55%); }
+    .cat-tile__label {
+      position: relative; z-index: 1; display: flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 0.92rem;
+    }
+    .cat-tile__label svg { width: 16px; height: 16px; }
+    /* Drei Themen-Kacheln mit Produktfoto (Geburt, Babydecke, Babygeschenke) */
+    .topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .topic-card { display: flex; flex-direction: column; border-radius: var(--radius-lg); overflow: hidden; background: #fff; border: 1px solid var(--color-border); color: var(--color-text); transition: transform var(--transition); }
+    .topic-card:hover { transform: translateY(-4px); text-decoration: none; }
+    .topic-card__img { display: block; aspect-ratio: 4/3; background: linear-gradient(140deg, #EFE7DA, #E1CDB2) center/cover no-repeat; }
+    .topic-card__txt { display: block; padding: 16px 18px 18px; }
+    .topic-card__txt b { display: block; font-size: 1.08rem; line-height: 1.3; color: var(--color-heading); }
+    .topic-card__txt small { display: block; margin-top: 4px; font-size: 0.9rem; color: var(--color-muted); }
+    @media (max-width: 760px) { .topic-grid { grid-template-columns: 1fr; gap: 14px; } .topic-card { flex-direction: row; align-items: center; } .topic-card__img { flex: 0 0 38%; aspect-ratio: 1; } }
+    @media (max-width: 900px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .cat-grid { grid-template-columns: 1fr 1fr; } }
+
+    /* ── PRODUKTKARTEN (Homepage) ── */
+    .pgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+    @media (max-width: 900px) { .pgrid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .pgrid { grid-template-columns: 1fr 1fr; } }
+    .pcard { display: block; }
+    .pcard:hover { text-decoration: none; transform: translateY(-4px); }
+    .pcard { transition: transform var(--transition); }
+    .pcard__img {
+      aspect-ratio: 1; border-radius: var(--radius-lg); overflow: hidden;
+      background: linear-gradient(140deg, #EFE7DA, #E1CDB2); background-size: cover; background-position: center;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+      transition: box-shadow var(--transition);
+    }
+    .pcard:hover .pcard__img { box-shadow: var(--shadow-lg); }
+    .pcard__img .stitch-name { font-size: 2.2rem; }
+    /* Farbpunkte auf der Karte: am Computer erscheinen sie beim Drüberfahren, am Handy sind sie immer da */
+    .pcard__sw { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 0 8px; }
+    .pcard__sw span { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; display: inline-block; border: 1px solid rgba(0,0,0,0.18); transition: transform 0.15s; }
+    .pcard__sw span:hover { transform: scale(1.15); }
+    .pcard__sw span.on { outline: 2px solid var(--color-text); outline-offset: 2px; }
+    @media (hover: hover) {
+      .pcard__sw { opacity: 0; transition: opacity 0.2s; }
+      .pcard:hover .pcard__sw, .pcard:focus-within .pcard__sw { opacity: 1; }
+    }
+    .pcard__name { font-weight: 600; color: var(--color-text); font-size: 0.98rem; }
+    .pcard__price { color: var(--color-text); font-weight: 700; margin-top: 2px; }
+
+    /* ── QUALITÄT ── */
+    .quality { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .quality__img {
+      aspect-ratio: 4/3.4; border-radius: var(--radius-lg);
+      background: linear-gradient(140deg, #EDE4D6, #DFCDB4); box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .quality__badges { display: flex; gap: 12px; margin: 20px 0 24px; flex-wrap: wrap; }
+    .badge-cert {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700;
+      color: var(--color-accent); border: 1.5px solid var(--color-accent); border-radius: 99px; padding: 6px 14px;
+    }
+    /* Abschnitt als helle Karte abheben (wie „So funktioniert's") */
+    .quality { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl, 28px); padding: 28px; gap: 44px; }
+    .quality > div:last-child { padding: 12px 20px 12px 0; }
+    @media (max-width: 800px) { .quality { grid-template-columns: 1fr; padding: 14px; gap: 22px; } .quality > div:last-child { padding: 4px 10px 14px; } }
+    /* Qualitäts-Galerie zum Durchklicken */
+    .qslider__slide { position:absolute; inset:0; opacity:0; transition:opacity .45s ease; }
+    .qslider__slide.active { opacity:1; }
+    .qslider__slide img, .qslider__slide video { width:100%; height:100%; object-fit:cover; display:block; }
+    .qslider__cap {
+      position:absolute; left:16px; bottom:16px; max-width:calc(100% - 32px);
+      background:rgba(255,253,248,.92); color:var(--color-text); border-radius:99px;
+      padding:7px 14px; font-size:.78rem; font-weight:600; letter-spacing:.02em; box-shadow:0 2px 10px rgba(40,30,22,.12);
+    }
+    .qslider__btn {
+      position:absolute; top:50%; transform:translateY(-50%); z-index:2; width:42px; height:42px; border-radius:50%;
+      border:none; background:rgba(255,253,248,.92); color:var(--color-text); font-size:1.2rem; line-height:1;
+      cursor:pointer; box-shadow:0 2px 10px rgba(40,30,22,.15); display:flex; align-items:center; justify-content:center;
+    }
+    .qslider__btn:hover { background:#fff; }
+    .qslider__btn--prev { left:12px; } .qslider__btn--next { right:12px; }
+    .qslider__dots { position:absolute; right:16px; bottom:22px; z-index:2; display:flex; gap:6px; }
+    .qslider__dot { width:8px; height:8px; border-radius:50%; border:none; padding:0; background:rgba(255,253,248,.6); cursor:pointer; }
+    .qslider__dot.active { background:#fff; transform:scale(1.25); }
+    @media (max-width: 560px) { .qslider__dots { display:none; } .qslider__btn { width:34px; height:34px; } .qslider__cap { left:10px; bottom:10px; max-width:calc(100% - 20px); font-size:.68rem; padding:5px 11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } }
+
+    /* ── FEATURE-VIDEO (Video links, Text rechts) ── */
+    .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .feat__media { position: relative; aspect-ratio: 16/10; border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(140deg, #EDE4D6, #DFCDB4); box-shadow: var(--shadow-lg); }
+    .feat__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #000; z-index: 1; }
+    .feat__fallback { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #9c6a4a; text-align: center; padding: 20px; }
+    .feat__fallback svg { width: 46px; height: 46px; opacity: 0.6; }
+    .feat__fallback span { font-size: 0.85rem; color: var(--color-muted); max-width: 240px; }
+    .feat__text .label-style { display: block; margin-bottom: 14px; }
+    .feat__text h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.14; margin-bottom: 18px; }
+    .feat__text p { color: var(--color-muted); line-height: 1.9; max-width: 460px; }
+    @media (max-width: 820px) { .feat { grid-template-columns: 1fr; gap: 28px; } }
+
+    /* ── NEWSLETTER ── */
+    .newsletter { background: var(--color-surface-2); border-radius: var(--radius-lg); padding: 44px; text-align: center; }
+    .newsletter form { display: flex; gap: 10px; max-width: 440px; margin: 18px auto 0; }
+    .newsletter input {
+      flex: 1; padding: 13px 16px; border: 1px solid var(--color-border); border-radius: var(--radius);
+      font-family: var(--font-main); font-size: 0.95rem; background: #fff; color: var(--color-text);
+    }
+    .newsletter input:focus { border-color: var(--color-primary); }
+    @media (max-width: 480px) { .newsletter form { flex-direction: column; } }
+
+    /* ── SHOP-GRID (Filter) ── */
+    .shop-toolbar { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .search-box { position: relative; flex: 1; min-width: 220px; max-width: 340px; }
+    .search-box input {
+      width: 100%; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius);
+      padding: 11px 16px 11px 40px; font-family: var(--font-main); font-size: 0.92rem; color: var(--color-text);
+    }
+    .search-box input:focus { border-color: var(--color-primary); }
+    .search-box__icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--color-muted); pointer-events: none; display: flex; }
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-tab {
+      padding: 8px 16px; border: 1px solid var(--color-border); border-radius: 99px; background: #fff;
+      color: var(--color-text); font-family: var(--font-main); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-tab:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .filter-tab.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+    /* ── RICH FOOTER ── */
+    .footer2 { background: var(--color-surface-2); border-top: 1px solid var(--color-border); padding: 56px 0 28px; margin-top: 72px; }
+    .footer2__top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
+    .footer2__brand-logo { display: block; width: 130px; height: 44px; background: url('/assets/images/logo-tinkertraum.png') left center/contain no-repeat; text-indent: -9999px; overflow: hidden; margin-bottom: 14px; }
+    .footer2__brand p { font-size: 0.86rem; color: var(--color-muted); max-width: 240px; }
+    .footer2__socials { display: flex; gap: 12px; margin-top: 16px; }
+    .footer2__socials a { color: var(--color-muted); }
+    .footer2__socials a:hover { color: var(--color-primary); }
+    .footer2 h4 { font-family: var(--font-main); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text); margin-bottom: 14px; }
+    .footer2 ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer2 ul a { color: var(--color-muted); font-size: 0.88rem; }
+    .footer2 ul a:hover { color: var(--color-primary); text-decoration: none; }
+    .footer2__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      border-top: 1px solid var(--color-border); margin-top: 40px; padding-top: 20px; font-size: 0.82rem; color: var(--color-muted); }
+    .footer2__bottom a { color: var(--color-muted); }
+    @media (max-width: 860px) { .footer2__top { grid-template-columns: 1fr 1fr; } }
+
+    /* Hover-Zoom + Tiefe für Bildflächen */
+    .cat-tile { background-size: cover; background-position: center; transition: transform var(--transition), background-size 0.6s ease, box-shadow var(--transition); box-shadow: inset 0 -40px 70px rgba(40,30,22,0.06); }
+    .cat-tile:hover { background-size: 116%; box-shadow: inset 0 -40px 70px rgba(40,30,22,0.10), var(--shadow-lg); }
+    .pcard__img { transition: box-shadow var(--transition), background-size 0.5s ease; box-shadow: inset 0 0 50px rgba(40,30,22,0.04); }
+    .pcard:hover .pcard__img { background-size: 108%; }
+    .hero2__visual, .quality__img { box-shadow: var(--shadow-lg), inset 0 0 80px rgba(40,30,22,0.05); }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s cubic-bezier(.2,.6,.2,1), transform 0.7s cubic-bezier(.2,.6,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+    /* ── So funktioniert's (3 Schritte) ── */
+    .howto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: center; margin-top: 40px; padding: 38px 44px; border-radius: var(--radius-lg); background: var(--color-surface); border: 1px solid var(--color-border); box-shadow: 0 18px 44px rgba(40,30,22,0.10); }
+    .howto__step { display: flex; align-items: center; gap: 22px; position: relative; }
+    .howto__step + .howto__step::before { content: '›'; position: absolute; left: -22px; top: 50%; transform: translate(-50%, -54%); font-size: 2.4rem; line-height: 1; color: #E3B9AE; }
+    .howto__icon { flex: 0 0 92px; width: 92px; height: 92px; border-radius: 50%; background: #F6DED8; color: #CB6843; display: flex; align-items: center; justify-content: center; }
+    .howto__icon svg { width: 52px; height: 52px; }
+    .howto__step strong { display: block; font-size: 1.3rem; line-height: 1.25; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text); }
+    .howto__step strong b { display: block; color: var(--terracotta-text, #B4552F); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; margin-bottom: 4px; }
+    .howto__step span:not(.howto__icon) { display: block; color: var(--color-muted); font-size: 0.98rem; margin-top: 5px; text-transform: none; }
+    @media (max-width: 1100px) { .howto { padding: 30px 28px; gap: 22px; } .howto__icon { flex-basis: 72px; width: 72px; height: 72px; } .howto__icon svg { width: 40px; height: 40px; } .howto__step strong { font-size: 1.08rem; } .howto__step { gap: 16px; } .howto__step + .howto__step::before { left: -11px; } }
+    @media (max-width: 800px) { .howto { grid-template-columns: 1fr; gap: 20px; padding: 26px 22px; } .howto__step + .howto__step::before { display: none; } .howto__icon { flex-basis: 68px; width: 68px; height: 68px; } .howto__icon svg { width: 38px; height: 38px; } .howto__step strong { font-size: 1.12rem; } }
+    /* Empfehlungen: fertige Designs, nur noch der Name fehlt */
+    .recs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    /* 4, 7 oder 8 Empfehlungen: vier in einer Reihe (sonst bliebe eine Karte allein in der zweiten Reihe) */
+    @media (min-width: 901px) {
+      .recs:has(> .rec:nth-child(4):last-child), .recs:has(> .rec:nth-child(7):last-child), .recs:has(> .rec:nth-child(8):last-child) { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .recs:has(> .rec:nth-child(4):last-child) .rec__cta, .recs:has(> .rec:nth-child(7):last-child) .rec__cta, .recs:has(> .rec:nth-child(8):last-child) .rec__cta { flex: 1 1 auto; text-align: center; padding: 10px 12px; font-size: 0.86rem; }
+    }
+    .rec { display: flex; flex-direction: column; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 8px 8px 18px; color: inherit; transition: border-color var(--transition), box-shadow var(--transition); }
+    .rec:hover { text-decoration: none; border-color: #C9C1B4; box-shadow: 0 14px 34px rgba(40,30,22,0.10); }
+    .rec__img { aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: #fff; }
+    .rec__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .rec:hover .rec__img img { transform: scale(1.04); }
+    .rec__body { padding: 14px 10px 0; display: flex; flex-direction: column; flex: 1; }
+    .rec__name { font-weight: 700; color: var(--color-text); font-size: 1.05rem; line-height: 1.3; }
+    .rec__meta { color: var(--color-muted); font-size: 0.9rem; margin-top: 3px; }
+    .rec__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 14px; flex-wrap: wrap; }
+    .rec__price { font-weight: 700; color: var(--color-text); }
+    .rec__price small { display: block; font-weight: 400; font-size: 0.74rem; color: var(--color-muted); }
+    .rec__cta { display: inline-block; background: var(--terracotta-text, #B4552F); color: #fff; font-weight: 600; font-size: 0.9rem; padding: 10px 16px; border-radius: 999px; white-space: nowrap; }
+    .recs-sub { color: var(--color-muted); margin: 10px 0 0; }
+    /* So bestellst du (4 Schritte) */
+    .how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; counter-reset: how; }
+    .how li { counter-increment: how; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 22px 20px 24px; }
+    .how li::before { content: counter(how); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #CB6843; color: #fff; font-weight: 800; font-size: 1.25rem; margin-bottom: 14px; }
+    .how h3 { font-size: 1.12rem; margin: 0 0 6px; color: var(--color-text); }
+    .how p { margin: 0; color: var(--color-muted); font-size: 0.95rem; line-height: 1.5; }
+    .how-cta { margin-top: 24px; display: flex; gap: 14px 22px; align-items: center; flex-wrap: wrap; }
+    .how-cta span { color: var(--color-muted); font-size: 0.9rem; }
+    /* Startseite: Überschriften und ihre Unterzeilen mittig */
+    main .sec-head { text-align: center; }
+    .how-cta { justify-content: center; text-align: center; }
+    @media (max-width: 900px) { .how { grid-template-columns: 1fr 1fr; gap: 12px; } }
+    @media (max-width: 560px) { .how { grid-template-columns: 1fr; } .how li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; padding: 16px; } .how li::before { grid-row: 1 / span 2; margin: 0; } .how h3 { font-size: 1.05rem; } }
+    @media (max-width: 900px) { .recs { grid-template-columns: 1fr 1fr; gap: 12px; } }
+    @media (max-width: 560px) { .rec__name { font-size: 0.95rem; } .rec__meta { font-size: 0.8rem; } .rec__cta { width: 100%; text-align: center; padding: 10px 8px; } .rec__body { padding: 12px 6px 0; } }
+    .bsp-strip { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 10px; scrollbar-width: thin; }
+    .bsp-tile { flex: 0 0 auto; width: min(260px, 62vw); scroll-snap-align: start; border-radius: var(--radius); overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text); }
+    .bsp-tile img { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; display: block; }
+    .bsp-tile span { display: block; padding: 10px 12px 11px; font-size: 0.8rem; font-weight: 700; }
+    .bsp-tile:hover span { color: var(--color-primary); }
+    .bsp-tile:hover { text-decoration: none; }
+  </style>
+
+  <link rel="stylesheet" href="/css/reviews.css">
+  <link rel="stylesheet" href="/css/design-v2.css">
+  <script src="/en/js/consent.js" defer></script>
+  <script src="/js/en-data.js"></script>
+  <script src="/js/lang.js"></script>
+</head>
+<body class="home">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== ANKÜNDIGUNGSLEISTE ===== -->
+  <div class="announcebar">
+    <div class="announcebar__inner">
+      <span class="announcebar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3s7 3 7 9-3.5 9-7 9-7-3-7-9 7-9 7-9z"/></svg>Embroidered with care in Austria</span>
+      <span class="announcebar__item shipbar" id="shipping-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span class="shipbar__label">Free delivery from €69</span><span class="shipbar__track"><span class="shipbar__fill"></span></span></span>
+    </div>
+  </div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="/en/index.html" class="navbar__logo">Tinkertraum</a>
+
+      <ul class="navbar__links">
+        <li><a href="/en/shop.html">All products</a></li>
+        <li><a href="/en/beispiele.html">Examples</a></li>
+        <li><a href="/en/qualitaet.html">Quality</a></li>
+        <li><a href="/en/ueber-uns.html">About us</a></li>
+        <li><a href="/en/anfrage.html">Other enquiries</a></li>
+      </ul>
+
+      <div class="nav-icons">
+        <a href="/en/shop.html" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></a>
+        <a href="/en/favoriten.html" id="nav-fav" aria-label="Favourites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a>
+        <a href="/en/login.html" id="nav-login" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+        <a href="/en/account.html" id="nav-account" style="display:none" aria-label="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+        <a href="/en/cart.html" class="cart-icon" aria-label="Basket">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20.5" r="1.3"/><circle cx="18" cy="20.5" r="1.3"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg>
+          <span id="cart-badge" style="display:none">0</span>
+        </a>
+        <button type="button" class="nav-burger" aria-label="Menu" onclick="this.closest('.navbar').classList.toggle('menu-open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ===== HERO (Bild-Diashow + dynamischer Name) ===== -->
+    <section class="herofull herofull--split">
+      <div class="herofull__bg"></div>
+      <div class="herofull__slides" id="hero-slides"></div>
+      <div class="herofull__scrim"></div>
+      <button class="hero-nav hero-nav--prev" aria-label="Previous image" onclick="heroStep(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="hero-nav hero-nav--next" aria-label="Next image" onclick="heroStep(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Image selection"></div>
+      <div class="container herofull__content">
+        <h1 class="herofull__kicker">Personalised gifts for babies – embroidered with a name</h1>
+        <p class="herofull__title">Made personal.<br>Meant for <span class="hero-name" id="hero-name">Leni</span>.</p>
+        <p class="herofull__text">Create your design with a name and motif.<br>Every piece individually embroidered in Austria.</p>
+        <div class="herofull__cta">
+          <button type="button" class="btn btn--cream" onclick="openDesignPick()">Personalise now</button>
+          <a href="/en/shop.html" class="btn btn--line">All products</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- So funktioniert's (überlappt den Hero) – wie auf unserer Messewand -->
+    <div class="container">
+      <div class="howto trust-wrap reveal is-visible" aria-label="How it works">
+        <div class="howto__step">
+          <span class="howto__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="7" r="3"/><path d="M22.5 9.8 12 36l8 8 4-4 4 4 8-8L25.5 9.8"/><path d="M20 17l-2.5 19M26.5 17v19"/><path d="M12 36h24"/></svg></span>
+          <div><strong><b>Step 1</b> Choose your item</strong></div>
+        </div>
+        <div class="howto__step">
+          <span class="howto__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M33 7l8 8-22 22-10 3 3-10z"/><path d="M28.5 11.5l8 8"/><path d="M12 30l6 6"/></svg></span>
+          <div><strong><b>Step 2</b> Pick a name &amp; motif</strong></div>
+        </div>
+        <div class="howto__step">
+          <span class="howto__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M37 7L11 41"/><ellipse cx="34.5" cy="10.5" rx="1.4" ry="3" transform="rotate(37 34.5 10.5)"/><path d="M34 12c-9-6-17 1-12 7 4 5 14 3 16 9 1.5 4.5-2 8-6 7"/></svg></span>
+          <div><strong><b>Step 3</b> We embroider it</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kategorien-Sektion („Wonach suchst du?") vorerst entfernt – Kategorien noch nicht sinnvoll. -->
+
+    <!-- ===== UNSERE EMPFEHLUNGEN (fertige Designs – nur der Name fehlt) ===== -->
+    <section class="section reveal" style="padding-top:56px" id="empfehlungen">
+      <div class="container">
+        <div class="sec-head">
+          <h2 style="text-transform:none;letter-spacing:0">Our design recommendations</h2>
+          <p class="recs-sub">Ready-made designs we particularly like. You choose the item and colour and simply add the name.</p>
+        </div>
+        <div class="recs" id="recs-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== BEISPIELE (echte Fotos, alle auf /beispiele.html) ===== -->
+    <section class="section reveal" style="padding-top:0" id="beispiele">
+      <div class="container">
+        <div class="sec-head">
+          <h2>What the finished piece looks like</h2>
+          <p class="recs-sub">Real pieces from our workshop. Tap a photo and personalise the same piece with your name.</p>
+        </div>
+        <div class="bsp-strip" id="bsp-strip"></div>
+        <p style="text-align:center;margin:22px 0 0"><a href="/en/beispiele.html" class="btn btn--outline" style="width:auto;display:inline-block">See all examples →</a></p>
+      </div>
+    </section>
+
+    <!-- ===== QUALITÄT ===== -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="quality">
+          <div class="quality__img qslider" id="qslider" style="position:relative;overflow:hidden" data-alt="The Tinkertraum workshop in Vienna" aria-roledescription="image gallery">
+            <div class="qslider__track" id="qslider-track"></div>
+            <button type="button" class="qslider__btn qslider__btn--prev" aria-label="Previous image" onclick="qSlide(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="qslider__btn qslider__btn--next" aria-label="Next image" onclick="qSlide(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="qslider__dots" id="qslider-dots"></div>
+          </div>
+          <div>
+            <h2 style="margin:0 0 16px">We choose carefully what touches a baby</h2>
+            <p style="color:var(--color-muted)">We test every item ourselves – only what survives the wash makes it into our range.</p>
+            <div class="quality__badges">
+              <span class="badge-cert">Embroidered, not printed</span>
+              <span class="badge-cert">Made in Austria</span>
+            </div>
+            <a href="/en/qualitaet.html" class="btn btn--ghost" style="padding-left:0">More about our materials →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== ALLE PRODUKTE ===== -->
+    <section class="section reveal" id="alle-produkte">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Our products – your name</h2>
+        </div>
+        <div class="pgrid" id="bestseller-grid"><p class="loading">Loading…</p></div>
+      </div>
+    </section>
+
+    <!-- ===== DREI THEMEN (die drei größten Suchthemen aus dem Keyword-Plan) ===== -->
+    <section class="section reveal" style="padding-top:0" aria-labelledby="topics-title">
+      <div class="container">
+        <div class="sec-head">
+          <h2 id="topics-title">What are you looking for a gift for?</h2>
+        </div>
+        <div class="topic-grid">
+          <a class="topic-card" href="/en/geschenke-zur-geburt"><span class="topic-card__img" role="img" aria-label="Gifts for a birth" data-topic="bio-kapuzenhandtuch"></span><span class="topic-card__txt"><b>Gifts for a birth</b><small>Personal, with the baby’s name →</small></span></a>
+          <a class="topic-card" href="/en/babydecke-mit-namen"><span class="topic-card__img" role="img" aria-label="Baby blankets with a name" data-topic="bio-musselindecke"></span><span class="topic-card__txt"><b>Baby blankets with a name</b><small>Muslin or knitted, embroidered →</small></span></a>
+          <a class="topic-card" href="/en/babygeschenke-mit-namen"><span class="topic-card__img" role="img" aria-label="Personalised baby gifts" data-topic="bio-kuscheltuch"></span><span class="topic-card__txt"><b>Personalised baby gifts</b><small>All gifts for babies at a glance →</small></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google-Bewertungen: wörtlich aus dem Google-Profil „Made2Meant GmbH" (Stand 8.12.2026: 5,0 aus 7).
+         Kommen neue dazu, hier die Zahl und die Karten von Hand nachziehen. Namen nur mit Vorname + Anfangsbuchstabe. -->
+    <section class="section reveal" id="bewertungen" style="padding-top:0">
+      <div class="container">
+        <div class="sec-head">
+          <h2>What others say about us</h2>
+          <p class="revsum"><span class="revsum__stars" aria-hidden="true">★★★★★</span> <strong>5.0 out of 5</strong> · 7 reviews on Google <span class="revsum__date">(as of 8 December 2026)</span></p>
+        </div>
+        <div class="revwrap">
+          <button type="button" class="revnav revnav--prev" aria-label="Previous reviews" onclick="revStep(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="revgrid" id="revgrid" tabindex="0" aria-label="Reviews, use the arrows to browse">
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="revcard__text">„Wir haben eine personalisierte Bestellung aufgegeben und leider wurde diese zunächst in der falschen Farbe bestickt. Der Kundenservice hat aber sofort und unkompliziert reagiert und uns eine komplett neue Bestellung in der gewünschten Farbe kostenlos angefertigt.
+
+Besonders positiv überrascht hat uns, dass wir die ursprünglich falsch bestickte Variante sogar noch geschenkt bekommen haben.
+
+Fehler können passieren – entscheidend ist, wie damit umgegangen wird. Und das war hier wirklich vorbildlich! Wir sind begeistert vom Kundenservice, der Freundlichkeit und der Kulanz.
+
+Vielen lieben Dank für die tolle Lösung! Absolute Weiterempfehlung!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Read more</button><figcaption class="revcard__who">Yvonne H.</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="revcard__text">„Haben auf der Baby Expo unsere eigene Decke besticken lassen.
+
+Schnell und super gemacht. Werden auch noch die 2. Decke besticken lassen.“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Read more</button><div class="revcard__photos"><button type="button" onclick="openReview(this)" aria-label="Enlarge review photo"><img src="/assets/images/reviews/lisa-m-1.jpg" alt="White knitted blanket with embroidered name and snail, photo from the review by Lisa M." loading="lazy" width="1200" height="679"></button><button type="button" onclick="openReview(this)" aria-label="Enlarge review photo"><img src="/assets/images/reviews/lisa-m-2.jpg" alt="Business card and small card from made2meant, photo from the review by Lisa M." loading="lazy" width="676" height="1200"></button></div><figcaption class="revcard__who">Lisa M.</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="revcard__text">„Ich möchte mich herzlich beim gesamten Team von Made2Meant bedanken. Von der ersten Anfrage bis zur Umsetzung war die Zusammenarbeit ausgesprochen angenehm, professionell und unkompliziert.
+
+Da es sich bei diesem Projekt um ein Geschenk handelt und die Überraschung noch gewahrt bleiben soll, möchte ich bewusst nicht ins Detail gehen. Umso mehr kann ich jedoch sagen, dass meine Erwartungen nicht nur erfüllt, sondern deutlich übertroffen wurden.
+
+Meine Vorstellungen und Wünsche wurden zu meiner vollsten Zufriedenheit umgesetzt. Ich bin unglaublich froh darüber, dass meine Ideen und Pläne so präzise, hochwertig und nahezu perfekt in die Realität umgesetzt werden konnten.
+
+Die Kommunikation war jederzeit freundlich und transparent. Auf Wünsche wurde eingegangen, und man hat während des gesamten Projekts gemerkt, mit wie viel Engagement, Leidenschaft und Liebe zum Detail hier gearbeitet wird.
+
+Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, das fertige Ergebnis zu verschenken und kann Made2Meant uneingeschränkt weiterempfehlen.“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Read more</button><figcaption class="revcard__who">M. L.</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="revcard__text">„Perfektes, freundliches Team auf der Baby Expo Wr. Neustadt. Sehr bemüht“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Read more</button><figcaption class="revcard__who">Susanne K.</figcaption></figure>
+          <figure class="revcard"><div class="revcard__stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="revcard__text">„Super Qualität und freundliches Personal!“</blockquote><button type="button" class="revcard__more" hidden onclick="openReview(this)">Read more</button><figcaption class="revcard__who">Luca R.</figcaption></figure>
+        </div>
+          <button type="button" class="revnav revnav--next" aria-label="More reviews" onclick="revStep(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <p class="revmore"><a href="https://www.google.com/maps/search/?api=1&query=Made2Meant+GmbH+Traiskirchen" target="_blank" rel="noopener">Read all reviews on Google →</a></p>
+      </div>
+    </section>
+
+    <!-- ===== FAQ (Kurzfassung) ===== -->
+    <style>
+      .hfaq { max-width: 760px; margin: 0 auto; }
+      .hfaq__list { margin-top: 26px; }
+      .hfaq details { border-bottom: 1px solid var(--color-border); }
+      .hfaq summary { list-style: none; cursor: pointer; padding: 18px 40px 18px 2px; position: relative; font-weight: 600; color: var(--color-heading); font-size: 1rem; line-height: 1.4; }
+      .hfaq summary::-webkit-details-marker { display: none; }
+      .hfaq summary::after { content: '+'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; font-weight: 300; color: var(--color-muted); }
+      .hfaq details[open] summary::after { content: '−'; }
+      .hfaq summary:hover { color: var(--color-primary); }
+      .hfaq__a { padding: 0 2px 20px; color: var(--color-muted); line-height: 1.8; font-size: 0.95rem; }
+      .hfaq__more { text-align: center; margin-top: 30px; }
+    </style>
+    <section class="section reveal">
+      <div class="container">
+        <div class="hfaq">
+          <div class="sec-head" style="text-align:center">
+            <h2>Frequently asked questions</h2>
+          </div>
+          <div class="hfaq__list">
+            <details>
+              <summary>How much does the embroidery cost?</summary>
+              <div class="hfaq__a">A name or a motif costs €9.90 per embroidery position. If you would like both in the same position, the second costs €5.90 or €9.90 depending on its size. In gift sets you pay €17.80 for two embroideries and €23.70 for three. You can see the total price while you are designing.</div>
+            </details>
+            <details>
+              <summary>How long does it take for my order to arrive?</summary>
+              <div class="hfaq__a">5–7 working days, because we embroider every piece individually. As soon as your parcel is on its way, you will receive a tracking number. If you need it by a particular date, add the date to your order. We will then let you know whether it can be done.</div>
+            </details>
+            <details>
+              <summary>Can I return something?</summary>
+              <div class="hfaq__a">You can send back items without embroidery within 14 days without giving a reason; the details are in the <a href="/en/agb.html">withdrawal policy</a>. Embroidered items are made specially for you, so by law they are excluded from the right of withdrawal (Section 18(1)(3) FAGG).</div>
+            </details>
+            <details>
+              <summary>Does the embroidery survive the washing machine?</summary>
+              <div class="hfaq__a">Yes. The thread is stitched firmly into the fabric, not printed or ironed on, so nothing can come off. Wash the piece as stated on the care label. You do not need to turn it inside out.</div>
+            </details>
+          </div>
+          <div class="hfaq__more">
+            <a href="/en/faq.html" class="btn btn--ghost">See all questions →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== NEWSLETTER ===== -->
+    <section class="section reveal" style="padding-top:0">
+      <div class="container">
+        <div class="newsletter">
+          <h2 style="margin:0 0 6px">10% off your first order</h2>
+          <p style="color:var(--color-muted)">Sign up for our newsletter.</p>
+          <form onsubmit="handleNewsletter(event)">
+            <input type="email" id="nl-email" placeholder="Your email" required aria-label="Email address">
+            <button type="submit" class="btn btn--primary">Get 10% off</button>
+          </form>
+          <p id="nl-msg" style="margin-top:12px;font-size:0.85rem;color:var(--color-accent);min-height:1em"></p>
+          <p style="margin-top:6px;font-size:0.75rem;color:var(--color-muted)">You will receive an email to confirm. You can unsubscribe at any time using the link in every email. More in our <a href="/en/datenschutz.html#newsletter" style="color:inherit;text-decoration:underline">privacy policy</a>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copy">© 2026 Made2Meant GmbH · Made personal. Meant forever.</span>
+      <ul class="footer__links">
+        <li><a href="https://www.instagram.com/made2meant/" target="_blank" rel="noopener" aria-label="Tinkertraum on Instagram" style="display:inline-flex;vertical-align:middle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a></li>
+        <li><a href="/en/babygeschenke-mit-namen">Personalised baby gifts</a></li>
+        <li><a href="/en/stickerei-wien">Embroidery near Vienna</a></li>
+        <li><a href="/en/ratgeber/">Guide</a></li>
+        <li><a href="/en/widerruf.html">Withdraw from contract</a></li>
+        <li><a href="/en/impressum.html">Legal notice</a></li>
+        <li><a href="/en/datenschutz.html">Privacy</a></li>
+        <li><a href="/en/agb.html">Terms</a></li>
+        <li><a href="#cookie-einstellungen" data-cookie-settings>Cookie settings</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/en/js/auth.js"></script>
+  <script src="/en/js/cart.js"></script>
+  <script src="/en/js/catalog.js"></script>
+  <script src="/en/js/motif-catalog.js?v=3"></script>
+  <script src="/en/js/products.js"></script>
+  <script src="/en/js/beispiele.js" defer></script>
+  <script src="/js/track.js"></script>
+  <script src="/js/reveal.js"></script>
+  <script src="/en/js/newsletter-popup.js"></script>
+  <script src="/en/js/faq.js"></script>
+  <script src="/en/js/reviews-ui.js" defer></script>
+  <script src="/en/js/reviews.js" defer></script>
+  <script>faqRenderHome();</script>
+
+  <script>
+    function euro(n) { return '€' + Number(n || 0).toFixed(2); }
+    function firstName(p) {
+      const m = (p.name || '').match(/[A-Za-zÄÖÜäöüß]+/);
+      return m ? m[0] : 'Tinkertraum';
+    }
+
+    // ── Farbpunkte auf den Karten (wie im Shop): Hover über einen Punkt = Vorschau, Klick = Farbe wählen ──
+    // cardColors[productId] = { farbe(klein): { name, url } } – erstes Farbfoto je Farbe (aus „Farben & Fotos" im Admin)
+    let cardColors = {}, cardProducts = [];
+    const cardPick = {};
+    const escC = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    async function loadCardColors() {
+      try {
+        const t = new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 3000));
+        const { data } = await Promise.race([db.from('product_images').select('product_id, url, option_values, sort_order').order('sort_order'), t]);
+        (data || []).forEach(im => {
+          const ov = im.option_values || {}, keys = Object.keys(ov);
+          // Fotos für die Maus-Diashow auf der Karte (js/card-hover.js): allgemeine Fotos + reine Farbfotos, keine leeren Stickstellen-Fotos
+          if (im.url && (!keys.length || (keys.length === 1 && /kappe|farbe/i.test(keys[0])))) {
+            (window.cardPhotos = window.cardPhotos || {}); (window.cardPhotos[im.product_id] = window.cardPhotos[im.product_id] || []).push({ url: im.url, color: keys.length ? String(ov[keys[0]]).toLowerCase() : null });
+          }
+          if (keys.length !== 1 || !/kappe|farbe/i.test(keys[0]) || !im.url) return;   // nur reine Farbfotos
+          const name = String(ov[keys[0]]);
+          const m = cardColors[im.product_id] || (cardColors[im.product_id] = {});
+          if (!m[name.toLowerCase()]) m[name.toLowerCase()] = { name, url: im.url };
+        });
+      } catch (_) { /* ohne Farbfotos: Karten bleiben wie sie sind */ }
+    }
+    // Hintergrundbilder (Produktkarten, Kategorien) erst laden, wenn sie in die Nähe des Bildschirms kommen.
+    // Elemente tragen die Adresse in data-bg; lazyBg() nach jedem Einfügen aufrufen.
+    function showBg(el) {
+      if (!el.dataset.bg) return;
+      el.style.backgroundImage = 'url("' + el.dataset.bg.replace(/"/g, '%22') + '")';
+      el.removeAttribute('data-bg');
+    }
+    const bgIO = ('IntersectionObserver' in window)
+      ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { bgIO.unobserve(e.target); showBg(e.target); } }), { rootMargin: '500px 0px' })
+      : null;
+    function lazyBg(root) {
+      (root || document).querySelectorAll('[data-bg]').forEach(el => {
+        const r = el.getBoundingClientRect();
+        // schon sichtbar (oder knapp darunter): sofort zeigen, damit nichts flackert
+        if (!bgIO || (r.bottom > -200 && r.top < innerHeight + 200 && r.width > 0)) showBg(el);
+        else bgIO.observe(el);
+      });
+    }
+    function cardEl(pid) { return document.querySelector(`.pcard[data-pid="${CSS.escape(String(pid))}"]`); }
+    function rerenderCard(pid) {
+      const p = cardProducts.find(x => String(x.id) === String(pid)), el = cardEl(pid);
+      if (p && el) { const box = el.parentNode; el.outerHTML = shopCard(p); lazyBg(box); }
+    }
+    function setCardColor(pid, k) { cardPick[pid] = decodeURIComponent(k); rerenderCard(pid); }
+    function previewCardColor(pid, k) {
+      const m = cardColors[pid], el = cardEl(pid); k = decodeURIComponent(k);
+      if (!m || !m[k] || !el) return;
+      const box = el.querySelector('.pcard__img');
+      if (box) box.style.backgroundImage = `url('${m[k].url}')`;
+    }
+
+    // „Jetzt gestalten": Textil aussuchen, dann öffnet sich auf der Produktseite gleich der Gestalter
+    function openDesignPick() {
+      const list = (cardProducts || []).filter(p => p && p.slug && Array.isArray(p.positions) && p.positions.length);
+      if (!list.length) { location.href = '/en/shop.html'; return; }
+      let o = document.getElementById('dpick');
+      if (!o) {
+        o = document.createElement('div'); o.id = 'dpick'; o.className = 'dpick'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Choose an item');
+        o.addEventListener('click', e => { if (e.target === o || e.target.closest('.dpick__close')) closeDesignPick(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDesignPick(); });
+        document.body.appendChild(o);
+      }
+      const escA = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const eur = v => '€' + Number(v).toFixed(2);
+      o.innerHTML = `<div class="dpick__box">
+        <button type="button" class="dpick__close" aria-label="Close">×</button>
+        <h2 class="dpick__title">What would you like to personalise?</h2>
+        <p class="dpick__sub">Choose an item – then you pick the colour, motif and name.</p>
+        <div class="dpick__grid">${list.map(p => `<a class="dpick__item" href="/en/product.html?slug=${encodeURIComponent(p.slug)}&gestalten=1">
+          <i style="background-image:url('${escA(p.image_url || '/assets/images/placeholder.png')}')"></i><b>${escA(p.name)}</b>${Number(p.price) > 0 ? `<small>from ${eur(p.price)}</small>` : ''}</a>`).join('')}</div></div>`;
+      o.hidden = false; document.body.style.overflow = 'hidden';
+      if (window.m2mTrack) m2mTrack('hero', 'gestalten');
+    }
+    function closeDesignPick() { const o = document.getElementById('dpick'); if (o) o.hidden = true; document.body.style.overflow = ''; }
+    function shopCard(p) {
+      const m = cardColors[p.id] || {};
+      const ck = (cardPick[p.id] && m[cardPick[p.id]]) ? cardPick[p.id] : null;
+      const imgUrl = (ck && m[ck].url) || p.image_url;
+      const href = '/en/product.html?slug=' + encodeURIComponent(p.slug) + (ck ? '&farbe=' + encodeURIComponent(m[ck].name) : '');
+      const img = imgUrl
+        ? `<div class="pcard__img" role="img" aria-label="${escC(p.name)} embroidered with a name${p.bestseller ? ' – Bestseller' : ''}" data-bg="${escC(imgUrl)}">${p.bestseller ? '<span class="pcard__badge">Bestseller</span>' : ''}</div>`
+        : `<div class="pcard__img"><span class="stitch-name">${firstName(p)}</span></div>`;
+      const colors = Object.entries(m);
+      const hex = n => (typeof colorHex === 'function' ? colorHex(n) : '#d9cfc0');
+      const sw = colors.length > 1 ? `<span class="pcard__sw" onmouseleave="rerenderCard('${p.id}')">${colors.map(([k, v]) =>
+        `<span role="button" tabindex="0" class="${k === ck ? 'on' : ''}" style="background:${hex(v.name)}" title="${escC(v.name)}" aria-label="Colour ${escC(v.name)}"
+           onmouseenter="previewCardColor('${p.id}','${encodeURIComponent(k)}')"
+           onclick="event.preventDefault();event.stopPropagation();setCardColor('${p.id}','${encodeURIComponent(k)}')"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();setCardColor('${p.id}','${encodeURIComponent(k)}')}"></span>`).join('')}</span>` : '';
+      return `<a class="pcard" data-pid="${p.id}" href="${href}">
+        ${img}
+        <div class="pcard__name">${p.name}</div>
+        <div class="pcard__price">${euro(p.price)}</div>${Number(p.compare_price) > Number(p.price) ? `<div class="pcard__was"><span>Separately <s>${euro(p.compare_price)}</s></span><span class="pcard__save">You save ${euro(p.compare_price - p.price)}</span></div>` : ''}${sw}
+      </a>`;
+    }
+
+    async function handleNewsletter(e) {
+      e.preventDefault();
+      const email = document.getElementById('nl-email').value.trim();
+      const msg = document.getElementById('nl-msg');
+      msg.style.color = 'var(--color-muted)';
+      msg.textContent = 'One moment…';
+      // Double-Opt-in: erst nach Klick auf den Link in der Mail ist man angemeldet
+      // und bekommt den Code (siehe Funktion newsletter-welcome)
+      try {
+        const { data, error } = await db.functions.invoke('newsletter-welcome', { body: { action: 'subscribe', email } });
+        if (error || (data && data.error)) throw error || new Error(data.error);
+        msg.style.color = 'var(--color-accent)';
+        msg.innerHTML = data && data.already
+          ? 'You are already signed up – lovely to have you with us! 🤍'
+          : 'Almost done! Please confirm your sign-up using the link in the email we have just sent you. You will then receive your 10% code.';
+        document.getElementById('nl-email').value = '';
+      } catch (err) {
+        msg.style.color = 'var(--color-primary)';
+        msg.textContent = 'That did not work — please try again later.';
+      }
+    }
+
+    // Header dockt beim Scrollen an (Schatten + Blur)
+    const _nav = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      _nav.classList.toggle('scrolled', window.scrollY > 12);
+    }, { passive: true });
+
+    // Hero-Diashow: Bilder + Name wechseln synchron.
+    // Lege Fotos als /assets/images/hero-1.jpg … hero-4.jpg ab (fehlt eins, bleibt der Farbverlauf).
+    const HERO_GRAD = [['#EFE7DA','#E4D3BE'],['#ECE6DC','#D9C7B4'],['#E7E5DC','#CFC6AE'],['#F1E8DD','#E1CDB6']];
+    let HERO_SLIDES = [
+      { name: 'Laura',   img: '/assets/hero/laura.webp',   pos: '50% 40%', posm: '66% 40%', c1: '#EFE7DA', c2: '#E4D3BE' },
+      { name: 'Amelie',  img: '/assets/hero/amelie.webp',  pos: '50% 42%', posm: '50% 40%', c1: '#ECE6DC', c2: '#D9C7B4' },
+      { name: 'Theo',    img: '/assets/hero/theo.webp',    pos: '50% 50%', posm: '60% 50%', c1: '#E7E5DC', c2: '#CFC6AE' },
+      { name: 'Florian', img: '/assets/hero/florian.webp', pos: '50% 58%', posm: '40% 62%', c1: '#F1E8DD', c2: '#E1CDB6' },
+    ];
+    // Die Fotos oben sind nur der Ersatz: sobald im Admin (Bilder → Hero-Slideshow) Fotos hinterlegt sind, gelten diese.
+
+    // Qualitäts-Galerie: Werkstatt-Foto (Admin) + echte bestickte Stücke + unsere Motiv-Musterstoffe
+    const QUALITY_SLIDES = [
+      { img: '/assets/qualitaet/decke-emma.webp',       cap: 'Knitted blanket “Emma” with fawn' },
+      { img: '/assets/qualitaet/rucksack-paul.webp',    cap: 'Bear backpack “Paul” with dragon' },
+      { img: '/assets/qualitaet/gans-maria.webp',       cap: 'Comforter “Maria” with cat' },
+      { img: '/assets/qualitaet/laetzchen-tim.webp',    cap: 'Bib “Tim” with dino' },
+      { img: '/assets/qualitaet/muster-maerchen.webp',  cap: 'Motifs: fairy tales & knights (M)' },
+      { img: '/assets/qualitaet/muster-tiere.webp',     cap: 'Motifs: forest & animals (T)' },
+      { img: '/assets/qualitaet/muster-fahrzeuge.webp', cap: 'Motifs: vehicles (C)' },
+      { img: '/assets/qualitaet/muster-dinos.webp',     cap: 'Motifs: dinos (D)' },
+      { img: '/assets/qualitaet/garnfarben.webp',       cap: '15 thread colours to choose from' },
+    ];
+    let qIndex = 0;
+    function renderQualitySlider(workshopImg, custom) {
+      const track = document.getElementById('qslider-track'), dots = document.getElementById('qslider-dots');
+      if (!track) return;
+      const box = document.getElementById('qslider');
+      // Im Admin ausgewählte Fotos (Einstellungen → Website-Bilder → Galerie) haben Vorrang vor der festen Liste
+      const picked = (Array.isArray(custom) ? custom : []).filter(x => x && x.img).map(x => ({ img: x.img, cap: x.cap || '' }));
+      const slides = picked.length ? picked : (workshopImg ? [{ img: workshopImg, cap: 'Our workshop', alt: box.dataset.alt }] : []).concat(QUALITY_SLIDES);
+      const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const isVid = u => /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(String(u || ''));   // im Admin hochgeladene Videos
+      track.innerHTML = slides.map((s, i) => `<div class="qslider__slide ${i === 0 ? 'active' : ''}">${isVid(s.img) ? `<video src="${esc(s.img)}" muted loop playsinline ${i ? 'preload="none"' : 'autoplay preload="metadata"'} aria-label="${esc(s.alt || s.cap || 'Video from our workshop')}"></video>` : `<img src="${esc(s.img)}" alt="${esc(s.alt || s.cap || 'Embroidered baby textiles by Tinkertraum')}" loading="lazy" decoding="async">`}${s.cap ? `<span class="qslider__cap">${esc(s.cap)}</span>` : ''}</div>`).join('');
+      dots.innerHTML = slides.map((_, i) => `<button type="button" class="qslider__dot ${i === 0 ? 'active' : ''}" aria-label="Image ${i + 1}" onclick="qSlide(0, ${i})"></button>`).join('');
+      qIndex = 0;
+      // Wischen am Handy
+      let x0 = null;
+      box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) qSlide(dx < 0 ? 1 : -1); x0 = null; });
+    }
+    function qSlide(step, to) {
+      const slides = document.querySelectorAll('#qslider-track .qslider__slide'), dots = document.querySelectorAll('#qslider-dots .qslider__dot');
+      if (!slides.length) return;
+      qIndex = typeof to === 'number' ? to : (qIndex + step + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === qIndex);
+        const v = s.querySelector('video');   // Videos laufen nur im sichtbaren Bild
+        if (v) { if (i === qIndex) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }
+      });
+      dots.forEach((d, i) => d.classList.toggle('active', i === qIndex));
+    }
+
+    // Vom Admin gepflegte Bilder laden (Hero-Slideshow + Qualitäts-Foto)
+    async function applySiteImages() {
+      let v = {};
+      try {
+        const { data } = await db.from('settings').select('value').eq('key', 'site_images').maybeSingle();
+        v = (data && data.value) || {};
+      } catch (_) {}
+      if (Array.isArray(v.hero) && v.hero.some(s => s && s.img)) {
+        HERO_SLIDES = v.hero.filter(s => s && (s.img || s.name)).map((s, i) => ({
+          name: s.name || '', img: s.img || '',
+          c1: HERO_GRAD[i % HERO_GRAD.length][0], c2: HERO_GRAD[i % HERO_GRAD.length][1],
+        }));
+      }
+      if (Array.isArray(v.recs)) SITE_RECS = v.recs;
+      renderQualitySlider(v.quality, v.qualitySlides);
+    }
+
+    // Kategorie-Bilder aus dem Admin (Kategorien → Bild) auf die Kacheln legen.
+    // Ohne Bild bleibt der Farbverlauf stehen.
+    // Hintergrundfoto für "So entsteht dein Lieblingsstück"
+    let makingBgFixed = false;
+    function setMakingBg(url, fixed) {
+      const el = document.getElementById('making');
+      if (!el || !url || makingBgFixed) return;
+      el.style.backgroundImage = ''; el.dataset.bg = String(url); lazyBg(el.parentNode);
+      if (fixed) makingBgFixed = true;
+    }
+
+    async function applyCategoryImages() {
+      try {
+        const { data } = await db.from('categories').select('slug, image_url').eq('active', true);
+        (data || []).forEach(c => {
+          if (!c.slug || !c.image_url) return;
+          const tile = document.querySelector('.cat-tile[data-cat="' + CSS.escape(c.slug) + '"]');
+          if (tile) tile.dataset.bg = String(c.image_url);
+        });
+        lazyBg();
+        const pick = (data || []).find(c => c.slug === 'geburtstag' && c.image_url) || (data || []).find(c => c.image_url);
+        if (pick) setMakingBg(pick.image_url);
+      } catch (_) {}
+    }
+    applyCategoryImages();
+
+    let heroSlides = [], heroIndex = 0, heroTimer = null;
+
+    // Zu einem bestimmten Bild springen (0-basiert), Name + Punkte mitziehen
+    // Die Bilder 2, 3, … erst nachladen, wenn das erste steht (spart beim Start Ladezeit)
+    function heroLoadRest() {
+      document.querySelectorAll('#hero-slides img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+      document.querySelectorAll('#hero-slides [data-blur]').forEach(b => { b.style.backgroundImage = "url('" + b.dataset.blur + "')"; b.removeAttribute('data-blur'); });
+    }
+    function heroGo(n) {
+      if (heroSlides.length < 2) return;
+      heroLoadRest();
+      heroSlides[heroIndex].classList.remove('active');
+      heroIndex = (n % heroSlides.length + heroSlides.length) % heroSlides.length;
+      heroSlides[heroIndex].classList.add('active');
+      const nameEl = document.getElementById('hero-name');
+      if (nameEl) {
+        nameEl.classList.add('swap');
+        setTimeout(() => { nameEl.textContent = HERO_SLIDES[heroIndex].name; nameEl.classList.remove('swap'); }, 350);
+      }
+      document.querySelectorAll('.hero-dot').forEach((d, k) => {
+        d.classList.toggle('active', k === heroIndex);
+        d.setAttribute('aria-selected', k === heroIndex ? 'true' : 'false');
+      });
+    }
+
+    function heroAutoplay() {
+      if (heroTimer) clearInterval(heroTimer);
+      if (heroSlides.length > 1) heroTimer = setInterval(() => heroGo(heroIndex + 1), 4500);
+    }
+
+    // Klick auf Pfeil (dir = -1/+1) oder Punkt → wechseln und Timer neu starten
+    function heroStep(dir) { heroGo(heroIndex + dir); heroAutoplay(); }
+    function heroTo(n) { heroGo(n); heroAutoplay(); }
+
+    function startHeroShow() {
+      const box = document.getElementById('hero-slides');
+      if (!box) return;
+      box.innerHTML = HERO_SLIDES.map((s, i) =>
+        `<div class="herofull__slide ${i === 0 ? 'active' : ''}" style="${s.pos ? '--pos:' + s.pos + ';' : ''}${s.posm ? '--posm:' + s.posm + ';' : ''}">
+          <div class="herofull__fallback" style="background:linear-gradient(120deg, ${s.c1} 0%, ${s.c2} 62%, ${s.c2} 100%)">
+            <svg class="hero-deco" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <circle cx="415" cy="215" r="185" fill="rgba(255,255,255,0.40)"/>
+              <circle cx="505" cy="355" r="95" fill="rgba(255,255,255,0.28)"/>
+              <path d="M415 300 c-46 -46 -86 -74 -86 -116 a42 42 0 0 1 86 -20 a42 42 0 0 1 86 20 c0 42 -40 70 -86 116 z"
+                    fill="none" stroke="#CB6843" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" opacity="0.55"/>
+            </svg>
+          </div>
+          <div class="herofull__blur" ${i === 0 ? `style="background-image:url('${s.img}')"` : `data-blur="${s.img}"`}></div>
+          <img ${i === 0 ? `src="${s.img}" fetchpriority="high"` : `data-src="${s.img}"`} decoding="async" alt="Personalised baby gift with the name ${s.name}, embroidered in Austria" onerror="this.remove()">
+        </div>`
+      ).join('');
+      heroSlides = [...box.children];
+      heroIndex = 0;
+
+      const nameEl = document.getElementById('hero-name');
+      if (nameEl) nameEl.textContent = HERO_SLIDES[0].name;
+
+      // Punkte erzeugen
+      const dots = document.getElementById('hero-dots');
+      if (dots) dots.innerHTML = HERO_SLIDES.map((s, i) =>
+        `<button class="hero-dot ${i === 0 ? 'active' : ''}" role="tab" aria-label="Image ${i + 1}: ${s.name}" aria-selected="${i === 0 ? 'true' : 'false'}" onclick="heroTo(${i})"></button>`
+      ).join('');
+
+      // Wischen am Handy: nach links = nächstes Bild, nach rechts = vorheriges
+      if (!box.dataset.swipe) {
+        box.dataset.swipe = '1';
+        box.style.touchAction = 'pan-y';
+        let x0 = null, y0 = 0;
+        box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+        box.addEventListener('touchend', e => {
+          if (x0 === null) return;
+          const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+          x0 = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) heroStep(dx < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+
+      // Bei nur einem Bild keine Steuerung nötig
+      if (HERO_SLIDES.length < 2) {
+        document.querySelectorAll('.hero-nav, .hero-dots').forEach(el => el.style.display = 'none');
+        return;
+      }
+      setTimeout(heroLoadRest, 2000);
+      heroAutoplay();
+    }
+
+    async function init() {
+      updateNav();
+      updateCartBadge();
+      await applySiteImages();
+      startHeroShow();
+      // Echtes Hero-Foto aus dem Admin bevorzugen (sonst setzt applyCategoryImages ein Kategorie-Foto)
+      const heroImg = (HERO_SLIDES.find(s => /^https?:/.test(s.img || '')) || {}).img;
+      if (heroImg) setMakingBg(heroImg, true);
+
+      let products = await loadProducts();
+      if (products.length === 0) products = (typeof DEMO_PRODUCTS !== 'undefined') ? DEMO_PRODUCTS : [];
+
+      // Bundle = Produkt, dessen Name/Tags auf ein Set hindeuten
+      // Bundle = Produkt in der Admin-Kategorie "Bundles" (Fallback: Name/Tags deuten auf ein Set hin,
+      // für Produkte, die noch nicht umgestellt sind)
+      const isBundle = p => p.category_slug === 'bundles' || /bundle|set\b|paket|geschenkset|geschenkbox/.test((p.name + ' ' + (p.tags || []).join(' ')).toLowerCase());
+
+      // Themen-Kacheln: Foto des passenden Produkts als Hintergrund
+      document.querySelectorAll('.topic-card__img[data-topic]').forEach(t => {
+        const p = products.find(x => x.slug === t.dataset.topic);
+        if (p && p.image_url) t.dataset.bg = String(p.image_url);
+      });
+      lazyBg();
+
+      const fill = (id, list, empty) => {
+        const el = document.getElementById(id); if (!el) return;
+        el.innerHTML = list.length ? list.map(shopCard).join('') : `<p class="empty" style="grid-column:1/-1;color:var(--color-muted)">${empty}</p>`;
+        lazyBg(el);
+      };
+
+      // Alle Produkte direkt auf der Startseite (gleiche Reihenfolge wie im Shop)
+      cardProducts = products;
+      fill('bestseller-grid', products, 'Coming soon.');
+      // Farbpunkte nachladen, ohne den ersten Aufbau zu bremsen
+      loadCardColors().then(() => { if (Object.keys(cardColors).length) fill('bestseller-grid', products, 'Coming soon.'); });
+      renderRecs(products);
+    }
+
+    // ── Unsere Empfehlungen ─────────────────────────────────────────
+    // Fertige Designs: Der Link öffnet das Produkt mit Farbe, Motiv, Schrift und Garn schon gewählt
+    // (product.html → applyPresetFromLink). Motiv-Codes aus js/motif-catalog.js; Preise je Textil wie in product.html (motifTier): nur groß = 9,90, nur klein = 5,90.
+    const RECS = [
+      { slug: 'kapuzenhandtuch',     farbe: 'Altrosa',     motiv: ['A1', 'A2'],  schrift: 1, garn: 'Braun',       add: 11.80, img: 'kapuzenhandtuch-beispiel-laura',   titel: 'Fawn & bunny',  alt: 'Hooded towel in dusky pink with fawn, bunny and name' },
+      { slug: 'kapuzenhandtuch',     farbe: 'Blaugrau',    motiv: ['T7'],        schrift: 1, garn: 'Creme',       add: 9.90,  img: 'kapuzenhandtuch-beispiel-fabian',  titel: 'Little wolf',    alt: 'Hooded towel in blue-grey with wolf and name' },
+      { slug: 'musselindecke',       farbe: 'Blättermotiv', motiv: ['M6'],       schrift: 1, garn: 'Dunkelblau',  add: 9.90,  img: 'musselindecke-beispiel-florian',   titel: 'Knight’s castle',      alt: 'Muslin blanket with castle and name' },
+      { slug: 'rucksack',            farbe: 'Bär (Grau)',  motiv: ['A22'],       schrift: 1, garn: 'Dunkelblau',  add: 9.90,  img: 'rucksack-beispiel-noel',           titel: 'Locomotive',      alt: 'Bear backpack with locomotive and name' },
+      { slug: 'musselintuch',        farbe: 'Creme',       motiv: ['C11'],       schrift: 1, garn: 'Schwarz',     add: 5.90,  img: 'musselintuch-beispiel-liam',       titel: 'Pirate ship',   alt: 'Muslin cloth in cream with pirate ship and name' },
+      { slug: 'laetzchen',           farbe: 'Creme',       motiv: ['A16'],       schrift: 1, garn: 'Bordeauxrot', add: 5.90,  img: 'laetzchen-beispiel-tim',           titel: 'Baby dragon',      alt: 'Bib in cream with baby dragon and name' },
+    ];
+    // Im Admin gepflegte Empfehlungen (Reiter „Empfehlungen“ → settings.site_images.recs); ohne Eintrag gilt RECS oben.
+    var SITE_RECS = null;
+    function recTier(slug) {
+      const k = String(slug || '').toLowerCase();
+      if (/kapuzenhandtuch|musselindecke|strickdecke|rucksack|kuscheltuch|schmusetuch/.test(k)) return 9.90;
+      if (/musselintuch|l(ä|ae|a)tzchen/.test(k)) return 5.90;
+      return null;
+    }
+    function renderRecs(products) {
+      const el = document.getElementById('recs-grid'); if (!el) return;
+      const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const html = (SITE_RECS || RECS).map(r => {
+        const p = r.product ? products.find(x => x.slug === r.product)
+          : (products.find(x => x.slug && x.slug.includes(r.slug) && !Array.isArray(x.bundle_items)) || products.find(x => x.slug && x.slug.includes(r.slug)));
+        if (!p || !Array.isArray(r.motiv) || !r.img) return '';
+        // alte Motiv-Nummern auf die neue Vorlage (A1–A24) umsetzen; Empfehlungen mit Motiven, die es nicht mehr gibt, ausblenden
+        if (typeof MOTIF_CATALOG !== 'undefined') { r = { ...r, motiv: r.motiv.map(motifCode) }; if (!r.motiv.every(c => MOTIF_CATALOG.some(m => m.code === c))) return ''; }
+        const tier = recTier(p.slug), add = tier != null ? tier * r.motiv.length : (Number(r.add) || 0);
+        const img = /^(https?:|\/)/.test(r.img) ? r.img : '/assets/textil/' + r.img + '.webp';
+        const alt = r.alt || (r.titel + ' – ' + p.name + ' with name');
+        const href = '/en/product.html?slug=' + encodeURIComponent(p.slug) + '&farbe=' + encodeURIComponent(r.farbe) +
+          '&motiv=' + r.motiv.map(encodeURIComponent).join(',') + '&schrift=' + r.schrift + '&garn=' + encodeURIComponent(r.garn) + '&fix=1' + (r.id ? '&rec=' + encodeURIComponent(r.id) : '');
+        const price = (Number(p.price) || 0) + 9.90 + add;   // Grundpreis + Bestickung + Motiv(e)
+        return `<a class="rec" href="${href}">
+          <div class="rec__img"><img src="${esc(img)}" alt="${esc(alt)}" loading="lazy"></div>
+          <div class="rec__body">
+            <div class="rec__name">${esc(r.titel)}</div>
+            <div class="rec__meta">${esc(p.name)}</div>
+            <div class="rec__foot">
+              <div class="rec__price">€${price.toFixed(2)}<small>incl. name &amp; motif</small></div>
+              <span class="rec__cta">With your name →</span>
+            </div>
+          </div>
+        </a>`;
+      }).join('');
+      if (html) el.innerHTML = html; else { const sec = document.getElementById('empfehlungen'); if (sec) sec.hidden = true; }
+    }
+
+    init();
+  </script>
+
+<script src="/en/js/card-hover.js?v=2" defer></script>
+</body>
+</html>

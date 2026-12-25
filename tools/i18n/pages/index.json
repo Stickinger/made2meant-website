@@ -1,0 +1,438 @@
+[
+ [
+  "<h2>Das sagen andere über uns</h2>",
+  "<h2>What others say about us</h2>"
+ ],
+ [
+  "<strong>5,0 von 5</strong> · 7 Bewertungen auf Google <span class=\"revsum__date\">(Stand 8. Dezember 2026)</span>",
+  "<strong>5.0 out of 5</strong> · 7 reviews on Google <span class=\"revsum__date\">(as of 8 December 2026)</span>"
+ ],
+ [
+  "aria-label=\"Vorherige Bewertungen\"",
+  "aria-label=\"Previous reviews\""
+ ],
+ [
+  "aria-label=\"Weitere Bewertungen\"",
+  "aria-label=\"More reviews\""
+ ],
+ [
+  "aria-label=\"Bewertungen, mit den Pfeilen weiterblättern\"",
+  "aria-label=\"Reviews, use the arrows to browse\""
+ ],
+ [
+  "aria-label=\"5 von 5 Sternen\"",
+  "aria-label=\"5 out of 5 stars\""
+ ],
+ [
+  "onclick=\"openReview(this)\">Weiterlesen</button>",
+  "onclick=\"openReview(this)\">Read more</button>"
+ ],
+ [
+  "aria-label=\"Foto zur Bewertung vergrößern\"",
+  "aria-label=\"Enlarge review photo\""
+ ],
+ [
+  "alt=\"Weiße Strickdecke mit gesticktem Namen und Schnecke, Foto aus der Bewertung von Lisa M.\"",
+  "alt=\"White knitted blanket with embroidered name and snail, photo from the review by Lisa M.\""
+ ],
+ [
+  "alt=\"Visitenkarte und Kärtchen von made2meant, Foto aus der Bewertung von Lisa M.\"",
+  "alt=\"Business card and small card from made2meant, photo from the review by Lisa M.\""
+ ],
+ [
+  ">Alle Bewertungen auf Google lesen →</a>",
+  ">Read all reviews on Google →</a>"
+ ],
+ [
+  "<title>Tinkertraum — Personalisierte Babytextilien & Geschenke, bestickt in Österreich</title>",
+  "<title>Tinkertraum — Personalised baby textiles & gifts, embroidered in Austria</title>"
+ ],
+ [
+  "content=\"Personalisierte Babytextilien & Geschenke mit Namen und Motiv – Kapuzentücher, Musselintücher, Babydecken & mehr, liebevoll in Österreich bestickt statt bedruckt.\"",
+  "content=\"Personalised baby textiles & gifts with name and motif – hooded towels, muslin cloths, baby blankets & more, lovingly embroidered in Austria rather than printed.\""
+ ],
+ [
+  "content=\"Tinkertraum — Personalisierte Babytextilien & Geschenke aus Österreich\"",
+  "content=\"Tinkertraum — Personalised baby textiles & gifts from Austria\""
+ ],
+ [
+  "content=\"Personalisierte Babytextilien & Geschenke mit Namen und Motiv, liebevoll in Österreich bestickt statt bedruckt.\"",
+  "content=\"Personalised baby textiles & gifts with name and motif, lovingly embroidered in Austria rather than printed.\""
+ ],
+ [
+  "content=\"Tinkertraum — Personalisierte Babytextilien aus Österreich\"",
+  "content=\"Tinkertraum — Personalised baby textiles from Austria\""
+ ],
+ [
+  "content=\"Mit Namen und Motiv, liebevoll in Österreich bestickt statt bedruckt.\"",
+  "content=\"With name and motif, lovingly embroidered in Austria rather than printed.\""
+ ],
+ [
+  "\"description\": \"Personalisierte Babytextilien und Geschenke, liebevoll in Österreich bestickt.\"",
+  "\"description\": \"Personalised baby textiles and gifts, lovingly embroidered in Austria.\""
+ ],
+ [
+  "aria-label=\"Vorheriges Bild\"",
+  "aria-label=\"Previous image\""
+ ],
+ [
+  "aria-label=\"Nächstes Bild\"",
+  "aria-label=\"Next image\""
+ ],
+ [
+  "aria-label=\"Bildauswahl\"",
+  "aria-label=\"Image selection\""
+ ],
+ [
+  ">Personalisierte Geschenke für Babys – mit Namen bestickt</h1>",
+  ">Personalised gifts for babies – embroidered with a name</h1>"
+ ],
+ [
+  ">Gestalte dein Design mit Namen und Motiv.<br>Jedes Stück einzeln in Österreich bestickt.</p>",
+  ">Create your design with a name and motif.<br>Every piece individually embroidered in Austria.</p>"
+ ],
+ [
+  "onclick=\"openDesignPick()\">Jetzt gestalten</button>",
+  "onclick=\"openDesignPick()\">Personalise now</button>"
+ ],
+ [
+  "aria-label=\"So funktioniert's\"",
+  "aria-label=\"How it works\""
+ ],
+ [
+  "<b>Schritt 1</b> Textil auswählen",
+  "<b>Step 1</b> Choose your item"
+ ],
+ [
+  "<b>Schritt 2</b> Name &amp; Motiv wählen",
+  "<b>Step 2</b> Pick a name &amp; motif"
+ ],
+ [
+  "<b>Schritt 3</b> Besticken lassen",
+  "<b>Step 3</b> We embroider it"
+ ],
+ [
+  ">Unsere Design-Empfehlungen</h2>",
+  ">Our design recommendations</h2>"
+ ],
+ [
+  ">Fertige Designs, die wir besonders mögen. Du wählst Textil und Farbe und trägst nur noch den Namen ein.</p>",
+  ">Ready-made designs we particularly like. You choose the item and colour and simply add the name.</p>"
+ ],
+ [
+  "<h2>So sieht es fertig aus</h2>",
+  "<h2>What the finished piece looks like</h2>"
+ ],
+ [
+  ">Echte Stücke aus unserer Werkstatt. Tippe auf ein Foto und gestalte dasselbe Stück mit deinem Namen.</p>",
+  ">Real pieces from our workshop. Tap a photo and personalise the same piece with your name.</p>"
+ ],
+ [
+  ">Alle Beispiele ansehen →</a>",
+  ">See all examples →</a>"
+ ],
+ [
+  "data-alt=\"Werkstatt von Tinkertraum in Wien\"",
+  "data-alt=\"The Tinkertraum workshop in Vienna\""
+ ],
+ [
+  "aria-roledescription=\"Bildergalerie\"",
+  "aria-roledescription=\"image gallery\""
+ ],
+ [
+  ">Was Babys berührt, wählen wir sorgfältig</h2>",
+  ">We choose carefully what touches a baby</h2>"
+ ],
+ [
+  ">Jeden Artikel testen wir selbst – ins Sortiment kommt nur, was die Wäsche übersteht.</p>",
+  ">We test every item ourselves – only what survives the wash makes it into our range.</p>"
+ ],
+ [
+  ">Gestickt, nicht gedruckt</span>",
+  ">Embroidered, not printed</span>"
+ ],
+ [
+  ">In Österreich gefertigt</span>",
+  ">Made in Austria</span>"
+ ],
+ [
+  ">Mehr über unsere Materialien →</a>",
+  ">More about our materials →</a>"
+ ],
+ [
+  "<h2>Unsere Produkte – dein Name</h2>",
+  "<h2>Our products – your name</h2>"
+ ],
+ [
+  ">Wofür suchst du ein Geschenk?</h2>",
+  ">What are you looking for a gift for?</h2>"
+ ],
+ [
+  "aria-label=\"Geschenke zur Geburt\"",
+  "aria-label=\"Gifts for a birth\""
+ ],
+ [
+  "<b>Geschenke zur Geburt</b><small>Persönlich, mit dem Namen des Babys →</small>",
+  "<b>Gifts for a birth</b><small>Personal, with the baby’s name →</small>"
+ ],
+ [
+  "aria-label=\"Babydecken mit Namen\"",
+  "aria-label=\"Baby blankets with a name\""
+ ],
+ [
+  "<b>Babydecken mit Namen</b><small>Musselin oder Strick, bestickt →</small>",
+  "<b>Baby blankets with a name</b><small>Muslin or knitted, embroidered →</small>"
+ ],
+ [
+  "aria-label=\"Personalisierte Babygeschenke\"",
+  "aria-label=\"Personalised baby gifts\""
+ ],
+ [
+  "<b>Personalisierte Babygeschenke</b><small>Alle Geschenke für Babys im Überblick →</small>",
+  "<b>Personalised baby gifts</b><small>All gifts for babies at a glance →</small>"
+ ],
+ [
+  "<h2>Häufige Fragen</h2>",
+  "<h2>Frequently asked questions</h2>"
+ ],
+ [
+  "<summary>Was kostet die Bestickung?</summary>",
+  "<summary>How much does the embroidery cost?</summary>"
+ ],
+ [
+  ">Ein Name oder ein Motiv kostet 9,90 € pro Stickstelle. Möchtest du an derselben Stelle beides, kostet das Zweite je nach Größe 5,90 € oder 9,90 €. In Geschenk-Sets zahlst du für zwei Bestickungen 17,80 € und für drei 23,70 €. Den Gesamtpreis siehst du schon beim Gestalten.</div>",
+  ">A name or a motif costs €9.90 per embroidery position. If you would like both in the same position, the second costs €5.90 or €9.90 depending on its size. In gift sets you pay €17.80 for two embroideries and €23.70 for three. You can see the total price while you are designing.</div>"
+ ],
+ [
+  "<summary>Wie lange dauert es, bis meine Bestellung ankommt?</summary>",
+  "<summary>How long does it take for my order to arrive?</summary>"
+ ],
+ [
+  ">5–7 Werktage, weil wir jedes Stück einzeln besticken. Sobald dein Paket unterwegs ist, bekommst du eine Sendungsnummer. Brauchst du es zu einem bestimmten Termin, schreib uns das Datum bei der Bestellung dazu. Wir sagen dir dann, ob es klappt.</div>",
+  ">5–7 working days, because we embroider every piece individually. As soon as your parcel is on its way, you will receive a tracking number. If you need it by a particular date, add the date to your order. We will then let you know whether it can be done.</div>"
+ ],
+ [
+  "<summary>Kann ich etwas zurückgeben?</summary>",
+  "<summary>Can I return something?</summary>"
+ ],
+ [
+  ">Artikel ohne Stickerei kannst du innerhalb von 14 Tagen ohne Angabe von Gründen zurückschicken, die Details stehen in der <a href=\"/agb.html\">Widerrufsbelehrung</a>. Bestickte Artikel fertigen wir eigens für dich an, deshalb sind sie gesetzlich vom Rücktrittsrecht ausgenommen (§ 18 Abs. 1 Z 3 FAGG).</div>",
+  ">You can send back items without embroidery within 14 days without giving a reason; the details are in the <a href=\"/agb.html\">withdrawal policy</a>. Embroidered items are made specially for you, so by law they are excluded from the right of withdrawal (Section 18(1)(3) FAGG).</div>"
+ ],
+ [
+  "<summary>Hält die Stickerei die Waschmaschine aus?</summary>",
+  "<summary>Does the embroidery survive the washing machine?</summary>"
+ ],
+ [
+  ">Ja. Der Faden ist fest in den Stoff gestickt und nicht aufgedruckt oder aufgebügelt, deshalb kann sich nichts ablösen. Wasch das Stück so, wie es auf dem Pflegeetikett steht. Auf links drehen musst du es nicht.</div>",
+  ">Yes. The thread is stitched firmly into the fabric, not printed or ironed on, so nothing can come off. Wash the piece as stated on the care label. You do not need to turn it inside out.</div>"
+ ],
+ [
+  ">Alle Fragen ansehen →</a>",
+  ">See all questions →</a>"
+ ],
+ [
+  ">10% auf deine erste Bestellung</h2>",
+  ">10% off your first order</h2>"
+ ],
+ [
+  ">Melde dich zum Newsletter an.</p>",
+  ">Sign up for our newsletter.</p>"
+ ],
+ [
+  "placeholder=\"Deine E-Mail\"",
+  "placeholder=\"Your email\""
+ ],
+ [
+  "aria-label=\"E-Mail-Adresse\"",
+  "aria-label=\"Email address\""
+ ],
+ [
+  ">10% sichern</button>",
+  ">Get 10% off</button>"
+ ],
+ [
+  ">Du bekommst eine E-Mail zur Bestätigung. Abmeldung jederzeit über den Link in jeder Mail. Mehr in der <a href=\"/datenschutz.html#newsletter\" style=\"color:inherit;text-decoration:underline\">Datenschutzerklärung</a>.</p>",
+  ">You will receive an email to confirm. You can unsubscribe at any time using the link in every email. More in our <a href=\"/datenschutz.html#newsletter\" style=\"color:inherit;text-decoration:underline\">privacy policy</a>.</p>"
+ ],
+ [
+  "function euro(n) { return '€ ' + Number(n || 0).toFixed(2).replace('.', ','); }",
+  "function euro(n) { return '€' + Number(n || 0).toFixed(2); }"
+ ],
+ [
+  "'aria-label', 'Textil aussuchen'",
+  "'aria-label', 'Choose an item'"
+ ],
+ [
+  "const eur = v => Number(v).toFixed(2).replace('.', ',') + ' €';",
+  "const eur = v => '€' + Number(v).toFixed(2);"
+ ],
+ [
+  "aria-label=\"Schließen\"",
+  "aria-label=\"Close\""
+ ],
+ [
+  ">Was möchtest du gestalten?</h2>",
+  ">What would you like to personalise?</h2>"
+ ],
+ [
+  ">Such dir ein Textil aus – danach wählst du Farbe, Motiv und Namen.</p>",
+  ">Choose an item – then you pick the colour, motif and name.</p>"
+ ],
+ [
+  "<small>ab ${eur(p.price)}</small>",
+  "<small>from ${eur(p.price)}</small>"
+ ],
+ [
+  "${escC(p.name)} mit Namen bestickt${",
+  "${escC(p.name)} embroidered with a name${"
+ ],
+ [
+  "aria-label=\"Farbe ${escC(v.name)}\"",
+  "aria-label=\"Colour ${escC(v.name)}\""
+ ],
+ [
+  "<span>Einzeln <s>",
+  "<span>Separately <s>"
+ ],
+ [
+  ">Du sparst ${euro(",
+  ">You save ${euro("
+ ],
+ [
+  "'Einen Moment…'",
+  "'One moment…'"
+ ],
+ [
+  "'Du bist schon angemeldet – schön, dass du dabei bist! 🤍'",
+  "'You are already signed up – lovely to have you with us! 🤍'"
+ ],
+ [
+  "'Fast geschafft! Bitte bestätige deine Anmeldung über den Link in der E-Mail, die wir dir gerade geschickt haben. Danach bekommst du deinen 10%-Code.'",
+  "'Almost done! Please confirm your sign-up using the link in the email we have just sent you. You will then receive your 10% code.'"
+ ],
+ [
+  "'Das hat nicht geklappt — bitte später erneut versuchen.'",
+  "'That did not work — please try again later.'"
+ ],
+ [
+  "cap: 'Strickdecke „Emma“ mit Rehkitz'",
+  "cap: 'Knitted blanket “Emma” with fawn'"
+ ],
+ [
+  "cap: 'Bären-Rucksack „Paul“ mit Drachen'",
+  "cap: 'Bear backpack “Paul” with dragon'"
+ ],
+ [
+  "cap: 'Schmusetuch „Maria“ mit Katze'",
+  "cap: 'Comforter “Maria” with cat'"
+ ],
+ [
+  "cap: 'Lätzchen „Tim“ mit Dino'",
+  "cap: 'Bib “Tim” with dino'"
+ ],
+ [
+  "cap: 'Motive: Märchen & Ritter (M)'",
+  "cap: 'Motifs: fairy tales & knights (M)'"
+ ],
+ [
+  "cap: 'Motive: Wald & Tiere (T)'",
+  "cap: 'Motifs: forest & animals (T)'"
+ ],
+ [
+  "cap: 'Motive: Fahrzeuge (C)'",
+  "cap: 'Motifs: vehicles (C)'"
+ ],
+ [
+  "cap: 'Motive: Dinos (D)'",
+  "cap: 'Motifs: dinos (D)'"
+ ],
+ [
+  "cap: '15 Garnfarben zur Auswahl'",
+  "cap: '15 thread colours to choose from'"
+ ],
+ [
+  "cap: 'Unsere Werkstatt'",
+  "cap: 'Our workshop'"
+ ],
+ [
+  "'Video aus unserer Werkstatt'",
+  "'Video from our workshop'"
+ ],
+ [
+  "'Bestickte Babytextilien von Tinkertraum'",
+  "'Embroidered baby textiles by Tinkertraum'"
+ ],
+ [
+  "aria-label=\"Bild ${i + 1}",
+  "aria-label=\"Image ${i + 1}"
+ ],
+ [
+  "alt=\"Personalisiertes Baby-Geschenk mit dem Namen ${s.name}, bestickt in Österreich\"",
+  "alt=\"Personalised baby gift with the name ${s.name}, embroidered in Austria\""
+ ],
+ [
+  "'Bald verfügbar.'",
+  "'Coming soon.'"
+ ],
+ [
+  "titel: 'Rehkitz & Hase'",
+  "titel: 'Fawn & bunny'"
+ ],
+ [
+  "titel: 'Kleiner Wolf'",
+  "titel: 'Little wolf'"
+ ],
+ [
+  "titel: 'Ritterburg'",
+  "titel: 'Knight’s castle'"
+ ],
+ [
+  "titel: 'Lokomotive'",
+  "titel: 'Locomotive'"
+ ],
+ [
+  "titel: 'Piratenschiff'",
+  "titel: 'Pirate ship'"
+ ],
+ [
+  "titel: 'Babydrache'",
+  "titel: 'Baby dragon'"
+ ],
+ [
+  "alt: 'Kapuzenhandtuch in Altrosa mit Rehkitz, Hase und Namen'",
+  "alt: 'Hooded towel in dusky pink with fawn, bunny and name'"
+ ],
+ [
+  "alt: 'Kapuzenhandtuch in Blaugrau mit Wolf und Namen'",
+  "alt: 'Hooded towel in blue-grey with wolf and name'"
+ ],
+ [
+  "alt: 'Musselindecke mit Burg und Namen'",
+  "alt: 'Muslin blanket with castle and name'"
+ ],
+ [
+  "alt: 'Bären-Rucksack mit Lokomotive und Namen'",
+  "alt: 'Bear backpack with locomotive and name'"
+ ],
+ [
+  "alt: 'Musselintuch in Creme mit Piratenschiff und Namen'",
+  "alt: 'Muslin cloth in cream with pirate ship and name'"
+ ],
+ [
+  "alt: 'Lätzchen in Creme mit Babydrache und Namen'",
+  "alt: 'Bib in cream with baby dragon and name'"
+ ],
+ [
+  "p.name + ' mit Namen')",
+  "p.name + ' with name')"
+ ],
+ [
+  "€ ${price.toFixed(2).replace('.', ',')}<small>inkl. Name &amp; Motiv</small>",
+  "€${price.toFixed(2)}<small>incl. name &amp; motif</small>"
+ ],
+ [
+  ">Mit deinem Namen →</span>",
+  ">With your name →</span>"
+ ]
+]

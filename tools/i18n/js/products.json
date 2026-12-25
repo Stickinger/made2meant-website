@@ -1,0 +1,46 @@
+[
+ [
+  "In den Warenkorb",
+  "Add to basket"
+ ],
+ [
+  "disabled>Ausverkauft</button>",
+  "disabled>Sold out</button>"
+ ],
+ [
+  ">Produkte werden geladen...</p>",
+  ">Loading products...</p>"
+ ],
+ [
+  "name: 'Einhornpolster'",
+  "name: 'Unicorn cushion'"
+ ],
+ [
+  "name: 'Blumen Set 5er'",
+  "name: 'Flower set of 5'"
+ ],
+ [
+  "'Flauschiger Einhorn-Sticker mit Glitzereffekt.'",
+  "'Fluffy unicorn sticker with glitter effect.'"
+ ],
+ [
+  "'Hochwertiger Vinyl-Sticker mit Galaxy-Motiv.'",
+  "'High-quality vinyl sticker with galaxy motif.'"
+ ],
+ [
+  "'Cooler Tiger-Sticker im Streetart-Stil.'",
+  "'Cool tiger sticker in street-art style.'"
+ ],
+ [
+  "'5 verschiedene Blumen-Sticker in Pastellfarben.'",
+  "'5 different flower stickers in pastel colours.'"
+ ],
+ [
+  "        ...p,\n        category_slugs",
+  "        ...m2mProduct(p),\n        category_slugs"
+ ],
+ [
+  "  return data;\n}\n\n// Produkt-Karte",
+  "  return m2mProduct(data);\n}\n\n// Produkt-Karte"
+ ]
+]

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#CB6843">
+  <title>New password — MADE2MEANT</title>
+  <meta name="robots" content="noindex,follow">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://xqeedhnajvftvcsjzfly.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://xqeedhnajvftvcsjzfly.supabase.co">
+  <link rel="stylesheet" href="/css/design-v2.css">
+  <script src="/en/js/consent.js" defer></script>
+  <script src="/js/en-data.js"></script>
+  <script src="/js/lang.js"></script>
+</head>
+<body>
+
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="/en/index.html" class="navbar__logo">MADE2<span>MEANT</span></a>
+      <ul class="navbar__links">
+        <li><a href="/en/index.html">← Shop</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="form-card">
+      <h2>New password</h2>
+
+      <p id="pw-wait" style="color:var(--color-muted)">One moment …</p>
+
+      <div id="pw-invalid" hidden>
+        <p style="color:var(--color-muted);margin:0 0 18px">This link has expired or has already been used. Please request a new one.</p>
+        <a href="/en/login.html" class="btn btn--primary">Request a new link</a>
+      </div>
+
+      <form id="pw-form" hidden>
+        <div class="form-group">
+          <label for="password">New password</label>
+          <input type="password" id="password" placeholder="Min. 8 characters" minlength="8" autocomplete="new-password" required>
+        </div>
+        <div class="form-group">
+          <label for="password2">Repeat password</label>
+          <input type="password" id="password2" placeholder="••••••••" autocomplete="new-password" required>
+        </div>
+        <div class="form-error" id="error-msg"></div>
+        <button type="submit" class="btn btn--primary">Save password</button>
+      </form>
+
+      <div id="pw-done" hidden>
+        <p style="background:#EAF1EA;color:#3d5a3d;border-radius:10px;padding:12px 14px;margin:0 0 18px">Your new password has been saved.</p>
+        <a href="/en/account.html" class="btn btn--primary">Go to my account</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="/en/js/auth.js"></script>
+  <script>
+    // Der Link aus der E-Mail meldet die Person kurz an (nur zum Ändern des Passworts).
+    // Das Formular erscheint nur, wenn man wirklich über so einen Link gekommen ist.
+    (function () {
+      const $ = id => document.getElementById(id);
+      const hashErr = /error=|error_code=/.test(location.hash + location.search);
+      let shown = false;
+      const show = which => { ['pw-wait', 'pw-invalid', 'pw-form', 'pw-done'].forEach(i => $(i).hidden = i !== which); if (which === 'pw-form') { setupPasswordToggles(); $('password').focus(); } };
+      const allow = () => { if (shown) return; shown = true; try { sessionStorage.setItem('m2m_pw_recovery', '1'); } catch (_) {} show('pw-form'); };
+
+      db.auth.onAuthStateChange((event) => { if (event === 'PASSWORD_RECOVERY') allow(); });
+      const cameFromLink = /type=recovery/.test(location.hash) || (() => { try { return sessionStorage.getItem('m2m_pw_recovery') === '1'; } catch (_) { return false; } })();
+      if (hashErr) { shown = true; show('pw-invalid'); }
+      else setTimeout(async () => {
+        if (shown) return;
+        const { data: { session } } = await db.auth.getSession();
+        if (session && cameFromLink) allow(); else { shown = true; show('pw-invalid'); }
+      }, 2500);
+
+      $('pw-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const err = $('error-msg'), btn = e.target.querySelector('button[type="submit"]');
+        err.classList.remove('visible');
+        const p1 = $('password').value, p2 = $('password2').value;
+        const fail = m => { err.textContent = m; err.classList.add('visible'); };
+        if (p1.length < 8) return fail('The password needs at least 8 characters.');
+        if (p1 !== p2) return fail('The two passwords do not match.');
+        btn.disabled = true; btn.textContent = 'Please wait...';
+        try {
+          const { error } = await db.auth.updateUser({ password: p1 });
+          if (error) throw error;
+          try { sessionStorage.removeItem('m2m_pw_recovery'); } catch (_) {}
+          show('pw-done');
+        } catch (ex) {
+          const m = (ex && ex.message) || '';
+          fail(/different from the old/i.test(m) ? 'The new password must be different from the old one.'
+            : /session|jwt|expired/i.test(m) ? 'The link has expired. Please request a new one.' : authErrorMessage(ex));
+          btn.disabled = false; btn.textContent = 'Save password';
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

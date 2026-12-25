@@ -1,0 +1,186 @@
+[
+ [
+  "<title>Personalisieren — MADE2MEANT</title>",
+  "<title>Personalise — MADE2MEANT</title>"
+ ],
+ [
+  "content=\"Gestalte dein persönliches Stickerei-Produkt.\"",
+  "content=\"Design your own personalised embroidered product.\""
+ ],
+ [
+  "id=\"nav-login\">Login</a>",
+  "id=\"nav-login\">Sign in</a>"
+ ],
+ [
+  "style=\"display:none\">Mein Konto</a>",
+  "style=\"display:none\">My account</a>"
+ ],
+ [
+  "<div class=\"progress-label\">Produkt</div>",
+  "<div class=\"progress-label\">Product</div>"
+ ],
+ [
+  "<div class=\"progress-label\">Inhalt</div>",
+  "<div class=\"progress-label\">Content</div>"
+ ],
+ [
+  "<div class=\"progress-label\">Farbe</div>",
+  "<div class=\"progress-label\">Colour</div>"
+ ],
+ [
+  "<div class=\"progress-label\">Vorschau</div>",
+  "<div class=\"progress-label\">Preview</div>"
+ ],
+ [
+  "<h2>Welches Produkt?</h2>",
+  "<h2>Which product?</h2>"
+ ],
+ [
+  "<p>Wähle das Produkt, das du personalisieren möchtest.</p>",
+  "<p>Choose the product you would like to personalise.</p>"
+ ],
+ [
+  ">Weiter →</button>",
+  ">Next →</button>"
+ ],
+ [
+  ">← Zurück</button>",
+  ">← Back</button>"
+ ],
+ [
+  "<h2>Wo soll die Stickerei hin?</h2>",
+  "<h2>Where should the embroidery go?</h2>"
+ ],
+ [
+  "<p>Wähle die Position auf deinem Produkt.</p>",
+  "<p>Choose the position on your product.</p>"
+ ],
+ [
+  "<h2>Was soll gestickt werden?</h2>",
+  "<h2>What should be embroidered?</h2>"
+ ],
+ [
+  "<p>Text eingeben oder ein Symbol wählen.</p>",
+  "<p>Enter text or choose a symbol.</p>"
+ ],
+ [
+  "<label>Dein Text</label>",
+  "<label>Your text</label>"
+ ],
+ [
+  "placeholder=\"z.B. Familie Müller\"",
+  "placeholder=\"e.g. The Smith family\""
+ ],
+ [
+  "<label>Schriftart</label>",
+  "<label>Font</label>"
+ ],
+ [
+  "<h2>Welche Fadenfarbe?</h2>",
+  "<h2>Which thread colour?</h2>"
+ ],
+ [
+  "<p>Wähle die Farbe des Stickgarns.</p>",
+  "<p>Choose the colour of the embroidery thread.</p>"
+ ],
+ [
+  "<h2>Deine Vorschau</h2>",
+  "<h2>Your preview</h2>"
+ ],
+ [
+  "<p>So sieht deine Stickerei aus. Alles passt?</p>",
+  "<p>This is what your embroidery looks like. Everything as it should be?</p>"
+ ],
+ [
+  "<div class=\"preview-summary__title\">Zusammenfassung</div>",
+  "<div class=\"preview-summary__title\">Summary</div>"
+ ],
+ [
+  "<div class=\"preview-summary__title\">Deine Auswahl</div>",
+  "<div class=\"preview-summary__title\">Your selection</div>"
+ ],
+ [
+  "<span class=\"summary-row__label\">Produkt</span>",
+  "<span class=\"summary-row__label\">Product</span>"
+ ],
+ [
+  "<span class=\"summary-row__label\">Inhalt</span>",
+  "<span class=\"summary-row__label\">Content</span>"
+ ],
+ [
+  "<span class=\"summary-row__label\">Fadenfarbe</span>",
+  "<span class=\"summary-row__label\">Thread colour</span>"
+ ],
+ [
+  "<span class=\"summary-row__label\">Farbe</span>",
+  "<span class=\"summary-row__label\">Colour</span>"
+ ],
+ [
+  ">In den Warenkorb →</button>",
+  ">Add to basket →</button>"
+ ],
+ [
+  "    const PRODUCTS = [",
+  "    // English display labels; the German names stay as internal keys / order data\n    const EN = {\n      'Polster': 'Cushion', 'Handtuch': 'Towel', 'Bademantel': 'Bathrobe', 'Saunatuch': 'Sauna towel',\n      'Mitte': 'Centre', 'Ecke oben links': 'Top left corner', 'Ecke oben rechts': 'Top right corner', 'Ecke unten rechts': 'Bottom right corner',\n      'Ecke': 'Corner', 'Bordüre': 'Border', 'Bordüre oben': 'Top border', 'Brust links': 'Left chest', 'Rücken': 'Back', 'Ärmel': 'Sleeve',\n      'Weiß': 'White', 'Schwarz': 'Black', 'Bordeaux': 'Burgundy', 'Moosgrün': 'Moss green', 'Silber': 'Silver', 'Rosa': 'Pink', 'Hellblau': 'Light blue', 'Lila': 'Purple',\n      'Stern': 'Star', 'Herz': 'Heart', 'Raute': 'Lozenge', 'Blume': 'Flower', 'Diamant': 'Diamond', 'Mond': 'Moon', 'Flieger': 'Plane', 'Anker': 'Anchor',\n      'Sonne': 'Sun', 'Klee': 'Clover', 'Brief': 'Letter', 'Blitz': 'Lightning', 'Kreuz': 'Cross', 'Ranke': 'Vine',\n      'Verspielt': 'Playful',\n    };\n    const PRODUCTS = ["
+ ],
+ [
+  "<div class=\"product-card__name\">${p.name}</div>",
+  "<div class=\"product-card__name\">${EN[p.name] || p.name}</div>"
+ ],
+ [
+  ">ab € ${p.price.toFixed(2).replace('.', ',')}</div>",
+  ">from €${p.price.toFixed(2)}</div>"
+ ],
+ [
+  "<div class=\"position-btn__dot\"></div>\n          ${pos}\n",
+  "<div class=\"position-btn__dot\"></div>\n          ${EN[pos] || pos}\n"
+ ],
+ [
+  "<div class=\"font-btn__label\">${f.name}</div>",
+  "<div class=\"font-btn__label\">${EN[f.name] || f.name}</div>"
+ ],
+ [
+  "<span class=\"symbol-btn__name\">${s.name}</span>",
+  "<span class=\"symbol-btn__name\">${EN[s.name] || s.name}</span>"
+ ],
+ [
+  "<div class=\"color-swatch__name\">${c.name}</div>",
+  "<div class=\"color-swatch__name\">${EN[c.name] || c.name}</div>"
+ ],
+ [
+  "ctx.fillText('Wähle ein Produkt', w / 2, h / 2);",
+  "ctx.fillText('Choose a product', w / 2, h / 2);"
+ ],
+ [
+  "ctx.fillText(p.name.toUpperCase(), 16, 14);",
+  "ctx.fillText((EN[p.name] || p.name).toUpperCase(), 16, 14);"
+ ],
+ [
+  "ctx.fillText('STICKEREI', px, py + fontSize * 0.8);",
+  "ctx.fillText('EMBROIDERY', px, py + fontSize * 0.8);"
+ ],
+ [
+  "ctx.fillText(`€ ${p.price.toFixed(2).replace('.', ',')}`, w - 16, 14);",
+  "ctx.fillText(`€${p.price.toFixed(2)}`, w - 16, 14);"
+ ],
+ [
+  "textContent = state.product?.name || '—';",
+  "textContent = EN[state.product?.name] || state.product?.name || '—';"
+ ],
+ [
+  "textContent = state.position || '—';",
+  "textContent = EN[state.position] || state.position || '—';"
+ ],
+ [
+  "textContent = state.color?.name || '—';",
+  "textContent = EN[state.color?.name] || state.color?.name || '—';"
+ ],
+ [
+  "`€ ${(state.product?.price || 0).toFixed(2).replace('.', ',')}`",
+  "`€${(state.product?.price || 0).toFixed(2)}`"
+ ],
+ [
+  "id=\"sum-price\">€ —</div>",
+  "id=\"sum-price\">€—</div>"
+ ]
+]

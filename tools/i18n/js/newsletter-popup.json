@@ -1,0 +1,82 @@
+[
+ [
+  "'aria-label', 'Newsletter-Anmeldung mit 10% Gutschein'",
+  "'aria-label', 'Newsletter sign-up with 10% voucher'"
+ ],
+ [
+  "aria-label=\"Schließen\"",
+  "aria-label=\"Close\""
+ ],
+ [
+  ">Willkommensgeschenk</div>",
+  ">Welcome gift</div>"
+ ],
+ [
+  "<b>10%</b> auf deine<br>erste Bestellung</h2>",
+  "<b>10%</b> off your<br>first order</h2>"
+ ],
+ [
+  ">Melde dich für unseren Newsletter an und erhalte deinen Gutscheincode – dazu Neuheiten und kleine Aufmerksamkeiten.</p>",
+  ">Sign up for our newsletter and receive your voucher code – plus news and little treats.</p>"
+ ],
+ [
+  "placeholder=\"deine@email.com\" aria-label=\"E-Mail-Adresse\"",
+  "placeholder=\"your@email.com\" aria-label=\"Email address\""
+ ],
+ [
+  ">Code sichern</button>",
+  ">Get my code</button>"
+ ],
+ [
+  ">Nein danke</button>",
+  ">No thanks</button>"
+ ],
+ [
+  ">Du bekommst eine E-Mail zur Bestätigung. Abmeldung jederzeit möglich. Mehr in der <a href=\"/datenschutz.html#newsletter\" style=\"color:inherit\">Datenschutzerklärung</a>.</div>",
+  ">You will receive an email to confirm. You can unsubscribe at any time. More in our <a href=\"/datenschutz.html#newsletter\" style=\"color:inherit\">privacy policy</a>.</div>"
+ ],
+ [
+  "'Bitte gib eine gültige E-Mail-Adresse ein.'",
+  "'Please enter a valid email address.'"
+ ],
+ [
+  "'Einen Moment…'",
+  "'One moment…'"
+ ],
+ [
+  "'Das hat nicht geklappt — bitte später erneut versuchen.'",
+  "'That did not work — please try again later.'"
+ ],
+ [
+  ">Willkommen zurück 🤍</div>",
+  ">Welcome back 🤍</div>"
+ ],
+ [
+  ">Du bist schon dabei</h2>",
+  ">You are already on the list</h2>"
+ ],
+ [
+  ">Diese E-Mail-Adresse ist bereits für unseren Newsletter angemeldet.</p>",
+  ">This email address is already signed up for our newsletter.</p>"
+ ],
+ [
+  ">Weiter shoppen</button>",
+  ">Continue shopping</button>"
+ ],
+ [
+  ">Fast geschafft 🤍</div>",
+  ">Almost done 🤍</div>"
+ ],
+ [
+  ">Bitte bestätige deine E-Mail</h2>",
+  ">Please confirm your email</h2>"
+ ],
+ [
+  ">Wir haben dir eine E-Mail an <b>${safe}</b> geschickt. Klicke dort auf „Anmeldung bestätigen“ – danach bekommst du deinen ${WELCOME_PCT}%-Gutschein.</p>",
+  ">We have sent an email to <b>${safe}</b>. Click “Anmeldung bestätigen” (confirm sign-up) in it – you will then receive your ${WELCOME_PCT}% voucher.</p>"
+ ],
+ [
+  ">Keine Mail da? Schau auch im Spam-Ordner nach.</div>",
+  ">No email? Please check your spam folder too.</div>"
+ ]
+]

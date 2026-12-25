@@ -1,0 +1,26 @@
+[
+ [
+  "'Google-Nutzer'",
+  "'Google user'"
+ ],
+ [
+  "' von 5 Sternen'",
+  "' out of 5 stars'"
+ ],
+ [
+  "b.textContent = 'Weiterlesen'",
+  "b.textContent = 'Read more'"
+ ],
+ [
+  "Number(d.rating).toFixed(1).replace('.', ',')",
+  "Number(d.rating).toFixed(1)"
+ ],
+ [
+  "avg + ' von 5'",
+  "avg + ' out of 5'"
+ ],
+ [
+  "(d.count === 1 ? ' Bewertung' : ' Bewertungen') + ' auf Google'",
+  "(d.count === 1 ? ' review' : ' reviews') + ' on Google'"
+ ]
+]

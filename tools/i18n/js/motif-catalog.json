@@ -1,0 +1,10 @@
+[
+ [
+  "name: 'Motive' }",
+  "name: 'Motifs' }"
+ ],
+ [
+  "code, name, size, group:",
+  "code, name: { A1: 'Deer', A2: 'Bunny', A3: 'Cat', A4: 'Sleeping fox', A5: 'Lion', A6: 'Bear on the moon', A7: 'Squirrel', A8: 'Otter', A9: 'Snail', A10: 'Dolphin', A11: 'Whale', A12: 'Turtle', A13: 'Dachshund', A14: 'Duck', A15: 'T-Rex', A16: 'Dragon', A17: 'Dino in an egg', A18: 'Fire-breathing dragon', A19: 'Teddy', A20: 'Elephant', A21: 'Digger', A22: 'Locomotive', A23: 'Rocket', A24: 'Tractor' }[code] || name, size, group:"
+ ]
+]

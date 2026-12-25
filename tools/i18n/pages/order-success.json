@@ -1,0 +1,110 @@
+[
+ [
+  "<title>Bestellung erfolgreich — Tinkertraum</title>",
+  "<title>Order successful — Tinkertraum</title>"
+ ],
+ [
+  "/^\\/thanks_for_your_order\\/?$/",
+  "/^\\/en\\/thanks_for_your_order\\/?$/"
+ ],
+ [
+  ">Weiter shoppen</a>",
+  ">Continue shopping</a>"
+ ],
+ [
+  ">Bestellung wird geladen…</p>",
+  ">Loading order…</p>"
+ ],
+ [
+  ">Keine Bestellung gefunden.</p>",
+  ">No order found.</p>"
+ ],
+ [
+  "<h1>Danke für deine Bestellung!</h1>",
+  "<h1>Thank you for your order!</h1>"
+ ],
+ [
+  ">Wir haben deine Bestellung erhalten.</p>",
+  ">We have received your order.</p>"
+ ],
+ [
+  "<h3>Sendungsverfolgung</h3>",
+  "<h3>Tracking</h3>"
+ ],
+ [
+  "<span>Versand</span>",
+  "<span>Delivery</span>"
+ ],
+ [
+  "<span>Sendungsnummer</span>",
+  "<span>Tracking number</span>"
+ ],
+ [
+  "📦 Sendung verfolgen",
+  "📦 Track your parcel"
+ ],
+ [
+  "✓ Zahlung erhalten — wir legen mit deiner Bestellung los.",
+  "✓ Payment received — we are getting started on your order."
+ ],
+ [
+  "<span>Empfänger</span>",
+  "<span>Recipient</span>"
+ ],
+ [
+  "<span>Betrag</span>",
+  "<span>Amount</span>"
+ ],
+ [
+  "<span>Verwendungszweck</span>",
+  "<span>Payment reference</span>"
+ ],
+ [
+  "Die Zahlungsdetails senden wir dir per E-Mail. Bitte gib bei der Überweisung <strong>${ref}</strong> als Verwendungszweck an.",
+  "We will email you the payment details. Please quote <strong>${ref}</strong> as the payment reference when you make the transfer."
+ ],
+ [
+  ">Bitte überweise den Betrag</h3>",
+  ">Please transfer the amount</h3>"
+ ],
+ [
+  "Deine Zahlung wird noch bearbeitet. Du kannst sie jederzeit in deinem Konto abschließen.",
+  "Your payment is still being processed. You can complete it in your account at any time."
+ ],
+ [
+  "Bestellnummer <strong>${shortId(o.id)}</strong> · eine Bestätigung geht an ${esc(o.email || 'deine E-Mail')}.",
+  "Order number <strong>${shortId(o.id)}</strong> · a confirmation is on its way to ${esc(o.email || 'your email address')}."
+ ],
+ [
+  "<h3>Bestellübersicht</h3>",
+  "<h3>Order summary</h3>"
+ ],
+ [
+  "<span>Zwischensumme</span>",
+  "<span>Subtotal</span>"
+ ],
+ [
+  "<span>Rabatt${",
+  "<span>Discount${"
+ ],
+ [
+  "'Kostenlos'",
+  "'Free'"
+ ],
+ [
+  "<span>Gesamt</span>",
+  "<span>Total</span>"
+ ],
+ [
+  "<h3>Lieferadresse</h3>",
+  "<h3>Delivery address</h3>"
+ ],
+ [
+  ">Meine Bestellungen</a>",
+  ">My orders</a>"
+ ],
+ [
+  "'€ ' + Number(n || 0).toFixed(2).replace('.', ',')",
+  "'€' + Number(n || 0).toFixed(2)"
+ ]
+]

@@ -1,0 +1,14 @@
+[
+ [
+  "'€ ' + Number(n || 0).toFixed(2).replace('.', ',')",
+  "'€' + Number(n || 0).toFixed(2)"
+ ],
+ [
+  "aria-label=\"${esc(p.name)} mit Namen bestickt\"",
+  "aria-label=\"${esc(p.name)} embroidered with a name\""
+ ],
+ [
+  ">Mit Namen bestickt · in 5–7 Werktagen bei dir</div>",
+  ">Embroidered with a name · with you in 5–7 working days</div>"
+ ]
+]

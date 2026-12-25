@@ -1,0 +1,54 @@
+[
+ [
+  "label: 'Musselintuch'",
+  "label: 'Muslin cloth'"
+ ],
+ [
+  "label: 'Rucksack'",
+  "label: 'Backpack'"
+ ],
+ [
+  "label: 'Babydecke'",
+  "label: 'Baby blanket'"
+ ],
+ [
+  "label: 'Kapuzentuch'",
+  "label: 'Hooded towel'"
+ ],
+ [
+  "label: 'Bademantel'",
+  "label: 'Bathrobe'"
+ ],
+ [
+  "label: 'Geschenkset'",
+  "label: 'Gift set'"
+ ],
+ [
+  "label: 'Haube'",
+  "label: 'Hat'"
+ ],
+ [
+  "label: 'Lätzchen'",
+  "label: 'Bib'"
+ ],
+ [
+  "label: 'Schmusetuch'",
+  "label: 'Comforter'"
+ ],
+ [
+  "label: 'Bis 25 €'",
+  "label: 'Up to €25'"
+ ],
+ [
+  "label: '25 – 50 €'",
+  "label: '€25 – €50'"
+ ],
+ [
+  "label: '50 – 100 €'",
+  "label: '€50 – €100'"
+ ],
+ [
+  "label: 'Über 100 €'",
+  "label: 'Over €100'"
+ ]
+]

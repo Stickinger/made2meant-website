@@ -1,0 +1,50 @@
+[
+ [
+  "Favoriten — Tinkertraum",
+  "Favourites — Tinkertraum"
+ ],
+ [
+  "content=\"Deine gemerkten Produkte bei Tinkertraum.\"",
+  "content=\"Your saved products at Tinkertraum.\""
+ ],
+ [
+  ">Deine Auswahl</span>",
+  ">Your selection</span>"
+ ],
+ [
+  "<h1>Favoriten</h1>",
+  "<h1>Favourites</h1>"
+ ],
+ [
+  ">Favoriten werden geladen …</p>",
+  ">Loading favourites …</p>"
+ ],
+ [
+  "<h2>Noch keine Favoriten</h2><p>Tippe bei einem Produkt auf das Herz – dann findest du es hier wieder.</p>",
+  "<h2>No favourites yet</h2><p>Tap the heart on a product – then you will find it here again.</p>"
+ ],
+ [
+  ">Alle Produkte ansehen</a>",
+  ">View all products</a>"
+ ],
+ [
+  "'1 gemerktes Produkt. Gespeichert auf diesem Gerät.'",
+  "'1 saved product. Stored on this device.'"
+ ],
+ [
+  "' gemerkte Produkte. Gespeichert auf diesem Gerät.'",
+  "' saved products. Stored on this device.'"
+ ],
+ [
+  "aria-label=\"${fEsc(p.name)} aus den Favoriten entfernen\" title=\"Aus den Favoriten entfernen\"",
+  "aria-label=\"Remove ${fEsc(p.name)} from favourites\" title=\"Remove from favourites\""
+ ],
+ [
+  ">Mit Namen bestickt</div>",
+  ">Embroidered with a name</div>"
+ ],
+ [
+  "'€ ' + Number(n || 0).toFixed(2).replace('.', ',')",
+  "'€' + Number(n || 0).toFixed(2)"
+ ]
+]

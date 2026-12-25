@@ -1,0 +1,306 @@
+[
+ [
+  "<title>Mein Konto — Tinkertraum</title>",
+  "<title>My account — Tinkertraum</title>"
+ ],
+ [
+  ">Bestellungen</a>",
+  ">Orders</a>"
+ ],
+ [
+  ">Profil</a>",
+  ">Profile</a>"
+ ],
+ [
+  ">Adresse</a>",
+  ">Address</a>"
+ ],
+ [
+  ">Abmelden</a>",
+  ">Sign out</a>"
+ ],
+ [
+  "<h1>Mein Konto</h1>",
+  "<h1>My account</h1>"
+ ],
+ [
+  ">Meine Bestellungen</h2>",
+  ">My orders</h2>"
+ ],
+ [
+  ">Bestellungen werden geladen…</p>",
+  ">Loading orders…</p>"
+ ],
+ [
+  ">Profil bearbeiten</h2>",
+  ">Edit profile</h2>"
+ ],
+ [
+  ">Vollständiger Name</label>",
+  ">Full name</label>"
+ ],
+ [
+  "placeholder=\"Max Mustermann\"",
+  "placeholder=\"Jane Doe\""
+ ],
+ [
+  ">E-Mail</label>",
+  ">Email</label>"
+ ],
+ [
+  ">E-Mail kann nicht geändert werden.</small>",
+  ">The email address cannot be changed.</small>"
+ ],
+ [
+  ">Speichern</button>",
+  ">Save</button>"
+ ],
+ [
+  ">Standard-Lieferadresse</h2>",
+  ">Default delivery address</h2>"
+ ],
+ [
+  ">Vorname</label>",
+  ">First name</label>"
+ ],
+ [
+  ">Nachname</label>",
+  ">Last name</label>"
+ ],
+ [
+  ">Straße & Hausnummer</label>",
+  ">Street & house number</label>"
+ ],
+ [
+  ">PLZ</label>",
+  ">Postcode</label>"
+ ],
+ [
+  ">Stadt</label>",
+  ">City</label>"
+ ],
+ [
+  ">Land</label>",
+  ">Country</label>"
+ ],
+ [
+  ">Österreich</option>",
+  ">Austria</option>"
+ ],
+ [
+  ">Deutschland</option>",
+  ">Germany</option>"
+ ],
+ [
+  ">Schweiz</option>",
+  ">Switzerland</option>"
+ ],
+ [
+  ">Adresse speichern</button>",
+  ">Save address</button>"
+ ],
+ [
+  "<h3 id=\"om-title\">Bestellung</h3>",
+  "<h3 id=\"om-title\">Order</h3>"
+ ],
+ [
+  "aria-label=\"Schließen\"",
+  "aria-label=\"Close\""
+ ],
+ [
+  "{ pending:'Ausstehend', processing:'In Bearbeitung', shipped:'Versendet', delivered:'Zugestellt', cancelled:'Storniert' }",
+  "{ pending:'Pending', processing:'In progress', shipped:'Shipped', delivered:'Delivered', cancelled:'Cancelled' }"
+ ],
+ [
+  "'€ ' + Number(n || 0).toFixed(2).replace('.', ',')",
+  "'€' + Number(n || 0).toFixed(2)"
+ ],
+ [
+  "toLocaleDateString('de-AT')",
+  "toLocaleDateString('en-GB')"
+ ],
+ [
+  ">Du hast noch keine Bestellungen.</p>",
+  ">You have no orders yet.</p>"
+ ],
+ [
+  ">Jetzt entdecken</a>",
+  ">Discover now</a>"
+ ],
+ [
+  ">Details ansehen →</span>",
+  ">View details →</span>"
+ ],
+ [
+  "'Bestellung ' + shortId(o.id)",
+  "'Order ' + shortId(o.id)"
+ ],
+ [
+  "↻ Nochmal bestellen",
+  "↻ Order again"
+ ],
+ [
+  ">Bezahlung abschließen</button>",
+  ">Complete payment</button>"
+ ],
+ [
+  ">Beleg ansehen / drucken</button>",
+  ">View / print receipt</button>"
+ ],
+ [
+  ">Adresse ändern</button>",
+  ">Change address</button>"
+ ],
+ [
+  ">Problem melden</button>",
+  ">Report a problem</button>"
+ ],
+ [
+  ">Stornieren</button>",
+  ">Cancel order</button>"
+ ],
+ [
+  "<span>Empfänger</span>",
+  "<span>Recipient</span>"
+ ],
+ [
+  "<span>Betrag</span>",
+  "<span>Amount</span>"
+ ],
+ [
+  "<span>Verwendungszweck</span>",
+  "<span>Payment reference</span>"
+ ],
+ [
+  "Die Zahlungsdetails senden wir dir per E-Mail zu. Bitte gib bei der Überweisung die Bestellnummer <strong>${ref}</strong> als Verwendungszweck an.",
+  "We will email you the payment details. Please quote the order number <strong>${ref}</strong> as the payment reference when you make the transfer."
+ ],
+ [
+  "<h4>Artikel</h4>",
+  "<h4>Items</h4>"
+ ],
+ [
+  "<h4>Lieferadresse</h4>",
+  "<h4>Delivery address</h4>"
+ ],
+ [
+  "<h4>Summe</h4>",
+  "<h4>Totals</h4>"
+ ],
+ [
+  "<span>Zwischensumme</span>",
+  "<span>Subtotal</span>"
+ ],
+ [
+  "<span>Versand</span>",
+  "<span>Delivery</span>"
+ ],
+ [
+  "'Kostenlos'",
+  "'Free'"
+ ],
+ [
+  "<span>Gesamt</span>",
+  "<span>Total</span>"
+ ],
+ [
+  "<h4>Zahlung per Überweisung (Vorkasse)</h4>",
+  "<h4>Payment by bank transfer (in advance)</h4>"
+ ],
+ [
+  ">Sobald deine Zahlung eingegangen ist, bearbeiten wir deine Bestellung.</p>",
+  ">As soon as your payment has arrived, we will process your order.</p>"
+ ],
+ [
+  "<h4>Lieferadresse ändern</h4>",
+  "<h4>Change delivery address</h4>"
+ ],
+ [
+  "<h4>Problem melden / Reklamation</h4>",
+  "<h4>Report a problem / complaint</h4>"
+ ],
+ [
+  "<label>Betreff</label>",
+  "<label>Subject</label>"
+ ],
+ [
+  "placeholder=\"z.B. Falsche Farbe, beschädigt, Frage zur Lieferung\"",
+  "placeholder=\"e.g. Wrong colour, damaged, question about delivery\""
+ ],
+ [
+  "<label>Deine Nachricht</label>",
+  "<label>Your message</label>"
+ ],
+ [
+  "placeholder=\"Beschreib uns kurz, worum es geht — wir kümmern uns.\"",
+  "placeholder=\"Tell us briefly what it is about — we will take care of it.\""
+ ],
+ [
+  ">Absenden</button>",
+  ">Send</button>"
+ ],
+ [
+  "'Fehler: ' + error.message",
+  "'Error: ' + error.message"
+ ],
+ [
+  "'Adresse aktualisiert!'",
+  "'Address updated!'"
+ ],
+ [
+  "'Bestellung wirklich stornieren?'",
+  "'Really cancel this order?'"
+ ],
+ [
+  "'Bestellung storniert.'",
+  "'Order cancelled.'"
+ ],
+ [
+  "'Bitte beschreib dein Anliegen.'",
+  "'Please describe your request.'"
+ ],
+ [
+  "'Das hat gerade nicht geklappt. Bitte schreib uns an support@made2meant.com.'",
+  "'That did not work just now. Please email us at support@made2meant.com.'"
+ ],
+ [
+  "'Danke! Wir haben deine Nachricht erhalten und melden uns bei dir.'",
+  "'Thank you! We have received your message and will get back to you.'"
+ ],
+ [
+  "<title>Beleg ${shortId(o.id)}</title>",
+  "<title>Receipt ${shortId(o.id)}</title>"
+ ],
+ [
+  ">Beleg ${shortId(o.id)}</h2>",
+  ">Receipt ${shortId(o.id)}</h2>"
+ ],
+ [
+  ">Datum: ${fmtDate(o.created_at)} · Status: ",
+  ">Date: ${fmtDate(o.created_at)} · Status: "
+ ],
+ [
+  "<strong>Lieferadresse</strong>",
+  "<strong>Delivery address</strong>"
+ ],
+ [
+  "<th>Artikel</th><th style=\"text-align:center\">Menge</th><th style=\"text-align:right\">Preis</th>",
+  "<th>Item</th><th style=\"text-align:center\">Quantity</th><th style=\"text-align:right\">Price</th>"
+ ],
+ [
+  "Dies ist ein Bestellbeleg. Vielen Dank für deinen Einkauf bei Tinkertraum.",
+  "This is an order receipt. Thank you for shopping at Tinkertraum."
+ ],
+ [
+  "'Fehler beim Speichern.'",
+  "'Could not save.'"
+ ],
+ [
+  "'Profil gespeichert!'",
+  "'Profile saved!'"
+ ],
+ [
+  "'Adresse gespeichert!'",
+  "'Address saved!'"
+ ]
+]

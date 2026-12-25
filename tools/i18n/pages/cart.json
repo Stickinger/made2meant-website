@@ -1,0 +1,190 @@
+[
+ [
+  "<title>Warenkorb — MADE2MEANT</title>",
+  "<title>Basket — MADE2MEANT</title>"
+ ],
+ [
+  ">← Weiter shoppen</a>",
+  ">← Continue shopping</a>"
+ ],
+ [
+  "aria-label=\"Vorschläge für kostenlosen Versand\"",
+  "aria-label=\"Suggestions for free delivery\""
+ ],
+ [
+  "aria-label=\"Schließen\"",
+  "aria-label=\"Close\""
+ ],
+ [
+  "{ 'Garnfarbe': 'Garn', 'Schriftart': 'Schrift', 'Motive': 'Motiv' }",
+  "{ 'Garnfarbe': 'Thread', 'Schriftart': 'Font', 'Motive': 'Motif' }"
+ ],
+ [
+  "aria-label=\"Deine Gestaltung für ${esc(item.name)}\"",
+  "aria-label=\"Your design for ${esc(item.name)}\""
+ ],
+ [
+  "<h2>Dein Warenkorb ist leer</h2>",
+  "<h2>Your basket is empty</h2>"
+ ],
+ [
+  "<p>Schau dich im Shop um und füge Produkte hinzu.</p>",
+  "<p>Have a look around the shop and add some products.</p>"
+ ],
+ [
+  ">Zum Shop</a>",
+  ">Go to the shop</a>"
+ ],
+ [
+  "} pro Stück · Preis im Detail</summary>",
+  "} each · Price breakdown</summary>"
+ ],
+ [
+  "<span>Stückpreis</span>",
+  "<span>Unit price</span>"
+ ],
+ [
+  "} / Stück</span>",
+  "} each</span>"
+ ],
+ [
+  "✎ Gestaltung bearbeiten",
+  "✎ Edit design"
+ ],
+ [
+  "aria-label=\"Menge für ${esc(item.name)}\"",
+  "aria-label=\"Quantity for ${esc(item.name)}\""
+ ],
+ [
+  "title=\"Entfernen\" aria-label=\"${esc(item.name)} entfernen\"",
+  "title=\"Remove\" aria-label=\"Remove ${esc(item.name)}\""
+ ],
+ [
+  "<h1 style=\"margin-bottom:32px;\">Warenkorb</h1>",
+  "<h1 style=\"margin-bottom:32px;\">Basket</h1>"
+ ],
+ [
+  "<th>Produkt</th>",
+  "<th>Product</th>"
+ ],
+ [
+  "<th>Menge</th>",
+  "<th>Quantity</th>"
+ ],
+ [
+  "<th>Preis</th>",
+  "<th>Price</th>"
+ ],
+ [
+  "              Warenkorb leeren",
+  "              Empty basket"
+ ],
+ [
+  ">Zusammenfassung</h3>",
+  ">Summary</h3>"
+ ],
+ [
+  "<span>Zwischensumme</span>",
+  "<span>Subtotal</span>"
+ ],
+ [
+  "<span>Rabatt (${esc(disc.code)})</span>",
+  "<span>Discount (${esc(disc.code)})</span>"
+ ],
+ [
+  "placeholder=\"Rabattcode\"",
+  "placeholder=\"Discount code\""
+ ],
+ [
+  "'Ändern' : 'Einlösen'",
+  "'Change' : 'Apply'"
+ ],
+ [
+  ">Rabatt entfernen</button>",
+  ">Remove discount</button>"
+ ],
+ [
+  "<span>Versand</span>",
+  "<span>Delivery</span>"
+ ],
+ [
+  ">Kostenlos</span>",
+  ">Free</span>"
+ ],
+ [
+  ">Noch <strong>${euroCart((FREE - total))}</strong> bis zum kostenlosen Versand</span>",
+  "><strong>${euroCart((FREE - total))}</strong> to go until free delivery</span>"
+ ],
+ [
+  ">Geschafft – du erhältst kostenlosen Versand!</span>",
+  ">Done – you get free delivery!</span>"
+ ],
+ [
+  "<span>Lieferung</span>",
+  "<span>Estimated delivery</span>"
+ ],
+ [
+  "<span>voraussichtlich ${esc(deliveryWindowText())}</span>",
+  "<span>${esc(deliveryWindowText())}</span>"
+ ],
+ [
+  "<span>Gesamt</span>",
+  "<span>Total</span>"
+ ],
+ [
+  "              Zur Kasse →",
+  "              Go to checkout →"
+ ],
+ [
+  "              Weiter shoppen",
+  "              Continue shopping"
+ ],
+ [
+  "aria-label=\"Sicher bezahlen mit Karte, Klarna, Apple Pay oder Überweisung\"",
+  "aria-label=\"Pay securely by card, Klarna, Apple Pay or bank transfer\""
+ ],
+ [
+  "</svg>Sicher bezahlen</span>",
+  "</svg>Secure payment</span>"
+ ],
+ [
+  "title=\"Überweisung\"",
+  "title=\"Bank transfer\""
+ ],
+ [
+  "</svg>Überweisung</span>",
+  "</svg>Bank transfer</span>"
+ ],
+ [
+  "'Warenkorb wirklich leeren?'",
+  "'Really empty your basket?'"
+ ],
+ [
+  "'Prüfung fehlgeschlagen. Bitte später erneut versuchen.'",
+  "'Check failed. Please try again later.'"
+ ],
+ [
+  "'Code ungültig.'",
+  "'Invalid code.'"
+ ],
+ [
+  "'Code „' + data.code + '“ angewendet: − ' + euroCart(data.amount)",
+  "'Code “' + data.code + '” applied: − ' + euroCart(data.amount)"
+ ],
+ [
+  "'€ ' + Number(n || 0).toFixed(2).replace('.', ',')",
+  "'€' + Number(n || 0).toFixed(2)"
+ ],
+ [
+  ">+ Hinzufügen</button>",
+  ">+ Add</button>"
+ ],
+ [
+  "<h3>Fast geschafft!</h3>",
+  "<h3>Almost there!</h3>"
+ ],
+ [
+  ">Noch <strong>${euroCart(remaining)}</strong> bis zum kostenlosen Versand. Wie wär's mit einem dieser Stücke?</p>",
+  "><strong>${euroCart(remaining)}</strong> to go until free delivery. How about one of these pieces?</p>"
+ ]
+]

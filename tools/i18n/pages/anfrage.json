@@ -1,0 +1,162 @@
+[
+ [
+  "Stickerei nahe Wien – besticken lassen, Anfrage für Firmen | Tinkertraum",
+  "Embroidery near Vienna – custom embroidery, business enquiries | Tinkertraum"
+ ],
+ [
+  "Textilien besticken lassen: Stickerei in Möllersdorf bei Traiskirchen, nahe Wien. Handtücher, Decken und Textilien mit Namen oder Logo, auch in größerer Stückzahl. Jetzt anfragen.",
+  "Have textiles embroidered: embroidery studio in Möllersdorf near Traiskirchen, close to Vienna. Towels, blankets and textiles with a name or logo, also in larger quantities. Enquire now."
+ ],
+ [
+  "content=\"Stickerei nahe Wien – besticken lassen, Anfrage für Firmen\"",
+  "content=\"Embroidery near Vienna – custom embroidery, business enquiries\""
+ ],
+ [
+  "Stickerei nahe Wien · Sonderwünsche &amp; Firmenkunden",
+  "Embroidery near Vienna · Special requests &amp; business customers"
+ ],
+ [
+  ">Besticken lassen – deine Anfrage<",
+  ">Custom embroidery – your enquiry<"
+ ],
+ [
+  "Du hast einen Wunsch, den du im Shop nicht findest? Zum Beispiel bestickte Handtücher für dein Hotel, Geschenke für dein Team oder eine größere Stückzahl mit eurem Logo. Schreib uns, was du dir vorstellst – wir melden uns mit einem Angebot.",
+  "Is there something you can’t find in the shop? For example, embroidered towels for your hotel, gifts for your team or a larger quantity with your logo. Tell us what you have in mind – we will get back to you with a quote."
+ ],
+ [
+  "Unsere Stickerei liegt in Möllersdorf bei Traiskirchen, in der Nähe von Wien (rund 20 Minuten südlich). Wir liefern nach Wien und in ganz Österreich. Mehr dazu:",
+  "Our embroidery studio is in Möllersdorf near Traiskirchen, close to Vienna (around 20 minutes south). We deliver to Vienna and throughout Austria. More here:"
+ ],
+ [
+  "Deine Angaben verwenden wir nur, um deine Anfrage zu beantworten. Mehr dazu in unserer <a href=\"/datenschutz.html\">Datenschutzerklärung</a>.",
+  "We use your details only to answer your enquiry. More in our <a href=\"/datenschutz.html\">privacy policy</a>."
+ ],
+ [
+  ">Firma</label>",
+  ">Company</label>"
+ ],
+ [
+  "placeholder=\"falls Firmenanfrage\"",
+  "placeholder=\"for business enquiries\""
+ ],
+ [
+  ">E-Mail-Adresse *<",
+  ">Email address *<"
+ ],
+ [
+  "placeholder=\"deine@email.com\"",
+  "placeholder=\"your@email.com\""
+ ],
+ [
+  ">Telefon</label>",
+  ">Phone</label>"
+ ],
+ [
+  "placeholder=\"für Rückfragen (optional)\"",
+  "placeholder=\"in case we have questions (optional)\""
+ ],
+ [
+  ">Worum geht es? *<",
+  ">What is it about? *<"
+ ],
+ [
+  ">Bitte wählen<",
+  ">Please choose<"
+ ],
+ [
+  "<option>Firmenkunde / B2B</option>",
+  "<option value=\"Firmenkunde / B2B\">Business customer / B2B</option>"
+ ],
+ [
+  "<option>Größere Stückzahl</option>",
+  "<option value=\"Größere Stückzahl\">Larger quantity</option>"
+ ],
+ [
+  "<option>Anderes Produkt als im Shop</option>",
+  "<option value=\"Anderes Produkt als im Shop\">A product not in the shop</option>"
+ ],
+ [
+  "<option>Eigenes Logo oder Motiv</option>",
+  "<option value=\"Eigenes Logo oder Motiv\">Own logo or motif</option>"
+ ],
+ [
+  "<option>Sonstiges</option>",
+  "<option value=\"Sonstiges\">Something else</option>"
+ ],
+ [
+  ">Ungefähre Stückzahl<",
+  ">Approximate quantity<"
+ ],
+ [
+  "placeholder=\"z. B. 50\"",
+  "placeholder=\"e.g. 50\""
+ ],
+ [
+  ">Wunschtermin<",
+  ">Preferred date<"
+ ],
+ [
+  ">Deine Anfrage *<",
+  ">Your enquiry *<"
+ ],
+ [
+  "placeholder=\"Welches Produkt, welche Farbe, was soll gestickt werden?\"",
+  "placeholder=\"Which product, which colour, what should be embroidered?\""
+ ],
+ [
+  ">Anfrage senden</button>",
+  ">Send enquiry</button>"
+ ],
+ [
+  "'Wird gesendet…'",
+  "'Sending…'"
+ ],
+ [
+  "<strong>Danke, deine Anfrage ist bei uns angekommen.</strong><br>Wir melden uns so schnell wie möglich per E-Mail bei dir.",
+  "<strong>Thank you, we have received your enquiry.</strong><br>We will email you as soon as possible."
+ ],
+ [
+  "'Gesendet ✓'",
+  "'Sent ✓'"
+ ],
+ [
+  "'Firma: '",
+  "'Company: '"
+ ],
+ [
+  "'E-Mail: '",
+  "'Email: '"
+ ],
+ [
+  "'Telefon: '",
+  "'Phone: '"
+ ],
+ [
+  "'Thema: ' + body.topic",
+  "'Topic: ' + document.getElementById('a-topic').selectedOptions[0].text"
+ ],
+ [
+  "'Stückzahl: '",
+  "'Quantity: '"
+ ],
+ [
+  "'Wunschtermin: '",
+  "'Preferred date: '"
+ ],
+ [
+  "encodeURIComponent('Anfrage: ' + body.topic)",
+  "encodeURIComponent('Enquiry: ' + document.getElementById('a-topic').selectedOptions[0].text)"
+ ],
+ [
+  "Das Senden hat gerade nicht funktioniert. Bitte schick uns deine Anfrage per E-Mail: ",
+  "Sending didn’t work just now. Please send us your enquiry by email: "
+ ],
+ [
+  ">Anfrage per E-Mail senden</a>",
+  ">Send enquiry by email</a>"
+ ],
+ [
+  "btn.textContent = 'Anfrage senden';",
+  "btn.textContent = 'Send enquiry';"
+ ]
+]

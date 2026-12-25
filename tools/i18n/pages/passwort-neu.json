@@ -1,0 +1,70 @@
+[
+ [
+  "<title>Neues Passwort — MADE2MEANT</title>",
+  "<title>New password — MADE2MEANT</title>"
+ ],
+ [
+  "<h2>Neues Passwort</h2>",
+  "<h2>New password</h2>"
+ ],
+ [
+  ">Einen Moment …</p>",
+  ">One moment …</p>"
+ ],
+ [
+  ">Dieser Link ist abgelaufen oder wurde schon verwendet. Fordere bitte einen neuen an.</p>",
+  ">This link has expired or has already been used. Please request a new one.</p>"
+ ],
+ [
+  ">Neuen Link anfordern</a>",
+  ">Request a new link</a>"
+ ],
+ [
+  ">Neues Passwort</label>",
+  ">New password</label>"
+ ],
+ [
+  "placeholder=\"Min. 8 Zeichen\"",
+  "placeholder=\"Min. 8 characters\""
+ ],
+ [
+  ">Passwort wiederholen</label>",
+  ">Repeat password</label>"
+ ],
+ [
+  "class=\"btn btn--primary\">Passwort speichern</button>",
+  "class=\"btn btn--primary\">Save password</button>"
+ ],
+ [
+  ">Dein neues Passwort ist gespeichert.</p>",
+  ">Your new password has been saved.</p>"
+ ],
+ [
+  ">Zu meinem Konto</a>",
+  ">Go to my account</a>"
+ ],
+ [
+  "'Das Passwort braucht mindestens 8 Zeichen.'",
+  "'The password needs at least 8 characters.'"
+ ],
+ [
+  "'Die beiden Passwörter stimmen nicht überein.'",
+  "'The two passwords do not match.'"
+ ],
+ [
+  "'Bitte warten...'",
+  "'Please wait...'"
+ ],
+ [
+  "'Das neue Passwort muss sich vom alten unterscheiden.'",
+  "'The new password must be different from the old one.'"
+ ],
+ [
+  "'Der Link ist abgelaufen. Bitte fordere einen neuen an.'",
+  "'The link has expired. Please request a new one.'"
+ ],
+ [
+  "btn.textContent = 'Passwort speichern'",
+  "btn.textContent = 'Save password'"
+ ]
+]

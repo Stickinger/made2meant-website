@@ -1,0 +1,70 @@
+[
+ [
+  "<title>Login — MADE2MEANT</title>",
+  "<title>Sign in — MADE2MEANT</title>"
+ ],
+ [
+  "<h2>Einloggen</h2>",
+  "<h2>Sign in</h2>"
+ ],
+ [
+  ">E-Mail</label>",
+  ">Email</label>"
+ ],
+ [
+  "placeholder=\"deine@email.com\"",
+  "placeholder=\"your@email.com\""
+ ],
+ [
+  ">Passwort</label>",
+  ">Password</label>"
+ ],
+ [
+  "class=\"btn btn--primary\">Einloggen</button>",
+  "class=\"btn btn--primary\">Sign in</button>"
+ ],
+ [
+  "id=\"forgot-link\">Passwort vergessen?</a>",
+  "id=\"forgot-link\">Forgotten your password?</a>"
+ ],
+ [
+  ">Gib deine E-Mail-Adresse ein. Wir schicken dir einen Link, mit dem du ein neues Passwort festlegen kannst.</p>",
+  ">Enter your email address. We'll send you a link you can use to set a new password.</p>"
+ ],
+ [
+  "class=\"btn btn--primary\">Link schicken</button>",
+  "class=\"btn btn--primary\">Send link</button>"
+ ],
+ [
+  ">← Zurück zum Einloggen</a>",
+  ">← Back to sign in</a>"
+ ],
+ [
+  "Noch kein Konto? <a href=\"/register.html\">Registrieren</a>",
+  "No account yet? <a href=\"/register.html\">Create account</a>"
+ ],
+ [
+  "'Passwort vergessen' : 'Einloggen'",
+  "'Forgotten password' : 'Sign in'"
+ ],
+ [
+  "'Bitte warten...'",
+  "'Please wait...'"
+ ],
+ [
+  "'Du hast gerade erst einen Link angefordert. Bitte warte kurz und versuch es dann noch einmal.'",
+  "'You have only just requested a link. Please wait a moment and then try again.'"
+ ],
+ [
+  "'Wenn es zu dieser Adresse ein Konto gibt, ist jetzt eine E-Mail mit einem Link unterwegs. Schau bitte auch im Spam-Ordner nach.'",
+  "'If there is an account for this address, an email with a link is now on its way. Please check your spam folder too.'"
+ ],
+ [
+  "btn.textContent = 'Link schicken'",
+  "btn.textContent = 'Send link'"
+ ],
+ [
+  "btn.textContent = 'Einloggen'",
+  "btn.textContent = 'Sign in'"
+ ]
+]
