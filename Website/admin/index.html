@@ -605,7 +605,23 @@
       <small>Admin Dashboard</small>
     </div>
 
-    <nav class="admin-nav">
+    <!-- Umschalter: welcher Bereich wird verwaltet? -->
+    <div id="bereich-schalter" style="display:flex;gap:4px;margin:10px 12px 2px;padding:4px;background:rgba(255,255,255,0.07);border-radius:10px;">
+      <button type="button" data-bereich="shop" onclick="setBereich('shop')" style="flex:1;border:0;border-radius:7px;padding:8px 4px;font:inherit;font-size:0.78rem;font-weight:700;cursor:pointer;background:#F2EDDC;color:#2B120E;">Tinkertraum</button>
+      <button type="button" data-bereich="b2b" onclick="setBereich('b2b')" style="flex:1;border:0;border-radius:7px;padding:8px 4px;font:inherit;font-size:0.78rem;font-weight:700;cursor:pointer;background:transparent;color:#F2EDDC;">Firmen-Website</button>
+    </div>
+
+    <nav class="admin-nav" id="nav-b2b" hidden>
+      <div class="admin-nav-section">Firmen-Website</div>
+      <a href="#" onclick="b2bTeil('medien',this)"><span class="icon">🎬</span> Bilder &amp; Videos</a>
+      <a href="#" onclick="b2bTeil('texte',this)"><span class="icon">✏️</span> Texte Deutsch</a>
+      <a href="#" onclick="b2bTeil('texte_en',this)"><span class="icon">🌍</span> Texte Englisch</a>
+      <a href="#" onclick="b2bTeil('katalog',this)"><span class="icon">👕</span> Katalog-Fotos</a>
+      <a href="#" onclick="b2bTeil('logos',this)"><span class="icon">🤝</span> Kundenlogos</a>
+      <a href="#" onclick="b2bTeil('projekte',this)"><span class="icon">📸</span> Projekte</a>
+    </nav>
+
+    <nav class="admin-nav" id="nav-shop">
       <div class="admin-nav-section">Übersicht</div>
       <a href="#" class="active" onclick="showTab('dashboard',this)">
         <span class="icon">📊</span> Dashboard
@@ -647,9 +663,6 @@
       </a>
       <a href="#" onclick="showTab('faq',this)">
         <span class="icon">❓</span> FAQ
-      </a>
-      <a href="#" onclick="showTab('b2b',this)">
-        <span class="icon">🏢</span> Firmen-Website
       </a>
 
       <div class="admin-nav-section">Analyse</div>
@@ -1118,11 +1131,11 @@
 
       <!-- ══════════ FIRMEN-WEBSITE (B2B) ══════════ -->
       <div id="tab-b2b" class="tab-panel">
-        <div class="page-header"><h2>Firmen-Website</h2></div>
+        <div class="page-header"><h2 id="b2b-titel">Firmen-Website</h2></div>
         <div class="admin-card" style="max-width:860px;">
           <div class="admin-card__header">
             <h3>Inhalte der Firmen-Website</h3>
-            <span style="font-size:0.75rem;color:var(--color-muted)">Videos, Bilder, Texte, Projekte, Katalog</span>
+            <span style="font-size:0.75rem;color:var(--color-muted)">„Speichern“ sichert alle Reiter der Firmen-Website</span>
           </div>
           <div class="admin-card__body">
             <p style="color:var(--color-muted); font-size:0.88rem; margin-bottom:18px;">
@@ -5151,7 +5164,29 @@ const B2B_MEDIEN = [['firma', 'Karte „Für Firmen“ (ganz oben links)'], ['ti
 const B2B_BILDER = [['beispiel1', 'Beispielbild 1 (unter dem Einleitungssatz)'], ['beispiel2', 'Beispielbild 2'], ['beispiel3', 'Beispielbild 3'], ['beispiel4', 'Beispielbild 4'], ['beispiel5', 'Beispielbild 5 (erst nach Weiterklicken sichtbar)'], ['beispiel6', 'Beispielbild 6'], ['beispiel7', 'Beispielbild 7'], ['beispiel8', 'Beispielbild 8']];
 const B2B_TEXTE = [["karte1_klein", "Karte Firmen: kleine Zeile", "Für Firmen. Ab 1 Stück."], ["karte1_titel", "Karte Firmen: Titel", "Dein Logo, gestickt"], ["karte2_klein", "Karte Tinkertraum: kleine Zeile", "Unsere Babymarke."], ["karte2_titel", "Karte Tinkertraum: Titel", "Tinkertraum"], ["satz_klein", "Einleitung: kleine Zeile", "Gestickt, nicht gedruckt"], ["satz_gross", "Einleitung: großer Satz", "Wir sticken dein Logo auf Arbeitskleidung, Handtücher und *Geschenke mit Namen.*"], ["satz_text", "Einleitung: Erklärtext", "Das Garn wird mit tausenden Stichen direkt in den Stoff gearbeitet. Deshalb löst sich nichts ab, bricht nichts und wäscht sich nichts aus. Gestickt wird in unserer eigenen Werkstatt in Möllersdorf, rund 20 Minuten südlich von Wien."], ["branchen_titel", "Branchen: Überschrift", "Für wen dürfen wir sticken? Wähl deine Branche – die Anfrage ist dann schon vorbereitet."], ["leistungen_titel", "Leistungen: Überschrift", "Vom Einzelstück bis zur vollen Montur: Wir sticken ab 1 Stück. Sag uns, was du brauchst – du bekommst ein eigenes Angebot."], ["katalog_titel", "Katalog: Überschrift", "Du hast noch kein Textil? Such dir eins aus – wir besticken es mit deinem Logo oder mit Namen."], ["werkstatt_titel", "Werkstatt: Überschrift", "Industrie-Maschinen. Und zwei Augen, die jedes Stück *ansehen.*"], ["projekte_titel", "Projekte: Überschrift", "Schau, für wen wir schon gestickt haben."], ["schluss_titel", "Anfrage: Überschrift", "Du hast eine Idee?"], ["schluss_text", "Anfrage: Text darunter", "Erzähl sie uns. Ein paar Zeilen reichen, wir melden uns per E-Mail mit einem Angebot."]];
 const B2B_KATALOG = [['by284','Fluffy Hoody'],['by289','Ladies Fluffy Hoody'],['by011','Heavy Hoody'],['bybb001','Basic Hoody'],['by286','Fluffy Sweatpants'],['by288','Fluffy Track Sweatpants'],['by291','Ladies Fluffy Sweatpants'],['by315','Kids Fluffy Hoody'],['by317','Kids Fluffy Sweatpants']];
-let b2b = { medien: {}, texte: {}, projekte: [], katalog: {} };
+const B2B_TEXTE_EN = {karte1_klein:"For businesses. From 1 piece.",karte1_titel:"Your logo, embroidered",karte2_klein:"Our baby brand.",karte2_titel:"Tinkertraum",satz_klein:"Embroidered, not printed",satz_gross:"We embroider your logo on workwear, towels and *gifts with names.*",satz_text:"The thread is worked straight into the fabric with thousands of stitches. That is why nothing peels off, cracks or washes out. Everything is embroidered in our own workshop in Möllersdorf, about 20 minutes south of Vienna.",branchen_titel:"Who are we embroidering for? Pick your industry and the enquiry form is already set up for you.",leistungen_titel:"From a single piece to the full kit: we embroider from 1 piece. Tell us what you need and you get your own quote.",katalog_titel:"No textile yet? Pick one and we embroider it with your logo or with names.",werkstatt_titel:"Industrial machines. And two eyes that *check* every piece.",projekte_titel:"See who we have already embroidered for.",schluss_titel:"Got an idea?",schluss_text:"Tell us about it. A few lines are enough, and we reply by email with a quote."};
+const B2B_TEILE = { medien: 'Bilder & Videos', texte: 'Texte Deutsch', texte_en: 'Texte Englisch', katalog: 'Katalog-Fotos', logos: 'Kundenlogos', projekte: 'Projekte' };
+let b2b = { medien: {}, texte: {}, texte_en: {}, projekte: [], logos: [], katalog: {} };
+let b2bAktiv = 'medien', b2bGeladen = false;
+
+// Umschalter oben in der Seitenleiste: Tinkertraum (Shop) oder Firmen-Website
+function setBereich(b) {
+  document.getElementById('nav-shop').hidden = b !== 'shop';
+  document.getElementById('nav-b2b').hidden = b !== 'b2b';
+  document.querySelectorAll('#bereich-schalter button').forEach(k => { const an = k.dataset.bereich === b; k.style.background = an ? '#F2EDDC' : 'transparent'; k.style.color = an ? '#2B120E' : '#F2EDDC'; });
+  if (b === 'b2b') { b2bGeladen = false; b2bTeil('medien', document.querySelector('#nav-b2b a')); }
+  else showTab('dashboard', document.querySelector('#nav-shop a'));
+}
+// Reiter innerhalb der Firmen-Website. Eingaben bleiben beim Wechseln erhalten, gespeichert wird erst mit „Speichern“.
+function b2bTeil(teil, link) {
+  b2bAktiv = teil;
+  if (b2bGeladen && document.getElementById('tab-b2b').classList.contains('active')) {
+    b2bSync();
+    document.querySelectorAll('.admin-nav a').forEach(a => a.classList.remove('active'));
+    if (link) link.classList.add('active');
+    renderB2b();
+  } else showTab('b2b', link);
+}
 const b2bFilm = u => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u || '');
 
 async function loadB2b() {
@@ -5161,15 +5196,20 @@ async function loadB2b() {
   b2b = {
     medien: (v.medien && typeof v.medien === 'object') ? { ...v.medien } : {},
     texte: (v.texte && typeof v.texte === 'object') ? { ...v.texte } : {},
+    texte_en: (v.texte_en && typeof v.texte_en === 'object') ? { ...v.texte_en } : {},
+    logos: Array.isArray(v.logos) ? v.logos.map(l => ({ img: l.img || '', name: l.name || '' })) : [],
     projekte: Array.isArray(v.projekte) ? v.projekte.map(p => ({ img: p.img || '', titel: p.titel || '', text: p.text || '' })) : [],
     katalog: (v.katalog && typeof v.katalog === 'object') ? { ...v.katalog } : {},
   };
+  b2bGeladen = true;
   renderB2b();
 }
 
 // Eingaben aus den Feldern in den Zwischenstand übernehmen (vor jedem Neuzeichnen und vor dem Speichern)
 function b2bSync() {
   document.querySelectorAll('#b2b-body [data-b2b-text]').forEach(el => { b2b.texte[el.dataset.b2bText] = el.value; });
+  document.querySelectorAll('#b2b-body [data-b2b-text-en]').forEach(el => { b2b.texte_en[el.dataset.b2bTextEn] = el.value; });
+  document.querySelectorAll('#b2b-body [data-b2b-logo]').forEach(el => { const l = b2b.logos[+el.dataset.b2bLogo]; if (l) l.name = el.value; });
   document.querySelectorAll('#b2b-body [data-b2b-proj]').forEach(el => { const p = b2b.projekte[+el.dataset.b2bProj]; if (p) p[el.dataset.feld] = el.value; });
 }
 
@@ -5189,15 +5229,25 @@ function b2bSlot(art, key, label, u, accept) {
 
 function renderB2b() {
   const feld = 'width:100%;padding:8px 10px;border:1px solid var(--color-border);border-radius:8px;font:inherit;font-size:0.88rem;';
-  const kopf = t => '<div class="isec__grp" style="margin-top:22px;">' + t + '</div>';
-  let h = kopf('Videos und Bilder') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 6px">Video (MP4, MOV) oder Bild. Hochformat passt für die zwei Karten oben am besten.</p>';
+  let erster = true;
+  const kopf = (t, teil) => (erster ? (erster = false, '') : '</div>') + '<div data-b2b-teil="' + teil + '"' + (teil === b2bAktiv ? '' : ' hidden') + '><div class="isec__grp" style="margin-top:6px;">' + t + '</div>';
+  let h = kopf('Videos und Bilder', 'medien') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 6px">Video (MP4, MOV) oder Bild. Hochformat passt für die zwei Karten oben am besten.</p>';
   h += B2B_MEDIEN.map(([k, l]) => b2bSlot('medien', k, l, b2b.medien[k], 'image/*,video/*')).join('');
-  h += '<p style="font-size:0.8rem;color:var(--color-muted);margin:14px 0 6px">Die vier Beispielbilder unter dem Einleitungssatz: nur Bilder, am besten Hochformat.</p>';
+  h += '<p style="font-size:0.8rem;color:var(--color-muted);margin:14px 0 6px">Die acht Beispielbilder unter dem Einleitungssatz: nur Bilder, am besten Hochformat. Bild 5 bis 8 sieht man erst nach dem Weiterklicken.</p>';
   h += B2B_BILDER.map(([k, l]) => b2bSlot('medien', k, l, b2b.medien[k], 'image/*')).join('');
-  h += kopf('Texte') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 10px">Leer lassen = Standardtext (steht grau im Feld). Ein Wort zwischen zwei Sternen, z. B. *Namen*, wird in Terracotta gezeigt.</p>';
+  h += kopf('Texte Deutsch', 'texte') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 10px">Leer lassen = Standardtext (steht grau im Feld). Ein Wort zwischen zwei Sternen, z. B. *Namen*, wird in Terracotta gezeigt.</p>';
   h += B2B_TEXTE.map(([k, l, std]) => '<label style="display:block;font-size:0.8rem;font-weight:600;margin:10px 0 4px;">' + esc(l) + '</label>' +
     '<textarea data-b2b-text="' + k + '" rows="' + (std.length > 90 ? 3 : 1) + '" maxlength="600" placeholder="' + esc(std) + '" style="' + feld + 'resize:vertical;">' + esc(b2b.texte[k] || '') + '</textarea>').join('');
-  h += kopf('Projekte') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 10px">Fotos von Firmenaufträgen. Solange hier nichts steht, zeigt die Seite drei Platzhalter. Bitte nur Kunden zeigen, die zugestimmt haben.</p>';
+  h += kopf('Texte Englisch', 'texte_en') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 10px">Gilt für die englische Seite (/en/). Leer lassen = englischer Standardtext (steht grau im Feld). Sterne wie im Deutschen: *word* wird Terracotta.</p>';
+  h += B2B_TEXTE.map(([k, l]) => { const std = B2B_TEXTE_EN[k] || ''; return '<label style="display:block;font-size:0.8rem;font-weight:600;margin:10px 0 4px;">' + esc(l) + '</label>' +
+    '<textarea data-b2b-text-en="' + k + '" lang="en" rows="' + (std.length > 90 ? 3 : 1) + '" maxlength="600" placeholder="' + esc(std) + '" style="' + feld + 'resize:vertical;">' + esc(b2b.texte_en[k] || '') + '</textarea>'; }).join('');
+  h += kopf('Kundenlogos', 'logos') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 10px">Logos im Abschnitt „Projekte“. Solange hier nichts steht, zeigt die Seite die drei fest eingebauten Logos (Glasbau Wöhrer, Prompt, Onyx Cuts). Sobald du hier eines einträgst, gilt nur noch diese Liste. Am besten PNG oder WebP mit durchsichtigem Hintergrund, Querformat. Bitte nur Kunden zeigen, die zugestimmt haben.</p>';
+  h += b2b.logos.map((l, i) => '<div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--color-border);">' + b2bThumb(l.img).replace('object-fit:cover', 'object-fit:contain') +
+    '<input data-b2b-logo="' + i + '" maxlength="120" placeholder="Name der Firma" value="' + esc(l.name) + '" style="' + feld + 'flex:1;min-width:0;">' +
+    '<label class="btn-sm btn-sm--outline" style="cursor:pointer;">Logo<input type="file" accept="image/*" style="display:none" onchange="b2bUpload(\'logos\',' + i + ',this.files[0])"></label>' +
+    '<button type="button" class="btn-sm btn-sm--outline" onclick="b2bLogoDel(' + i + ')">Entfernen</button></div>').join('');
+  h += '<button type="button" class="btn-sm btn-sm--outline" style="margin-top:10px" onclick="b2bLogoAdd()">+ Logo hinzufügen</button>';
+  h += kopf('Projekte', 'projekte') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 10px">Fotos von Firmenaufträgen, sie erscheinen unter den Kundenlogos. Bitte nur Kunden zeigen, die zugestimmt haben.</p>';
   h += b2b.projekte.map((p, i) => '<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--color-border);">' + b2bThumb(p.img) +
     '<div style="flex:1;min-width:0;display:grid;gap:6px;">' +
     '<input data-b2b-proj="' + i + '" data-feld="titel" maxlength="120" placeholder="Name des Kunden oder Projekts" value="' + esc(p.titel) + '" style="' + feld + '">' +
@@ -5205,9 +5255,11 @@ function renderB2b() {
     '<div style="display:grid;gap:6px;"><label class="btn-sm btn-sm--outline" style="cursor:pointer;">Foto<input type="file" accept="image/*" style="display:none" onchange="b2bUpload(\'projekte\',' + i + ',this.files[0])"></label>' +
     '<button type="button" class="btn-sm btn-sm--outline" onclick="b2bProjDel(' + i + ')">Entfernen</button></div></div>').join('');
   h += '<button type="button" class="btn-sm btn-sm--outline" style="margin-top:10px" onclick="b2bProjAdd()">+ Projekt hinzufügen</button>';
-  h += kopf('Katalog-Fotos') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 6px">Eigenes Produktfoto je Textil (Hochformat, heller Hintergrund). Gilt für Startseite und Katalog-Seite, nicht für das PDF.</p>';
+  h += kopf('Katalog-Fotos', 'katalog') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 6px">Eigenes Produktfoto je Textil (Hochformat, heller Hintergrund). Gilt für Startseite und Katalog-Seite, nicht für das PDF.</p>';
   h += B2B_KATALOG.map(([k, l]) => b2bSlot('katalog', k, l + ' (' + k.toUpperCase() + ')', b2b.katalog[k], 'image/*')).join('');
-  document.getElementById('b2b-body').innerHTML = h;
+  document.getElementById('b2b-body').innerHTML = h + '</div>';
+  const titel = 'Firmen-Website · ' + (B2B_TEILE[b2bAktiv] || '');
+  document.getElementById('b2b-titel').textContent = titel; document.getElementById('topbar-title').textContent = titel;
 }
 
 async function b2bUpload(art, key, file) {
@@ -5215,12 +5267,14 @@ async function b2bUpload(art, key, file) {
   b2bSync();
   const url = (art === 'medien' && !/^beispiel/.test(key)) ? await uploadSiteMedia(file) : await uploadToStorage(file);
   if (!url) return;
-  if (art === 'projekte') { if (b2b.projekte[key]) b2b.projekte[key].img = url; } else b2b[art][key] = url;
+  if (art === 'projekte' || art === 'logos') { if (b2b[art][key]) b2b[art][key].img = url; } else b2b[art][key] = url;
   renderB2b();
 }
 function b2bReset(art, key) { b2bSync(); delete b2b[art][key]; renderB2b(); }
 function b2bProjAdd() { b2bSync(); b2b.projekte.push({ img: '', titel: '', text: '' }); renderB2b(); }
 function b2bProjDel(i) { b2bSync(); b2b.projekte.splice(i, 1); renderB2b(); }
+function b2bLogoAdd() { b2bSync(); b2b.logos.push({ img: '', name: '' }); renderB2b(); }
+function b2bLogoDel(i) { b2bSync(); b2b.logos.splice(i, 1); renderB2b(); }
 
 async function saveB2b() {
   const msg = document.getElementById('b2b-msg');
@@ -5229,7 +5283,9 @@ async function saveB2b() {
   const sauber = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, String(v || '').trim()]).filter(([, v]) => v));
   const projekte = b2b.projekte.map(p => ({ img: (p.img || '').trim(), titel: (p.titel || '').trim(), text: (p.text || '').trim() })).filter(p => p.img || p.titel || p.text);
   for (const p of projekte) if (!p.img) return say('Projekt „' + (p.titel || 'ohne Namen') + '“: Das Foto fehlt.');
-  const wert = { medien: sauber(b2b.medien), texte: sauber(b2b.texte), projekte, katalog: sauber(b2b.katalog) };
+  const logos = b2b.logos.map(l => ({ img: (l.img || '').trim(), name: (l.name || '').trim() })).filter(l => l.img || l.name);
+  for (const l of logos) if (!l.img) return say('Kundenlogo „' + (l.name || 'ohne Namen') + '“: Die Bilddatei fehlt.');
+  const wert = { medien: sauber(b2b.medien), texte: sauber(b2b.texte), texte_en: sauber(b2b.texte_en), projekte, logos, katalog: sauber(b2b.katalog) };
   // Im selben Eintrag liegen auch die Website-Bilder und FAQ des Shops – alles andere unverändert lassen
   const { data: cur, error: readErr } = await db.from('settings').select('value').eq('key', 'site_images').maybeSingle();
   if (readErr) return say('Fehler: ' + readErr.message);

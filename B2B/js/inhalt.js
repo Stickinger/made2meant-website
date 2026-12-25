@@ -28,6 +28,12 @@
     });
     document.querySelectorAll('img[data-m]').forEach(img => { const u = medien[img.dataset.m]; if (erlaubt(u) && !istFilm(u)) img.src = u; });
     document.querySelectorAll('img[data-k]').forEach(img => { const u = katalog[img.dataset.k]; if (erlaubt(u)) img.src = u; });
+    const kunden = document.querySelector('.kunden');
+    const logos = (Array.isArray(b.logos) ? b.logos : []).filter(l => l && erlaubt(l.img) && !istFilm(l.img)).slice(0, 24);
+    if (kunden && logos.length) {
+      kunden.textContent = '';
+      logos.forEach(l => { const li = document.createElement('li'), img = document.createElement('img'); img.src = l.img; img.alt = String(l.name || 'Kunde').slice(0, 120); img.loading = 'lazy'; li.appendChild(img); kunden.appendChild(li); });
+    }
     const liste = document.getElementById('projektliste');
     const projekte = (Array.isArray(b.projekte) ? b.projekte : []).filter(p => p && erlaubt(p.img)).slice(0, 12);
     if (liste && projekte.length) {
