@@ -36,6 +36,8 @@
   const EN = document.documentElement.lang.startsWith('en');
   const artikel = new URLSearchParams(location.search).get('artikel');
   if (artikel) { const t = $('#f-text'), th = $('#f-thema'); if (t && !t.value) t.value = (EN ? 'I am interested in: ' : 'Ich interessiere mich für: ') + artikel.slice(0, 120) + '\n'; if (th) th.value = 'Logo auf euren Textilien'; }
+  const vorschau = new URLSearchParams(location.search).get('vorschau'), PLAETZE = { brust: EN ? 'left chest' : 'Brust links', mitte: EN ? 'centre' : 'Mitte', gross: EN ? 'large' : 'groß', frei: EN ? 'placed freely' : 'frei gesetzt' };
+  if (artikel && PLAETZE[vorschau]) { const t = $('#f-text'); if (t && !t.value.includes('Logo-')) t.value += (EN ? 'Logo position from the preview: ' : 'Logo-Platz aus der Vorschau: ') + PLAETZE[vorschau] + '\n'; }
   $$('[data-branche]').forEach(a => a.addEventListener('click', () => { const s = $('#f-branche'); if (s) s.value = a.dataset.branche; }));
   $$('[data-thema]').forEach(a => a.addEventListener('click', () => { const s = $('#f-thema'); if (s) s.value = a.dataset.thema; }));
 
@@ -135,6 +137,50 @@
   const URL_ANFRAGE = 'https://xqeedhnajvftvcsjzfly.supabase.co/functions/v1/notify-inquiry';
   const SCHLUESSEL = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhxZWVkaG5hanZmdHZjc2p6Zmx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIzMzM4MTgsImV4cCI6MjA5NzkwOTgxOH0.Tdg6NCtiNmFwXzyRXaI5E7QX3dDdU4EToeclO0QqqTw'; // öffentlicher Schlüssel, derselbe wie im Shop
   const form = $('#formular'), offen = Date.now();
+
+  /* Anhänge: Logo und Vorschaubild aus der Logo-Vorschau (liegen bis zum Absenden nur im Browser) oder ein im Formular gewähltes Bild */
+  const SPEICHER = 'm2m-vorschau', logoFeld = $('#f-logo'), anhangZeile = $('#f-anhang'), BILDARTEN = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
+  let ausVorschau = null;
+  try { ausVorschau = JSON.parse(sessionStorage.getItem(SPEICHER) || 'null'); } catch (_) {}
+  if (!ausVorschau || !ausVorschau.logo || !ausVorschau.logo.data) ausVorschau = null;
+  const vergiss = () => { ausVorschau = null; try { sessionStorage.removeItem(SPEICHER); } catch (_) {} zeigAnhang(); };
+  function zeigAnhang(fehler) {
+    if (!anhangZeile) return;
+    const f = logoFeld && logoFeld.files[0];
+    anhangZeile.textContent = ''; anhangZeile.classList.toggle('fehler', !!fehler);
+    if (fehler) anhangZeile.textContent = fehler;
+    else if (ausVorschau) {
+      anhangZeile.textContent = (f ? (EN ? 'Attached: your file and the preview image. ' : 'Wird angehängt: deine Datei und das Vorschaubild. ') : (EN ? 'Attached from the preview: your logo and the preview image. ' : 'Aus der Vorschau angehängt: dein Logo und das Vorschaubild. '));
+      const k = document.createElement('button'); k.type = 'button'; k.textContent = EN ? 'Remove preview' : 'Vorschau entfernen'; k.addEventListener('click', vergiss); anhangZeile.appendChild(k);
+    }
+    anhangZeile.hidden = !anhangZeile.textContent;
+  }
+  if (logoFeld) logoFeld.addEventListener('change', () => {
+    const f = logoFeld.files[0];
+    if (f && !BILDARTEN.includes(f.type)) { logoFeld.value = ''; return zeigAnhang(EN ? 'Please use a PNG, JPG, WebP or SVG file. Send other files by email.' : 'Bitte eine PNG-, JPG-, WebP- oder SVG-Datei verwenden. Andere Dateien bitte per E-Mail schicken.'); }
+    if (f && f.size > 12 * 1024 * 1024) { logoFeld.value = ''; return zeigAnhang(EN ? 'The file is larger than 12 MB.' : 'Die Datei ist größer als 12 MB.'); }
+    zeigAnhang();
+  });
+  zeigAnhang();
+  const lies = f => new Promise((ja, nein) => { const l = new FileReader(); l.onload = () => ja(l.result); l.onerror = nein; l.readAsDataURL(f); });
+  const alsBild = q => new Promise((ja, nein) => { const b = new Image(); b.onload = () => ja(b); b.onerror = nein; b.src = q; });
+  // SVG und sehr große Bilder werden im Browser zu einem PNG (notfalls JPG) mit höchstens 1600 px verkleinert
+  async function dateiAnhang(f) {
+    let url = await lies(f);
+    if (f.type === 'image/svg+xml' || url.length > 2000000) {
+      const b = await alsBild(url), bw = b.naturalWidth || 1000, bh = b.naturalHeight || 1000, k = Math.min(1, 1600 / Math.max(bw, bh));
+      const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(bw * k)); c.height = Math.max(1, Math.round(bh * k));
+      const x = c.getContext('2d'); x.drawImage(b, 0, 0, c.width, c.height); url = c.toDataURL('image/png');
+      if (url.length > 2500000) { x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); url = c.toDataURL('image/jpeg', .88); }
+    }
+    return { name: f.name, data: url.split(',')[1] };
+  }
+  async function anhaenge() {
+    const aus = [], f = logoFeld && logoFeld.files[0];
+    if (f) aus.push(await dateiAnhang(f)); else if (ausVorschau) aus.push(ausVorschau.logo);
+    if (ausVorschau && ausVorschau.bild && ausVorschau.bild.data) aus.push(ausVorschau.bild);
+    return aus;
+  }
   if (form) form.addEventListener('submit', async e => {
     e.preventDefault();
     const knopf = $('#senden'), schrift = $('span', knopf), meldung = $('#meldung');
@@ -142,18 +188,22 @@
     const d = Object.fromEntries(new FormData(form).entries());
     Object.keys(d).forEach(k => d[k] = String(d[k]).trim());
     d.topic = 'Firmenkunde' + (EN ? ' [Englisch]' : '') + (d.branche ? ' (' + d.branche + ')' : '') + ': ' + d.topic; delete d.branche; d.elapsed = Date.now() - offen;
+    let dabei = [];
+    try { dabei = await anhaenge(); } catch (_) { meldung.textContent = EN ? 'The image could not be read. Please choose another file or remove it.' : 'Das Bild konnte nicht gelesen werden. Bitte wähl eine andere Datei oder entferne sie.'; return; }
+    if (dabei.length) d.attachments = dabei;
     knopf.disabled = true; schrift.textContent = EN ? 'Sending …' : 'Wird gesendet …'; meldung.textContent = '';
     try {
       const r = await fetch(URL_ANFRAGE, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SCHLUESSEL, Authorization: 'Bearer ' + SCHLUESSEL }, body: JSON.stringify(d) });
       const a = await r.json().catch(() => ({}));
       if (!r.ok || a.error) throw new Error(a.error || 'Fehler');
-      form.reset(); schrift.textContent = EN ? 'Sent' : 'Gesendet';
+      form.reset(); vergiss(); schrift.textContent = EN ? 'Sent' : 'Gesendet';
       meldung.textContent = EN ? 'Thank you, your enquiry has reached us. We will reply by email.' : 'Danke, deine Anfrage ist bei uns angekommen. Wir melden uns per E-Mail.';
     } catch (_) {
       // Ersatzweg per E-Mail, damit keine Anfrage verloren geht
       const zeilen = ['Name: ' + d.name, d.company ? 'Firma: ' + d.company : null, 'E-Mail: ' + d.email, d.phone ? 'Telefon: ' + d.phone : null, 'Thema: ' + d.topic, d.quantity ? 'Stückzahl: ' + d.quantity : null, d.wish_date ? 'Wunschtermin: ' + d.wish_date : null, '', d.message].filter(z => z !== null);
       const post = 'mailto:office@made2meant.com?subject=' + encodeURIComponent('Anfrage: ' + d.topic) + '&body=' + encodeURIComponent(zeilen.join('\n'));
       meldung.innerHTML = EN ? 'Sending did not work just now. Please send us your enquiry by email: <a href="' + post + '">Send enquiry by email</a>.' : 'Das Senden hat gerade nicht funktioniert. Bitte schick uns die Anfrage per E-Mail: <a href="' + post + '">Anfrage per E-Mail senden</a>.';
+      if (dabei.length) meldung.appendChild(document.createTextNode(EN ? ' Please attach your logo to that email.' : ' Bitte häng dein Logo an diese E-Mail an.'));
       knopf.disabled = false; schrift.textContent = EN ? 'Send enquiry' : 'Anfrage senden';
     }
   });
@@ -166,5 +216,29 @@
     const geh = r => proben.scrollBy({ left: r * (proben.clientWidth + parseFloat(getComputedStyle(proben).columnGap || 0)), behavior: ruhig ? 'auto' : 'smooth' });
     zurueck.addEventListener('click', () => geh(-1)); weiter.addEventListener('click', () => geh(1));
     proben.addEventListener('scroll', stand, { passive: true }); addEventListener('resize', stand); stand();
+  }
+
+  // Beispielbilder: Klick öffnet das Bild groß, mit Weiter/Zurück, Esc und Klick daneben zum Schließen.
+  const bilder = proben ? $$('img', proben) : [];
+  if (bilder.length && typeof HTMLDialogElement === 'function') {
+    const d = document.createElement('dialog'); d.className = 'gross';
+    d.setAttribute('aria-label', EN ? 'Enlarged image' : 'Bild in groß');
+    const knopf = (kl, name, zeichen) => { const b = document.createElement('button'); b.type = 'button'; b.className = kl; b.setAttribute('aria-label', name); b.textContent = zeichen; return b; };
+    const bild = document.createElement('img'), text = document.createElement('p');
+    const zu = knopf('gross__zu', EN ? 'Close' : 'Schließen', '×'), vor = knopf('gross__vor', EN ? 'Previous image' : 'Vorheriges Bild', '←'), nach = knopf('gross__nach', EN ? 'Next image' : 'Nächstes Bild', '→');
+    d.append(zu, vor, bild, nach, text); document.body.appendChild(d);
+    let nr = 0;
+    const zeig = i => { nr = (i + bilder.length) % bilder.length; const q = bilder[nr]; bild.src = q.currentSrc || q.src; bild.alt = q.alt; text.textContent = q.alt; };
+    bilder.forEach((q, i) => {
+      q.tabIndex = 0; q.setAttribute('role', 'button');
+      const auf = () => { zeig(i); d.showModal(); };
+      q.addEventListener('click', auf);
+      q.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); auf(); } });
+    });
+    zu.addEventListener('click', () => d.close());
+    vor.addEventListener('click', () => zeig(nr - 1)); nach.addEventListener('click', () => zeig(nr + 1));
+    d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
+    d.addEventListener('keydown', ev => { if (ev.key === 'ArrowLeft') zeig(nr - 1); if (ev.key === 'ArrowRight') zeig(nr + 1); });
+    d.addEventListener('close', () => { bilder[nr].focus({ preventScroll: true }); });
   }
 })();

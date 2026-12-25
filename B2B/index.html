@@ -52,7 +52,7 @@
   <!-- Zwei Wege: Firmen und unsere Babymarke -->
   <section class="zweier" aria-label="Unsere zwei Bereiche">
     <a class="karte" href="#anfrage">
-      <video muted loop playsinline preload="metadata" poster="/assets/bild/firma.webp" data-film="/assets/bild/firma.mp4" data-m="firma" aria-hidden="true"></video>
+      <video muted loop playsinline preload="metadata" poster="/assets/bild/firma.webp?v=2" data-film="/assets/bild/firma.mp4?v=2" data-m="firma" aria-hidden="true"></video>
       <div><p class="klein" data-t="karte1_klein">Für Firmen. Ab 1 Stück.</p><h2 data-t="karte1_titel">Dein Logo, gestickt</h2></div>
       <span class="knopf knopf--breit">Anfrage stellen <i><svg><use href="#pfeil"/></svg></i></span>
     </a>
@@ -156,7 +156,7 @@
       <li><a class="brett" href="/katalog.html#by315"><img src="/assets/katalog/by315.webp" data-k="by315" alt="Kids Fluffy Hoody" width="400" height="560" loading="lazy"><b>Kids Fluffy Hoody</b><span>Hoodie · Kinder · 3 Farben</span></a></li>
       <li><a class="brett" href="/katalog.html#by317"><img src="/assets/katalog/by317.webp" data-k="by317" alt="Kids Fluffy Sweatpants" width="400" height="560" loading="lazy"><b>Kids Fluffy Sweatpants</b><span>Hose · Kinder · 3 Farben</span></a></li>
     </ul>
-    <p class="kat__knoepfe zeig"><a class="knopf knopf--voll" href="/katalog.html">Ganzen Katalog ansehen <i><svg><use href="#pfeil"/></svg></i></a><a class="knopf" href="/assets/katalog/made2meant-katalog.pdf" target="_blank" rel="noopener">Katalog als PDF <i><svg><use href="#pfeil"/></svg></i></a></p>
+    <p class="kat__knoepfe zeig"><a class="knopf knopf--voll" href="/katalog.html">Ganzen Katalog ansehen <i><svg><use href="#pfeil"/></svg></i></a><a class="knopf" href="/assets/katalog/made2meant-katalog.pdf" target="_blank" rel="noopener">Katalog als PDF <i><svg><use href="#pfeil"/></svg></i></a><a class="knopf" href="/vorschau.html">Logo-Vorschau <i><svg><use href="#pfeil"/></svg></i></a></p>
   </section>
 
   <!-- Ablauf -->
@@ -181,7 +181,7 @@
       <h2 class="mittel zeig" data-t="werkstatt_titel">Industrie-Maschinen. Und zwei Augen, die jedes Stück <em class="t">ansehen.</em></h2>
     </div>
     <div class="werk">
-      <div class="film zeig"><video muted loop playsinline preload="none" poster="/assets/bild/werkstatt.webp" data-film="/assets/bild/werkstatt.mp4" data-m="werkstatt" aria-label="Unsere Stickmaschine bei der Arbeit"></video></div>
+      <div class="film zeig"><video muted loop playsinline preload="none" poster="/assets/bild/werkstatt.webp?v=2" data-film="/assets/bild/werkstatt.mp4?v=2" data-m="werkstatt" aria-label="Unsere Stickmaschine bei der Arbeit"></video></div>
       <dl>
         <div class="zeig"><dt>Stickmaschinen von TAJIMA</dt><dd>Wir sticken auf Industrie-Stickmaschinen von TAJIMA aus Japan. Das sind keine Hobbygeräte, sondern Maschinen für saubere, dichte Stiche und exakte Konturen, auch bei kleinen Schriften.</dd></div>
         <div class="zeig"><dt>Eine Stickdatei pro Stoff</dt><dd>Eine gute Stickerei beginnt am Computer. Jedes Motiv wird für den jeweiligen Stoff eingerichtet, damit es auf flauschigem Frottee nicht versinkt und auf dünnem Stoff nicht zieht.</dd></div>
@@ -254,8 +254,9 @@
         <div class="feld"><label for="f-termin">Wunschtermin</label><input id="f-termin" name="wish_date" type="date"></div>
       </div>
       <div class="feld"><label for="f-text">Deine Anfrage *</label><textarea id="f-text" name="message" required maxlength="4000" rows="4" placeholder="Welches Textil, welche Farbe, was soll gestickt werden?"></textarea></div>
+      <div class="feld feld--datei"><label for="f-logo">Logo oder Bild (freiwillig)</label><input id="f-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><p id="f-anhang" class="anhang" hidden></p></div>
       <div class="falle" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
-      <small>Deine Angaben verwenden wir nur, um die Anfrage zu beantworten. Mehr dazu in der <a href="https://tinkertraum.com/datenschutz">Datenschutzerklärung</a>. Das Logo kannst du uns danach per E-Mail schicken.</small>
+      <small>Deine Angaben verwenden wir nur, um die Anfrage zu beantworten. Mehr dazu in der <a href="https://tinkertraum.com/datenschutz">Datenschutzerklärung</a>. Dein Logo wird mit der Anfrage als Anhang an uns gemailt. Vektordateien (AI, EPS, PDF) kannst du uns danach per E-Mail schicken.</small>
       <button class="knopf knopf--voll" type="submit" id="senden"><span>Anfrage senden</span> <i><svg><use href="#pfeil"/></svg></i></button>
       <p id="meldung" role="status" aria-live="polite"></p>
     </form>
