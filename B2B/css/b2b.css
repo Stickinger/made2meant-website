@@ -311,7 +311,7 @@ em.t{font-style:italic;color:var(--terra)}
   .waren{grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm;margin-bottom:0}.ware{grid-template-columns:27mm minmax(0,1fr);gap:4mm;padding:3mm;border-width:1px}
   .ware[hidden]{display:grid!important}.kat__teil[hidden]{display:block!important}.kat__leer{display:none!important}
   .ware__bild{padding:1.5mm}.ware__text{gap:1.6mm;font-size:8.5pt}.ware__text .mittel{font-size:11.5pt}.ware__text .klein{font-size:6.8pt}
-  .preis{font-size:11pt}.tupfer{gap:1mm}.tupfer li{font-size:6.6pt;padding:.4mm 2mm .4mm 1mm;gap:1.2mm}.tupfer i{width:2.6mm;height:2.6mm}
+  .preis{font-size:11pt}.tupfer{gap:1.1mm}.tupfer li{font-size:0;padding:0;border:0;gap:0}.tupfer i{width:3.3mm;height:3.3mm}
   .kat__wahl{position:static;border:0;padding:0 0 4mm;margin:0}.wahl__inhalt{display:block}.wahl__zeile{display:none}
   .wahl__reihe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5mm 10mm;overflow:visible;margin:0;padding:0}
   .wahl__reihe a{border:0;border-bottom:1px solid rgba(43,18,14,.3);border-radius:0;padding:1.5mm 0;justify-content:space-between;background:none!important;color:var(--espresso)!important;font-size:10.5pt}
