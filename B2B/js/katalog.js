@@ -17,3 +17,41 @@
     li.appendChild(knopf); liste.appendChild(li); setz(true);
   });
 })();
+
+// Katalog: Auswahl nach Kategorie und Branche. Ohne Skript sind die Kategorien Sprungmarken.
+(() => {
+  'use strict';
+  const wahl = document.getElementById('wahl');
+  if (!wahl) return;
+  const EN = document.documentElement.lang.startsWith('en');
+  const waren = [...document.querySelectorAll('.ware[data-kat]')], teile = [...document.querySelectorAll('.kat__teil[data-teil]')];
+  const knoepfe = [...wahl.querySelectorAll('a[data-kat]')], branche = document.getElementById('wahl-branche');
+  const zahl = document.getElementById('wahl-zahl'), leer = document.getElementById('wahl-leer');
+  let kat = '';
+  const passt = (el, b) => (!kat || el.dataset.kat === kat) && (!b || (el.dataset.br || '').split('|').includes(b));
+  const zeig = () => {
+    const b = branche.value; let n = 0;
+    waren.forEach(w => { const ok = passt(w, b); w.hidden = !ok; if (ok) n++; });
+    teile.forEach(t => { t.hidden = t.dataset.teil === 'sets' ? !passt(t, b) : !t.querySelector('.ware:not([hidden])'); });
+    knoepfe.forEach(k => { const an = k.dataset.kat === kat; k.classList.toggle('an', an); k.setAttribute('aria-current', an ? 'true' : 'false'); });
+    const an = knoepfe.find(k => k.dataset.kat === kat), reihe = an && an.parentElement;
+    if (reihe && reihe.scrollWidth > reihe.clientWidth) reihe.scrollLeft += an.getBoundingClientRect().left - reihe.getBoundingClientRect().left - 16;
+    zahl.textContent = n + (EN ? (n === 1 ? ' item' : ' items') : ' Artikel');
+    leer.hidden = n > 0;
+  };
+  const davor = wahl.previousElementSibling;
+  const nachOben = () => { if (wahl.getBoundingClientRect().top <= 1 && davor) window.scrollTo({ top: davor.offsetTop + davor.offsetHeight, behavior: 'auto' }); };
+  knoepfe.forEach(k => k.addEventListener('click', ev => {
+    ev.preventDefault(); kat = k.dataset.kat; zeig(); nachOben();
+    history.replaceState(null, '', kat ? '#k-' + kat : location.pathname + location.search);
+  }));
+  branche.addEventListener('change', () => { zeig(); nachOben(); });
+  const start = () => {
+    const h = location.hash.slice(1), b = new URLSearchParams(location.search).get('branche');
+    if (b && [...branche.options].some(o => o.value === b)) branche.value = b;
+    if (h.startsWith('k-') && knoepfe.some(k => k.dataset.kat === h.slice(2))) kat = h.slice(2);
+    zeig();
+    if (kat && davor) requestAnimationFrame(() => window.scrollTo({ top: davor.offsetTop + davor.offsetHeight, behavior: 'auto' }));
+  };
+  start();
+})();

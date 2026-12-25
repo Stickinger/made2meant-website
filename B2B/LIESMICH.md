@@ -22,3 +22,7 @@ Neues Projekt aus demselben GitHub-Repo, „Base directory“ = `B2B`. Mehr ist 
 
 ## Weiterleitungen
 Diese Seite läuft künftig auf made2meant.com, der Babyshop auf tinkertraum.com. `_redirects` schickt alle alten Shop-Adressen (alles, was es hier nicht als Datei gibt) mit gleichem Pfad nach tinkertraum.com.
+
+## Katalog (Stand 25.12.2026)
+
+`katalog.html` und `en/katalog.html` werden gebaut, nicht von Hand geschrieben: Werkzeug und Daten liegen in iCloud unter `09_Made2Meant/Katalog-Werkzeug/` (dort stehen auch die Einkaufspreise, deshalb nicht im Repo). 96 Artikel in 11 Kategorien, Filter nach Kategorie und Branche (`js/katalog.js`), Preise als Richtpreise inkl. USt. ohne Bestickung. Das PDF hat ein Inhaltsverzeichnis mit Sprungmarken.

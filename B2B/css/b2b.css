@@ -281,6 +281,23 @@ em.t{font-style:italic;color:var(--terra)}
 .kat__wissen dt{font:700 .8rem/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--terra-tief);margin-bottom:6px}
 @media(max-width:1100px){.waren{grid-template-columns:minmax(0,1fr)}.saetze{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.ware{grid-template-columns:minmax(0,1fr)}.ware__bild{max-width:260px}.saetze,.kat__wissen dl{grid-template-columns:minmax(0,1fr)}.regal li{width:62vw}}
+.ware[hidden],.kat__teil[hidden]{display:none}
+.kat__teil,.kat .ware{scroll-margin-top:150px}
+.preis{font:600 .95rem/1.1 var(--sans);color:var(--terra-tief)}.preis b{font-weight:800;font-size:1.35rem}
+.ware__text .ware__br{line-height:1.45;text-transform:none;letter-spacing:0;font-size:.86rem;font-weight:600}
+.kat__wahl{position:sticky;top:0;z-index:20;display:grid;gap:10px;padding:12px var(--rand);margin-bottom:clamp(24px,5vh,50px);background:var(--hell);border-block:var(--linie) solid var(--espresso)}
+.wahl__inhalt,.hoch{display:none}
+.wahl__reihe{display:flex;flex-wrap:wrap;gap:8px}
+.wahl__reihe a{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border:var(--linie) solid var(--espresso);border-radius:999px;font:700 .78rem/1.2 var(--sans);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:inherit;white-space:nowrap}
+.wahl__reihe a span{font-weight:600;opacity:.6}
+.wahl__reihe a.an,.wahl__reihe a:hover{background:var(--espresso);color:var(--hell)}
+.wahl__zeile{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:.92rem}
+.wahl__zeile label{font:700 .78rem/1.2 var(--sans);letter-spacing:.05em;text-transform:uppercase}
+.wahl__zeile select{font:600 .92rem/1.2 var(--sans);padding:8px 14px;border:var(--linie) solid var(--espresso);border-radius:999px;background:var(--hell);color:inherit;max-width:100%}
+#wahl-zahl{opacity:.75}
+.kat__leer{padding:0 var(--rand) clamp(60px,10vh,120px);font-size:1.1rem}
+.kat__teil[data-teil]:not(.kat__wissen) .kat__titel{border-top:0;padding-top:0}
+@media(max-width:700px){.kat__wahl{padding-block:10px;gap:8px}.wahl__reihe{position:relative}.wahl__zeile{flex-wrap:nowrap}.wahl__zeile label{display:none}.wahl__zeile select{flex:1;min-width:0;padding-block:6px}#wahl-zahl{white-space:nowrap}.wahl__reihe a{padding:7px 13px}.wahl__reihe{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--rand));padding:0 var(--rand) 2px;scrollbar-width:none}.wahl__reihe::-webkit-scrollbar{display:none}.kat__teil,.kat .ware{scroll-margin-top:125px}}
 .nurdruck{display:none}
 @media print{
   .tupfer.kurz li:nth-child(n+4):not(.mehr){display:inline-flex}.tupfer .mehr{display:none!important}
@@ -291,7 +308,16 @@ em.t{font-style:italic;color:var(--terra)}
   .kat .kopf{border:0;margin:0;padding:0 0 6mm}
   .kat__auftakt{padding:0 0 8mm}.kat__auftakt .laut{font-size:30pt}
   .kat__teil{padding:0 0 8mm}.kat__titel{font-size:18pt;break-after:avoid}
-  .waren{grid-template-columns:minmax(0,1fr);gap:5mm}.ware{grid-template-columns:42mm minmax(0,1fr)}
+  .waren{grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm;margin-bottom:0}.ware{grid-template-columns:27mm minmax(0,1fr);gap:4mm;padding:3mm;border-width:1px}
+  .ware[hidden]{display:grid!important}.kat__teil[hidden]{display:block!important}.kat__leer{display:none!important}
+  .ware__bild{padding:1.5mm}.ware__text{gap:1.6mm;font-size:8.5pt}.ware__text .mittel{font-size:11.5pt}.ware__text .klein{font-size:6.8pt}
+  .preis{font-size:11pt}.tupfer{gap:1mm}.tupfer li{font-size:6.6pt;padding:.4mm 2mm .4mm 1mm;gap:1.2mm}.tupfer i{width:2.6mm;height:2.6mm}
+  .kat__wahl{position:static;border:0;padding:0 0 4mm;margin:0}.wahl__inhalt{display:block}.wahl__zeile{display:none}
+  .wahl__reihe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5mm 10mm;overflow:visible;margin:0;padding:0}
+  .wahl__reihe a{border:0;border-bottom:1px solid rgba(43,18,14,.3);border-radius:0;padding:1.5mm 0;justify-content:space-between;background:none!important;color:var(--espresso)!important;font-size:10.5pt}
+  .wahl__reihe a:first-child{display:none}
+  .kat__teil[data-teil]{break-before:page}.kat__titel{display:flex;justify-content:space-between;align-items:baseline;gap:6mm;padding-top:0;border:0}
+  .hoch{display:inline;font:700 8pt/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--espresso);text-decoration:none}
   .saetze{grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm}
   .satzkarte a{text-decoration:none}
 }
