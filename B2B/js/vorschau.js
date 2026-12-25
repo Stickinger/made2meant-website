@@ -30,6 +30,30 @@
   let seite = 'vorne', wahl = 'logo', hintenBesucht = false, artikel = [], akt = null, rohBild = null, rohName = '', quellBild = null;
   const foto = { vorne: null, hinten: null }, letzteB = { logo: 0, text: 0 }; let warte = 0, schemaArt = '';
 
+  // 3D-Ansicht (nur Caps): allgemeines Kappenmodell, wird erst beim Öffnen geladen
+  const KAPPEN = ['cb653', 'cb655', 'mb022'], kn3 = $('vs-3dknopf'), c3 = $('vs-3d'), tipp3 = $('vs-3dtipp');
+  let drei = null, in3d = false, warte3 = 0;
+  const istKappe = () => !!akt && KAPPEN.includes(akt.id);
+  function stoffFarbe(b) {
+    const c = leinwand(b, 160), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let z = 0, r = 0, g = 0, bl = 0;
+    for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 200 || Math.min(d[i], d[i + 1], d[i + 2]) > 236) continue; z++; r += d[i]; g += d[i + 1]; bl += d[i + 2]; }
+    return z ? [Math.round(r / z), Math.round(g / z), Math.round(bl / z)] : [205, 205, 205];
+  }
+  function male3d() {
+    if (!in3d || !drei || !foto.vorne) return;
+    const motive = ['logo', 'text'].map(el => { const q = quelle('vorne', el); if (!q) return null; const p = S.vorne[el]; return { bild: stick.checked ? sticke(q, Math.min(1000, 1200 * p.b * 1.2)) : (q.getContext ? q : leinwand(q, 1000)), x: p.x, y: p.y + (el === 'text' && quelle('vorne', 'logo') ? .02 : 0), b: p.b }; }).filter(Boolean);
+    if (motive.length) { const bx = motive[0].x, by = motive[0].y; motive.forEach(m => { m.x = .5 + (m.x - bx); m.y = .5 + (m.y - by); }); }   // auf der Kappe vorn mittig, Abstand Logo/Text bleibt
+    drei.setze(stoffFarbe(foto.vorne), motive);
+  }
+  async function zeig3d(an) {
+    in3d = an && istKappe(); buehne.classList.toggle('in3d', in3d); c3.hidden = !in3d; tipp3.hidden = !in3d; kn3.setAttribute('aria-pressed', String(in3d));
+    if (!in3d) return setz();
+    if (seite !== 'vorne') zeigSeite('vorne');
+    try { if (!drei) drei = (await import('/js/kappe3d.js')).start(c3); drei.passe(); drei.nachVorn(); male3d(); setz(); }
+    catch (e) { in3d = false; buehne.classList.remove('in3d'); c3.hidden = true; tipp3.hidden = true; kn3.setAttribute('aria-pressed', 'false'); sag(EN ? 'The 3D view could not be started on this device.' : 'Die 3D-Ansicht konnte auf diesem Gerät nicht gestartet werden.', true); setz(); }
+  }
+  kn3.addEventListener('click', () => zeig3d(!in3d));
+
   const sag = (t, fehler) => { meldung.textContent = t || ''; meldung.classList.toggle('fehler', !!fehler); };
   const name = a => EN ? a.name_en : a.name;
   const grenze = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -70,10 +94,20 @@
     x.putImageData(bild, 0, 0); return c;
   }
 
+  // Leeren Rand um das Motiv wegschneiden, damit Rahmen und Größe zum sichtbaren Logo passen
+  function stutze(q) {
+    const c = q.getContext ? q : leinwand(q, 1400), W = c.width, H = c.height, d = c.getContext('2d').getImageData(0, 0, W, H).data;
+    let l = W, r = -1, o = H, u = -1;
+    for (let y = 0; y < H; y++) for (let px = 0; px < W; px++) if (d[(y * W + px) * 4 + 3] > 12) { if (px < l) l = px; if (px > r) r = px; if (y < o) o = y; if (y > u) u = y; }
+    if (r < 0) return q;
+    if (l < 3 && o < 3 && r > W - 4 && u > H - 4) return q;
+    const z = document.createElement('canvas'); z.width = r - l + 1; z.height = u - o + 1; z.getContext('2d').drawImage(c, l, o, z.width, z.height, 0, 0, z.width, z.height); return z;
+  }
+
   // ---- Stick-Look: wird im Browser berechnet (Fadenlinien, Stichrichtung je Farbe, Glanz, leichte Erhebung) ----
   const WINKEL = [-.6, .6, 1.35, .15, -1.1, .95, -.25, 1.6, .4, -.85, 1.15, -.05];
   function sticke(b, breite) {
-    const [bw, bh] = gr(b), W = Math.max(40, Math.min(1400, Math.round(breite))), H = Math.max(1, Math.round(W * bh / bw));
+    const [bw, bh] = gr(b), W = Math.max(40, Math.min(1600, Math.round(breite))), H = Math.max(1, Math.round(W * bh / bw));
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, W, H);
     const bild = x.getImageData(0, 0, W, H), d = bild.data, n = W * H;
@@ -88,20 +122,33 @@
       return garn.length >= 12;
     });
     if (!garn.length) return c;
-    const nr = new Int8Array(n).fill(-1);
-    for (let i = 0; i < n; i++) { const a = i * 4; if (d[a + 3] < 128) continue; let best = 0, bd = 1e9; for (let g = 0; g < garn.length; g++) { const q = garn[g], dd = (q[0] - d[a]) ** 2 + (q[1] - d[a + 1]) ** 2 + (q[2] - d[a + 2]) ** 2; if (dd < bd) { bd = dd; best = g; } } nr[i] = best; }
-    const fad = Math.min(6, Math.max(2.6, W / 42)), lang = fad * 7, cs = WINKEL.map(Math.cos), sn = WINKEL.map(Math.sin);
-    const da = (px, py) => px >= 0 && py >= 0 && px < W && py < H && nr[py * W + px] >= 0;
+    const nr = new Int8Array(n).fill(-1), al = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const a = i * 4; al[i] = d[a + 3] / 255; if (d[a + 3] < 10) continue; let best = 0, bd = 1e9; for (let g = 0; g < garn.length; g++) { const q = garn[g], dd = (q[0] - d[a]) ** 2 + (q[1] - d[a + 1]) ** 2 + (q[2] - d[a + 2]) ** 2; if (dd < bd) { bd = dd; best = g; } } nr[i] = best; }
+    // Stichrichtung: quer zur Linie (wie Satinstich). Dafür wird die Richtung der Kanten in der Umgebung gemittelt.
+    const jxx = new Float32Array(n), jxy = new Float32Array(n), jyy = new Float32Array(n);
+    for (let y = 1; y < H - 1; y++) for (let px = 1; px < W - 1; px++) {
+      const i = y * W + px, gx = al[i + 1] - al[i - 1] + .5 * (al[i + 1 - W] - al[i - 1 - W] + al[i + 1 + W] - al[i - 1 + W]), gy = al[i + W] - al[i - W] + .5 * (al[i + W - 1] - al[i - W - 1] + al[i + W + 1] - al[i - W + 1]);
+      jxx[i] = gx * gx; jxy[i] = gx * gy; jyy[i] = gy * gy;
+    }
+    const r = Math.max(3, Math.round(W / 50)), zw = new Float32Array(n);
+    const weich = f => {            // Mittelwert über ein Quadrat, in zwei Durchgängen
+      for (let y = 0; y < H; y++) { let sum = 0; const o = y * W; for (let px = -r; px < W; px++) { if (px + r < W) sum += f[o + px + r]; if (px - r - 1 >= 0) sum -= f[o + px - r - 1]; if (px >= 0) zw[o + px] = sum; } }
+      for (let px = 0; px < W; px++) { let sum = 0; for (let y = -r; y < H; y++) { if (y + r < H) sum += zw[(y + r) * W + px]; if (y - r - 1 >= 0) sum -= zw[(y - r - 1) * W + px]; if (y >= 0) f[y * W + px] = sum; } }
+    };
+    weich(jxx); weich(jxy); weich(jyy);
+    const fad = Math.min(5, Math.max(2.6, W / 85));
     for (let y = 0; y < H; y++) for (let px = 0; px < W; px++) {
       const i = y * W + px, a = i * 4, k = nr[i];
       if (k < 0) { d[a + 3] = 0; continue; }
-      const w = k % WINKEL.length, u = px * cs[w] + y * sn[w], v = (y * cs[w] - px * sn[w]) / fad, reihe = Math.floor(v), rund = Math.sin(Math.PI * (v - reihe));
-      const t = (((u + reihe * lang * .37) % lang) + lang) % lang / lang;
-      let f = (.7 + .38 * rund) * (.9 + .12 * Math.sin(Math.PI * t)) * (.96 + .08 * ((((px * 73856093) ^ (y * 19349663)) >>> 0) % 1000) / 1000);
-      if ((px + 1 < W && nr[i + 1] >= 0 && nr[i + 1] !== k) || (y + 1 < H && nr[i + W] >= 0 && nr[i + W] !== k)) f *= .7;      // Naht zwischen zwei Farben
-      f *= 1 + .22 * ((da(px - 2, y - 2) ? 0 : 1) - (da(px + 2, y + 2) ? 0 : 1));                                              // Licht von links oben
-      const glanz = Math.max(0, rund - .82) * 110, g = garn[k], hell = (g[0] + g[1] + g[2]) / 3 > 225 ? .9 : 1;                // sehr helles Garn leicht abdunkeln, damit man die Fäden sieht
-      d[a] = Math.min(255, g[0] * f * hell + glanz); d[a + 1] = Math.min(255, g[1] * f * hell + glanz); d[a + 2] = Math.min(255, g[2] * f * hell + glanz); d[a + 3] = 255;
+      const kraft = jxx[i] + jyy[i];
+      const w = kraft > .6 ? .5 * Math.atan2(2 * jxy[i], jxx[i] - jyy[i]) : WINKEL[k % WINKEL.length];      // Fäden laufen in Richtung w
+      const v = (y * Math.cos(w) - px * Math.sin(w)) / fad, rund = Math.sin(Math.PI * (v - Math.floor(v)));
+      let f = (.6 + .46 * Math.pow(rund, .8)) * (.97 + .06 * ((((px * 73856093) ^ (y * 19349663)) >>> 0) % 1000) / 1000);
+      if ((px + 1 < W && nr[i + 1] >= 0 && nr[i + 1] !== k && al[i + 1] > .5) || (y + 1 < H && nr[i + W] >= 0 && nr[i + W] !== k && al[i + W] > .5)) f *= .82;   // Naht zwischen zwei Farben
+      const oben = px > 1 && y > 1 ? al[i - 2 * W - 2] : 0, unten = px < W - 2 && y < H - 2 ? al[i + 2 * W + 2] : 0;
+      f *= 1 + .07 * (1 - oben) - .16 * (1 - unten);                                                          // leichte Wölbung: oben links heller, unten rechts dunkler
+      const g = garn[k], glanz = Math.max(0, rund - .8) * 75;
+      d[a] = Math.min(255, g[0] * f + glanz * (.4 + g[0] / 255)); d[a + 1] = Math.min(255, g[1] * f + glanz * (.4 + g[1] / 255)); d[a + 2] = Math.min(255, g[2] * f + glanz * (.4 + g[2] / 255));
     }
     x.putImageData(bild, 0, 0); return c;
   }
@@ -165,10 +212,11 @@
       k.setAttribute('aria-pressed', String(k.dataset.platz === S[seite][wahl].platz));
       if (k.dataset.platz === 'brust') k.textContent = flach() ? (EN ? 'Corner' : 'Ecke') : (EN ? ['Left chest', 'Neck'] : ['Brust links', 'Nacken'])[seite === 'hinten' ? 1 : 0];
     });
-    document.querySelectorAll('[data-seite]').forEach(k => k.setAttribute('aria-pressed', String(k.dataset.seite === seite)));
+    document.querySelectorAll('[data-seite]').forEach(k => { k.setAttribute('aria-pressed', String(k.dataset.seite === seite && !in3d)); if (k.dataset.seite === 'vorne') k.textContent = flach() ? (EN ? 'Photo' : 'Foto') : SEITENNAME.vorne; if (k.dataset.seite === 'hinten') k.hidden = flach(); });
+    if (in3d) { clearTimeout(warte3); warte3 = setTimeout(male3d, 120); }
     document.querySelectorAll('[data-wahl]').forEach(k => { k.setAttribute('aria-pressed', String(k.dataset.wahl === wahl)); k.disabled = !quelle(seite, k.dataset.wahl); });
     logoAn.checked = S[seite].logo.an; logoAn.disabled = !quellBild;
-    hinweis.hidden = belegt(seite); if (!hinweis.hidden) hinweis.textContent = quellBild ? (EN ? 'Nothing on this side yet' : 'Auf dieser Seite ist noch nichts') : (EN ? 'Drop your logo here' : 'Logo hierher ziehen');
+    hinweis.hidden = belegt(seite) || in3d; if (!hinweis.hidden) hinweis.textContent = quellBild ? (EN ? 'Nothing on this side yet' : 'Auf dieser Seite ist noch nichts') : (EN ? 'Drop your logo here' : 'Logo hierher ziehen');
     buehne.classList.toggle('leer', !rohBild);
     speichern.disabled = !irgendwas;
     schema.hidden = !(seite === 'hinten' && schemaArt);
@@ -202,14 +250,14 @@
     zeile.textContent = a.marke + ' · ' + a.nr + ' · ' + name(a);
     alle.value = a.id;
     auswahl.querySelectorAll('button').forEach(k => k.setAttribute('aria-pressed', String(k.dataset.id === a.id)));
-    seitenBox.hidden = flach();
+    seitenBox.hidden = flach() && !istKappe(); kn3.hidden = !istKappe(); if (in3d && !istKappe()) zeig3d(false);
     ['vorne', 'hinten'].forEach(s => ['logo', 'text'].forEach(el => {
       const z = S[s][el];
       if (s === 'vorne' && z.platz !== 'frei') z.platz = flach() ? 'mitte' : (z.platz === 'mitte' && z.auto ? 'brust' : z.platz);
       if (s === 'vorne') z.auto = flach();
       if (z.platz !== 'frei') nimmPlatz(z.platz, el, s);
     }));
-    try { foto.vorne = await bildAus('/assets/katalog/' + a.id + '.webp'); } catch (e) { return sag(EN ? 'The product photo could not be loaded.' : 'Das Produktfoto konnte nicht geladen werden.', true); }
+    try { foto.vorne = await bildAus('/assets/katalog/' + (a.gross ? 'gross/' : '') + a.id + '.webp'); } catch (e) { return sag(EN ? 'The product photo could not be loaded.' : 'Das Produktfoto konnte nicht geladen werden.', true); }
     if (akt !== a) return;
     if (!flach()) {
       if (a.rueck) { try { foto.hinten = await bildAus('/assets/katalog/rueck/' + a.id + '.webp'); } catch (e) {} }
@@ -223,7 +271,7 @@
   function zeigLogo() {
     if (!rohBild) return;
     try {
-      quellBild = hg.checked ? freistellen(rohBild, +hgStark.value, hgInnen.checked) : rohBild;
+      quellBild = stutze(hg.checked ? freistellen(rohBild, +hgStark.value, hgInnen.checked) : rohBild);
       hgMehr.hidden = !hg.checked; wahl = 'logo'; zeichne();
     } catch (e) { sag(EN ? 'This image could not be read.' : 'Dieses Bild konnte nicht gelesen werden.', true); }
   }
@@ -299,7 +347,7 @@
   groesse.addEventListener('input', () => { S[seite][wahl].b = grenze(groesse.value / 100, .05, .7); setz(); });
   document.querySelectorAll('[data-platz]').forEach(k => k.addEventListener('click', () => { nimmPlatz(k.dataset.platz); setz(); zeigNah(); }));
   document.querySelectorAll('[data-wahl]').forEach(k => k.addEventListener('click', () => { wahl = k.dataset.wahl; setz(); zeigNah(); }));
-  document.querySelectorAll('[data-seite]').forEach(k => k.addEventListener('click', () => zeigSeite(k.dataset.seite)));
+  document.querySelectorAll('[data-seite]').forEach(k => k.addEventListener('click', () => { if (in3d) zeig3d(false); zeigSeite(k.dataset.seite); }));
 
   // Nahansicht: das gewählte Motiv groß auf der Stofffarbe, die an dieser Stelle im Foto liegt
   function zeigNah() {
@@ -315,7 +363,7 @@
     } catch (e) {}
     x.fillStyle = farbe; x.fillRect(0, 0, B, H);
     const [qw, qh] = gr(q), v = qh / qw, lb = Math.min(B * .78, H * .7 / v), lh = lb * v;
-    x.save(); if (stick.checked) { x.shadowColor = 'rgba(0,0,0,.42)'; x.shadowBlur = 5; x.shadowOffsetY = 3; }
+    x.save(); if (stick.checked) { x.shadowColor = 'rgba(0,0,0,.42)'; x.shadowBlur = 8; x.shadowOffsetY = 4; }
     x.drawImage(stick.checked ? sticke(q, lb) : q, (B - lb) / 2, (H - lh) / 2, lb, lh); x.restore();
     nah.hidden = false;
   }

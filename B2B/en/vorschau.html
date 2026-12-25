@@ -27,11 +27,13 @@
   </section>
   <section class="vs__werk" aria-label="Logo preview">
     <div class="vs__links">
-      <div class="vs__seiten" id="vs-seiten"><button type="button" data-seite="vorne" aria-pressed="true">Front</button><button type="button" data-seite="hinten" aria-pressed="false">Back</button></div>
+      <div class="vs__seiten" id="vs-seiten"><button type="button" data-seite="vorne" aria-pressed="true">Front</button><button type="button" data-seite="hinten" aria-pressed="false">Back</button><button type="button" id="vs-3dknopf" aria-pressed="false" hidden>3D view</button></div>
       <div class="vs__buehne leer" id="vs-buehne">
         <img id="vs-textil" alt="" width="800" height="1000">
         <img id="vs-logo" class="vs__motiv" alt="Your logo – move it with mouse, finger or arrow keys" hidden draggable="false" tabindex="0">
         <img id="vs-text" class="vs__motiv" alt="Your text – move it with mouse, finger or arrow keys" hidden draggable="false" tabindex="0">
+        <canvas id="vs-3d" tabindex="0" aria-label="3D view of a cap – drag to rotate" hidden></canvas>
+        <p class="vs__hinweis" id="vs-3dtipp" hidden>Drag to rotate</p>
         <p class="vs__hinweis" id="vs-hinweis">Drop your logo here</p>
       </div>
       <p class="vs__schema" id="vs-schema" hidden></p>
@@ -73,7 +75,7 @@
         <label class="vs__feld" for="vs-groesse">Size</label>
         <input type="range" id="vs-groesse" min="5" max="70" value="13">
         <p class="vs__tipp">You can move logo and text with your mouse or finger.</p>
-        <figure class="vs__nah" id="vs-nah" hidden><canvas width="900" height="520"></canvas><figcaption>Close-up – roughly how it looks embroidered</figcaption></figure>
+        <figure class="vs__nah" id="vs-nah" hidden><canvas width="1500" height="860"></canvas><figcaption>Close-up – roughly how it looks embroidered</figcaption></figure>
       </div>
       <div class="vs__schritt">
         <p class="vs__knoepfe"><a class="knopf knopf--voll" id="vs-anfrage" href="/en/#anfrage">Enquire with this preview <i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><button class="knopf" type="button" id="vs-speichern" disabled>Save preview as image <i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button></p>

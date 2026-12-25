@@ -314,7 +314,9 @@ em.t{font-style:italic;color:var(--terra)}
 .vs .kat__auftakt{padding-block:clamp(28px,5vh,56px) clamp(22px,4vh,40px);gap:14px}.vs .kat__auftakt .laut{font-size:clamp(1.8rem,3.6vw,3.2rem)}
 .vs__werk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,64px);align-items:start;padding:0 var(--rand) clamp(60px,10vh,120px)}
 .vs__links{position:sticky;top:16px;display:grid;gap:10px;justify-items:center}
-.vs__seiten{display:flex;gap:8px}.vs__seiten[hidden]{display:none}
+.vs__seiten{display:flex;gap:8px}
+#vs-3d{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline-offset:-6px}#vs-3d:active{cursor:grabbing}#vs-3d[hidden],.vs__seiten button[hidden]{display:none}
+.vs__buehne.in3d #vs-textil,.vs__buehne.in3d .vs__motiv{visibility:hidden}.vs__buehne.in3d{background:linear-gradient(#fff,#f1eee6);cursor:default}.vs__seiten[hidden]{display:none}
 .vs__schema{font-size:.86rem;opacity:.8;text-align:center;max-width:34em}.vs__schema[hidden]{display:none}
 .vs__buehne{position:relative;width:min(100%,calc((100svh - 130px)*.8));aspect-ratio:4/5;margin-inline:auto;background:#fff;border:var(--linie) solid var(--espresso);border-radius:var(--rund) var(--rund) var(--rund) 0;overflow:hidden}
 .vs__buehne.ziel{outline:4px dashed var(--terra);outline-offset:-12px}

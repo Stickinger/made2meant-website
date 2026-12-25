@@ -27,11 +27,13 @@
   </section>
   <section class="vs__werk" aria-label="Logo-Vorschau">
     <div class="vs__links">
-      <div class="vs__seiten" id="vs-seiten"><button type="button" data-seite="vorne" aria-pressed="true">Vorderseite</button><button type="button" data-seite="hinten" aria-pressed="false">Rückseite</button></div>
+      <div class="vs__seiten" id="vs-seiten"><button type="button" data-seite="vorne" aria-pressed="true">Vorderseite</button><button type="button" data-seite="hinten" aria-pressed="false">Rückseite</button><button type="button" id="vs-3dknopf" aria-pressed="false" hidden>3D-Ansicht</button></div>
       <div class="vs__buehne leer" id="vs-buehne">
         <img id="vs-textil" alt="" width="800" height="1000">
         <img id="vs-logo" class="vs__motiv" alt="Dein Logo – mit Maus, Finger oder Pfeiltasten verschieben" hidden draggable="false" tabindex="0">
         <img id="vs-text" class="vs__motiv" alt="Dein Text – mit Maus, Finger oder Pfeiltasten verschieben" hidden draggable="false" tabindex="0">
+        <canvas id="vs-3d" tabindex="0" aria-label="3D-Ansicht einer Kappe – zum Drehen ziehen" hidden></canvas>
+        <p class="vs__hinweis" id="vs-3dtipp" hidden>Zum Drehen ziehen</p>
         <p class="vs__hinweis" id="vs-hinweis">Logo hierher ziehen</p>
       </div>
       <p class="vs__schema" id="vs-schema" hidden></p>
@@ -73,7 +75,7 @@
         <label class="vs__feld" for="vs-groesse">Größe</label>
         <input type="range" id="vs-groesse" min="5" max="70" value="13">
         <p class="vs__tipp">Logo und Text kannst du mit der Maus oder dem Finger verschieben.</p>
-        <figure class="vs__nah" id="vs-nah" hidden><canvas width="900" height="520"></canvas><figcaption>Nahansicht – so ungefähr sieht es gestickt aus</figcaption></figure>
+        <figure class="vs__nah" id="vs-nah" hidden><canvas width="1500" height="860"></canvas><figcaption>Nahansicht – so ungefähr sieht es gestickt aus</figcaption></figure>
       </div>
       <div class="vs__schritt">
         <p class="vs__knoepfe"><a class="knopf knopf--voll" id="vs-anfrage" href="/#anfrage">Mit dieser Vorschau anfragen <i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><button class="knopf" type="button" id="vs-speichern" disabled>Vorschau als Bild speichern <i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button></p>
