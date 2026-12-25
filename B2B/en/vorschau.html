@@ -23,40 +23,61 @@
   <section class="kat__auftakt">
     <p class="marke">Logo preview</p>
     <h1 class="laut">See your logo on the garment</h1>
-    <p class="fliess">Drop your logo or image onto the garment, move it into place and send your enquiry. Your image stays on your device until you send the enquiry – then it reaches us as an attachment.</p>
+    <p class="fliess">Drop your logo onto the garment, add text, turn it to the back and send your enquiry. Your image stays on your device until you send the enquiry – then it reaches us as an attachment.</p>
   </section>
   <section class="vs__werk" aria-label="Logo preview">
-    <div class="vs__buehne" id="vs-buehne">
-      <img id="vs-textil" alt="" width="800" height="1000">
-      <img id="vs-logo" alt="Your logo – move it with mouse, finger or arrow keys" hidden draggable="false" tabindex="0">
-      <p class="vs__hinweis" id="vs-hinweis">Drop your logo here</p>
+    <div class="vs__links">
+      <div class="vs__seiten" id="vs-seiten"><button type="button" data-seite="vorne" aria-pressed="true">Front</button><button type="button" data-seite="hinten" aria-pressed="false">Back</button></div>
+      <div class="vs__buehne leer" id="vs-buehne">
+        <img id="vs-textil" alt="" width="800" height="1000">
+        <img id="vs-logo" class="vs__motiv" alt="Your logo – move it with mouse, finger or arrow keys" hidden draggable="false" tabindex="0">
+        <img id="vs-text" class="vs__motiv" alt="Your text – move it with mouse, finger or arrow keys" hidden draggable="false" tabindex="0">
+        <p class="vs__hinweis" id="vs-hinweis">Drop your logo here</p>
+      </div>
+      <p class="vs__schema" id="vs-schema" hidden></p>
     </div>
     <div class="vs__seite">
       <div class="vs__schritt">
         <h2 class="klein">1 · Your logo</h2>
         <label class="vs__ablage" id="vs-ablage"><input type="file" id="vs-datei" accept="image/png,image/jpeg,image/webp,image/svg+xml"><b>Drop your image here</b><span>or choose a file · PNG, JPG, SVG or WebP</span></label>
-        <label class="vs__haken"><input type="checkbox" id="vs-weiss"> Hide white background</label>
+        <label class="vs__haken"><input type="checkbox" id="vs-hg"> Remove background</label>
+        <div class="vs__mehr" id="vs-hgmehr" hidden>
+          <label class="vs__feld" for="vs-hgstark">How much to remove</label>
+          <input type="range" id="vs-hgstark" min="5" max="140" value="40">
+          <label class="vs__haken"><input type="checkbox" id="vs-hginnen" checked> Also remove inside (e.g. within letters)</label>
+        </div>
+        <label class="vs__haken"><input type="checkbox" id="vs-logoan" checked disabled> Show logo on this side</label>
         <label class="vs__haken"><input type="checkbox" id="vs-stick" checked> Show embroidered look</label>
         <p class="vs__meldung" id="vs-meldung" role="status"></p>
       </div>
       <div class="vs__schritt">
-        <h2 class="klein">2 · Garment</h2>
+        <h2 class="klein">2 · Add text (optional)</h2>
+        <input type="text" id="vs-txt" maxlength="40" placeholder="e.g. company name or first name" aria-label="Text for this side">
+        <div class="vs__textwahl">
+          <ul class="vs__farben" id="vs-farben" aria-label="Thread colour"></ul>
+          <label class="vs__eigen">Own colour <input type="color" id="vs-txtfarbe" value="#ffffff"></label>
+          <select id="vs-txtschrift" aria-label="Typeface"><option value="nunito">Sans-serif</option><option value="serif">Serif</option></select>
+        </div>
+      </div>
+      <div class="vs__schritt">
+        <h2 class="klein">3 · Garment</h2>
         <ul class="vs__auswahl" id="vs-auswahl"></ul>
         <label class="vs__feld" for="vs-alle">All items from the catalogue</label>
         <select id="vs-alle"></select>
         <p class="vs__artikel" id="vs-artikel"></p>
       </div>
       <div class="vs__schritt">
-        <h2 class="klein">3 · Position and size</h2>
+        <h2 class="klein">4 · Position and size</h2>
+        <div class="vs__platz vs__platz--wahl"><button type="button" data-wahl="logo" aria-pressed="true">Logo</button><button type="button" data-wahl="text" aria-pressed="false" disabled>Text</button></div>
         <div class="vs__platz"><button type="button" data-platz="brust">Left chest</button><button type="button" data-platz="mitte">Centre</button><button type="button" data-platz="gross">Large</button></div>
         <label class="vs__feld" for="vs-groesse">Size</label>
         <input type="range" id="vs-groesse" min="5" max="70" value="13">
-        <p class="vs__tipp">You can move the logo with your mouse or finger.</p>
-        <figure class="vs__nah" id="vs-nah" hidden><canvas width="900" height="520"></canvas><figcaption>Close-up – roughly how your logo looks embroidered</figcaption></figure>
+        <p class="vs__tipp">You can move logo and text with your mouse or finger.</p>
+        <figure class="vs__nah" id="vs-nah" hidden><canvas width="900" height="520"></canvas><figcaption>Close-up – roughly how it looks embroidered</figcaption></figure>
       </div>
       <div class="vs__schritt">
         <p class="vs__knoepfe"><a class="knopf knopf--voll" id="vs-anfrage" href="/en/#anfrage">Enquire with this preview <i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a><button class="knopf" type="button" id="vs-speichern" disabled>Save preview as image <i><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button></p>
-        <small>The embroidered look is computed on screen and shows the direction, not every stitch. Very fine details and gradients are simplified in real embroidery. We agree size, position and thread colours with you. Your logo and the preview image are attached to your enquiry; you can see this in the form and remove it there.</small>
+        <small>The embroidered look is computed on screen and shows the direction, not every stitch. Very fine details and gradients are simplified in real embroidery. We agree size, position, typeface and thread colours with you. Your logo and the preview image are attached to your enquiry; you can see this in the form and remove it there.</small>
       </div>
     </div>
   </section>

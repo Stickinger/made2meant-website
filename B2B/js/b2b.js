@@ -142,7 +142,8 @@
   const SPEICHER = 'm2m-vorschau', logoFeld = $('#f-logo'), anhangZeile = $('#f-anhang'), BILDARTEN = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
   let ausVorschau = null;
   try { ausVorschau = JSON.parse(sessionStorage.getItem(SPEICHER) || 'null'); } catch (_) {}
-  if (!ausVorschau || !ausVorschau.logo || !ausVorschau.logo.data) ausVorschau = null;
+  if (!ausVorschau || !((ausVorschau.logo && ausVorschau.logo.data) || (ausVorschau.bild && ausVorschau.bild.data))) ausVorschau = null;
+  if (ausVorschau && typeof ausVorschau.notiz === 'string' && ausVorschau.notiz) { const t = $('#f-text'); if (t && !t.value.includes(ausVorschau.notiz.split('\n')[0])) t.value = t.value.replace(/^Logo(-Platz aus der Vorschau| position from the preview): .*\n?/m, '') + ausVorschau.notiz.slice(0, 600); }
   const vergiss = () => { ausVorschau = null; try { sessionStorage.removeItem(SPEICHER); } catch (_) {} zeigAnhang(); };
   function zeigAnhang(fehler) {
     if (!anhangZeile) return;
@@ -150,7 +151,8 @@
     anhangZeile.textContent = ''; anhangZeile.classList.toggle('fehler', !!fehler);
     if (fehler) anhangZeile.textContent = fehler;
     else if (ausVorschau) {
-      anhangZeile.textContent = (f ? (EN ? 'Attached: your file and the preview image. ' : 'Wird angehängt: deine Datei und das Vorschaubild. ') : (EN ? 'Attached from the preview: your logo and the preview image. ' : 'Aus der Vorschau angehängt: dein Logo und das Vorschaubild. '));
+      const mitLogo = ausVorschau.logo && ausVorschau.logo.data;
+      anhangZeile.textContent = (f ? (EN ? 'Attached: your file and the preview image. ' : 'Wird angehängt: deine Datei und das Vorschaubild. ') : mitLogo ? (EN ? 'Attached from the preview: your logo and the preview image. ' : 'Aus der Vorschau angehängt: dein Logo und das Vorschaubild. ') : (EN ? 'Attached from the preview: the preview image. ' : 'Aus der Vorschau angehängt: das Vorschaubild. '));
       const k = document.createElement('button'); k.type = 'button'; k.textContent = EN ? 'Remove preview' : 'Vorschau entfernen'; k.addEventListener('click', vergiss); anhangZeile.appendChild(k);
     }
     anhangZeile.hidden = !anhangZeile.textContent;
@@ -177,7 +179,7 @@
   }
   async function anhaenge() {
     const aus = [], f = logoFeld && logoFeld.files[0];
-    if (f) aus.push(await dateiAnhang(f)); else if (ausVorschau) aus.push(ausVorschau.logo);
+    if (f) aus.push(await dateiAnhang(f)); else if (ausVorschau && ausVorschau.logo && ausVorschau.logo.data) aus.push(ausVorschau.logo);
     if (ausVorschau && ausVorschau.bild && ausVorschau.bild.data) aus.push(ausVorschau.bild);
     return aus;
   }
