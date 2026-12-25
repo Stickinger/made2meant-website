@@ -608,11 +608,11 @@
     <!-- Umschalter: welcher Bereich wird verwaltet? -->
     <div id="bereich-schalter" style="display:flex;gap:4px;margin:10px 12px 2px;padding:4px;background:rgba(255,255,255,0.07);border-radius:10px;">
       <button type="button" data-bereich="shop" onclick="setBereich('shop')" style="flex:1;border:0;border-radius:7px;padding:8px 4px;font:inherit;font-size:0.78rem;font-weight:700;cursor:pointer;background:#F2EDDC;color:#2B120E;">Tinkertraum</button>
-      <button type="button" data-bereich="b2b" onclick="setBereich('b2b')" style="flex:1;border:0;border-radius:7px;padding:8px 4px;font:inherit;font-size:0.78rem;font-weight:700;cursor:pointer;background:transparent;color:#F2EDDC;">Firmen-Website</button>
+      <button type="button" data-bereich="b2b" onclick="setBereich('b2b')" style="flex:1;border:0;border-radius:7px;padding:8px 4px;font:inherit;font-size:0.78rem;font-weight:700;cursor:pointer;background:transparent;color:#F2EDDC;">made2meant</button>
     </div>
 
     <nav class="admin-nav" id="nav-b2b" hidden>
-      <div class="admin-nav-section">Firmen-Website</div>
+      <div class="admin-nav-section">made2meant</div>
       <a href="#" onclick="b2bTeil('medien',this)"><span class="icon">🎬</span> Bilder &amp; Videos</a>
       <a href="#" onclick="b2bTeil('texte',this)"><span class="icon">✏️</span> Texte Deutsch</a>
       <a href="#" onclick="b2bTeil('texte_en',this)"><span class="icon">🌍</span> Texte Englisch</a>
@@ -1131,20 +1131,20 @@
 
       <!-- ══════════ FIRMEN-WEBSITE (B2B) ══════════ -->
       <div id="tab-b2b" class="tab-panel">
-        <div class="page-header"><h2 id="b2b-titel">Firmen-Website</h2></div>
+        <div class="page-header"><h2 id="b2b-titel">made2meant</h2></div>
         <div class="admin-card" style="max-width:860px;">
           <div class="admin-card__header">
-            <h3>Inhalte der Firmen-Website</h3>
-            <span style="font-size:0.75rem;color:var(--color-muted)">„Speichern“ sichert alle Reiter der Firmen-Website</span>
+            <h3>Inhalte von made2meant</h3>
+            <span style="font-size:0.75rem;color:var(--color-muted)">„Speichern“ sichert alle Reiter von made2meant</span>
           </div>
           <div class="admin-card__body">
             <p style="color:var(--color-muted); font-size:0.88rem; margin-bottom:18px;">
-              Hier änderst du die Inhalte der Firmen-Website (Stickerei für Firmen). Wo du nichts einträgst, bleibt der Standard der Seite stehen.
+              Hier änderst du die Inhalte von made2meant (Stickerei für Firmen). Wo du nichts einträgst, bleibt der Standard der Seite stehen.
               Geändert wird erst mit „Speichern“.
             </p>
             <div id="b2b-body"><p style="color:var(--color-muted);font-size:0.85rem;">Wird geladen …</p></div>
             <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:22px; border-top:1px solid var(--color-border); padding-top:16px;">
-              <button class="btn-sm btn-sm--primary" onclick="saveFx(this, () => saveB2b(), 'Firmen-Website gespeichert')">Speichern</button>
+              <button class="btn-sm btn-sm--primary" onclick="saveFx(this, () => saveB2b(), 'made2meant gespeichert')">Speichern</button>
               <span id="b2b-msg" style="font-size:0.85rem;"></span>
             </div>
           </div>
@@ -5158,10 +5158,10 @@ async function saveFaqAdmin() {
 
 // ══════════════════════════════════════════
 // FIRMEN-WEBSITE (B2B) – settings.site_images.b2b = { medien:{firma,tinkertraum,werkstatt}, texte:{…}, projekte:[{img,titel,text}], katalog:{by284:…} }
-// Liegt im selben Eintrag wie die Website-Bilder, weil nur der öffentlich lesbar ist. Die Firmen-Website lädt ihn über js/inhalt.js.
+// Liegt im selben Eintrag wie die Website-Bilder, weil nur der öffentlich lesbar ist. Die made2meant-Website lädt ihn über js/inhalt.js.
 // ══════════════════════════════════════════
 const B2B_MEDIEN = [['firma', 'Karte „Für Firmen“ (ganz oben links)'], ['tinkertraum', 'Karte „Tinkertraum“ (ganz oben rechts)'], ['werkstatt', 'Werkstatt']];
-const B2B_BILDER = [['beispiel1', 'Beispielbild 1 (unter dem Einleitungssatz)'], ['beispiel2', 'Beispielbild 2'], ['beispiel3', 'Beispielbild 3'], ['beispiel4', 'Beispielbild 4'], ['beispiel5', 'Beispielbild 5 (erst nach Weiterklicken sichtbar)'], ['beispiel6', 'Beispielbild 6'], ['beispiel7', 'Beispielbild 7'], ['beispiel8', 'Beispielbild 8']];
+const B2B_BILDER = [['beispiel9', 'Beispielbild ganz vorne (Tasche)'], ['beispiel1', 'Beispielbild 1 (unter dem Einleitungssatz)'], ['beispiel2', 'Beispielbild 2'], ['beispiel3', 'Beispielbild 3'], ['beispiel4', 'Beispielbild 4'], ['beispiel5', 'Beispielbild 5 (erst nach Weiterklicken sichtbar)'], ['beispiel6', 'Beispielbild 6'], ['beispiel7', 'Beispielbild 7'], ['beispiel8', 'Beispielbild 8']];
 const B2B_TEXTE = [["karte1_klein", "Karte Firmen: kleine Zeile", "Für Firmen. Ab 1 Stück."], ["karte1_titel", "Karte Firmen: Titel", "Dein Logo, gestickt"], ["karte2_klein", "Karte Tinkertraum: kleine Zeile", "Unsere Babymarke."], ["karte2_titel", "Karte Tinkertraum: Titel", "Tinkertraum"], ["satz_klein", "Einleitung: kleine Zeile", "Gestickt, nicht gedruckt"], ["satz_gross", "Einleitung: großer Satz", "Wir sticken dein Logo auf Arbeitskleidung, Handtücher und *Geschenke mit Namen.*"], ["satz_text", "Einleitung: Erklärtext", "Das Garn wird mit tausenden Stichen direkt in den Stoff gearbeitet. Deshalb löst sich nichts ab, bricht nichts und wäscht sich nichts aus. Gestickt wird in unserer eigenen Werkstatt in Möllersdorf, rund 20 Minuten südlich von Wien."], ["branchen_titel", "Branchen: Überschrift", "Für wen dürfen wir sticken? Wähl deine Branche – die Anfrage ist dann schon vorbereitet."], ["leistungen_titel", "Leistungen: Überschrift", "Vom Einzelstück bis zur vollen Montur: Wir sticken ab 1 Stück. Sag uns, was du brauchst – du bekommst ein eigenes Angebot."], ["katalog_titel", "Katalog: Überschrift", "Du hast noch kein Textil? Such dir eins aus – wir besticken es mit deinem Logo oder mit Namen."], ["werkstatt_titel", "Werkstatt: Überschrift", "Industrie-Maschinen. Und zwei Augen, die jedes Stück *ansehen.*"], ["projekte_titel", "Projekte: Überschrift", "Schau, für wen wir schon gestickt haben."], ["schluss_titel", "Anfrage: Überschrift", "Du hast eine Idee?"], ["schluss_text", "Anfrage: Text darunter", "Erzähl sie uns. Ein paar Zeilen reichen, wir melden uns per E-Mail mit einem Angebot."]];
 const B2B_KATALOG = [['by284','Fluffy Hoody'],['by289','Ladies Fluffy Hoody'],['by011','Heavy Hoody'],['bybb001','Basic Hoody'],['by286','Fluffy Sweatpants'],['by288','Fluffy Track Sweatpants'],['by291','Ladies Fluffy Sweatpants'],['by315','Kids Fluffy Hoody'],['by317','Kids Fluffy Sweatpants']];
 const B2B_TEXTE_EN = {karte1_klein:"For businesses. From 1 piece.",karte1_titel:"Your logo, embroidered",karte2_klein:"Our baby brand.",karte2_titel:"Tinkertraum",satz_klein:"Embroidered, not printed",satz_gross:"We embroider your logo on workwear, towels and *gifts with names.*",satz_text:"The thread is worked straight into the fabric with thousands of stitches. That is why nothing peels off, cracks or washes out. Everything is embroidered in our own workshop in Möllersdorf, about 20 minutes south of Vienna.",branchen_titel:"Who are we embroidering for? Pick your industry and the enquiry form is already set up for you.",leistungen_titel:"From a single piece to the full kit: we embroider from 1 piece. Tell us what you need and you get your own quote.",katalog_titel:"No textile yet? Pick one and we embroider it with your logo or with names.",werkstatt_titel:"Industrial machines. And two eyes that *check* every piece.",projekte_titel:"See who we have already embroidered for.",schluss_titel:"Got an idea?",schluss_text:"Tell us about it. A few lines are enough, and we reply by email with a quote."};
@@ -5169,7 +5169,7 @@ const B2B_TEILE = { medien: 'Bilder & Videos', texte: 'Texte Deutsch', texte_en:
 let b2b = { medien: {}, texte: {}, texte_en: {}, projekte: [], logos: [], katalog: {} };
 let b2bAktiv = 'medien', b2bGeladen = false;
 
-// Umschalter oben in der Seitenleiste: Tinkertraum (Shop) oder Firmen-Website
+// Umschalter oben in der Seitenleiste: Tinkertraum (Shop) oder made2meant
 function setBereich(b) {
   document.getElementById('nav-shop').hidden = b !== 'shop';
   document.getElementById('nav-b2b').hidden = b !== 'b2b';
@@ -5177,7 +5177,7 @@ function setBereich(b) {
   if (b === 'b2b') { b2bGeladen = false; b2bTeil('medien', document.querySelector('#nav-b2b a')); }
   else showTab('dashboard', document.querySelector('#nav-shop a'));
 }
-// Reiter innerhalb der Firmen-Website. Eingaben bleiben beim Wechseln erhalten, gespeichert wird erst mit „Speichern“.
+// Reiter innerhalb von made2meant. Eingaben bleiben beim Wechseln erhalten, gespeichert wird erst mit „Speichern“.
 function b2bTeil(teil, link) {
   b2bAktiv = teil;
   if (b2bGeladen && document.getElementById('tab-b2b').classList.contains('active')) {
@@ -5258,7 +5258,7 @@ function renderB2b() {
   h += kopf('Katalog-Fotos', 'katalog') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 6px">Eigenes Produktfoto je Textil (Hochformat, heller Hintergrund). Gilt für Startseite und Katalog-Seite, nicht für das PDF.</p>';
   h += B2B_KATALOG.map(([k, l]) => b2bSlot('katalog', k, l + ' (' + k.toUpperCase() + ')', b2b.katalog[k], 'image/*')).join('');
   document.getElementById('b2b-body').innerHTML = h + '</div>';
-  const titel = 'Firmen-Website · ' + (B2B_TEILE[b2bAktiv] || '');
+  const titel = 'made2meant · ' + (B2B_TEILE[b2bAktiv] || '');
   document.getElementById('b2b-titel').textContent = titel; document.getElementById('topbar-title').textContent = titel;
 }
 
@@ -5292,7 +5292,7 @@ async function saveB2b() {
   const value = { ...((cur && cur.value) || {}), b2b: wert };
   const { error } = await db.from('settings').upsert({ key: 'site_images', value, updated_at: new Date().toISOString() }, { onConflict: 'key' });
   if (error) return say('Fehler: ' + error.message);
-  return say('✓ Gespeichert – die Firmen-Website zeigt es jetzt.', true);
+  return say('✓ Gespeichert – die made2meant-Website zeigt es jetzt.', true);
 }
 
 async function loadHomeRecs() {
