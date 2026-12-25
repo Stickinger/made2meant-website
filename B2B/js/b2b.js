@@ -33,8 +33,9 @@
     const karte = $('li', reihe); reihe.scrollBy({ left: Number(b.dataset.richtung) * (karte.offsetWidth + 12), behavior: ruhig ? 'auto' : 'smooth' });
   }));
   // Aus dem Katalog: gewähltes Textil in die Anfrage übernehmen
+  const EN = document.documentElement.lang.startsWith('en');
   const artikel = new URLSearchParams(location.search).get('artikel');
-  if (artikel) { const t = $('#f-text'), th = $('#f-thema'); if (t && !t.value) t.value = 'Ich interessiere mich für: ' + artikel.slice(0, 120) + '\n'; if (th) th.value = 'Unsere eigenen Textilien besticken'; }
+  if (artikel) { const t = $('#f-text'), th = $('#f-thema'); if (t && !t.value) t.value = (EN ? 'I am interested in: ' : 'Ich interessiere mich für: ') + artikel.slice(0, 120) + '\n'; if (th) th.value = 'Logo auf euren Textilien'; }
   $$('[data-branche]').forEach(a => a.addEventListener('click', () => { const s = $('#f-branche'); if (s) s.value = a.dataset.branche; }));
   $$('[data-thema]').forEach(a => a.addEventListener('click', () => { const s = $('#f-thema'); if (s) s.value = a.dataset.thema; }));
 
@@ -140,20 +141,30 @@
     if (!form.checkValidity()) { form.reportValidity(); return; }
     const d = Object.fromEntries(new FormData(form).entries());
     Object.keys(d).forEach(k => d[k] = String(d[k]).trim());
-    d.topic = 'Firmenkunde' + (d.branche ? ' (' + d.branche + ')' : '') + ': ' + d.topic; delete d.branche; d.elapsed = Date.now() - offen;
-    knopf.disabled = true; schrift.textContent = 'Wird gesendet …'; meldung.textContent = '';
+    d.topic = 'Firmenkunde' + (EN ? ' [Englisch]' : '') + (d.branche ? ' (' + d.branche + ')' : '') + ': ' + d.topic; delete d.branche; d.elapsed = Date.now() - offen;
+    knopf.disabled = true; schrift.textContent = EN ? 'Sending …' : 'Wird gesendet …'; meldung.textContent = '';
     try {
       const r = await fetch(URL_ANFRAGE, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SCHLUESSEL, Authorization: 'Bearer ' + SCHLUESSEL }, body: JSON.stringify(d) });
       const a = await r.json().catch(() => ({}));
       if (!r.ok || a.error) throw new Error(a.error || 'Fehler');
-      form.reset(); schrift.textContent = 'Gesendet';
-      meldung.textContent = 'Danke, deine Anfrage ist bei uns angekommen. Wir melden uns per E-Mail.';
+      form.reset(); schrift.textContent = EN ? 'Sent' : 'Gesendet';
+      meldung.textContent = EN ? 'Thank you, your enquiry has reached us. We will reply by email.' : 'Danke, deine Anfrage ist bei uns angekommen. Wir melden uns per E-Mail.';
     } catch (_) {
       // Ersatzweg per E-Mail, damit keine Anfrage verloren geht
       const zeilen = ['Name: ' + d.name, d.company ? 'Firma: ' + d.company : null, 'E-Mail: ' + d.email, d.phone ? 'Telefon: ' + d.phone : null, 'Thema: ' + d.topic, d.quantity ? 'Stückzahl: ' + d.quantity : null, d.wish_date ? 'Wunschtermin: ' + d.wish_date : null, '', d.message].filter(z => z !== null);
       const post = 'mailto:office@made2meant.com?subject=' + encodeURIComponent('Anfrage: ' + d.topic) + '&body=' + encodeURIComponent(zeilen.join('\n'));
-      meldung.innerHTML = 'Das Senden hat gerade nicht funktioniert. Bitte schick uns die Anfrage per E-Mail: <a href="' + post + '">Anfrage per E-Mail senden</a>.';
-      knopf.disabled = false; schrift.textContent = 'Anfrage senden';
+      meldung.innerHTML = EN ? 'Sending did not work just now. Please send us your enquiry by email: <a href="' + post + '">Send enquiry by email</a>.' : 'Das Senden hat gerade nicht funktioniert. Bitte schick uns die Anfrage per E-Mail: <a href="' + post + '">Anfrage per E-Mail senden</a>.';
+      knopf.disabled = false; schrift.textContent = EN ? 'Send enquiry' : 'Anfrage senden';
     }
   });
+
+  // Beispielbilder: weiterklicken
+  const proben = $('#proben'), zurueck = $('#proben-zurueck'), weiter = $('#proben-weiter');
+  if (proben && zurueck && weiter) {
+    const stand = () => { zurueck.disabled = proben.scrollLeft < 4; weiter.disabled = proben.scrollLeft + proben.clientWidth > proben.scrollWidth - 4; };
+    const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const geh = r => proben.scrollBy({ left: r * (proben.clientWidth + parseFloat(getComputedStyle(proben).columnGap || 0)), behavior: ruhig ? 'auto' : 'smooth' });
+    zurueck.addEventListener('click', () => geh(-1)); weiter.addEventListener('click', () => geh(1));
+    proben.addEventListener('scroll', stand, { passive: true }); addEventListener('resize', stand); stand();
+  }
 })();

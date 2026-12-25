@@ -19,7 +19,7 @@
 
   function wende(b) {
     if (!b || typeof b !== 'object') return;
-    const texte = b.texte || {}, medien = b.medien || {}, katalog = b.katalog || {};
+    const texte = (document.documentElement.lang.startsWith('en') ? b.texte_en : b.texte) || {}, medien = b.medien || {}, katalog = b.katalog || {};
     document.querySelectorAll('[data-t]').forEach(el => { const t = texte[el.dataset.t]; if (typeof t === 'string' && t.trim()) setze(el, t.trim().slice(0, 600)); });
     document.querySelectorAll('video[data-m]').forEach(v => {
       const u = medien[v.dataset.m]; if (!erlaubt(u)) return;

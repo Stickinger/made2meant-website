@@ -13,6 +13,8 @@
 <meta property="og:title" content="Stickerei für Firmen | made2meant">
 <meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" hreflang="de" href="https://made2meant.com/">
+<link rel="alternate" hreflang="en" href="https://made2meant.com/en/">
 <link rel="stylesheet" href="/css/b2b.css">
 </head>
 <body>
@@ -29,6 +31,7 @@
     <a href="#werkstatt">Werkstatt</a>
     <a href="#fragen">Fragen</a>
   </nav>
+  <a class="sprache" href="/en/" lang="en" hreflang="en" aria-label="English version">EN</a>
   <a class="knopf" href="#anfrage">Jetzt anfragen <i><svg><use href="#pfeil"/></svg></i></a>
 </header>
 
@@ -65,11 +68,21 @@
     <p class="klein zeig" data-t="satz_klein">Gestickt, nicht gedruckt</p>
     <h2 class="satz__gross zeig" data-t="satz_gross">Wir sticken dein Logo auf Arbeitskleidung, Handtücher und <em>Geschenke mit Namen.</em></h2>
     <p class="fliess zeig" style="--v:100ms" data-t="satz_text">Das Garn wird mit tausenden Stichen direkt in den Stoff gearbeitet. Deshalb löst sich nichts ab, bricht nichts und wäscht sich nichts aus. Gestickt wird in unserer eigenen Werkstatt in Möllersdorf, rund 20 Minuten südlich von Wien.</p>
-    <div class="proben" aria-label="Beispiele aus unserer Stickerei">
+    <div class="schau">
+    <div class="proben" id="proben" tabindex="0" aria-label="Beispiele aus unserer Stickerei">
       <figure class="zeig" style="--v:0ms"><img src="/assets/bild/beispiel1.webp" data-m="beispiel1" alt="Name „Florian“ mit Burg, gestickt auf Musselin" width="900" height="1125" loading="lazy"></figure>
       <figure class="zeig" style="--v:80ms"><img src="/assets/bild/beispiel2.webp" data-m="beispiel2" alt="Stickmaschine bei der Arbeit" width="900" height="1125" loading="lazy"></figure>
       <figure class="zeig" style="--v:160ms"><img src="/assets/bild/beispiel3.webp" data-m="beispiel3" alt="Name „Elina“ mit Reh und Hase, gestickt auf Frottee" width="900" height="1125" loading="lazy"></figure>
       <figure class="zeig" style="--v:240ms"><img src="/assets/bild/beispiel4.webp" data-m="beispiel4" alt="Name „Theo“ mit Hase, gestickt auf einer Rippstrick-Haube" width="900" height="1125" loading="lazy"></figure>
+      <figure><img src="/assets/bild/beispiel5.webp" data-m="beispiel5" alt="Rucksack mit Bärengesicht, dahinter eine Tafel mit Stickmotiven" width="900" height="1125" loading="lazy"></figure>
+      <figure><img src="/assets/bild/beispiel6.webp" data-m="beispiel6" alt="Name „Amelie“ mit Reh, Herz und Gans, gestickt auf Musselin" width="900" height="1125" loading="lazy"></figure>
+      <figure><img src="/assets/bild/beispiel7.webp" data-m="beispiel7" alt="Stickmaschine bestickt ein Schmusetuch mit Gans" width="900" height="1125" loading="lazy"></figure>
+      <figure><img src="/assets/bild/beispiel8.webp" data-m="beispiel8" alt="Ein Stoff wird von Hand in den Stickrahmen gespannt" width="900" height="1125" loading="lazy"></figure>
+    </div>
+    <div class="pfeile">
+      <button type="button" id="proben-zurueck" aria-label="Vorherige Bilder" disabled><svg width="16" height="16" aria-hidden="true"><use href="#pfeil"/></svg></button>
+      <button type="button" id="proben-weiter" aria-label="Weitere Bilder"><svg width="16" height="16" aria-hidden="true"><use href="#pfeil"/></svg></button>
+    </div>
     </div>
   </section>
 
@@ -95,7 +108,7 @@
   <section class="dunkel" id="leistungen">
     <div class="vorspann">
       <p class="klein zeig">Leistungen</p>
-      <h2 class="mittel zeig" data-t="leistungen_titel">Vom einzelnen Polo bis zur ganzen Lieferung Handtücher: Wir sticken ab 1 Stück. Sag uns, was du brauchst – du bekommst ein eigenes Angebot.</h2>
+      <h2 class="mittel zeig" data-t="leistungen_titel">Vom Einzelstück bis zur vollen Montur: Wir sticken ab 1 Stück. Sag uns, was du brauchst – du bekommst ein eigenes Angebot.</h2>
     </div>
     <ol class="reihe" id="reihe">
       <li class="zeig">
@@ -156,7 +169,7 @@
       <li><h3>Du bekommst ein Angebot</h3><p>Wir melden uns mit einem Angebot. Darin stehen der Preis und der Liefertermin.</p></li>
       <li><h3>Wir richten dein Logo ein</h3><p>Aus deinem Logo wird eine Stickdatei, passend zum Stoff: Frottee braucht eine andere Stichdichte als ein dünnes Tuch.</p></li>
       <li><h3>Wir sticken und prüfen</h3><p>Gestickt wird in unserer Werkstatt in Möllersdorf. Bevor ein Stück rausgeht, schauen wir es uns an: Position, Schreibweise, Fäden.</p></li>
-      <li><h3>Du bekommst dein Paket</h3><p>Wir liefern nach Wien und in ganz Österreich.</p></li>
+      <li><h3>Du bekommst dein Paket</h3><p>Wir liefern nach Wien, in ganz Österreich und in die ganze EU.</p></li>
     </ol>
   </section>
 
@@ -183,11 +196,12 @@
       <p class="klein zeig">Projekte</p>
       <h2 class="mittel zeig" data-t="projekte_titel">Schau, für wen wir schon gestickt haben.</h2>
     </div>
-    <div class="platz zeig" id="projektliste">
-      <div><span class="marke">Platzhalter</span><span>Foto und Name eines Kunden, sobald die Freigabe da ist</span></div>
-      <div><span class="marke">Platzhalter</span><span>Foto und Name eines Kunden, sobald die Freigabe da ist</span></div>
-      <div><span class="marke">Platzhalter</span><span>Foto und Name eines Kunden, sobald die Freigabe da ist</span></div>
-    </div>
+    <ul class="kunden zeig" aria-label="Kunden">
+      <li><img src="/assets/kunden/glasbau-woehrer.webp" alt="Glasbau Wöhrer" width="900" height="309" loading="lazy"></li>
+      <li><img src="/assets/kunden/prompt.webp" alt="Prompt Marketing" width="900" height="218" loading="lazy"></li>
+      <li><img src="/assets/kunden/onyx-cuts.webp" alt="Onyx Cuts" width="808" height="260" loading="lazy"></li>
+    </ul>
+    <div class="platz zeig" id="projektliste"></div>
   </section>
 
   <!-- Fragen -->
@@ -202,7 +216,7 @@
       <details><summary>Wie lange dauert ein Auftrag?</summary><p>Den Liefertermin nennen wir im Angebot. Wenn du einen festen Termin hast, schreib ihn gleich in die Anfrage.</p></details>
       <details><summary>Kann ich eigene Textilien bringen?</summary><p>Ja. Du kannst uns deine Textilien schicken oder bringen. Wir besticken sie in unserer Werkstatt.</p></details>
       <details><summary>Was braucht ihr von meinem Logo?</summary><p>Schick uns das Logo so, wie du es hast. Daraus erstellen wir die Stickdatei für deinen Stoff.</p></details>
-      <details><summary>Wohin liefert ihr?</summary><p>Nach Wien und in ganz Österreich.</p></details>
+      <details><summary>Wohin liefert ihr?</summary><p>Nach Wien, in ganz Österreich und in die ganze EU.</p></details>
     </div>
   </section>
 
