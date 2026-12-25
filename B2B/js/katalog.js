@@ -27,6 +27,8 @@
   const waren = [...document.querySelectorAll('.ware[data-kat]')], teile = [...document.querySelectorAll('.kat__teil[data-teil]')];
   const knoepfe = [...wahl.querySelectorAll('a[data-kat]')], branche = document.getElementById('wahl-branche');
   const zahl = document.getElementById('wahl-zahl'), leer = document.getElementById('wahl-leer');
+  const katWahl = document.getElementById('wahl-kat'), neu = document.getElementById('wahl-neu');
+  wahl.classList.add('wahl--js');   // am Bildschirm zwei Auswahlfelder statt der vielen Knöpfe
   let kat = '';
   const passt = (el, b) => (!kat || el.dataset.kat === kat) && (!b || (el.dataset.br || '').split('|').includes(b));
   const zeig = () => {
@@ -38,6 +40,8 @@
     if (reihe && reihe.scrollWidth > reihe.clientWidth) reihe.scrollLeft += an.getBoundingClientRect().left - reihe.getBoundingClientRect().left - 16;
     zahl.textContent = n + (EN ? (n === 1 ? ' item' : ' items') : ' Artikel');
     leer.hidden = n > 0;
+    if (katWahl) katWahl.value = kat;
+    if (neu) neu.hidden = !kat && !b;
   };
   const davor = wahl.previousElementSibling;
   const nachOben = () => { if (wahl.getBoundingClientRect().top <= 1 && davor) window.scrollTo({ top: davor.offsetTop + davor.offsetHeight, behavior: 'auto' }); };
@@ -46,6 +50,9 @@
     history.replaceState(null, '', kat ? '#k-' + kat : location.pathname + location.search);
   }));
   branche.addEventListener('change', () => { zeig(); nachOben(); });
+  const setzKat = k => { kat = k; zeig(); nachOben(); history.replaceState(null, '', kat ? '#k-' + kat : location.pathname + location.search); };
+  if (katWahl) katWahl.addEventListener('change', () => setzKat(katWahl.value));
+  if (neu) neu.addEventListener('click', () => { branche.value = ''; setzKat(''); });
   const start = () => {
     const h = location.hash.slice(1), b = new URLSearchParams(location.search).get('branche');
     if (b && [...branche.options].some(o => o.value === b)) branche.value = b;

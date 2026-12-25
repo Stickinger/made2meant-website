@@ -303,13 +303,16 @@ em.t{font-style:italic;color:var(--terra)}
 .wahl__reihe a{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border:var(--linie) solid var(--espresso);border-radius:999px;font:700 .78rem/1.2 var(--sans);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:inherit;white-space:nowrap}
 .wahl__reihe a span{font-weight:600;opacity:.6}
 .wahl__reihe a.an,.wahl__reihe a:hover{background:var(--espresso);color:var(--hell)}
-.wahl__zeile{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:.92rem}
+.wahl__zeile{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;font-size:.92rem}
+.wahl__feld{display:grid;gap:5px;margin:0;flex:0 1 300px;min-width:0}.wahl__feld--kat{display:none}.wahl--js .wahl__feld--kat{display:grid}.wahl--js .wahl__reihe{display:none}
+.wahl__ende{display:flex;align-items:center;gap:14px;margin:0 0 0 auto;min-height:40px}
+#wahl-neu{font:700 .78rem/1.2 var(--sans);letter-spacing:.05em;text-transform:uppercase;background:none;border:0;padding:6px 0;color:var(--terra-tief);text-decoration:underline;text-underline-offset:3px;cursor:pointer}#wahl-neu[hidden]{display:none}
 .wahl__zeile label{font:700 .78rem/1.2 var(--sans);letter-spacing:.05em;text-transform:uppercase}
-.wahl__zeile select{font:600 .92rem/1.2 var(--sans);padding:8px 14px;border:var(--linie) solid var(--espresso);border-radius:999px;background:var(--hell);color:inherit;max-width:100%}
+.wahl__zeile select{width:100%;font:600 .92rem/1.2 var(--sans);padding:10px 14px;border:var(--linie) solid var(--espresso);border-radius:999px;background:var(--hell);color:inherit;max-width:100%}
 #wahl-zahl{opacity:.75}
 .kat__leer{padding:0 var(--rand) clamp(60px,10vh,120px);font-size:1.1rem}
 .kat__teil[data-teil]:not(.kat__wissen) .kat__titel{border-top:0;padding-top:0}
-@media(max-width:700px){.kat__wahl{padding-block:10px;gap:8px}.wahl__reihe{position:relative}.wahl__zeile{flex-wrap:nowrap}.wahl__zeile label{display:none}.wahl__zeile select{flex:1;min-width:0;padding-block:6px}#wahl-zahl{white-space:nowrap}.wahl__reihe a{padding:7px 13px}.wahl__reihe{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--rand));padding:0 var(--rand) 2px;scrollbar-width:none}.wahl__reihe::-webkit-scrollbar{display:none}.kat__teil,.kat .ware{scroll-margin-top:125px}}
+@media(max-width:700px){.kat__wahl{padding-block:10px;gap:8px}.wahl__reihe{position:relative}.wahl__zeile{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wahl__zeile label{display:none}.wahl__zeile select{padding-block:7px}.wahl__feld{flex:none}.wahl__ende{grid-column:1/-1;margin:0;min-height:0;justify-content:space-between}#wahl-zahl{white-space:nowrap}.wahl__reihe a{padding:7px 13px}.wahl__reihe{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--rand));padding:0 var(--rand) 2px;scrollbar-width:none}.wahl__reihe::-webkit-scrollbar{display:none}.kat__teil,.kat .ware{scroll-margin-top:125px}}
 .ware__test{font:700 .86rem/1.3 var(--sans);color:var(--terra-tief);text-underline-offset:3px}
 .vs .kat__auftakt{padding-block:clamp(28px,5vh,56px) clamp(22px,4vh,40px);gap:14px}.vs .kat__auftakt .laut{font-size:clamp(1.8rem,3.6vw,3.2rem)}
 .vs__werk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,64px);align-items:start;padding:0 var(--rand) clamp(60px,10vh,120px)}
@@ -373,7 +376,7 @@ em.t{font-style:italic;color:var(--terra)}
   .ware[hidden]{display:grid!important}.kat__teil[hidden]{display:block!important}.kat__leer{display:none!important}
   .ware__bild{padding:1.5mm}.ware__text{gap:1.6mm;font-size:8.5pt}.ware__text .mittel{font-size:11.5pt}.ware__text .klein{font-size:6.8pt}
   .preis{font-size:11pt}.tupfer{gap:1.1mm}.tupfer li{font-size:0;padding:0;border:0;gap:0}.tupfer i{width:3.3mm;height:3.3mm}
-  .kat__wahl{position:static;border:0;padding:0 0 4mm;margin:0}.wahl__inhalt{display:block}.wahl__zeile{display:none}
+  .kat__wahl{position:static;border:0;padding:0 0 4mm;margin:0}.wahl__inhalt{display:block}.wahl__zeile{display:none}.wahl--js .wahl__reihe{display:grid}
   .wahl__reihe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5mm 10mm;overflow:visible;margin:0;padding:0}
   .wahl__reihe a{border:0;border-bottom:1px solid rgba(43,18,14,.3);border-radius:0;padding:1.5mm 0;justify-content:space-between;background:none!important;color:var(--espresso)!important;font-size:10.5pt}
   .wahl__reihe a:first-child{display:none}
