@@ -1,21 +1,5 @@
 [
  [
-  ">Bio-Kapuzenhandtuch mit Hasenohren mit Namen bestickt</a></li>",
-  ">Organic hooded towel with bunny ears embroidered with a name</a></li>"
- ],
- [
-  ">Bio-Musselindecke mit Namen bestickt</a></li>",
-  ">Organic muslin blanket embroidered with a name</a></li>"
- ],
- [
-  ">Strickdecke mit Namen bestickt</a></li>",
-  ">Knitted blanket embroidered with a name</a></li>"
- ],
- [
-  ">Bio-Kuschelgans mit Namen bestickt</a></li>",
-  ">Organic cuddly goose embroidered with a name</a></li>"
- ],
- [
   "\"name\": \"Geschenke nach Anlass\"",
   "\"name\": \"Gifts by occasion\""
  ],
@@ -108,10 +92,6 @@
   "How much does the embroidery cost?"
  ],
  [
-  "Du kannst das Geschenk direkt an die Familie schicken lassen: Gib eine abweichende Lieferadresse an, auf dem Lieferschein steht kein Preis.",
-  "You can have the gift sent straight to the family: just enter a different delivery address. No price is shown on the delivery note."
- ],
- [
   "Wie lange dauert die Lieferung?",
   "How long does delivery take?"
  ],
@@ -188,20 +168,8 @@
   ">Birth gift sets</h2>"
  ],
  [
-  "Die Klassiker sind Babydecke und Kapuzenhandtuch. Die <a href=\"/product.html?slug=bio-musselindecke\">Bio-Musselindecke</a> (120 × 120 cm) ist leicht und passt in Kinderwagen, Wiege und Babybett. Die <a href=\"/product.html?slug=strickdecke\">Strickdecke</a> ist die wärmere Wahl für kühle Tage. Das <a href=\"/product.html?slug=bio-kapuzenhandtuch\">Bio-Kapuzenhandtuch mit Hasenohren</a> wird vom ersten Bad an gebraucht und passt auch noch im Kleinkindalter.",
-  "The classics are a baby blanket and a hooded towel. The <a href=\"/product.html?slug=bio-musselindecke\">organic muslin blanket</a> (120 × 120 cm) is light and fits pram, cradle and cot. The <a href=\"/product.html?slug=strickdecke\">knitted blanket</a> is the warmer choice for cool days. The <a href=\"/product.html?slug=bio-kapuzenhandtuch\">organic hooded towel with bunny ears</a> is used from the very first bath and still fits in the toddler years."
- ],
- [
-  "Etwas zum Liebhaben ist die <a href=\"/product.html?slug=bio-kuscheltuch\">Bio-Kuschelgans</a>: weich, zum Kuscheln und mit Riemen für den Schnuller. Alle Decken im Überblick findest du unter <a href=\"/babydecke-mit-namen\">Babydecke mit Namen bestickt</a>.",
-  "Something to love is the <a href=\"/product.html?slug=bio-kuscheltuch\">organic cuddly goose</a>: soft, made for snuggling and with a strap for the dummy. For an overview of all the blankets, see <a href=\"/babydecke-mit-namen\">baby blankets embroidered with a name</a>."
- ],
- [
   ">Name, Motiv und Schrift selbst gestalten<",
   ">Design the name, motif and font yourself<"
- ],
- [
-  "Du trägst den Namen ein und wählst Schrift, Garnfarbe und Motiv. In der Vorschau siehst du sofort, wie alles sitzt und ob dein Text an die gewählte Stelle passt. Wer nicht lange wählen möchte, nimmt eine unserer fertigen Design-Empfehlungen und ergänzt nur den Namen.",
-  "You enter the name and choose the font, thread colour and motif. The preview shows you straight away how everything sits and whether your text fits the position you have chosen. If you would rather not spend long choosing, take one of our ready-made design suggestions and just add the name."
  ],
  [
   ">Lieferung zur Geburt<",
@@ -210,5 +178,145 @@
  [
   ">Geschenke zur Geburt mit Namen</h2>",
   ">New baby gifts with name</h2>"
+ ],
+ [
+  ">Geschenkideen ansehen</a>",
+  ">See the gift ideas</a>"
+ ],
+ [
+  ">Beispiele ansehen</a>",
+  ">See examples</a>"
+ ],
+ [
+  "<li>In Österreich bestickt</li>",
+  "<li>Embroidered in Austria</li>"
+ ],
+ [
+  "<li>In 5–7 Werktagen bei dir</li>",
+  "<li>With you in 5–7 working days</li>"
+ ],
+ [
+  "<li>Vorschau vor dem Bestellen</li>",
+  "<li>Preview before you order</li>"
+ ],
+ [
+  "<h2>So sieht es bestickt aus</h2>",
+  "<h2>How it looks embroidered</h2>"
+ ],
+ [
+  ">Alle Beispiele ansehen →</a>",
+  ">See all examples →</a>"
+ ],
+ [
+  ">Gestalten →</a>",
+  ">Personalise →</a>"
+ ],
+ [
+  "<b>Namen eintragen</b>",
+  "<b>Enter the name</b>"
+ ],
+ [
+  "<b>Vorschau ansehen</b>",
+  "<b>Check the preview</b>"
+ ],
+ [
+  "<b>5–7 Werktage</b>",
+  "<b>5–7 working days</b>"
+ ],
+ [
+  "\">Bio-Musselindecke mit Namen bestickt</a></h3>",
+  "\">Organic muslin blanket embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Bio-Kapuzenhandtuch mit Hasenohren mit Namen bestickt</a></h3>",
+  "\">Organic hooded towel with bunny ears embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Strickdecke mit Namen bestickt</a></h3>",
+  "\">Knitted blanket embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Bio-Kuschelgans mit Namen bestickt</a></h3>",
+  "\">Organic cuddly goose embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Babydecke mit Namen bestickt</a>.</p>",
+  "\">baby blankets embroidered with a name</a>.</p>"
+ ],
+ [
+  "aria-label=\"Bio-Kapuzenhandtücher mit Namen bestickt\"",
+  "aria-label=\"Organic hooded towels embroidered with a name\""
+ ],
+ [
+  "Die Klassiker sind Babydecke und Kapuzenhandtuch. Dazu passt etwas zum Liebhaben. Diese vier Stücke sticken wir am häufigsten zur Geburt:",
+  "The classics are a baby blanket and a hooded towel. Something to love goes well with them. These are the four pieces we embroider most often for a new baby:"
+ ],
+ [
+  ">Der Klassiker</span>",
+  ">The classic</span>"
+ ],
+ [
+  ">Vom ersten Bad an</span>",
+  ">From the very first bath</span>"
+ ],
+ [
+  ">Für kühle Tage</span>",
+  ">For cool days</span>"
+ ],
+ [
+  ">Zum Liebhaben</span>",
+  ">Something to love</span>"
+ ],
+ [
+  "<p>Mit 120 × 120 cm leicht und groß genug für Kinderwagen, Wiege und Babybett.</p>",
+  "<p>At 120 × 120 cm it is light and big enough for pram, cradle and cot.</p>"
+ ],
+ [
+  "<p>Wird vom ersten Bad an gebraucht und passt auch noch im Kleinkindalter.</p>",
+  "<p>Used from the very first bath and still fits in the toddler years.</p>"
+ ],
+ [
+  "<p>Die wärmere Wahl für kühle Tage.</p>",
+  "<p>The warmer choice for cool days.</p>"
+ ],
+ [
+  "<p>Weich, zum Kuscheln und mit Riemen für den Schnuller.</p>",
+  "<p>Soft, made for snuggling and with a strap for the dummy.</p>"
+ ],
+ [
+  "Alle Decken im Überblick findest du unter <a",
+  "For an overview of all the blankets, see <a"
+ ],
+ [
+  "<span>Du trägst den Namen des Babys ein.</span>",
+  "<span>You enter the baby’s name.</span>"
+ ],
+ [
+  "<b>Schrift, Garnfarbe und Motiv wählen</b>",
+  "<b>Choose font, thread colour and motif</b>"
+ ],
+ [
+  "<span>Wer nicht lange wählen möchte, nimmt eine unserer fertigen Design-Empfehlungen und ergänzt nur den Namen.</span>",
+  "<span>If you would rather not spend long choosing, take one of our ready-made design suggestions and just add the name.</span>"
+ ],
+ [
+  "<span>Du siehst sofort, wie alles sitzt und ob dein Text an die gewählte Stelle passt.</span>",
+  "<span>You see straight away how everything sits and whether your text fits the position you have chosen.</span>"
+ ],
+ [
+  "<b>Direkt an die Familie</b>",
+  "<b>Straight to the family</b>"
+ ],
+ [
+  "<span>Du kannst das Geschenk direkt an die Familie schicken lassen: Gib eine abweichende Lieferadresse an.</span>",
+  "<span>You can have the gift sent straight to the family: just enter a different delivery address.</span>"
+ ],
+ [
+  "<b>Ohne Preis im Paket</b>",
+  "<b>No price in the parcel</b>"
+ ],
+ [
+  "<span>Auf dem Lieferschein steht kein Preis.</span>",
+  "<span>No price is shown on the delivery note.</span>"
  ]
 ]

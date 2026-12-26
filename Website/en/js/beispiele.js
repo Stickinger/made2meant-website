@@ -15,7 +15,7 @@
   const leer = v => !v || !Object.keys(v).length;
   prods = prods.map(p => ({ slug: p.slug, name: p.name, fotos: (p.product_images || []).filter(i => i.url && leer(i.option_values)).sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0)).map(i => i.url) })).filter(p => p.fotos.length);
   if (!prods.length) return fail();
-  const item = (p, url, cls) => `<a class="${cls}" href="/en/product.html?slug=${encodeURIComponent(p.slug)}" data-slug="${esc(p.slug)}"><img src="${esc(url)}" alt="Example: ${esc(p.name)} embroidered with a name" loading="lazy" decoding="async" width="260" height="260"><span>Personalise ${esc(p.name)} →</span></a>`;
+  const item = (p, url, cls) => `<button type="button" class="${cls}" data-slug="${esc(p.slug)}" data-gal-src="${esc(url)}" data-gal-cap="${esc(p.name)}"><img src="${esc(url)}" alt="Example: ${esc(p.name)} embroidered with a name" loading="lazy" decoding="async" width="260" height="260"><span>${esc(p.name)}</span></button>`;
 
   if (strip) {
     // je Produkt das erste Foto, höchstens 8

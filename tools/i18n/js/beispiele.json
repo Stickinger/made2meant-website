@@ -8,10 +8,6 @@
   "alt=\"Example: ${esc(p.name)} embroidered with a name\""
  ],
  [
-  "<span>${esc(p.name)} gestalten →</span>",
-  "<span>Personalise ${esc(p.name)} →</span>"
- ],
- [
   "[['', 'Alle']]",
   "[['', 'All']]"
  ]

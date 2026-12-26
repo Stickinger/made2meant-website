@@ -1,25 +1,5 @@
 [
  [
-  ">Bio-Kapuzenhandtuch mit Hasenohren mit Namen bestickt</a></li>",
-  ">Organic hooded towel with bunny ears embroidered with a name</a></li>"
- ],
- [
-  ">Bio-Musselindecke mit Namen bestickt</a></li>",
-  ">Organic muslin blanket embroidered with a name</a></li>"
- ],
- [
-  ">Bio-Musselintuch mit Namen bestickt</a></li>",
-  ">Organic muslin cloth embroidered with a name</a></li>"
- ],
- [
-  ">Baumwoll-Lätzchen mit Namen bestickt</a></li>",
-  ">Cotton bib embroidered with a name</a></li>"
- ],
- [
-  ">Bio-Tier-Waschlappen mit Namen bestickt</a></li>",
-  ">Organic animal washcloth embroidered with a name</a></li>"
- ],
- [
   "\"name\": \"Geschenke nach Anlass\"",
   "\"name\": \"Gifts by occasion\""
  ],
@@ -164,14 +144,6 @@
   ">Sets for Mum &amp; Dad</h2>"
  ],
  [
-  "Am meisten hilft, was jeden Tag gebraucht wird. Ein <a href=\"/product.html?slug=bio-musselintuch\">Bio-Musselintuch</a> ist ständig im Einsatz, ein <a href=\"/product.html?slug=baumwoll-laetzchen\">Baumwoll-Lätzchen</a> auch. Das <a href=\"/product.html?slug=bio-kapuzenhandtuch\">Bio-Kapuzenhandtuch mit Hasenohren</a> und die <a href=\"/product.html?slug=bio-musselindecke\">Bio-Musselindecke</a> sind größere Geschenke, über die sich Mama und Papa lange freuen.",
-  "What helps most is whatever gets used every day. An <a href=\"/product.html?slug=bio-musselintuch\">organic muslin cloth</a> is constantly in use, and so is a <a href=\"/product.html?slug=baumwoll-laetzchen\">cotton bib</a>. The <a href=\"/product.html?slug=bio-kapuzenhandtuch\">organic hooded towel with bunny ears</a> and the <a href=\"/product.html?slug=bio-musselindecke\">organic muslin blanket</a> are bigger gifts that Mum and Dad will enjoy for a long time."
- ],
- [
-  "Mehrere kleine Stücke zusammen ergeben ein schönes Paket, zum Beispiel Tuch, Lätzchen und <a href=\"/product.html?slug=bio-tier-waschlappen\">Waschlappen</a>.",
-  "Several small pieces together make a lovely package, for example a cloth, a bib and a <a href=\"/product.html?slug=bio-tier-waschlappen\">washcloth</a>."
- ],
- [
   ">Persönlich durch den Namen<",
   ">Made personal with the name<"
  ],
@@ -184,11 +156,119 @@
   ">Send it straight to their home<"
  ],
  [
-  "Wir sticken nach deiner Bestellung, das Paket ist in 5–7 Werktagen da.",
-  "We embroider once you have ordered, and the parcel arrives in 5–7 working days."
- ],
- [
   ">Geschenke für frischgebackene Eltern</h2>",
   ">Gifts for new parents</h2>"
+ ],
+ [
+  "aria-label=\"Bio-Musselintücher mit Namen bestickt\"",
+  "aria-label=\"Organic muslin cloths embroidered with a name\""
+ ],
+ [
+  "Am meisten hilft, was jeden Tag gebraucht wird. Mehrere kleine Stücke zusammen ergeben ein schönes Paket, zum Beispiel Tuch, Lätzchen und Waschlappen.",
+  "What helps most is whatever gets used every day. Several small pieces together make a lovely parcel, for example a cloth, a bib and a washcloth."
+ ],
+ [
+  ">Jeden Tag gebraucht</span>",
+  ">Used every day</span>"
+ ],
+ [
+  ">Fürs Paket</span>",
+  ">For the parcel</span>"
+ ],
+ [
+  ">Größeres Geschenk</span>",
+  ">A bigger gift</span>"
+ ],
+ [
+  "<p>Ist ständig im Einsatz.</p>",
+  "<p>In constant use.</p>"
+ ],
+ [
+  "<p>Auch das Lätzchen ist ständig im Einsatz.</p>",
+  "<p>The bib is in constant use too.</p>"
+ ],
+ [
+  "<p>Passt gut in ein Paket mit Tuch und Lätzchen.</p>",
+  "<p>Goes well in a parcel with a cloth and a bib.</p>"
+ ],
+ [
+  "<p>Ein größeres Geschenk, über das sich Mama und Papa lange freuen.</p>",
+  "<p>A bigger gift that mum and dad will enjoy for a long time.</p>"
+ ],
+ [
+  "<span>Wir sticken nach deiner Bestellung, das Paket ist in 5–7 Werktagen da.</span>",
+  "<span>We embroider once you have ordered, and the parcel arrives in 5–7 working days.</span>"
+ ],
+ [
+  "<b>Direkt an die Familie</b>",
+  "<b>Straight to the family</b>"
+ ],
+ [
+  "<span>Du kannst das Geschenk direkt an die Familie schicken lassen: Gib eine abweichende Lieferadresse an.</span>",
+  "<span>You can have the gift sent straight to the family: just enter a different delivery address.</span>"
+ ],
+ [
+  "<b>Ohne Preis im Paket</b>",
+  "<b>No price in the parcel</b>"
+ ],
+ [
+  "<span>Auf dem Lieferschein steht kein Preis.</span>",
+  "<span>No price is shown on the delivery note.</span>"
+ ],
+ [
+  ">Geschenkideen ansehen</a>",
+  ">See the gift ideas</a>"
+ ],
+ [
+  ">Beispiele ansehen</a>",
+  ">See examples</a>"
+ ],
+ [
+  "<li>In Österreich bestickt</li>",
+  "<li>Embroidered in Austria</li>"
+ ],
+ [
+  "<li>In 5–7 Werktagen bei dir</li>",
+  "<li>With you in 5–7 working days</li>"
+ ],
+ [
+  "<li>Vorschau vor dem Bestellen</li>",
+  "<li>Preview before you order</li>"
+ ],
+ [
+  "<h2>So sieht es bestickt aus</h2>",
+  "<h2>How it looks embroidered</h2>"
+ ],
+ [
+  ">Alle Beispiele ansehen →</a>",
+  ">See all examples →</a>"
+ ],
+ [
+  ">Gestalten →</a>",
+  ">Personalise →</a>"
+ ],
+ [
+  "<b>5–7 Werktage</b>",
+  "<b>5–7 working days</b>"
+ ],
+ [
+  "\">Bio-Musselindecke mit Namen bestickt</a></h3>",
+  "\">Organic muslin blanket embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Bio-Kapuzenhandtuch mit Hasenohren mit Namen bestickt</a></h3>",
+  "\">Organic hooded towel with bunny ears embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Bio-Musselintuch mit Namen bestickt</a></h3>",
+  "\">Organic muslin cloth embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Baumwoll-Lätzchen mit Namen bestickt</a></h3>",
+  "\">Cotton bib embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Bio-Tier-Waschlappen mit Namen bestickt</a></h3>",
+  "\">Organic animal washcloth embroidered with a name</a></h3>"
  ]
 ]

@@ -420,7 +420,7 @@
     @media (max-width: 900px) { .recs { grid-template-columns: 1fr 1fr; gap: 12px; } }
     @media (max-width: 560px) { .rec__name { font-size: 0.95rem; } .rec__meta { font-size: 0.8rem; } .rec__cta { width: 100%; text-align: center; padding: 10px 8px; } .rec__body { padding: 12px 6px 0; } }
     .bsp-strip { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 10px; scrollbar-width: thin; }
-    .bsp-tile { flex: 0 0 auto; width: min(260px, 62vw); scroll-snap-align: start; border-radius: var(--radius); overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text); }
+    .bsp-tile { font: inherit; text-align: left; padding: 0; cursor: zoom-in; flex: 0 0 auto; width: min(260px, 62vw); scroll-snap-align: start; border-radius: var(--radius); overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text); }
     .bsp-tile img { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; display: block; }
     .bsp-tile span { display: block; padding: 10px 12px 11px; font-size: 0.8rem; font-weight: 700; }
     .bsp-tile:hover span { color: var(--color-primary); }
@@ -529,9 +529,9 @@
       <div class="container">
         <div class="sec-head">
           <h2>What the finished piece looks like</h2>
-          <p class="recs-sub">Real pieces from our workshop. Tap a photo and personalise the same piece with your name.</p>
+          <p class="recs-sub">Real pieces from our workshop. Tap a photo to see it larger.</p>
         </div>
-        <div class="bsp-strip" id="bsp-strip"></div>
+        <div class="bsp-strip" id="bsp-strip" data-gal></div>
         <p style="text-align:center;margin:22px 0 0"><a href="/en/beispiele.html" class="btn btn--outline" style="width:auto;display:inline-block">See all examples →</a></p>
       </div>
     </section>
@@ -712,6 +712,7 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
   <script src="/en/js/motif-catalog.js?v=3"></script>
   <script src="/en/js/products.js"></script>
   <script src="/en/js/beispiele.js" defer></script>
+  <script src="/en/js/galerie.js" defer></script>
   <script src="/js/track.js"></script>
   <script src="/js/reveal.js"></script>
   <script src="/en/js/newsletter-popup.js"></script>

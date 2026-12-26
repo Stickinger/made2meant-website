@@ -1,0 +1,18 @@
+[
+ [
+  "'aria-label', 'Foto-Galerie'",
+  "'aria-label', 'Photo gallery'"
+ ],
+ [
+  "aria-label=\"Schließen\"",
+  "aria-label=\"Close\""
+ ],
+ [
+  "aria-label=\"Vorheriges Foto\"",
+  "aria-label=\"Previous photo\""
+ ],
+ [
+  "aria-label=\"Nächstes Foto\"",
+  "aria-label=\"Next photo\""
+ ]
+]

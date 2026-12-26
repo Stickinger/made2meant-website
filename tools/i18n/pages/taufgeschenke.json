@@ -1,21 +1,5 @@
 [
  [
-  ">Bio-Kapuzenhandtuch mit Hasenohren mit Namen bestickt</a></li>",
-  ">Organic hooded towel with bunny ears embroidered with a name</a></li>"
- ],
- [
-  ">Bio-Musselindecke mit Namen bestickt</a></li>",
-  ">Organic muslin blanket embroidered with a name</a></li>"
- ],
- [
-  ">Strickdecke mit Namen bestickt</a></li>",
-  ">Knitted blanket embroidered with a name</a></li>"
- ],
- [
-  ">Bio-Kuschelgans mit Namen bestickt</a></li>",
-  ">Organic cuddly goose embroidered with a name</a></li>"
- ],
- [
   "\"name\": \"Geschenke nach Anlass\"",
   "\"name\": \"Gifts by occasion\""
  ],
@@ -176,19 +160,143 @@
   ">Christening gift sets</h2>"
  ],
  [
-  "Beliebt sind Geschenke, die gebraucht werden und trotzdem aufgehoben werden. Eine <a href=\"/babydecke-mit-namen\">Babydecke mit Namen</a> ist dafür ideal: die leichte <a href=\"/product.html?slug=bio-musselindecke\">Bio-Musselindecke</a> oder die warme <a href=\"/product.html?slug=strickdecke\">Strickdecke</a>. Auch die <a href=\"/product.html?slug=bio-kuscheltuch\">Bio-Kuschelgans</a> oder das <a href=\"/product.html?slug=bio-kapuzenhandtuch\">Bio-Kapuzenhandtuch mit Hasenohren</a> sind schöne Taufgeschenke.",
-  "Gifts that get used and are still kept are popular. A <a href=\"/babydecke-mit-namen\">personalised baby blanket</a> is ideal for this: the light <a href=\"/product.html?slug=bio-musselindecke\">organic muslin blanket</a> or the warm <a href=\"/product.html?slug=strickdecke\">knitted blanket</a>. The <a href=\"/product.html?slug=bio-kuscheltuch\">organic cuddly goose</a> or the <a href=\"/product.html?slug=bio-kapuzenhandtuch\">organic hooded towel with bunny ears</a> also make lovely christening gifts."
- ],
- [
   ">Rechtzeitig bestellen<",
   ">Order in good time<"
  ],
  [
-  "Wir sticken nach deiner Bestellung, das Paket ist in 5–7 Werktagen bei dir. Für die Taufe empfehlen wir, etwa zwei Wochen vorher zu bestellen – dann bleibt genug Luft.",
-  "We embroider once you have ordered, and the parcel reaches you in 5–7 working days. For a christening we recommend ordering about two weeks in advance – that leaves plenty of breathing space."
- ],
- [
   ">Taufgeschenke mit Namen</h2>",
   ">Christening gifts with name</h2>"
+ ],
+ [
+  "aria-label=\"Bio-Musselindecken mit Namen bestickt\"",
+  "aria-label=\"Organic muslin blankets embroidered with a name\""
+ ],
+ [
+  "Beliebt sind Geschenke, die gebraucht werden und trotzdem aufgehoben werden. Eine <a href=\"/babydecke-mit-namen\">Babydecke mit Namen</a> ist dafür ideal.",
+  "Gifts that get used and are still kept are popular. A <a href=\"/babydecke-mit-namen\">personalised baby blanket</a> is ideal for that."
+ ],
+ [
+  ">Leichte Babydecke</span>",
+  ">Light baby blanket</span>"
+ ],
+ [
+  ">Warme Babydecke</span>",
+  ">Warm baby blanket</span>"
+ ],
+ [
+  ">Kuscheltier</span>",
+  ">Cuddly toy</span>"
+ ],
+ [
+  ">Kapuzenhandtuch</span>",
+  ">Hooded towel</span>"
+ ],
+ [
+  "<p>Die leichte Decke mit dem Namen des Täuflings.</p>",
+  "<p>The light blanket with the name of the child being christened.</p>"
+ ],
+ [
+  "<p>Die warme Decke mit dem Namen des Täuflings.</p>",
+  "<p>The warm blanket with the name of the child being christened.</p>"
+ ],
+ [
+  "<p>Ein Kuscheltier mit dem Namen des Täuflings erinnert noch Jahre später an diesen Tag.</p>",
+  "<p>A cuddly toy with the child’s name is a reminder of this day for years to come.</p>"
+ ],
+ [
+  "<p>Auch das Kapuzenhandtuch mit Hasenohren ist ein schönes Taufgeschenk.</p>",
+  "<p>The hooded towel with bunny ears also makes a lovely christening gift.</p>"
+ ],
+ [
+  "<h2>So gestaltest du dein Taufgeschenk</h2>",
+  "<h2>How to personalise your christening gift</h2>"
+ ],
+ [
+  "<span>Du trägst den Namen des Täuflings ein.</span>",
+  "<span>You enter the name of the child being christened.</span>"
+ ],
+ [
+  "<b>Schrift, Garnfarbe und Motiv wählen</b>",
+  "<b>Choose font, thread colour and motif</b>"
+ ],
+ [
+  "<span>Du bestimmst selbst, wie die Stickerei aussieht.</span>",
+  "<span>You decide what the embroidery looks like.</span>"
+ ],
+ [
+  "<span>Du siehst sofort, wie dein Stück aussehen wird.</span>",
+  "<span>You see straight away what your piece will look like.</span>"
+ ],
+ [
+  "<span>Wir sticken nach deiner Bestellung, das Paket ist in 5–7 Werktagen bei dir.</span>",
+  "<span>We embroider once you have ordered, and the parcel reaches you in 5–7 working days.</span>"
+ ],
+ [
+  "<b>Etwa zwei Wochen vorher</b>",
+  "<b>About two weeks ahead</b>"
+ ],
+ [
+  "<span>Für die Taufe empfehlen wir, etwa zwei Wochen vorher zu bestellen – dann bleibt genug Luft.</span>",
+  "<span>For a christening we recommend ordering about two weeks ahead – that leaves enough leeway.</span>"
+ ],
+ [
+  ">Geschenkideen ansehen</a>",
+  ">See the gift ideas</a>"
+ ],
+ [
+  ">Beispiele ansehen</a>",
+  ">See examples</a>"
+ ],
+ [
+  "<li>In Österreich bestickt</li>",
+  "<li>Embroidered in Austria</li>"
+ ],
+ [
+  "<li>In 5–7 Werktagen bei dir</li>",
+  "<li>With you in 5–7 working days</li>"
+ ],
+ [
+  "<li>Vorschau vor dem Bestellen</li>",
+  "<li>Preview before you order</li>"
+ ],
+ [
+  "<h2>So sieht es bestickt aus</h2>",
+  "<h2>How it looks embroidered</h2>"
+ ],
+ [
+  ">Alle Beispiele ansehen →</a>",
+  ">See all examples →</a>"
+ ],
+ [
+  ">Gestalten →</a>",
+  ">Personalise →</a>"
+ ],
+ [
+  "<b>Namen eintragen</b>",
+  "<b>Enter the name</b>"
+ ],
+ [
+  "<b>Vorschau ansehen</b>",
+  "<b>Check the preview</b>"
+ ],
+ [
+  "<b>5–7 Werktage</b>",
+  "<b>5–7 working days</b>"
+ ],
+ [
+  "\">Bio-Musselindecke mit Namen bestickt</a></h3>",
+  "\">Organic muslin blanket embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Bio-Kapuzenhandtuch mit Hasenohren mit Namen bestickt</a></h3>",
+  "\">Organic hooded towel with bunny ears embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Strickdecke mit Namen bestickt</a></h3>",
+  "\">Knitted blanket embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Bio-Kuschelgans mit Namen bestickt</a></h3>",
+  "\">Organic cuddly goose embroidered with a name</a></h3>"
  ]
 ]

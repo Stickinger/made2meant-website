@@ -5658,7 +5658,7 @@ async function prepareButtonStats(events, views, normPath, PAGE_NAMES, nameOf) {
     add(a, label, 1);
   });
   const names = { ...PAGE_NAMES, '#menu': 'Menü & Fußzeile (alle Seiten)', '#fenster': 'Cookie- & Newsletter-Fenster', '/product': 'Produktseite & Designer (alle Produkte)',
-    '/anfrage': 'Sonstige Anfragen', '/favoriten': 'Favoriten', '/stickerei-wien': 'Stickerei bei Wien', '/babydecke-mit-namen': 'Babydecke mit Namen' };
+    '/anfrage': 'Sonstige Anfragen', '/favoriten': 'Favoriten', '/stickerei-wien': 'Stickerei nähe Wien', '/babydecke-mit-namen': 'Babydecke mit Namen' };
   anButtons = { areas, viewsOf, nameOf, total: views.length };
   const sel = document.getElementById('an-btn-page'), cur = sel.value;
   const first = ['/', '/shop', '/product', '/cart', '/checkout', '#menu', '#fenster'].filter(a => areas[a]);

@@ -10,5 +10,9 @@
  [
   ">Mit Namen bestickt · in 5–7 Werktagen bei dir</div>",
   ">Embroidered with a name · with you in 5–7 working days</div>"
+ ],
+ [
+  "'Beispiel: ' + bySlug[s].name + ' mit Namen bestickt'",
+  "'Example: ' + bySlug[s].name + ' embroidered with a name'"
  ]
 ]

@@ -73,7 +73,7 @@
     .bsp-chip:hover { border-color: var(--color-primary); color: var(--color-primary); }
     .bsp-chip.on { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
     .bsp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; min-height: 300px; }
-    .bsp-item { display: block; border-radius: var(--radius); overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text); }
+    .bsp-item { display: block; width: 100%; font: inherit; text-align: left; padding: 0; cursor: zoom-in; border-radius: var(--radius); overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text); }
     .bsp-item img { display: block; width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; }
     .bsp-item span { display: block; padding: 9px 12px 10px; font-size: 0.78rem; font-weight: 700; }
     .bsp-item:hover { text-decoration: none; }
@@ -136,10 +136,10 @@
       <nav class="lp-breadcrumb" aria-label="Brotkrümel"><a href="/">Start</a> / <span>Beispiele</span></nav>
 
       <h1 class="lp-h1">Beispiele: so sehen unsere Stickereien aus</h1>
-      <p class="lp-intro">Alle Fotos zeigen echte Stücke aus unserem Shop. Tippe auf ein Foto und gestalte dasselbe Stück mit deinem Namen.</p>
+      <p class="lp-intro">Alle Fotos zeigen echte Stücke aus unserem Shop. Tippe auf ein Foto, um es groß anzusehen.</p>
 
       <div class="bsp-chips" id="bsp-chips" role="group" aria-label="Nach Produkt filtern"></div>
-      <div class="bsp-grid" id="bsp-grid"><p class="bsp-empty">Fotos werden geladen …</p></div>
+      <div class="bsp-grid" id="bsp-grid" data-gal><p class="bsp-empty">Fotos werden geladen …</p></div>
 
       <section class="lp-cta">
         <h2>Dein Name auf deinem Lieblingsstück</h2>
@@ -154,7 +154,7 @@
       <ul class="footer__links">
         <li><a href="https://www.instagram.com/made2meant/" target="_blank" rel="noopener" aria-label="Tinkertraum auf Instagram" style="display:inline-flex;vertical-align:middle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a></li>
         <li><a href="/babygeschenke-mit-namen">Babygeschenke mit Namen</a></li>
-        <li><a href="/stickerei-wien">Stickerei bei Wien</a></li>
+        <li><a href="/stickerei-wien">Stickerei nähe Wien</a></li>
         <li><a href="/ratgeber/">Ratgeber</a></li>
         <li><a href="/widerruf.html">Vertrag widerrufen</a></li>
         <li><a href="/impressum.html">Impressum</a></li>
@@ -171,6 +171,7 @@
   <script src="/js/cart.js"></script>
   <script src="/js/products.js"></script>
   <script src="/js/beispiele.js"></script>
+  <script src="/js/galerie.js" defer></script>
   <script>updateNav(); updateCartBadge();</script>
 </body>
 </html>

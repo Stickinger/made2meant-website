@@ -32,10 +32,6 @@
   ">Examples: what our embroidery looks like</h1>"
  ],
  [
-  "Alle Fotos zeigen echte Stücke aus unserem Shop. Tippe auf ein Foto und gestalte dasselbe Stück mit deinem Namen.",
-  "All photos show real pieces from our shop. Tap a photo and personalise the same piece with your name."
- ],
- [
   "aria-label=\"Nach Produkt filtern\"",
   "aria-label=\"Filter by product\""
  ],
@@ -54,5 +50,9 @@
  [
   "Alle Produkte ansehen →",
   "View all products →"
+ ],
+ [
+  "Alle Fotos zeigen echte Stücke aus unserem Shop. Tippe auf ein Foto, um es groß anzusehen.",
+  "All photos show real pieces from our shop. Tap a photo to see it larger."
  ]
 ]

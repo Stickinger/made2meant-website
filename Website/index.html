@@ -420,7 +420,7 @@
     @media (max-width: 900px) { .recs { grid-template-columns: 1fr 1fr; gap: 12px; } }
     @media (max-width: 560px) { .rec__name { font-size: 0.95rem; } .rec__meta { font-size: 0.8rem; } .rec__cta { width: 100%; text-align: center; padding: 10px 8px; } .rec__body { padding: 12px 6px 0; } }
     .bsp-strip { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 10px; scrollbar-width: thin; }
-    .bsp-tile { flex: 0 0 auto; width: min(260px, 62vw); scroll-snap-align: start; border-radius: var(--radius); overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text); }
+    .bsp-tile { font: inherit; text-align: left; padding: 0; cursor: zoom-in; flex: 0 0 auto; width: min(260px, 62vw); scroll-snap-align: start; border-radius: var(--radius); overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text); }
     .bsp-tile img { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; display: block; }
     .bsp-tile span { display: block; padding: 10px 12px 11px; font-size: 0.8rem; font-weight: 700; }
     .bsp-tile:hover span { color: var(--color-primary); }
@@ -528,9 +528,9 @@
       <div class="container">
         <div class="sec-head">
           <h2>So sieht es fertig aus</h2>
-          <p class="recs-sub">Echte Stücke aus unserer Werkstatt. Tippe auf ein Foto und gestalte dasselbe Stück mit deinem Namen.</p>
+          <p class="recs-sub">Echte Stücke aus unserer Werkstatt. Tippe auf ein Foto, um es groß anzusehen.</p>
         </div>
-        <div class="bsp-strip" id="bsp-strip"></div>
+        <div class="bsp-strip" id="bsp-strip" data-gal></div>
         <p style="text-align:center;margin:22px 0 0"><a href="/beispiele.html" class="btn btn--outline" style="width:auto;display:inline-block">Alle Beispiele ansehen →</a></p>
       </div>
     </section>
@@ -692,7 +692,7 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
       <ul class="footer__links">
         <li><a href="https://www.instagram.com/made2meant/" target="_blank" rel="noopener" aria-label="Tinkertraum auf Instagram" style="display:inline-flex;vertical-align:middle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a></li>
         <li><a href="/babygeschenke-mit-namen">Babygeschenke mit Namen</a></li>
-        <li><a href="/stickerei-wien">Stickerei bei Wien</a></li>
+        <li><a href="/stickerei-wien">Stickerei nähe Wien</a></li>
         <li><a href="/ratgeber/">Ratgeber</a></li>
         <li><a href="/widerruf.html">Vertrag widerrufen</a></li>
         <li><a href="/impressum.html">Impressum</a></li>
@@ -711,6 +711,7 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
   <script src="/js/motif-catalog.js?v=3"></script>
   <script src="/js/products.js"></script>
   <script src="/js/beispiele.js" defer></script>
+  <script src="/js/galerie.js" defer></script>
   <script src="/js/track.js"></script>
   <script src="/js/reveal.js"></script>
   <script src="/js/newsletter-popup.js"></script>

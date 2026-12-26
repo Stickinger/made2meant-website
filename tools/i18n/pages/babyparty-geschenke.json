@@ -1,25 +1,5 @@
 [
  [
-  ">Bio-Kapuzenhandtuch mit Hasenohren mit Namen bestickt</a></li>",
-  ">Organic hooded towel with bunny ears embroidered with a name</a></li>"
- ],
- [
-  ">Bio-Musselindecke mit Namen bestickt</a></li>",
-  ">Organic muslin blanket embroidered with a name</a></li>"
- ],
- [
-  ">Bio-Musselintuch mit Namen bestickt</a></li>",
-  ">Organic muslin cloth embroidered with a name</a></li>"
- ],
- [
-  ">Baumwoll-Lätzchen mit Namen bestickt</a></li>",
-  ">Cotton bib embroidered with a name</a></li>"
- ],
- [
-  ">Bio-Tier-Waschlappen mit Namen bestickt</a></li>",
-  ">Organic animal washcloth embroidered with a name</a></li>"
- ],
- [
   "\"name\": \"Geschenke nach Anlass\"",
   "\"name\": \"Gifts by occasion\""
  ],
@@ -160,14 +140,6 @@
   ">Baby shower sets</h2>"
  ],
  [
-  "Praktisches kommt immer gut an. Ein <a href=\"/product.html?slug=bio-musselintuch\">Bio-Musselintuch</a> kann man nie genug haben, ein <a href=\"/product.html?slug=baumwoll-laetzchen\">Baumwoll-Lätzchen</a> wird spätestens beim Zahnen täglich gebraucht, und der <a href=\"/product.html?slug=bio-tier-waschlappen\">Bio-Tier-Waschlappen</a> macht das Baden netter. Wer etwas Größeres sucht, nimmt das <a href=\"/product.html?slug=bio-kapuzenhandtuch\">Bio-Kapuzenhandtuch mit Hasenohren</a> oder die <a href=\"/product.html?slug=bio-musselindecke\">Bio-Musselindecke</a>.",
-  "Practical gifts always go down well. You can never have enough of an <a href=\"/product.html?slug=bio-musselintuch\">organic muslin cloth</a>, a <a href=\"/product.html?slug=baumwoll-laetzchen\">cotton bib</a> is needed every day once teething starts, at the latest, and the <a href=\"/product.html?slug=bio-tier-waschlappen\">organic animal washcloth</a> makes bath time nicer. If you are looking for something bigger, choose the <a href=\"/product.html?slug=bio-kapuzenhandtuch\">organic hooded towel with bunny ears</a> or the <a href=\"/product.html?slug=bio-musselindecke\">organic muslin blanket</a>."
- ],
- [
-  "Die kleinen Stücke eignen sich gut als Mitbringsel. Decke und Kapuzenhandtuch sind schöne Geschenke, wenn mehrere zusammenlegen.",
-  "The small pieces are great to take along. The blanket and hooded towel are lovely gifts when several people chip in together."
- ],
- [
   ">Der Name ist noch geheim?<",
   ">Is the name still a secret?<"
  ],
@@ -182,5 +154,89 @@
  [
   ">Geschenke zur Babyparty</h2>",
   ">Baby shower gifts</h2>"
+ ],
+ [
+  "aria-label=\"Bio-Kapuzenhandtücher mit Namen bestickt\"",
+  "aria-label=\"Organic hooded towels embroidered with a name\""
+ ],
+ [
+  "Praktisches kommt immer gut an. Die kleinen Stücke eignen sich gut als Mitbringsel. Decke und Kapuzenhandtuch sind schöne Geschenke, wenn mehrere zusammenlegen.",
+  "Practical things always go down well. The small pieces are good as a little something to take along. A blanket or hooded towel makes a lovely gift when several people club together."
+ ],
+ [
+  ">Mitbringsel</span>",
+  ">A little something</span>"
+ ],
+ [
+  ">Zum Zusammenlegen</span>",
+  ">For clubbing together</span>"
+ ],
+ [
+  "<p>Kann man nie genug haben.</p>",
+  "<p>You can never have enough of them.</p>"
+ ],
+ [
+  "<p>Wird spätestens beim Zahnen täglich gebraucht.</p>",
+  "<p>Used every day by the time teething starts, at the latest.</p>"
+ ],
+ [
+  "<p>Macht das Baden netter.</p>",
+  "<p>Makes bath time nicer.</p>"
+ ],
+ [
+  "<p>Etwas Größeres – schön, wenn mehrere zusammenlegen.</p>",
+  "<p>Something bigger – lovely when several people club together.</p>"
+ ],
+ [
+  ">Geschenkideen ansehen</a>",
+  ">See the gift ideas</a>"
+ ],
+ [
+  ">Beispiele ansehen</a>",
+  ">See examples</a>"
+ ],
+ [
+  "<li>In Österreich bestickt</li>",
+  "<li>Embroidered in Austria</li>"
+ ],
+ [
+  "<li>In 5–7 Werktagen bei dir</li>",
+  "<li>With you in 5–7 working days</li>"
+ ],
+ [
+  "<li>Vorschau vor dem Bestellen</li>",
+  "<li>Preview before you order</li>"
+ ],
+ [
+  "<h2>So sieht es bestickt aus</h2>",
+  "<h2>How it looks embroidered</h2>"
+ ],
+ [
+  ">Alle Beispiele ansehen →</a>",
+  ">See all examples →</a>"
+ ],
+ [
+  ">Gestalten →</a>",
+  ">Personalise →</a>"
+ ],
+ [
+  "\">Bio-Musselindecke mit Namen bestickt</a></h3>",
+  "\">Organic muslin blanket embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Bio-Kapuzenhandtuch mit Hasenohren mit Namen bestickt</a></h3>",
+  "\">Organic hooded towel with bunny ears embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Bio-Musselintuch mit Namen bestickt</a></h3>",
+  "\">Organic muslin cloth embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Baumwoll-Lätzchen mit Namen bestickt</a></h3>",
+  "\">Cotton bib embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Bio-Tier-Waschlappen mit Namen bestickt</a></h3>",
+  "\">Organic animal washcloth embroidered with a name</a></h3>"
  ]
 ]

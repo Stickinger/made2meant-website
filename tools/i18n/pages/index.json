@@ -124,10 +124,6 @@
   "<h2>What the finished piece looks like</h2>"
  ],
  [
-  ">Echte Stücke aus unserer Werkstatt. Tippe auf ein Foto und gestalte dasselbe Stück mit deinem Namen.</p>",
-  ">Real pieces from our workshop. Tap a photo and personalise the same piece with your name.</p>"
- ],
- [
   ">Alle Beispiele ansehen →</a>",
   ">See all examples →</a>"
  ],
@@ -434,5 +430,9 @@
  [
   ">Mit deinem Namen →</span>",
   ">With your name →</span>"
+ ],
+ [
+  ">Echte Stücke aus unserer Werkstatt. Tippe auf ein Foto, um es groß anzusehen.</p>",
+  ">Real pieces from our workshop. Tap a photo to see it larger.</p>"
  ]
 ]

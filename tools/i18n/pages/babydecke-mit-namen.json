@@ -1,17 +1,5 @@
 [
  [
-  ">Bio-Musselindecke mit Namen bestickt</a></li>",
-  ">Organic muslin blanket embroidered with a name</a></li>"
- ],
- [
-  ">Strickdecke mit Namen bestickt</a></li>",
-  ">Knitted blanket embroidered with a name</a></li>"
- ],
- [
-  ">Bio-Musselintuch mit Namen bestickt</a></li>",
-  ">Organic muslin cloth embroidered with a name</a></li>"
- ],
- [
   "\"name\": \"Babydecke mit Namen\"",
   "\"name\": \"Personalised baby blanket\""
  ],
@@ -136,24 +124,8 @@
   "Muslin blanket or knitted blanket?"
  ],
  [
-  "Die <a href=\"/product.html?slug=bio-musselindecke\">Bio-Musselindecke</a> besteht aus mehrlagigem, gekrepptem Bio-Baumwoll-Musselin. Sie ist weich, atmungsaktiv und mit 120 × 120 cm groß genug für Kinderwagen, Wiege und Babybett. Weil sie leicht ist, passt sie gut in die warme Jahreszeit und in jede Wickeltasche.",
-  "The <a href=\"/product.html?slug=bio-musselindecke\">organic muslin blanket</a> is made of several layers of crinkled organic cotton muslin. It is soft, breathable and, at 120 × 120 cm, big enough for pram, cradle and cot. Because it is light, it is well suited to the warmer months and fits into any changing bag."
- ],
- [
-  "Die <a href=\"/product.html?slug=strickdecke\">Strickdecke</a> aus weichem Baumwoll-Strick ist die wärmere Wahl: kuschelig, etwas schwerer und ein Lieblingsstück fürs Babyzimmer und für kühle Tage.",
-  "The <a href=\"/product.html?slug=strickdecke\">knitted blanket</a> in soft cotton knit is the warmer choice: cosy, a little heavier and a favourite for the nursery and for cool days."
- ],
- [
-  "Als kleines Geschenk dazu passt das <a href=\"/product.html?slug=bio-musselintuch\">Bio-Musselintuch</a> (75 × 75 cm) – im Sommer eine leichte, luftige Decke und groß genug als Stoffwindel.",
-  "The <a href=\"/product.html?slug=bio-musselintuch\">organic muslin cloth</a> (75 × 75 cm) makes a nice little extra gift – a light, airy cover in summer and big enough to use as a cloth nappy."
- ],
- [
   "Name und Motiv – so gestaltest du deine Decke",
   "Name and motif – how to design your blanket"
- ],
- [
-  "Du trägst den Namen ein und wählst Schrift und Garnfarbe. Wenn du magst, kommt ein Motiv dazu, zum Beispiel ein Reh, ein Hase oder eine Gans. In der Vorschau siehst du sofort, wie Name und Motiv auf der Decke sitzen. Bitte prüfe die Schreibweise genau: Gestickt wird exakt das, was du bestellst.",
-  "You enter the name and choose the font and thread colour. If you like, add a motif, for example a deer, a bunny or a goose. The preview shows you straight away how the name and motif sit on the blanket. Please check the spelling carefully: we embroider exactly what you order."
  ],
  [
   "Warum gestickt und nicht gedruckt?",
@@ -194,5 +166,105 @@
  [
   "Decke aussuchen, Namen eintragen, Vorschau ansehen.",
   "Choose a blanket, enter the name, check the preview."
+ ],
+ [
+  ">Decken ansehen</a>",
+  ">See the blankets</a>"
+ ],
+ [
+  ">Beispiele ansehen</a>",
+  ">See examples</a>"
+ ],
+ [
+  "<li>In Österreich bestickt</li>",
+  "<li>Embroidered in Austria</li>"
+ ],
+ [
+  "<li>In 5–7 Werktagen bei dir</li>",
+  "<li>With you in 5–7 working days</li>"
+ ],
+ [
+  "<li>Vorschau vor dem Bestellen</li>",
+  "<li>Preview before you order</li>"
+ ],
+ [
+  "<h2>So sieht es bestickt aus</h2>",
+  "<h2>How it looks embroidered</h2>"
+ ],
+ [
+  ">Alle Beispiele ansehen →</a>",
+  ">See all examples →</a>"
+ ],
+ [
+  ">Gestalten →</a>",
+  ">Personalise →</a>"
+ ],
+ [
+  "<b>Namen eintragen</b>",
+  "<b>Enter the name</b>"
+ ],
+ [
+  "<b>Vorschau ansehen</b>",
+  "<b>Check the preview</b>"
+ ],
+ [
+  "\">Bio-Musselindecke mit Namen bestickt</a></h3>",
+  "\">Organic muslin blanket embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Strickdecke mit Namen bestickt</a></h3>",
+  "\">Knitted blanket embroidered with a name</a></h3>"
+ ],
+ [
+  "\">Bio-Musselintuch mit Namen bestickt</a></h3>",
+  "\">Organic muslin cloth embroidered with a name</a></h3>"
+ ],
+ [
+  "aria-label=\"Bio-Musselindecken mit Namen bestickt\"",
+  "aria-label=\"Organic muslin blankets embroidered with a name\""
+ ],
+ [
+  "Die eine ist leicht und luftig, die andere warm und kuschelig. Als kleines Geschenk dazu passt das Musselintuch.",
+  "One is light and airy, the other warm and cosy. The muslin cloth makes a nice little extra gift."
+ ],
+ [
+  ">Leicht und luftig</span>",
+  ">Light and airy</span>"
+ ],
+ [
+  ">Warm und kuschelig</span>",
+  ">Warm and cosy</span>"
+ ],
+ [
+  ">Kleines Geschenk dazu</span>",
+  ">A little extra gift</span>"
+ ],
+ [
+  "<p>Mehrlagiger, gekreppter Bio-Baumwoll-Musselin: weich, atmungsaktiv und mit 120 × 120 cm groß genug für Kinderwagen, Wiege und Babybett. Weil sie leicht ist, passt sie gut in die warme Jahreszeit und in jede Wickeltasche.</p>",
+  "<p>Several layers of crinkled organic cotton muslin: soft, breathable and, at 120 × 120 cm, big enough for pram, cradle and cot. Because it is light, it is well suited to the warmer months and fits into any changing bag.</p>"
+ ],
+ [
+  "<p>Weicher Baumwoll-Strick, etwas schwerer – ein Lieblingsstück fürs Babyzimmer und für kühle Tage.</p>",
+  "<p>Soft cotton knit, a little heavier – a favourite for the nursery and for cool days.</p>"
+ ],
+ [
+  "<p>75 × 75 cm – im Sommer eine leichte, luftige Decke und groß genug als Stoffwindel.</p>",
+  "<p>75 × 75 cm – a light, airy cover in summer and big enough to use as a cloth nappy.</p>"
+ ],
+ [
+  "<span>Bitte prüfe die Schreibweise genau: Gestickt wird exakt das, was du bestellst.</span>",
+  "<span>Please check the spelling carefully: we embroider exactly what you order.</span>"
+ ],
+ [
+  "<b>Schrift und Garnfarbe wählen</b>",
+  "<b>Choose font and thread colour</b>"
+ ],
+ [
+  "<span>Wenn du magst, kommt ein Motiv dazu, zum Beispiel ein Reh, ein Hase oder eine Gans.</span>",
+  "<span>If you like, add a motif, for example a deer, a bunny or a goose.</span>"
+ ],
+ [
+  "<span>Du siehst sofort, wie Name und Motiv auf der Decke sitzen.</span>",
+  "<span>You see straight away how the name and motif sit on the blanket.</span>"
  ]
 ]

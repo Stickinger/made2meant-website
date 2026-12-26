@@ -24,7 +24,7 @@ const TAX_NOTES = [
 ];
 const METHODS = { ueberweisung: 'Überweisung', stripe: 'Karte / Stripe', klarna: 'Klarna', bar: 'Bar', sonstige: 'Sonstige' };
 const TABLES = { fin_settings: 'Einstellungen', fin_customers: 'Kunde', fin_invoices: 'Rechnung', fin_invoice_items: 'Position', fin_payments: 'Zahlung' };
-const ACTIONS = { INSERT: 'angelegt', UPDATE: 'geändert', DELETE: 'gelöscht' };
+const ACTIONS = { INSERT: 'angelegt', UPDATE: 'geändert', DELETE: 'gelöscht', MAIL: 'per E-Mail gesendet' };
 
 let toastTimer;
 function toast(t) {
@@ -284,6 +284,8 @@ async function openInvoice(id) {
   inv.gross = inv.items.length ? inv.items.every(i => i.price_is_gross) : false;
   // Logo der Rechnung; eine Stornorechnung trägt das Logo der Rechnung, die sie storniert
   inv.brand = 'made2meant';
+  inv.gesendet = null;
+  if (inv.status !== 'draft') { const g = await db.from('fin_audit').select('at, new_row').eq('table_name', 'fin_invoices').eq('row_id', id).eq('action', 'MAIL').order('id', { ascending: false }).limit(1); inv.gesendet = (g.data || [])[0] || null; }
   if (hatMarke) { const m = await db.from('fin_invoices').select('brand').eq('id', inv.cancels_id || id).maybeSingle(); if (m.data && MARKEN[m.data.brand]) inv.brand = m.data.brand; }
   current = inv;
   $$('.side__nav a').forEach(a => a.classList.toggle('active', a.dataset.tab === 'invoices'));
@@ -402,8 +404,9 @@ function renderIssued() {
       <p>${badge(c)} <span class="muted">ausgestellt am ${dmy(c.issue_date)}${isInv ? ' · zahlbar bis ' + dmy(c.due_date) : ''}${c.legacy ? '' : ' · Logo: ' + marke(c).name}</span></p></div>
       <div class="row">
         <button class="btn btn--ghost" data-act="tab" data-tab="invoices">Zurück</button>
-        ${c.legacy ? '' : '<button class="btn btn--ghost" data-act="inv-preview">Vorschau</button><button class="btn btn--ghost" data-act="inv-mail">E-Mail an Kunden</button><button class="btn" data-act="inv-print">Drucken / PDF</button>'}
+        ${c.legacy ? '' : '<button class="btn btn--ghost" data-act="inv-preview">Vorschau</button><button class="btn btn--ghost" data-act="inv-mail">Per E-Mail senden</button><button class="btn" data-act="inv-print">Drucken / PDF</button>'}
       </div></div>
+    ${c.gesendet ? `<p class="note">Zuletzt per E-Mail gesendet am ${new Date(c.gesendet.at).toLocaleString('de-AT', { dateStyle: 'short', timeStyle: 'short' })} an ${esc((c.gesendet.new_row || {}).to || '')}.</p>` : ''}
     ${c.legacy ? '<p class="note">Diese Rechnung wurde schon früher außerhalb dieses Programms ausgestellt und hier nur nachträglich eingetragen. Gültig ist das Original, deshalb gibt es hier keinen Ausdruck.</p>' : ''}
     <div class="card"><div class="grid">
       <div><div class="muted">Kunde</div><strong>${esc(custName(k))}</strong><br>${esc(k.street || '')}<br>${esc([k.zip, k.city].filter(Boolean).join(' '))}<br>${esc(k.country || '')}
@@ -514,19 +517,63 @@ async function printInvoice() {
   window.print(); document.title = old;
 }
 
-// ── E-Mail an den Kunden: öffnet das eigene Mailprogramm mit Adresse, Betreff und Text. Das PDF hängt man selbst an. ──
-function mailInvoice() {
+// ── Rechnung per E-Mail an den Kunden senden (Server-Funktion send-invoice, PDF im Anhang) ──
+let mailPdf = null;   // { name, data (base64), hinweis }
+function mailDialog() {
   const c = current, k = c.customer_snapshot || {}, isInv = c.kind === 'invoice', m = marke(c);
   const an = String(k.email || (customers.find(x => x.id === c.customer_id) || {}).email || '').trim();
-  if (!an) throw new Error('Bei diesem Kunden ist keine E-Mail-Adresse eingetragen. Bitte unter „Kunden“ ergänzen.');
   const betreff = (isInv ? 'Rechnung ' : 'Stornorechnung ') + c.number + ' · ' + m.name;
   const text = ['Guten Tag,', '',
     isInv ? `im Anhang finden Sie unsere Rechnung ${c.number} vom ${dmy(c.issue_date)} über ${eur(c.gross_total)}.`
           : `im Anhang finden Sie die Stornorechnung ${c.number} vom ${dmy(c.issue_date)}.`,
-    isInv && c.due_date ? `Bitte überweisen Sie den Betrag bis zum ${dmy(c.due_date)}.` : '', '',
-    'Vielen Dank für Ihren Auftrag.', '', 'Mit freundlichen Grüßen', `Ihr ${m.team}-Team`].filter((z, i, a) => z || a[i - 1]).join('\r\n');
-  location.href = 'mailto:' + encodeURIComponent(an).replace(/%40/g, '@') + '?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(text);
-  toast('Dein Mailprogramm öffnet sich. Bitte das PDF der Rechnung noch anhängen.');
+    isInv && c.due_date && Number(c.open_total) > 0 ? `Bitte überweisen Sie den Betrag bis zum ${dmy(c.due_date)}.` : '', '',
+    isInv ? 'Vielen Dank für Ihren Auftrag.' : '', isInv ? '' : null, 'Mit freundlichen Grüßen', `Ihr ${m.team}-Team`]
+    .filter((z, i, a) => z !== null && (z || a[i - 1])).join('\n');
+  mailPdf = null;
+  dialog(`<h2>${isInv ? 'Rechnung' : 'Stornorechnung'} ${esc(c.number)} per E-Mail senden</h2>
+    <form>
+      <label for="m-to">An</label><input id="m-to" name="to" type="email" required maxlength="200" value="${esc(an)}">
+      ${an ? '' : '<span class="muted">Bei diesem Kunden ist noch keine E-Mail-Adresse eingetragen.</span>'}
+      <label for="m-subject" style="margin-top:10px">Betreff</label><input id="m-subject" name="subject" required maxlength="200" value="${esc(betreff)}">
+      <label for="m-text" style="margin-top:10px">Text</label><textarea id="m-text" name="text" rows="9" required maxlength="4000">${esc(text)}</textarea>
+      <label class="drop" id="mail-drop" for="mail-file"><strong>PDF der Rechnung hierher ziehen</strong>oder klicken und auswählen
+        <input type="file" id="mail-file" accept="application/pdf,.pdf" hidden></label>
+      <p class="muted" id="mail-pdf" style="margin-top:6px">Noch kein PDF gewählt. Das PDF bekommst du über „PDF erstellen“ und dann „Als PDF speichern“.</p>
+      <label style="font-weight:600;margin-top:10px"><input type="checkbox" name="copy" checked style="width:auto"> Kopie an uns${cfg.email ? ' (' + esc(cfg.email) + ')' : ''}</label>
+      <p class="muted">Absender ist ${esc(m.name)}, das Logo steht oben in der Mail. Antworten des Kunden kommen an ${esc(cfg.email || 'unsere Firmenadresse')}.</p>
+      <p class="err"></p>
+      <div class="row"><button class="btn" id="mail-send">Jetzt senden</button>
+        <button type="button" class="btn btn--ghost" data-act="inv-print">PDF erstellen</button>
+        <button type="button" class="btn btn--ghost" data-act="dlg-close">Abbrechen</button></div>
+    </form>`, async v => {
+    if (!mailPdf) throw new Error('Bitte zuerst das PDF der Rechnung hineinziehen.');
+    const knopf = $('#mail-send'); knopf.disabled = true; knopf.textContent = 'Wird gesendet …';
+    try {
+      const r = await db.functions.invoke('send-invoice', { body: { invoice_id: c.id, to: v.to.trim(), subject: v.subject.trim(), text: v.text, copy: !!v.copy, pdf: mailPdf.data } });
+      if (r.error) {
+        let t = r.error.message;
+        try { const j = await r.error.context.json(); t = [j.error, j.detail].filter(Boolean).join(' ') || t; } catch (_) {}
+        throw new Error(t);
+      }
+    } finally { knopf.disabled = false; knopf.textContent = 'Jetzt senden'; }
+    toast('Gesendet an ' + v.to.trim() + '.');
+    openInvoice(c.id).catch(fail);
+  });
+}
+// PDF für den Anhang übernehmen. Die Nummer im PDF wird mit der geöffneten Rechnung verglichen, damit nicht die falsche Rechnung hinausgeht.
+async function mailFile(file) {
+  const info = $('#mail-pdf'); if (!file || !info) return;
+  const zeig = (t, fehler) => { info.textContent = t; info.className = fehler ? 'err' : 'muted'; };
+  mailPdf = null;
+  if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') return zeig('Bitte eine PDF-Datei verwenden.', true);
+  if (file.size > 6 * 1024 * 1024) return zeig('Das PDF ist zu groß (höchstens 6 MB).', true);
+  zeig('PDF wird geprüft …');
+  let nummer = '';
+  try { nummer = (await window.M2MRechnungLesen(file)).number || ''; } catch (_) {}
+  if (nummer && nummer !== current.number) return zeig(`In diesem PDF steht die Nummer ${nummer}. Geöffnet ist ${current.number}. Bitte das richtige PDF wählen.`, true);
+  const data = await new Promise((gut, schlecht) => { const r = new FileReader(); r.onload = () => gut(String(r.result).split(',')[1] || ''); r.onerror = () => schlecht(new Error('Die Datei konnte nicht gelesen werden.')); r.readAsDataURL(file); });
+  mailPdf = { name: file.name, data };
+  zeig(`${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB) wird angehängt.` + (nummer ? ' Nummer stimmt.' : ' Die Nummer im PDF konnte nicht geprüft werden, bitte selbst kurz kontrollieren.'));
 }
 
 // ── Frühere Rechnung (PDF) hineinziehen und als Entwurf übernehmen ──
@@ -571,10 +618,11 @@ async function importOld(file) {
   e.preventDefault();
   const zone = e.target.closest && e.target.closest('.drop');
   $$('.drop').forEach(z => z.classList.toggle('drop--an', n === 'dragover' && z === zone));
-  if (n === 'drop' && zone) importOld(e.dataTransfer.files[0]).catch(fail);
+  if (n === 'drop' && zone) (zone.id === 'mail-drop' ? mailFile : importOld)(e.dataTransfer.files[0]).catch(fail);
 }));
 document.addEventListener('change', e => {
   if (e.target.id === 'old-file' && e.target.files[0]) importOld(e.target.files[0]).catch(fail);
+  if (e.target.id === 'mail-file' && e.target.files[0]) mailFile(e.target.files[0]).catch(fail);
 });
 
 // ══════════════════════════════════════════════════════════
@@ -858,6 +906,7 @@ async function exportCsv() {
 VIEWS.audit = async () => {
   const rows = ok(await db.from('fin_audit').select('*').order('id', { ascending: false }).limit(200));
   const what = r => { const x = r.new_row || r.old_row || {};
+    if (r.action === 'MAIL') return (x.number || '') + ' an ' + (x.to || '');
     if (r.table_name === 'fin_invoices') return x.number || 'Entwurf';
     if (r.table_name === 'fin_customers') return custName(x);
     if (r.table_name === 'fin_payments') return eur(x.amount);
@@ -944,7 +993,7 @@ const ACT = {
   'inv-from-order': orderDialog,
   'order-pick': el => draftFromOrder(el.dataset.id),
   'inv-print': printInvoice,
-  'inv-mail': mailInvoice,
+  'inv-mail': mailDialog,
   'inv-cancel': cancelDialog,
   export: exportCsv,
   'item-add': () => { current.items.push(blankItem()); renderItems(); },
