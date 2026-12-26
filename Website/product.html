@@ -525,6 +525,8 @@
     .mrec-top:empty { display: none; }
     .mrec-top { margin-top: 4px; }
     .mrec-top .mrec__title { margin: 14px 0 2px; }
+    .mrec__extra { font-size: 0.74rem; color: var(--color-muted); display: flex; align-items: center; gap: 5px; }
+    .mrec__extra i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); flex: 0 0 auto; }
     .mrec__hint { margin: 0 0 8px; font-size: 0.8rem; color: var(--color-muted); }
     .bld--fixed .mrec-top, .bld--curoff .mrec-top, .product-info > .mrec-top { display: none !important; }
     .fixtex { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin: 0 0 22px; }
@@ -1890,7 +1892,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       return (base || []).map(r => {
         const codes = (Array.isArray(r.codes) ? r.codes : String(r.codes || '').split(/[^A-Za-z0-9]+/))
           .map(c => String(c).toUpperCase().trim()).filter(c => byCode[c]);
-        return { title: r.title || codes.map(c => byCode[c].name).join(' & '), img: r.img || '', codes, motifs: codes.map(c => byCode[c]) };
+        const font = FONTS.find(f => f.nr === parseInt(r.font)) || null, garn = THREAD_COLORS.find(t => t.name === r.garn) || null;
+        return { title: r.title || codes.map(c => byCode[c].name).join(' & '), img: r.img || '', codes, motifs: codes.map(c => byCode[c]), font, garn };
       }).filter(r => r.codes.length).slice(0, 4);
     }
     // Motiv-Empfehlung passend zum gerade geöffneten Textil (z.B. Lätzchen im Kuschelset)
@@ -2181,14 +2184,15 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (!boxes.length) return;
       if (!MOTIF_RECS.length) { boxes.forEach(b => { b.innerHTML = ''; }); return; }
       const chosen = MOTIFS.filter(m => m.code && cfg.selectedMotifs[m.id]).map(m => m.code).sort().join(',');
-      const html = top => `<div class="mrec__title">${top ? 'Unsere Empfehlungen für dieses Stück' : 'Beliebt bei diesem Stück'}</div>${top ? '<p class="mrec__hint">Ein Klick übernimmt das Motiv. Du kannst danach alles ändern.</p>' : ''}<div class="mrecs">${MOTIF_RECS.map((r, i) => {
+      const html = top => `<div class="mrec__title">${top ? 'Unsere Empfehlungen für dieses Stück' : 'Beliebt bei diesem Stück'}</div>${top ? '<p class="mrec__hint">Ein Klick übernimmt den Vorschlag. Du kannst danach alles ändern.</p>' : ''}<div class="mrecs">${MOTIF_RECS.map((r, i) => {
         const pics = r.img ? [r.img] : r.motifs.map(m => m.url).slice(0, 3);
-        const active = [...r.codes].sort().join(',') === chosen;
+        const active = [...r.codes].sort().join(',') === chosen && (!r.font || (cfg.font && cfg.font.nr === r.font.nr)) && (!r.garn || (cfg.threadColor && cfg.threadColor.name === r.garn.name));
         const price = r.motifs.reduce((a, m) => a + (Number(pm(m).price) || 0), 0);
         return `<button type="button" class="mrec ${active ? 'active' : ''}" onclick="applyMotifRec(${i})">
           <span class="mrec__img mrec__img--${pics.length}">${pics.map(u => `<img src="${escH(u)}" alt="" loading="lazy">`).join('')}</span>
           <span class="mrec__body">
             <span class="mrec__name">${escH(r.title)}</span>
+            ${r.font || r.garn ? `<span class="mrec__extra">${r.garn ? `<i style="background:${escH(r.garn.hex)}"></i>` : ''}${escH([r.font && r.font.name, r.garn && r.garn.name].filter(Boolean).join(' · '))}</span>` : ''}
             <span class="mrec__codes">${r.motifs.map(m => escH(m.code + ' ' + m.name)).join(' · ')} · + ${euro(price)}</span>
             <span class="mrec__cta">${active ? '✓ Ausgewählt' : 'Übernehmen →'}</span>
           </span>
@@ -2203,6 +2207,10 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const value = r.codes.join(', ');
       if (inp) inp.value = value;
       setMotifCodes(value);
+      // Im Admin mit eingestellt: Schrift und Garnfarbe gleich mit übernehmen (der Kunde kann beides danach ändern)
+      if (r.font) { const fi = FONTS.indexOf(r.font); if (fi >= 0) selectFont(fi); }
+      if (r.garn) selectThread(r.garn.name);
+      renderMotifRecs();
       renderCanvas();
     }
 

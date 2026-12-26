@@ -1355,7 +1355,7 @@
         </div>
 
         <div class="field form-full">
-          <label>★ Unsere Motiv-Empfehlung <span style="font-weight:400;color:var(--color-muted)">— bis zu 4 Vorschläge, die der Kunde mit einem Klick übernimmt</span></label>
+          <label>★ Unsere Motiv-Empfehlung <span style="font-weight:400;color:var(--color-muted)">— bis zu 4 Vorschläge, die der Kunde mit einem Klick übernimmt. Schrift und Garn kannst du dazu festlegen; der Kunde kann danach alles ändern.</span></label>
           <p style="font-size:0.82rem;color:var(--color-muted);margin:2px 0 12px">
             Motiv-Nummern aus dem Katalog (z.B. <b>A1, A9</b>) und am besten ein Foto vom fertig bestickten Stück. Leer lassen = unsere Standard-Vorschläge.
           </p>
@@ -3041,7 +3041,7 @@ const PI_DEFAULTS = [
   { match: /kuscheltuch|gans/, material: 'Weiche Bio-Baumwolle …', care: 'Schonend bei 30 °C …' },
 ];
 let motifRecsAll = {};
-function addRec() { if (recItems.length >= 4) return; recItems.push({ title: '', codes: '', img: '' }); renderRecs(); }
+function addRec() { if (recItems.length >= 4) return; recItems.push({ title: '', codes: '', img: '', font: 0, garn: '' }); renderRecs(); }
 function removeRec(i) { recItems.splice(i, 1); renderRecs(); }
 function setRec(i, k, v) { recItems[i][k] = v; }
 async function handleRecPhoto(i, file) {
@@ -3066,6 +3066,8 @@ function renderRecs() {
       </div>
       <input type="text" placeholder="Titel, z.B. Rehkitz & Wildblumen" value="${e(r.title)}" oninput="setRec(${i},'title',this.value)" style="flex:1;min-width:160px">
       <input type="text" placeholder="Motiv-Nr., z.B. A1, A9" value="${e(r.codes)}" oninput="setRec(${i},'codes',this.value.toUpperCase())" style="width:150px;text-transform:uppercase">
+      <select aria-label="Schrift" title="Schrift, die mit dieser Empfehlung gleich mitgewählt wird" style="width:auto" onchange="setRec(${i},'font',parseInt(this.value)||0)"><option value="0">Schrift: Kunde wählt</option>${HR_FONTS.map(f => `<option value="${f[0]}" ${+r.font === f[0] ? 'selected' : ''}>Schrift: ${f[1]}</option>`).join('')}</select>
+      <select aria-label="Garnfarbe" title="Garnfarbe, die mit dieser Empfehlung gleich mitgewählt wird" style="width:auto" onchange="setRec(${i},'garn',this.value)"><option value="">Garn: Kunde wählt</option>${HR_THREADS.map(t => `<option value="${e(t)}" ${r.garn === t ? 'selected' : ''}>Garn: ${t}</option>`).join('')}</select>
       ${r.img ? `<button type="button" class="btn-sm btn-sm--outline" title="Foto um 90° nach rechts drehen" onclick="rotateRec(${i}, this)">↻ Drehen</button>` : ''}
       ${r.img ? `<button type="button" class="btn-sm btn-sm--outline" onclick="recItems[${i}].img='';renderRecs()">Foto weg</button>` : ''}
       <button type="button" class="btn-sm btn-sm--outline" onclick="removeRec(${i})">✕</button>
@@ -3127,7 +3129,7 @@ async function loadRecsFor(slug) {
   } catch (_) { motifRecsAll = {}; examplePhotosAll = {}; }
   exampleItems = (examplePhotosAll[slug] || []).map(r => ({ img: r.img || '', alt: r.alt || '' }));
   renderExamples();
-  recItems = (motifRecsAll[slug] || []).map(r => ({ title: r.title || '', codes: (r.codes || []).join(', '), img: r.img || '' }));
+  recItems = (motifRecsAll[slug] || []).map(r => ({ title: r.title || '', codes: (r.codes || []).join(', '), img: r.img || '', font: parseInt(r.font) || 0, garn: r.garn || '' }));
   renderRecs();
   // Produktdetails
   try {
@@ -3147,6 +3149,8 @@ async function saveRecsFor(slug, oldSlug) {
     title: (r.title || '').trim(),
     codes: String(r.codes || '').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean),
     img: r.img || '',
+    ...(parseInt(r.font) > 0 ? { font: parseInt(r.font) } : {}),   // Schrift und Garn, die der Klick gleich mitwählt (freiwillig)
+    ...(r.garn ? { garn: r.garn } : {}),
   })).filter(r => r.codes.length);
   const all = { ...motifRecsAll };
   if (oldSlug && oldSlug !== slug) delete all[oldSlug];
