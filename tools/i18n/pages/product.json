@@ -1050,5 +1050,29 @@
  [
   "<span class=\"fld__label\">Textil</span>",
   "<span class=\"fld__label\">Textile</span>"
+ ],
+ [
+  "<h2 id=\"more-t\">✓ Im Warenkorb</h2>",
+  "<h2 id=\"more-t\">✓ In your basket</h2>"
+ ],
+ [
+  "`Von diesem Produkt liegen jetzt ${n} Stück im Warenkorb. `",
+  "`You now have ${n} of this product in your basket. `"
+ ],
+ [
+  "Brauchst du noch eines mit einem anderen Namen oder Design?</p>",
+  "Do you need another one with a different name or design?</p>"
+ ],
+ [
+  ">+ Noch eines gestalten</a>",
+  ">+ Personalise another one</a>"
+ ],
+ [
+  "<a class=\"btn btn--ghost\" href=\"/cart.html\">Zum Warenkorb</a>",
+  "<a class=\"btn btn--ghost\" href=\"/cart.html\">Go to basket</a>"
+ ],
+ [
+  "onclick=\"closeMore()\">Weiter einkaufen</button>",
+  "onclick=\"closeMore()\">Continue shopping</button>"
  ]
 ]

@@ -41,7 +41,9 @@ function m2mPixel(event, params, opts) {
 // Produkt hinzufügen (options z.B. {Schriftfarbe:'Grün', Polsterfarbe:'Braun'})
 function addToCart(product, options = {}) {
   const cart = getCart();
-  const key = cartKey(product.id, options);
+  // Jede eigene Gestaltung ist eine eigene Zeile (auch bei gleichem Namen und gleicher Farbe),
+  // damit mehrere Designs desselben Produkts nebeneinander im Warenkorb liegen können.
+  const key = cartKey(product.id, options) + (product.design && product.uid ? '|#' + product.uid : '');
   const existing = cart.find(item => (item.key || item.id) === key);
 
   if (existing) {

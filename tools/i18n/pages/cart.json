@@ -186,5 +186,9 @@
  [
   ">Noch <strong>${euroCart(remaining)}</strong> bis zum kostenlosen Versand. Wie wär's mit einem dieser Stücke?</p>",
   "><strong>${euroCart(remaining)}</strong> to go until free delivery. How about one of these pieces?</p>"
+ ],
+ [
+  ">+ Noch eines mit anderem Design</a>",
+  ">+ Another one with a different design</a>"
  ]
 ]

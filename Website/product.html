@@ -202,6 +202,12 @@
     .bld--typing .dz__fullbtn:not([hidden]) { display: none; }
     @media (max-width: 899px) { .bld:not([data-last]) .dz__fullbtn { margin-top: 7px; padding: 6px 14px; font-size: 0.76rem; } }
     /* Letzter Blick vor dem Warenkorb: ganzes Produkt mit dem fertigen Design */
+    .more-ov { position: fixed; inset: 0; z-index: 3600; background: rgba(43, 18, 14, .55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .more-box { background: var(--color-surface, #fff); border-radius: var(--radius-lg, 18px); padding: 26px 24px 18px; width: min(420px, 100%); text-align: center; display: flex; flex-direction: column; gap: 10px; }
+    .more-box h2 { margin: 0; font: 800 1.25rem var(--font-main); color: var(--color-text); }
+    .more-box p { margin: 0 0 6px; color: var(--color-muted); line-height: 1.6; font-size: 0.95rem; }
+    .more-box .btn { width: 100%; text-align: center; box-sizing: border-box; }
+    .more-x { background: none; border: 0; font: inherit; font-size: 0.88rem; color: var(--color-muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px; }
     .rvw { position: fixed; inset: 0; z-index: 3500; background: var(--color-bg, #f3f0ea); display: flex; flex-direction: column; }
     .rvw__head { text-align: center; padding: 18px 16px 8px; }
     .rvw__head h2 { margin: 0; font: 800 1.25rem var(--font-main); color: var(--color-text); }
@@ -1747,7 +1753,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       builderOpen = false; el.hidden = true; document.body.classList.remove('bld-open'); el.classList.remove('bld--typing'); bldViewport();
       checkReady();
     }
-    document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.getElementById('rvw')) closeReview(); else if (builderOpen) closeBuilder(); });
+    document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.getElementById('more-ov')) closeMore(); else if (document.getElementById('rvw')) closeReview(); else if (builderOpen) closeBuilder(); });
     // ── Handy: Fenster an den sichtbaren Bereich anpassen (Tastatur!) und beim Schreiben Platz machen ──
     function bldViewport() {
       const el = document.getElementById('builder'); if (!el) return;
@@ -1957,7 +1963,27 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       closeBuilder();
       const hint = document.getElementById('hint');
       if (hint) { hint.className = 'personalize-hint complete'; hint.textContent = '✓ In den Warenkorb gelegt.'; }
+      askMore();
     }
+    // Nach dem Hinzufügen: gleich noch ein Stück mit eigenem Design gestalten? (z. B. fünf Decken mit fünf Namen)
+    function moreUrl() { return location.pathname + '?slug=' + encodeURIComponent(currentProduct.slug) + '&gestalten=1'; }
+    function askMore() {
+      const old = document.getElementById('more-ov'); if (old) old.remove();
+      const n = getCart().filter(it => it.id === currentProduct.id).reduce((a, it) => a + (it.quantity || 1), 0);
+      const o = document.createElement('div');
+      o.className = 'more-ov'; o.id = 'more-ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'more-t');
+      o.innerHTML = `<div class="more-box">
+        <h2 id="more-t">✓ Im Warenkorb</h2>
+        <p>${n > 1 ? `Von diesem Produkt liegen jetzt ${n} Stück im Warenkorb. ` : ''}Brauchst du noch eines mit einem anderen Namen oder Design?</p>
+        <a class="btn btn--primary" href="${moreUrl()}">+ Noch eines gestalten</a>
+        <a class="btn btn--ghost" href="/cart.html">Zum Warenkorb</a>
+        <button type="button" class="more-x" onclick="closeMore()">Weiter einkaufen</button>
+      </div>`;
+      o.addEventListener('click', e => { if (e.target === o) closeMore(); });
+      document.body.appendChild(o);
+      const b = o.querySelector('.btn--primary'); if (b) b.focus({ preventScroll: true });
+    }
+    function closeMore() { const o = document.getElementById('more-ov'); if (o) o.remove(); }
     function builderGo(d) {
       const steps = builderSteps();
       if (d > 0 && isMulti()) {
@@ -2749,6 +2775,15 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const part = curPart(), slug = String((part ? part.slug : currentProduct?.slug) || '').toLowerCase();
       const col = String((part ? cfg.setColors[part.slug] : cfg.capColor) || '').toLowerCase();
       const pos = POSITIONS.find(p => p.id === cfg.cur) || POSITIONS[0], label = String((pos && pos.label) || '');
+      // Zuerst: im Admin bei der Stickstelle hinterlegtes Foto vom ganzen Produkt (positions[].whole[Farbe])
+      if (col) {
+        let poss = part ? (part.positions || []) : ((currentProduct && currentProduct.positions) || []);
+        if (!part) poss = poss.filter(p => p.label === label);
+        for (const p of poss) {
+          const wh = p.whole || {}, key = Object.keys(wh).find(k => k.toLowerCase() === col), w = key && wh[key];
+          if (w && w.img && w.a > 0 && w.w > 0 && w.x >= 0 && w.y >= 0) return w;
+        }
+      }
       const fits = e => e.match.test(slug) && (!e.stelle || e.stelle.test(label));
       for (const e of WHOLE_PHOTOS) if (fits(e) && e.colors[col]) return e.colors[col];
       return WHOLE_SELF.some(fits) ? 'self' : null;

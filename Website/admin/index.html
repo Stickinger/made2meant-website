@@ -584,6 +584,22 @@
 .btn-sm.is-saved, .btn-sm.is-saved:disabled { background:#2e7d4f !important; border-color:#2e7d4f !important; color:#fff !important; opacity:1 !important; }
 .m2m-toast { position:fixed; left:50%; bottom:28px; transform:translate(-50%,20px); background:#2e7d4f; color:#fff; padding:0.75rem 1.4rem; border-radius:999px; font-size:0.95rem; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,0.18); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:99999; }
 .m2m-toast.is-on { opacity:1; transform:translate(-50%,0); }
+    .spfotos { margin: -4px 0 18px; }
+    .spfotos details { border: 1px solid var(--color-border); border-radius: var(--radius); background: #fcfaf7; }
+    .spfotos summary { cursor: pointer; padding: 9px 12px; font-size: 0.84rem; font-weight: 700; }
+    .spfotos summary span { font-weight: 400; color: var(--color-muted); margin-left: 6px; }
+    .spfotos__note { color: var(--color-muted); font-size: 0.8rem; margin: 0; padding: 0 12px 12px; }
+    .spcol { border-top: 1px solid var(--color-border); padding: 12px; }
+    .spcol__name { font-weight: 700; font-size: 0.86rem; margin-bottom: 8px; }
+    .spcol__slots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .spslot { text-align: center; min-width: 0; }
+    .spslot__t { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 6px; }
+    .spslot__t span { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; }
+    .spslot__img { position: relative; max-width: 170px; margin: 0 auto 6px; line-height: 0; cursor: pointer; overflow: hidden; border-radius: 6px; }
+    .spslot__img img { width: 100%; display: block; }
+    .spslot__st { font-size: 0.72rem; margin-bottom: 6px; }
+    .spslot__btns { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 6px; }
+    @media (max-width: 560px) { .spcol__slots { grid-template-columns: 1fr; } }
     .area-ov { position: fixed; inset: 0; background: rgba(30,25,20,.72); z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 14px; }
     .area-box { background: #fff; border-radius: 12px; padding: 16px; max-width: min(94vw, 760px); max-height: 96vh; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
     .area-img { position: relative; align-self: center; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; line-height: 0; border-radius: 6px; }
@@ -2214,15 +2230,89 @@ function renderStitchPos() {
     <div style="margin:-6px 0 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:0.8rem">
       <button type="button" class="btn-sm btn-sm--outline" style="font-size:0.76rem;padding:3px 10px" onclick="openSizeEditor(${i})">Größen ${fixOf(s) ? 'ändern' : 'festlegen'}</button>
       ${fixOf(s) ? `<span style="color:#2e7d4f">✓ Feste Größe: Schrift ${Math.round(s.fix.name * 100)} % · Motiv ${Math.round(s.fix.motif * 100)} %</span>` : '<span style="color:var(--color-muted)">Kunde kann Schrift und Motiv noch selbst größer/kleiner machen</span>'}
-    </div>`).join('') || '<p style="color:var(--color-muted);font-size:0.85rem;">Noch keine Stickstellen. Klick „+ Stickstelle hinzufügen".</p>';
+    </div>
+    <div class="spfotos" data-sp-photos="${i}"></div>`).join('') || '<p style="color:var(--color-muted);font-size:0.85rem;">Noch keine Stickstellen. Klick „+ Stickstelle hinzufügen".</p>';
+  renderStitchPhotos();
+}
+
+// ── FOTOS JE STICKSTELLE (direkt bei der Stickstelle; je Farbe: Nahaufnahme + ganzes Produkt) ───────
+// Nahaufnahme = leeres Foto der Stelle für die Live-Vorschau (colorVariants[].photos / .areas).
+// Ganzes Produkt = Foto, das der Kunde über „Ganzes Produkt ansehen“ sieht (colorVariants[].whole[Stelle]
+// = { img, a, x, y, w, h }; x/y = Mitte des Stickbereichs, w = seine Breite, alles als Anteil des Fotos).
+const spOpen = new WeakSet();   // welche Stickstellen ihre Fotos gerade aufgeklappt haben
+function toggleStitchPhotos(i, open) { const s = stitchPositions[i]; if (!s) return; open ? spOpen.add(s) : spOpen.delete(s); }
+function wholeOf(c, lbl) { const w = c && c.whole && c.whole[lbl]; return (w && w.img) ? w : null; }
+function wholeSet(c, lbl) { const w = wholeOf(c, lbl); return !!(w && w.w > 0 && w.a > 0); }
+async function handleWholePhoto(i, label, file) {
+  if (!file) return;
+  const url = await uploadToStorage(file); if (!url) return;
+  const a = await imgAspect(url);
+  const c = colorVariants[i]; if (!c) return;
+  if (!c.whole) c.whole = {};
+  c.whole[label] = { img: url, a: a ? Math.round(a * 10000) / 10000 : 0 };
+  renderStitchPhotos();
+  openAreaEditor(i, label, 'whole');
+}
+function removeWholePhoto(i, label) { const c = colorVariants[i]; if (c && c.whole) delete c.whole[label]; renderStitchPhotos(); }
+function spDrop(call, text) {
+  return `<div class="dropzone dropzone--row" tabindex="0" role="button" aria-label="Foto hochladen"
+       onclick="this.querySelector('input[type=file]').click()"
+       onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input[type=file]').click()}"
+       ondragover="event.preventDefault();this.classList.add('dropzone--over')"
+       ondragleave="this.classList.remove('dropzone--over')"
+       ondrop="event.preventDefault();this.classList.remove('dropzone--over');${call}(event.dataTransfer.files[0])">
+    ${text}
+    <input type="file" accept="image/png,image/jpeg,image/webp,application/pdf" hidden onchange="${call}(this.files[0]); this.value=''">
+  </div>`;
+}
+function spFrame(r) { return `<span style="position:absolute;left:${r.x * 100}%;top:${r.y * 100}%;width:${r.w * 100}%;height:${r.h * 100}%;border:2px dashed #fff;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.65)"></span>`; }
+function renderStitchPhotos() {
+  const bq = 'font-size:0.72rem;padding:3px 10px';
+  document.querySelectorAll('[data-sp-photos]').forEach(box => {
+    const pi = +box.dataset.spPhotos, s = stitchPositions[pi], lbl = ((s && s.label) || '').trim();
+    if (!s) { box.innerHTML = ''; return; }
+    const named = colorVariants.map((c, i) => ({ c, i })).filter(x => (x.c.name || '').trim());
+    const L = JSON.stringify(lbl).replace(/"/g, '&quot;');
+    let body;
+    if (!lbl) body = '<p class="spfotos__note">Gib der Stickstelle zuerst einen Namen.</p>';
+    else if (!named.length) body = '<p class="spfotos__note">Lege weiter unten unter „Farben &amp; Fotos“ zuerst die Farben an. Dann kannst du hier je Farbe die Fotos einstellen.</p>';
+    else body = named.map(({ c, i }) => {
+      const a = areaOf(c, lbl), w = wholeOf(c, lbl), ws = wholeSet(c, lbl);
+      const wr = ws ? { x: w.x - w.w / 2, y: w.y - (w.h || 0.1) / 2, w: w.w, h: w.h || 0.1 } : null;
+      return `<div class="spcol">
+        <div class="spcol__name">${esc(c.name)}</div>
+        <div class="spcol__slots">
+          <div class="spslot">
+            <div class="spslot__t">Nahaufnahme <span>— leeres Foto für die Vorschau mit Namen</span></div>
+            ${c.photos[lbl] ? `<div class="spslot__img" title="Stickstelle einstellen" onclick="openAreaEditor(${i}, ${L})"><img src="${esc(c.photos[lbl])}" alt="">${a ? spFrame(a) : ''}</div>
+            <div class="spslot__st" style="color:${a ? '#2e7d4f' : 'var(--color-muted)'}">${a ? '✓ Stickstelle eingestellt' : 'Stickstelle noch nicht eingestellt'}</div>
+            <div class="spslot__btns"><button type="button" class="btn-sm" style="${bq}" onclick="openAreaEditor(${i}, ${L})">Stickstelle ${a ? 'ändern' : 'einstellen'}</button>${a && named.length > 1 ? `<button type="button" class="btn-sm btn-sm--outline" style="${bq}" title="Diese Stickstelle bei allen anderen Farben genauso setzen" onclick="copyAreaToAll(${i}, ${L}, this)">Für alle Farben übernehmen</button>` : ''}<button type="button" class="btn-sm btn-sm--outline" style="${bq}" onclick="rotateVariantPhoto(${i}, ${L}, this)">↻ Drehen</button><button type="button" class="btn-sm btn-sm--outline" style="${bq}" onclick="showAreaFull(${i}, ${L})">⤢ Vollansicht</button></div>` : ''}
+            ${spDrop(`(f => handleVariantPhoto(${i}, ${L}, f))`, c.photos[lbl] ? 'Ersetzen' : 'Foto ziehen / klicken')}
+          </div>
+          <div class="spslot">
+            <div class="spslot__t">Ganzes Produkt <span>— zeigt der Knopf „Ganzes Produkt ansehen“</span></div>
+            ${w ? `<div class="spslot__img" title="Stickstelle am ganzen Produkt einstellen" onclick="openAreaEditor(${i}, ${L}, 'whole')"><img src="${esc(w.img)}" alt="">${wr ? spFrame(wr) : ''}</div>
+            <div class="spslot__st" style="color:${ws ? '#2e7d4f' : '#b5654a'}">${ws ? '✓ Stickstelle eingestellt' : 'Bitte noch einstellen, wo gestickt wird – sonst wird das Foto nicht gezeigt'}</div>
+            <div class="spslot__btns"><button type="button" class="btn-sm" style="${bq}" onclick="openAreaEditor(${i}, ${L}, 'whole')">Stickstelle ${ws ? 'ändern' : 'einstellen'}</button>${ws && named.length > 1 ? `<button type="button" class="btn-sm btn-sm--outline" style="${bq}" title="Diese Stelle bei allen anderen Farben genauso setzen" onclick="copyWholeToAll(${i}, ${L}, this)">Für alle Farben übernehmen</button>` : ''}<button type="button" class="btn-sm btn-sm--outline" style="${bq}" onclick="removeWholePhoto(${i}, ${L})">✕ Entfernen</button></div>` : ''}
+            ${spDrop(`(f => handleWholePhoto(${i}, ${L}, f))`, w ? 'Ersetzen' : 'Foto ziehen / klicken')}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    const nClose = lbl ? named.filter(x => areaOf(x.c, lbl)).length : 0, nWhole = lbl ? named.filter(x => wholeSet(x.c, lbl)).length : 0;
+    box.innerHTML = `<details ${spOpen.has(s) ? 'open' : ''} ontoggle="toggleStitchPhotos(${pi}, this.open)">
+      <summary>Fotos für diese Stickstelle <span>${named.length ? `Nahaufnahme ${nClose}/${named.length} · Ganzes Produkt ${nWhole}/${named.length}` : 'noch keine Farben'}</span></summary>
+      ${body}
+    </details>`;
+  });
 }
 
 // ── FARBEN & FOTOS (je Farbe: Produktfotos + ein leeres Foto pro Stickstelle) ───────
 const cvOpen = new WeakSet();   // welche Farben gerade aufgeklappt sind (neu geöffnetes Produkt: alle zu)
 function toggleColorVariant(i) { const c = colorVariants[i]; if (!c) return; cvOpen.has(c) ? cvOpen.delete(c) : cvOpen.add(c); renderColorVariants(); }
-function addColorVariant() { const c = { name: '', photos: {}, gallery: [], areas: {}, stock: '', price: '' }; cvOpen.add(c); colorVariants.push(c); renderColorVariants(); }
+function addColorVariant() { const c = { name: '', photos: {}, gallery: [], areas: {}, whole: {}, stock: '', price: '' }; cvOpen.add(c); colorVariants.push(c); renderColorVariants(); }
 function removeColorVariant(i) { colorVariants.splice(i, 1); renderColorVariants(); }
-function setColorName(i, v) { colorVariants[i].name = v; }
+function setColorName(i, v) { colorVariants[i].name = v; renderStitchPhotos(); }
 // Lager / eigener Preis je Farbe. Lager leer = unbegrenzt, 0 = ausverkauft. Preis leer = Grundpreis.
 function setColorField(i, k, v) { colorVariants[i][k] = String(v).trim().replace(',', '.'); syncColorStock(); }
 function colorStockNum(c) { const v = String(c.stock ?? '').trim(); return v !== '' && Number.isFinite(Number(v)) && Number(v) >= 0 ? Math.floor(Number(v)) : null; }
@@ -2291,7 +2381,7 @@ function renderColorVariants() {
           <input type="number" min="0" step="1" placeholder="∞" value="${esc(c.stock ?? '')}" oninput="setColorField(${i}, 'stock', this.value)" class="${colorStockNum(c) === 0 ? 'out' : ''}"></label>
         <label class="cvnum" title="Eigener Preis für diese Farbe. Leer = Grundpreis des Produkts">Preis €
           <input type="number" min="0" step="0.01" placeholder="Grundpreis" value="${esc(c.price ?? '')}" oninput="setColorField(${i}, 'price', this.value)" style="width:104px !important"></label>
-        ${cvOpen.has(c) ? '' : `<span style="font-size:0.78rem;color:var(--color-muted)">${(c.gallery || []).length} Foto(s) · ${labels.filter(l => areaOf(c, l)).length}/${labels.length} Stickstelle(n)</span>`}
+        ${cvOpen.has(c) ? '' : `<span style="font-size:0.78rem;color:var(--color-muted)">${(c.gallery || []).length} Foto(s)</span>`}
         <button type="button" class="btn-sm btn-sm--outline" onclick="removeColorVariant(${i})">Farbe entfernen</button>
       </div>
       <div ${cvOpen.has(c) ? '' : 'hidden'}>
@@ -2318,30 +2408,10 @@ function renderColorVariants() {
         <input type="file" accept="image/png,image/jpeg,image/webp,application/pdf" hidden multiple
                onchange="handleVariantGallery(${i}, this.files); this.value=''">
       </div>
-      <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-muted);margin-bottom:6px;">Leere Fotos pro Stickstelle <span style="text-transform:none;letter-spacing:0;font-weight:400">— für die Live-Vorschau mit Namen</span></div>
-      ${labels.length ? `<div style="display:flex;gap:10px;flex-wrap:wrap;">
-        ${labels.map(lbl => `
-          <div style="flex:1;min-width:120px;text-align:center;">
-            <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-muted);margin-bottom:6px;">${lbl}</div>
-            ${c.photos[lbl] ? `<div style="position:relative;max-width:170px;margin:0 auto 6px;line-height:0;cursor:pointer;overflow:hidden;border-radius:6px" title="Stickstelle einstellen" onclick="openAreaEditor(${i}, ${JSON.stringify(lbl).replace(/"/g,'&quot;')})"><img src="${c.photos[lbl]}" alt="" style="width:100%;display:block;">${areaOf(c, lbl) ? `<span style="position:absolute;left:${areaOf(c, lbl).x * 100}%;top:${areaOf(c, lbl).y * 100}%;width:${areaOf(c, lbl).w * 100}%;height:${areaOf(c, lbl).h * 100}%;border:2px dashed #fff;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.65)"></span>` : ''}</div>
-            <div style="font-size:0.72rem;color:${areaOf(c, lbl) ? '#2e7d4f' : 'var(--color-muted)'};margin-bottom:6px">${areaOf(c, lbl) ? '✓ Stickstelle eingestellt' : 'Stickstelle noch nicht eingestellt'}</div>
-            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:6px"><button type="button" class="btn-sm" style="font-size:0.72rem;padding:3px 10px" onclick="openAreaEditor(${i}, ${JSON.stringify(lbl).replace(/"/g,'&quot;')})">Stickstelle ${areaOf(c, lbl) ? 'ändern' : 'einstellen'}</button>${areaOf(c, lbl) && colorVariants.length > 1 ? `<button type="button" class="btn-sm btn-sm--outline" style="font-size:0.72rem;padding:3px 10px" title="Diese Stickstelle bei allen anderen Farben genauso setzen" onclick="copyAreaToAll(${i}, ${JSON.stringify(lbl).replace(/"/g,'&quot;')}, this)">Für alle Farben übernehmen</button>` : ''}<button type="button" class="btn-sm btn-sm--outline" style="font-size:0.72rem;padding:3px 10px" onclick="rotateVariantPhoto(${i}, ${JSON.stringify(lbl).replace(/"/g,'&quot;')}, this)">↻ Drehen</button><button type="button" class="btn-sm btn-sm--outline" style="font-size:0.72rem;padding:3px 10px" onclick="showAreaFull(${i}, ${JSON.stringify(lbl).replace(/"/g,'&quot;')})">⤢ Vollansicht</button></div>` : ''}
-            <div class="dropzone dropzone--row" tabindex="0" role="button"
-                 aria-label="Foto für ${lbl} hochladen"
-                 onclick="this.querySelector('input[type=file]').click()"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input[type=file]').click()}"
-                 ondragover="event.preventDefault();this.classList.add('dropzone--over')"
-                 ondragleave="this.classList.remove('dropzone--over')"
-                 ondrop="event.preventDefault();this.classList.remove('dropzone--over');handleVariantPhoto(${i}, ${JSON.stringify(lbl).replace(/"/g,'&quot;')}, event.dataTransfer.files[0])">
-              ${c.photos[lbl] ? 'Ersetzen' : 'Foto ziehen / klicken'}
-              <input type="file" accept="image/png,image/jpeg,image/webp,application/pdf" hidden
-                     onchange="handleVariantPhoto(${i}, ${JSON.stringify(lbl).replace(/"/g,'&quot;')}, this.files[0]); this.value=''">
-            </div>
-          </div>
-        `).join('')}
-      </div>` : '<p style="color:var(--color-muted);font-size:0.8rem;">Lege zuerst oben Stickstellen an — dann kannst du hier je Stelle ein Foto hochladen.</p>'}
+      <p style="color:var(--color-muted);font-size:0.8rem;margin:0">Die Fotos für die Stickstellen (Nahaufnahme und ganzes Produkt) stellst du oben bei der jeweiligen Stickstelle ein.</p>
       </div>
     </div>`).join('') || '<p style="color:var(--color-muted);font-size:0.85rem;">Noch keine Farben. Klick „+ Farbe hinzufügen".</p>';
+  renderStitchPhotos();
 }
 
 // ── FESTE GRÖSSEN je Stickstelle (Schrift + Motiv) ───────
@@ -2412,18 +2482,24 @@ function applySize(free) {
 // ── STICKSTELLE AUF DEM FOTO EINSTELLEN (Rahmen ziehen; x/y/w/h als Anteil des Fotos) ───────
 function areaOf(c, lbl) { const a = c && c.areas && c.areas[lbl]; return (a && a.w > 0 && a.h > 0) ? a : null; }
 let areaEdit = null;
-function openAreaEditor(i, lbl) {
-  const c = colorVariants[i]; const url = c && c.photos[lbl]; if (!url) return;
-  const a = areaOf(c, lbl) || { x: 0.3, y: 0.4, w: 0.4, h: 0.18 };
-  areaEdit = { i, lbl, url, r: { x: a.x, y: a.y, w: a.w, h: a.h } };
+function openAreaEditor(i, lbl, kind) {
+  const c = colorVariants[i]; if (!c) return;
+  const whole = kind === 'whole', W = whole ? wholeOf(c, lbl) : null;
+  const url = whole ? (W && W.img) : c.photos[lbl]; if (!url) return;
+  // Ganzes Produkt: der Rahmen hat dieselbe Form wie der Stickbereich der Nahaufnahme (Breite : Höhe in echt)
+  const near = areaOf(c, lbl), ratio = whole && near && near.a > 0 ? (near.w * near.a) / near.h : 0;
+  let a;
+  if (whole) a = wholeSet(c, lbl) ? { x: W.x - W.w / 2, y: W.y - (W.h || 0.12) / 2, w: W.w, h: W.h || 0.12 } : { x: 0.35, y: 0.4, w: 0.3, h: ratio && W.a ? 0.3 * W.a / ratio : 0.14 };
+  else a = near || { x: 0.3, y: 0.4, w: 0.4, h: 0.18 };
+  areaEdit = { i, lbl, url, kind: whole ? 'whole' : 'area', ratio, r: { x: a.x, y: a.y, w: a.w, h: a.h } };
   closeAreaEditor(true);
   const o = document.createElement('div'); o.className = 'area-ov'; o.id = 'area-ov';
   o.innerHTML = `<div class="area-box">
-    <div style="font-weight:700;font-size:1.05rem">Stickstelle einstellen</div>
-    <div style="font-size:0.85rem;color:var(--color-muted)">Schieb den Rahmen dorthin, wo gestickt wird. Am runden Punkt unten rechts ziehst du ihn größer oder kleiner. Im Shop sieht der Kunde seinen Namen genau in diesem Rahmen.</div>
+    <div style="font-weight:700;font-size:1.05rem">${whole ? 'Stickstelle am ganzen Produkt einstellen' : 'Stickstelle einstellen'}</div>
+    <div style="font-size:0.85rem;color:var(--color-muted)">${whole ? 'Schieb den Rahmen dorthin, wo auf diesem Foto gestickt wird, und zieh ihn am runden Punkt so groß wie die Stickstelle in echt. Klickt der Kunde auf „Ganzes Produkt ansehen“, sieht er sein Design genau dort.' + (ratio ? '' : ' Tipp: Stell zuerst die Nahaufnahme ein, dann hat der Rahmen hier gleich die richtige Form.') : 'Schieb den Rahmen dorthin, wo gestickt wird. Am runden Punkt unten rechts ziehst du ihn größer oder kleiner. Im Shop sieht der Kunde seinen Namen genau in diesem Rahmen.'}</div>
     <div class="area-img" id="area-img"><img src="${url}" alt=""><div class="area-rect" id="area-rect"><span>Stickbereich</span><div class="area-h" id="area-h"></div></div></div>
     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
-      ${areaOf(c, lbl) ? '<button type="button" class="btn-sm btn-sm--outline" style="margin-right:auto" onclick="clearArea()">Einstellung löschen</button>' : ''}
+      ${(whole ? wholeSet(c, lbl) : areaOf(c, lbl)) ? '<button type="button" class="btn-sm btn-sm--outline" style="margin-right:auto" onclick="clearArea()">Einstellung löschen</button>' : ''}
       <button type="button" class="btn-sm btn-sm--outline" onclick="closeAreaEditor()">Abbrechen</button>
       ${colorVariants.length > 1 ? '<button type="button" class="btn-sm btn-sm--outline" onclick="applyArea(this, true)">Übernehmen für alle Farben</button>' : ''}
       <button type="button" class="btn-sm" onclick="applyArea(this)">Übernehmen</button>
@@ -2442,7 +2518,11 @@ function openAreaEditor(i, lbl) {
     const B = box.getBoundingClientRect(); if (!B.width || !B.height) return;
     const dx = (e.clientX - drag.sx) / B.width, dy = (e.clientY - drag.sy) / B.height, r = areaEdit.r, r0 = drag.r0;
     const cl = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-    if (drag.resize) { r.w = cl(r0.w + dx, 0.06, 1 - r0.x); r.h = cl(r0.h + dy, 0.04, 1 - r0.y); }
+    if (drag.resize && areaEdit.ratio) {   // feste Form: Höhe folgt der Breite
+      const k = (B.width / B.height) / areaEdit.ratio;   // Höhe (Anteil) je Breite (Anteil)
+      r.w = cl(r0.w + dx, 0.04, Math.min(1 - r0.x, (1 - r0.y) / k)); r.h = r.w * k;
+    }
+    else if (drag.resize) { r.w = cl(r0.w + dx, 0.06, 1 - r0.x); r.h = cl(r0.h + dy, 0.04, 1 - r0.y); }
     else { r.x = cl(r0.x + dx, 0, 1 - r0.w); r.y = cl(r0.y + dy, 0, 1 - r0.h); }
     draw();
   });
@@ -2452,7 +2532,9 @@ function openAreaEditor(i, lbl) {
 function closeAreaEditor(keep) { const o = document.getElementById('area-ov'); if (o) o.remove(); if (!keep) areaEdit = null; }
 function clearArea() {
   if (!areaEdit) return;
-  const c = colorVariants[areaEdit.i]; if (c && c.areas) delete c.areas[areaEdit.lbl];
+  const c = colorVariants[areaEdit.i];
+  if (areaEdit.kind === 'whole') { const w = wholeOf(c, areaEdit.lbl); if (w) c.whole[areaEdit.lbl] = { img: w.img, a: w.a }; }
+  else if (c && c.areas) delete c.areas[areaEdit.lbl];
   closeAreaEditor(); renderColorVariants();
 }
 // Ist der Stoff im Rahmen dunkel? Dann schlägt der Shop helles Garn vor.
@@ -2517,12 +2599,36 @@ async function copyAreaToAll(i, lbl, btn, quiet) {
   if (differ || noPhoto) alert((differ ? differ + ' Foto(s) haben ein anderes Format als dieses. Dort bitte kurz prüfen, ob der Rahmen passt.\n' : '') + (noPhoto ? noPhoto + ' Farbe(n) haben noch kein leeres Foto und wurden übersprungen.' : ''));
   return n;
 }
+// Stelle am ganzen Produkt bei allen anderen Farben genauso setzen (nur wo es schon ein Foto gibt).
+async function copyWholeToAll(i, lbl, btn) {
+  const src = wholeOf(colorVariants[i], lbl); if (!src || !(src.w > 0)) return 0;
+  const targets = colorVariants.filter((c, j) => j !== i && wholeOf(c, lbl));
+  const noPhoto = colorVariants.filter((c, j) => j !== i && (c.name || '').trim() && !wholeOf(c, lbl)).length;
+  if (!targets.length) { alert('Die anderen Farben haben noch kein Foto vom ganzen Produkt für „' + lbl + '“. Bitte zuerst die Fotos hochladen.'); return 0; }
+  const have = targets.filter(c => wholeSet(c, lbl)).length;
+  if (have && !confirm(have + ' andere Farbe(n) haben hier schon eine eigene Einstellung. Mit dieser überschreiben?')) return 0;
+  let differ = 0;
+  targets.forEach(c => { const w = c.whole[lbl]; if (w.a && src.a && Math.abs(w.a - src.a) / src.a > 0.03) differ++; c.whole[lbl] = { img: w.img, a: w.a || src.a, x: src.x, y: src.y, w: src.w, h: src.h }; });
+  renderStitchPhotos();
+  showToast('Für ' + targets.length + ' weitere Farbe(n) übernommen – jetzt noch das Produkt speichern');
+  if (differ || noPhoto) alert((differ ? differ + ' Foto(s) haben ein anderes Format als dieses. Dort bitte kurz prüfen, ob der Rahmen passt.\n' : '') + (noPhoto ? noPhoto + ' Farbe(n) haben noch kein Foto vom ganzen Produkt und wurden übersprungen.' : ''));
+  return targets.length;
+}
 async function applyArea(btn, all) {
   if (!areaEdit) return;
   const img = document.querySelector('#area-img img');
   if (!img || !img.naturalWidth) { alert('Das Foto ist noch nicht geladen. Bitte kurz warten.'); return; }
   if (btn) { btn.disabled = true; btn.textContent = '…'; }
   const { i, lbl, url, r } = areaEdit, rd = v => Math.round(v * 10000) / 10000;
+  if (areaEdit.kind === 'whole') {
+    const c = colorVariants[i]; if (!c) { closeAreaEditor(); return; }
+    if (!c.whole) c.whole = {};
+    c.whole[lbl] = { img: url, a: rd(img.naturalWidth / img.naturalHeight), x: rd(r.x + r.w / 2), y: rd(r.y + r.h / 2), w: rd(r.w), h: rd(r.h) };
+    closeAreaEditor(); renderStitchPhotos();
+    if (all) { await copyWholeToAll(i, lbl); return; }
+    showToast('Ganzes Produkt eingestellt – jetzt noch das Produkt speichern');
+    return;
+  }
   const dark = await areaIsDark(url, r);
   const c = colorVariants[i]; if (!c) { closeAreaEditor(); return; }
   if (!c.areas) c.areas = {};
@@ -3151,7 +3257,10 @@ async function openProductModal(product = null) {
       (product?.positions || []).forEach(p => { const a = p.areas && p.areas[name]; if (a && photos[p.label]) areas[p.label] = a; });
       // Lager & eigener Preis je Farbe (liegen in der Farbe-Option: stock{Farbe}, price{Farbe}); leer = unbegrenzt / Grundpreis
       const st = colorOpt.stock && colorOpt.stock[name], pr = colorOpt.price && colorOpt.price[name];
-      return { name, photos, gallery, areas, stock: Number.isFinite(Number(st)) && st !== null && st !== '' ? String(st) : '', price: Number(pr) > 0 ? String(pr) : '' };
+      // Foto vom ganzen Produkt je Stickstelle (liegt in positions[].whole[Farbe])
+      const whole = {};
+      (product?.positions || []).forEach(p => { const w = p.whole && p.whole[name]; if (w && w.img) whole[p.label] = { ...w }; });
+      return { name, photos, gallery, areas, whole, stock: Number.isFinite(Number(st)) && st !== null && st !== '' ? String(st) : '', price: Number(pr) > 0 ? String(pr) : '' };
     });
   }
   // Motive laden
@@ -3262,6 +3371,10 @@ async function saveProductInner() {
     const areas = {};
     colorVariants.forEach(c => { const nm = (c.name || '').trim(); const a = c.areas && c.areas[pos.label]; if (nm && a && c.photos[pos.label]) areas[nm] = a; });
     if (Object.keys(areas).length) pos.areas = areas;
+    // Foto vom ganzen Produkt je Farbe (für „Ganzes Produkt ansehen“ im Gestalter)
+    const whole = {};
+    colorVariants.forEach(c => { const nm = (c.name || '').trim(), w = wholeOf(c, pos.label); if (nm && w) whole[nm] = { ...w }; });
+    if (Object.keys(whole).length) pos.whole = whole;
   });
   const labelSet = new Set(positions.map(p => p.label));
 
