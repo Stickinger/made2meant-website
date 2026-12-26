@@ -63,6 +63,20 @@ let me = null;          // angemeldeter Benutzer
 let cfg = {};           // fin_settings.value
 let customers = [];     // Kundenliste (für Auswahl)
 let current = null;     // geöffnete Rechnung
+// Zwei Marken, eine Firma: Firmendaten, Bank und Nummernkreis sind gleich, nur das Logo auf der Rechnung wechselt.
+const MARKEN = {
+  made2meant:  { name: 'made2meant',  team: 'Made2Meant',  logo: '/assets/images/logo-terracotta.png' },
+  tinkertraum: { name: 'Tinkertraum', team: 'Tinkertraum', logo: '/assets/images/logo-tinkertraum.png' },
+};
+const marke = c => MARKEN[c && c.brand] || MARKEN.made2meant;
+let hatMarke = false;   // gibt es die Spalte fin_invoices.brand schon? (finanzen-marke.sql)
+// Aus welchem Admin-Reiter der Aufruf kam, bestimmt das Logo neuer Rechnungen
+let startMarke = 'made2meant';
+try {
+  const m = new URLSearchParams(location.search).get('marke');
+  if (MARKEN[m]) localStorage.setItem('m2m_fin_marke', m);
+  const g = localStorage.getItem('m2m_fin_marke'); if (MARKEN[g]) startMarke = g;
+} catch (_) {}
 
 // ══════════════════════════════════════════════════════════
 // ZUGANG: Login → Admin → zweiter Faktor
@@ -140,6 +154,7 @@ async function start() {
     gateBody(`<p class="err">Der Finanzbereich ist in der Datenbank noch nicht eingerichtet (finanzen-setup.sql) oder der Zugriff wurde abgelehnt.</p><p class="muted">${esc(e.message)}</p>`);
     return;
   }
+  hatMarke = !(await db.from('fin_invoices').select('brand').limit(1)).error;
   $('#gate').hidden = true; $('#app').hidden = false;
   $('#who').textContent = me.email;
   try { localStorage.setItem('m2m_notrack', '1'); } catch (_) {}
@@ -260,13 +275,16 @@ const blankItem = () => ({ description: '', quantity: 1, unit: 'Stk.', unit_pric
 async function openInvoice(id) {
   await loadCustomers();
   if (!id) {
-    current = { id: null, status: 'draft', kind: 'invoice', customer_id: '', delivery_date: today(), due_date: '', tax_note: '', notes: '', items: [blankItem()], gross: false };
+    current = { id: null, status: 'draft', kind: 'invoice', brand: startMarke, customer_id: '', delivery_date: today(), due_date: '', tax_note: '', notes: '', items: [blankItem()], gross: false };
     return renderDraft();
   }
   const inv = ok(await db.from('fin_invoice_overview').select('*').eq('id', id).single());
   inv.items = ok(await db.from('fin_invoice_items').select('*').eq('invoice_id', id).order('pos'));
   inv.payments = ok(await db.from('fin_payments').select('*').eq('invoice_id', id).order('paid_on'));
   inv.gross = inv.items.length ? inv.items.every(i => i.price_is_gross) : false;
+  // Logo der Rechnung; eine Stornorechnung trägt das Logo der Rechnung, die sie storniert
+  inv.brand = 'made2meant';
+  if (hatMarke) { const m = await db.from('fin_invoices').select('brand').eq('id', inv.cancels_id || id).maybeSingle(); if (m.data && MARKEN[m.data.brand]) inv.brand = m.data.brand; }
   current = inv;
   $$('.side__nav a').forEach(a => a.classList.toggle('active', a.dataset.tab === 'invoices'));
   return inv.status === 'draft' ? renderDraft() : renderIssued();
@@ -288,6 +306,9 @@ function renderDraft() {
         <div><label for="f-deliv">Liefer-/Leistungsdatum</label><input type="date" id="f-deliv" value="${esc(c.delivery_date || '')}"></div>
         <div><label for="f-due">Zahlbar bis</label><input type="date" id="f-due" value="${esc(c.due_date || '')}">
           <span class="muted">Leer = Zahlungsziel des Kunden (sonst ${Number(cfg.terms_days) || 14} Tage)</span></div>
+        ${hatMarke ? `<div><label for="f-marke">Logo auf der Rechnung</label><select id="f-marke">${Object.keys(MARKEN).map(m =>
+          `<option value="${m}" ${m === (MARKEN[c.brand] ? c.brand : 'made2meant') ? 'selected' : ''}>${MARKEN[m].name}</option>`).join('')}</select>
+          <span class="muted">Firmendaten und Bank bleiben gleich.</span></div>` : ''}
       </div>
     </div>
     <div class="card">
@@ -345,6 +366,7 @@ function renderTotals() {
 }
 function readDraft() {
   current.customer_id = $('#f-cust').value;
+  if ($('#f-marke')) current.brand = $('#f-marke').value;
   current.delivery_date = $('#f-deliv').value;
   current.due_date = $('#f-due').value;
   current.tax_note = current.items.some(it => Number(it.tax_rate) === 0) ? $('#f-taxnote').value : '';
@@ -359,6 +381,7 @@ async function saveDraft() {
   if (!items.length) throw new Error('Bitte mindestens eine Position mit Beschreibung eintragen.');
   const row = { customer_id: c.customer_id, delivery_date: c.delivery_date || null, due_date: c.due_date || null,
     tax_note: c.tax_note || null, notes: c.notes || null, order_id: c.order_id || null };
+  if (hatMarke) row.brand = MARKEN[c.brand] ? c.brand : 'made2meant';
   if (c.id) ok(await db.from('fin_invoices').update(row).eq('id', c.id));
   else c.id = ok(await db.from('fin_invoices').insert(row).select('id').single()).id;
   ok(await db.from('fin_invoice_items').delete().eq('invoice_id', c.id));
@@ -376,10 +399,10 @@ function renderIssued() {
   const isInv = c.kind === 'invoice';
   $('#view').innerHTML = `
     <div class="head"><div><h1>${isInv ? 'Rechnung' : 'Stornorechnung'} ${esc(c.number)}</h1>
-      <p>${badge(c)} <span class="muted">ausgestellt am ${dmy(c.issue_date)}${isInv ? ' · zahlbar bis ' + dmy(c.due_date) : ''}</span></p></div>
+      <p>${badge(c)} <span class="muted">ausgestellt am ${dmy(c.issue_date)}${isInv ? ' · zahlbar bis ' + dmy(c.due_date) : ''}${c.legacy ? '' : ' · Logo: ' + marke(c).name}</span></p></div>
       <div class="row">
         <button class="btn btn--ghost" data-act="tab" data-tab="invoices">Zurück</button>
-        ${c.legacy ? '' : '<button class="btn btn--ghost" data-act="inv-preview">Vorschau</button><button class="btn" data-act="inv-print">Drucken / PDF</button>'}
+        ${c.legacy ? '' : '<button class="btn btn--ghost" data-act="inv-preview">Vorschau</button><button class="btn btn--ghost" data-act="inv-mail">E-Mail an Kunden</button><button class="btn" data-act="inv-print">Drucken / PDF</button>'}
       </div></div>
     ${c.legacy ? '<p class="note">Diese Rechnung wurde schon früher außerhalb dieses Programms ausgestellt und hier nur nachträglich eingetragen. Gültig ist das Original, deshalb gibt es hier keinen Ausdruck.</p>' : ''}
     <div class="card"><div class="grid">
@@ -419,7 +442,7 @@ function invoiceHtml(c) {
   const zeile = (l, v) => v ? `<tr><td>${l}</td><td>${esc(v)}</td></tr>` : '';
   const menge = it => num(it.quantity) + (it.unit && !/^stk\.?$/i.test(it.unit) ? ' ' + esc(it.unit) : '');
   return `<div class="inv">
-    <div class="inv__kopf"><div><img src="/assets/images/logo-terracotta.png" alt="${esc(s.name || 'Made2Meant')}"><p>Made personal. Meant forever.</p></div><strong>${titel.toUpperCase()}</strong></div>
+    <div class="inv__kopf"><div><img class="inv__logo--${c.brand === 'tinkertraum' ? 'tinkertraum' : 'made2meant'}" src="${marke(c).logo}" alt="${esc(marke(c).name)}"><p>Made personal. Meant forever.</p></div><strong>${titel.toUpperCase()}</strong></div>
     <p class="inv__sender">${esc([s.name, s.street, ort].filter(Boolean).join(' · '))}</p>
     <div class="inv__top">
       <div class="inv__an"><strong>${esc(custName(k))}</strong><br>
@@ -446,7 +469,7 @@ function invoiceHtml(c) {
       ${isInv ? `<p>${tage > 0 ? `Zahlbar innerhalb von ${tage} Tagen ohne Abzug bis zum ${dmy(c.due_date)}.` : 'Zahlbar sofort ohne Abzug.'}</p>
         ${s.iban ? `<p>Kontoinhaber: ${esc(s.holder || s.name || '')}</p><p class="inv__iban">IBAN: ${esc(s.iban)}${s.bic ? ' · BIC: ' + esc(s.bic) : ''}</p><p class="inv__klein">Verwendungszweck: ${esc(c.number)}</p>` : ''}` : ''}
       ${s.footer ? `<p>${esc(s.footer)}</p>` : ''}
-      <p class="inv__ende">Mit freundlichen Grüßen<br>Ihr Made2Meant-Team</p>
+      <p class="inv__ende">Mit freundlichen Grüßen<br>Ihr ${marke(c).team}-Team</p>
     </div>
     <div class="inv__foot">
       <div>${[s.name, s.street, [ort, s.country].filter(Boolean).join(', '), s.web].filter(Boolean).map(esc).join('<br>')}</div>
@@ -467,7 +490,7 @@ function draftAsInvoice() {
   const ziel = k.terms_days ?? (cfg.terms_days !== undefined && cfg.terms_days !== null && cfg.terms_days !== '' ? Number(cfg.terms_days) : 14);
   const faellig = new Date(today() + 'T12:00:00'); faellig.setDate(faellig.getDate() + (Number(ziel) || 0));
   return { kind: 'invoice', number: 'ENTWURF', issue_date: today(), delivery_date: c.delivery_date || today(), due_date: c.due_date || iso(faellig),
-    customer_snapshot: k, seller_snapshot: cfg, items, tax_note: c.tax_note, notes: c.notes,
+    brand: c.brand, customer_snapshot: k, seller_snapshot: cfg, items, tax_note: c.tax_note, notes: c.notes,
     net_total: s('line_net'), tax_total: s('line_tax'), gross_total: s('line_gross') };
 }
 function previewInvoice(inv, isDraft) {
@@ -489,6 +512,21 @@ async function printInvoice() {
   if (logo && !logo.complete) await new Promise(r => { logo.onload = logo.onerror = r; });
   const old = document.title; document.title = current.number;
   window.print(); document.title = old;
+}
+
+// ── E-Mail an den Kunden: öffnet das eigene Mailprogramm mit Adresse, Betreff und Text. Das PDF hängt man selbst an. ──
+function mailInvoice() {
+  const c = current, k = c.customer_snapshot || {}, isInv = c.kind === 'invoice', m = marke(c);
+  const an = String(k.email || (customers.find(x => x.id === c.customer_id) || {}).email || '').trim();
+  if (!an) throw new Error('Bei diesem Kunden ist keine E-Mail-Adresse eingetragen. Bitte unter „Kunden“ ergänzen.');
+  const betreff = (isInv ? 'Rechnung ' : 'Stornorechnung ') + c.number + ' · ' + m.name;
+  const text = ['Guten Tag,', '',
+    isInv ? `im Anhang finden Sie unsere Rechnung ${c.number} vom ${dmy(c.issue_date)} über ${eur(c.gross_total)}.`
+          : `im Anhang finden Sie die Stornorechnung ${c.number} vom ${dmy(c.issue_date)}.`,
+    isInv && c.due_date ? `Bitte überweisen Sie den Betrag bis zum ${dmy(c.due_date)}.` : '', '',
+    'Vielen Dank für Ihren Auftrag.', '', 'Mit freundlichen Grüßen', `Ihr ${m.team}-Team`].filter((z, i, a) => z || a[i - 1]).join('\r\n');
+  location.href = 'mailto:' + encodeURIComponent(an).replace(/%40/g, '@') + '?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(text);
+  toast('Dein Mailprogramm öffnet sich. Bitte das PDF der Rechnung noch anhängen.');
 }
 
 // ── Frühere Rechnung (PDF) hineinziehen und als Entwurf übernehmen ──
@@ -521,7 +559,7 @@ async function importOld(file) {
         street: k.street || null, zip: k.zip || null, city: k.city || null, country: k.country || null, uid_number: k.uid_number || null }).select('id').single()).id;
       await loadCustomers();
     }
-    current = { id: null, status: 'draft', kind: 'invoice', customer_id: id || '', delivery_date: d.delivery_date || d.issue_date || today(), due_date: d.due_date || '',
+    current = { id: null, status: 'draft', kind: 'invoice', brand: startMarke, customer_id: id || '', delivery_date: d.delivery_date || d.issue_date || today(), due_date: d.due_date || '',
       tax_note: '', notes: '', items: d.items.length ? d.items : [blankItem()], gross: false, alt: { number: d.number, issue_date: d.issue_date, file: file.name } };
     $$('.side__nav a').forEach(a => a.classList.toggle('active', a.dataset.tab === 'invoices'));
     renderDraft();
@@ -638,7 +676,7 @@ async function draftFromOrder(orderId) {
   if (Number(o.shipping) > 0) items.push({ description: 'Versand', quantity: 1, unit: '', unit_price: Number(o.shipping), tax_rate: 20 });
   if (Number(o.discount_amount) > 0) items.push({ description: 'Rabatt' + (o.discount_code ? ' (' + o.discount_code + ')' : ''), quantity: 1, unit: '', unit_price: -Number(o.discount_amount), tax_rate: 20 });
   await loadCustomers();
-  current = { id: null, status: 'draft', kind: 'invoice', customer_id: cust.id, order_id: o.id, delivery_date: String(o.created_at).slice(0, 10),
+  current = { id: null, status: 'draft', kind: 'invoice', brand: 'tinkertraum', customer_id: cust.id, order_id: o.id, delivery_date: String(o.created_at).slice(0, 10),
     due_date: '', tax_note: '', notes: 'Shop-Bestellung #' + String(o.id).slice(0, 8).toUpperCase(), items, gross: true };
   $('#dlg').close();
   $$('.side__nav a').forEach(a => a.classList.toggle('active', a.dataset.tab === 'invoices'));
@@ -906,6 +944,7 @@ const ACT = {
   'inv-from-order': orderDialog,
   'order-pick': el => draftFromOrder(el.dataset.id),
   'inv-print': printInvoice,
+  'inv-mail': mailInvoice,
   'inv-cancel': cancelDialog,
   export: exportCsv,
   'item-add': () => { current.items.push(blankItem()); renderItems(); },

@@ -117,6 +117,7 @@ input[type=checkbox] { width: auto; }
 .inv p { margin: 0; }
 .inv__kopf { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 5mm; border-bottom: 1px solid #ddd; }
 .inv__kopf img { display: block; height: 15mm; width: auto; margin: -1mm 0 1.5mm -1mm; }
+.inv__kopf img.inv__logo--tinkertraum { height: 10mm; margin: 1mm 0 3mm 0; }
 .inv__kopf p { font-size: 9pt; color: #777; }
 .inv__kopf strong { font-size: 13pt; font-weight: 800; letter-spacing: .02em; padding-top: 2mm; }
 .inv__sender { font-size: 8pt; color: #777; margin: 3.5mm 0 7mm !important; }

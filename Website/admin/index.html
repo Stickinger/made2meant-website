@@ -619,6 +619,12 @@
       <a href="#" onclick="b2bTeil('katalog',this)"><span class="icon">👕</span> Katalog-Fotos</a>
       <a href="#" onclick="b2bTeil('logos',this)"><span class="icon">🤝</span> Kundenlogos</a>
       <a href="#" onclick="b2bTeil('projekte',this)"><span class="icon">📸</span> Projekte</a>
+
+      <!-- Gilt für beide Marken: dieselbe Firma, dieselben Rechnungsdaten -->
+      <div class="admin-nav-section">Finanzen</div>
+      <a href="/admin/finanzen.html?marke=made2meant"><span class="icon">🧾</span> Rechnungen &amp; Zahlungen</a>
+      <div class="admin-nav-section">System</div>
+      <a href="#" onclick="showTab('settings',this)"><span class="icon">⚙️</span> Einstellungen</a>
     </nav>
 
     <nav class="admin-nav" id="nav-shop">
@@ -674,7 +680,7 @@
       </a>
 
       <div class="admin-nav-section">Finanzen</div>
-      <a href="/admin/finanzen.html">
+      <a href="/admin/finanzen.html?marke=tinkertraum">
         <span class="icon">🧾</span> Rechnungen &amp; Zahlungen
       </a>
 
