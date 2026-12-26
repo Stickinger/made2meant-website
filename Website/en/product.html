@@ -214,6 +214,10 @@
     .rvw__head p { margin: 4px 0 0; font-size: 0.86rem; color: var(--color-muted); }
     .rvw__body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-wrap: wrap; gap: 18px; padding: 10px 16px 16px; }
     .rvw__item { margin: auto; max-width: 100%; text-align: center; }
+    .rvw__tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .rvw__tab { padding: 7px 14px; border: 1.5px solid var(--color-border); border-radius: 99px; background: #fff; font: 700 0.82rem var(--font-main); color: var(--color-text); cursor: pointer; }
+    .rvw__tab[aria-selected="true"] { border-color: var(--color-text); background: var(--color-text); color: #fff; }
+    @media (max-width: 899px) { .rvw__tabs ~ * { } .rvw:has(.rvw__tabs) .rvw__item { display: none; } .rvw:has(.rvw__tabs) .rvw__item--on { display: block; } }
     .rvw__item figcaption { margin-top: 8px; font: 700 0.86rem var(--font-main); color: var(--color-text); }
     .rvw__item .dz__stage { transition: none; }
     .rvw__foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--color-surface); border-top: 1px solid var(--color-border); }
@@ -1711,6 +1715,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
     }
 
     function primaryAction() {
+      if (designsInCart() && !builderOpen) { location.href = moreUrl(); return; }   // nächstes Design: Gestalter leer öffnen
       // Bestickbare Produkte: erst das geführte Fenster, danach in den Warenkorb
       if (POSITIONS.length > 0 && !personalizationReady()) { openBuilder(); return; }
       if (POSITIONS.length > 0 && cfg.mode === 'ohne') { openBuilder(); return; }
@@ -1948,6 +1953,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
           [c, ...c.querySelectorAll('[id]')].forEach(x => x.removeAttribute('id'));
           c.querySelectorAll('.dz__el').forEach(x => { x.removeAttribute('tabindex'); x.removeAttribute('role'); x.removeAttribute('aria-label'); x.removeAttribute('data-k'); });
           const f = document.createElement('figure'); f.className = 'rvw__item'; f.appendChild(c);
+          f.dataset.name = texName(e.pos);
           if (L.length > 1) { const t = document.createElement('figcaption'); t.textContent = texName(e.pos); f.appendChild(t); }
           figs.push(f);
         }
@@ -1958,11 +1964,20 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (!builderOpen) return;
       const o = document.createElement('div');
       o.className = 'rvw'; o.id = 'rvw'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'rvw-t');
-      o.innerHTML = `<div class="rvw__head"><h2 id="rvw-t">This is how your piece will look</h2><p>Take one more look to check everything is right.</p></div><div class="rvw__body"></div>
+      o.innerHTML = `<div class="rvw__head"><h2 id="rvw-t">This is how your piece will look</h2><p>Take one more look to check everything is right.</p>${figs.length > 1 ? `<div class="rvw__tabs" role="tablist">${figs.map((f, i) => `<button type="button" role="tab" class="rvw__tab" aria-selected="${i === 0}" onclick="rvwShow(${i})">${escH(f.dataset.name || '')}</button>`).join('')}</div>` : ''}</div><div class="rvw__body"></div>
         <div class="rvw__foot"><button type="button" class="btn btn--ghost" onclick="closeReview()">← Change</button><button type="button" class="btn btn--primary" id="rvw-ok" onclick="confirmReview()">${cfg.editUid ? 'Looks good, save' : 'Looks good, add to basket'} · ${euro(currentPrice() * qty)}</button></div>`;
       o.querySelector('.rvw__body').append(...figs);
       document.body.appendChild(o);
+      if (figs.length > 1) rvwShow(0, true);
       document.getElementById('rvw-ok').focus({ preventScroll: true });
+    }
+    // Prüfansicht: zwischen den gestalteten Stellen wechseln (z. B. Kapuze vorne / Rücken hinten)
+    function rvwShow(i, quiet) {
+      const o = document.getElementById('rvw'); if (!o) return;
+      o.querySelectorAll('.rvw__tab').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+      const items = [...o.querySelectorAll('.rvw__item')];
+      items.forEach((f, k) => f.classList.toggle('rvw__item--on', k === i));
+      if (!quiet && items[i] && items[i].scrollIntoView) items[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     }
     function closeReview() { dzCm = {}; const o = document.getElementById('rvw'); if (o) o.remove(); const n = document.getElementById('bld-next'); if (n) n.focus({ preventScroll: true }); }
     function confirmReview() {
@@ -1972,10 +1987,10 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       closeBuilder();
       const hint = document.getElementById('hint');
       if (hint) { hint.className = 'personalize-hint complete'; hint.textContent = '✓ Added to basket.'; }
-      askMore();
+      checkReady(); askMore();
     }
     // Nach dem Hinzufügen: gleich noch ein Stück mit eigenem Design gestalten? (z. B. fünf Decken mit fünf Namen)
-    function moreUrl() { return location.pathname + '?slug=' + encodeURIComponent(currentProduct.slug) + '&gestalten=1'; }
+    function moreUrl() { return location.pathname + '?slug=' + encodeURIComponent(currentProduct.slug) + '&gestalten=1' + (new URLSearchParams(location.search).get('notrack') ? '&notrack=1' : ''); }
     function askMore() {
       const old = document.getElementById('more-ov'); if (old) old.remove();
       const n = getCart().filter(it => it.id === currentProduct.id).reduce((a, it) => a + (it.quantity || 1), 0);
@@ -1984,7 +1999,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       o.innerHTML = `<div class="more-box">
         <h2 id="more-t">✓ In your basket</h2>
         <p>${n > 1 ? `You now have ${n} of this product in your basket. ` : ''}Do you need another one with a different name or design?</p>
-        <a class="btn btn--primary" href="${moreUrl()}">+ Personalise another one</a>
+        <a class="btn btn--primary" href="${moreUrl()}">${moreLabel(designsInCart() + 1)}</a>
         <a class="btn btn--ghost" href="/en/cart.html">Go to basket</a>
         <button type="button" class="more-x" onclick="closeMore()">Continue shopping</button>
       </div>`;
@@ -2763,11 +2778,11 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         'bär (grau)': { img: PIMG + '1795196928693-66vrvw.webp', a: 0.75, x: 0.49, y: 0.31, w: 0.48 },
       } },
       { match: /kapuzenhandtuch/, stelle: /kapuze/i, colors: {
-        'creme': { img: PIMG + 'bio-kapuzenhandtuch/farbe-creme-2611.webp', a: 1, x: 0.5, y: 0.147, w: 0.26 },
-        'braun': { img: PIMG + 'bio-kapuzenhandtuch/farbe-braun-2611.webp', a: 1, x: 0.475, y: 0.143, w: 0.248 },
-        'blaugrau': { img: PIMG + 'bio-kapuzenhandtuch/farbe-blaugrau-2611.webp', a: 1, x: 0.49, y: 0.143, w: 0.255 },
-        'salbei': { img: PIMG + 'bio-kapuzenhandtuch/farbe-salbei-2611.webp', a: 1, x: 0.49, y: 0.143, w: 0.255 },
-        'altrosa': { img: PIMG + 'bio-kapuzenhandtuch/farbe-altrosa-2611.webp', a: 1, x: 0.475, y: 0.143, w: 0.248 },
+        'creme': { img: PIMG + 'bio-kapuzenhandtuch/farbe-creme-2611.webp', a: 1, x: 0.481, y: 0.16, w: 0.2 },
+        'braun': { img: PIMG + 'bio-kapuzenhandtuch/farbe-braun-2611.webp', a: 1, x: 0.475, y: 0.156, w: 0.191 },
+        'blaugrau': { img: PIMG + 'bio-kapuzenhandtuch/farbe-blaugrau-2611.webp', a: 1, x: 0.49, y: 0.156, w: 0.196 },
+        'salbei': { img: PIMG + 'bio-kapuzenhandtuch/farbe-salbei-2611.webp', a: 1, x: 0.49, y: 0.156, w: 0.196 },
+        'altrosa': { img: PIMG + 'bio-kapuzenhandtuch/farbe-altrosa-2611.webp', a: 1, x: 0.475, y: 0.156, w: 0.191 },
       } },
       { match: /musselindecke/, colors: {
         'blütenmotiv': { img: PIMG + '1793827135795-hzfgqi.webp', a: 1.3333, x: 0.775, y: 0.871, w: 0.185 },
@@ -3136,7 +3151,19 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
 
     let _dzT = null;
     function scheduleDesign() { clearTimeout(_dzT); _dzT = setTimeout(renderDesign, 120); }
+    // Liegt schon ein gestaltetes Stück dieses Produkts im Warenkorb, lädt der Hauptknopf zum nächsten Design ein
+    // („2. Design gestalten“, „3. Design gestalten“ …) statt noch einmal „In den Warenkorb“.
+    function designsInCart() {
+      if (!currentProduct || !POSITIONS.length || cfg.editUid || cfg.recDesign) return 0;
+      try { return getCart().filter(it => it.id === currentProduct.id && it.design).length; } catch (_) { return 0; }
+    }
+    function moreLabel(n) { return `Create design ${n}`; }
     function checkReady() {
+      checkReadyCore();
+      const n = designsInCart(), btn = document.getElementById('add-btn');
+      if (n && btn) { btn.disabled = false; btn.textContent = moreLabel(n + 1); }
+    }
+    function checkReadyCore() {
       scheduleDesign(); updateBuilderNav();
       const eb = document.getElementById('edit-btn'); if (eb) eb.hidden = !(POSITIONS.length > 0 && cfg.mode !== 'ohne' && personalizationReady() && Object.keys(cfg.positions).length);
       const btn = document.getElementById('add-btn');

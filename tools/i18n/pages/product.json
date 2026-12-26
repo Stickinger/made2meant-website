@@ -1056,10 +1056,6 @@
   "Do you need another one with a different name or design?</p>"
  ],
  [
-  ">+ Noch eines gestalten</a>",
-  ">+ Personalise another one</a>"
- ],
- [
   "<a class=\"btn btn--ghost\" href=\"/cart.html\">Zum Warenkorb</a>",
   "<a class=\"btn btn--ghost\" href=\"/cart.html\">Go to basket</a>"
  ],
@@ -1094,5 +1090,9 @@
  [
   "Motiv, Schrift und Anordnung sind schon festgelegt. Du wählst Textil und Farbe und trägst den Namen ein.",
   "Motif, font and layout are already set. You choose the textile and colour and enter the name."
+ ],
+ [
+  "`${n}. Design gestalten`",
+  "`Create design ${n}`"
  ]
 ]
