@@ -522,6 +522,11 @@
     .bld__step[hidden] { display: none; }
     /* Feste Empfehlung: nur der Name ist offen */
     .bld--fixed .bld__step[data-step="motiv"] { display: none !important; }
+    .mrec-top:empty { display: none; }
+    .mrec-top { margin-top: 4px; }
+    .mrec-top .mrec__title { margin: 14px 0 2px; }
+    .mrec__hint { margin: 0 0 8px; font-size: 0.8rem; color: var(--color-muted); }
+    .bld--fixed .mrec-top, .bld--curoff .mrec-top, .product-info > .mrec-top { display: none !important; }
     .fixtex { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin: 0 0 22px; }
     .fixtex a { display: block; border: 2px solid var(--color-border); border-radius: 14px; background: #fff; padding: 6px 6px 8px; text-align: center; color: var(--color-text); font-size: 0.76rem; font-weight: 700; line-height: 1.25; }
     .fixtex a img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px; display: block; margin-bottom: 6px; background: #f0efe9; }
@@ -1391,7 +1396,7 @@ ${hasMotifs || POSITIONS.length > 1 ? `<div class="fld__hint">${POSITIONS.length
 ${capBlockBuilder}<div class="fld bld__others" hidden><span class="fld__label">Oder ein anderes Produkt</span><div class="bld__othergrid"></div></div></section>` : ''}
                   ${!capBlockBuilder && SETP.some(x => x.values.length) ? `<section class="bld__step" data-step="farbe" data-title="Farben im Set" data-dot="Farben wählen">
 ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__label">Oder ein anderes Produkt</span><div class="bld__othergrid"></div></div></section>` : ''}
-                  <section class="bld__step" data-step="text" data-title="Dein Text" data-dot="Text schreiben">${posBlock}${fontBlock}${threadBlock}</section>
+                  <section class="bld__step" data-step="text" data-title="Dein Text" data-dot="Text schreiben">${posBlock}${hasMotifs ? '<div id="motif-recs-top" class="mrec-top"></div>' : ''}${fontBlock}${threadBlock}</section>
                   ${hasMotifs ? `<section class="bld__step" data-step="motiv" data-title="Dein Motiv" data-dot="Motiv aussuchen">${motifBlock}</section>` : ''}
                   <section class="bld__step" data-step="fertig" data-title="Anordnen &amp; prüfen" data-dot="Anordnen &amp; prüfen">
                     <p class="bld__lead">Zum Verschieben einfach antippen und ziehen.</p>
@@ -1808,7 +1813,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (bEl) { bEl.classList.toggle('bld--multi', isMulti()); bEl.classList.toggle('bld--curoff', isMulti() && !(cfg.cur in cfg.positions)); bEl.classList.toggle('bld--fixed', !!cfg.fixed); }
       if (cfg.fixed && !document.getElementById('bld-fixednote')) {
         const pan = document.getElementById('bld-panel');
-        if (pan) pan.insertAdjacentHTML('afterbegin', `<div class="bld__fixednote" id="bld-fixednote"><b>Design-Empfehlung${cfg.fixed.titel ? ' „' + escH(cfg.fixed.titel) + '“' : ''}.</b> Motiv, Schrift und Anordnung sind schon festgelegt. Du wählst Textil und Farbe und trägst den Namen ein. <button type="button" class="bld__fixdrop" onclick="dropFixedDesign()">✕ Design abwählen – selbst gestalten</button></div>`);
+        if (pan) pan.insertAdjacentHTML('afterbegin', `<div class="bld__fixednote" id="bld-fixednote"><b>Design-Empfehlung${cfg.fixed.titel ? ' „' + escH(cfg.fixed.titel) + '“' : ''}.</b> Motiv, Schrift und Anordnung sind schon festgelegt. Du wählst Textil und Farbe und trägst den Namen ein. <button type="button" class="bld__fixdrop" onclick="dropFixedDesign()">✎ Design selbst ändern</button></div>`);
       }
       if (cfg.recDesign && last && ok) label = 'Design übernehmen';
       if (isMulti()) {
@@ -2171,11 +2176,12 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (OWN_REC_PHOTOS.length) { try { renderDesign(); } catch (_) {} }
     }
     function renderMotifRecs() {
-      const box = document.getElementById('motif-recs');
-      if (!box) return;
-      if (!MOTIF_RECS.length) { box.innerHTML = ''; return; }
+      // Zweimal gezeigt: gleich im Schritt „Dein Text“ (damit die Vorschläge sofort da sind) und im Schritt „Dein Motiv“
+      const boxes = ['motif-recs-top', 'motif-recs'].map(id => document.getElementById(id)).filter(Boolean);
+      if (!boxes.length) return;
+      if (!MOTIF_RECS.length) { boxes.forEach(b => { b.innerHTML = ''; }); return; }
       const chosen = MOTIFS.filter(m => m.code && cfg.selectedMotifs[m.id]).map(m => m.code).sort().join(',');
-      box.innerHTML = `<div class="mrec__title">Beliebt bei diesem Stück</div><div class="mrecs">${MOTIF_RECS.map((r, i) => {
+      const html = top => `<div class="mrec__title">${top ? 'Unsere Empfehlungen für dieses Stück' : 'Beliebt bei diesem Stück'}</div>${top ? '<p class="mrec__hint">Ein Klick übernimmt das Motiv. Du kannst danach alles ändern.</p>' : ''}<div class="mrecs">${MOTIF_RECS.map((r, i) => {
         const pics = r.img ? [r.img] : r.motifs.map(m => m.url).slice(0, 3);
         const active = [...r.codes].sort().join(',') === chosen;
         const price = r.motifs.reduce((a, m) => a + (Number(pm(m).price) || 0), 0);
@@ -2188,6 +2194,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
           </span>
         </button>`;
       }).join('')}</div>`;
+      boxes.forEach(b => { b.innerHTML = html(b.id === 'motif-recs-top'); });
     }
     function applyMotifRec(i) {
       const r = MOTIF_RECS[i];
@@ -3305,26 +3312,42 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         return;
       }
       if (q.get('fix') === '1' || rec) cfg.fixed = { titel: (rec && rec.titel) || '', sample: (rec && rec.sample) || '', baseS: null };
-      const st = builderSteps().find(x => x.dataset.step === 'text'); if (st) st.dataset.title = 'Nur noch der Name';
+      const st = builderSteps().find(x => x.dataset.step === 'text'); if (st) { st.dataset.fixTitle = st.dataset.title; st.dataset.fixDot = st.dataset.dot; st.dataset.title = 'Nur noch der Name'; }
       if (cfg.fixed) {
-        const en = document.querySelector('#builder .bld__step[data-step="fertig"]'); if (en) { en.dataset.title = 'Prüfen'; en.dataset.dot = 'Prüfen'; }
+        const en = document.querySelector('#builder .bld__step[data-step="fertig"]'); if (en) { en.dataset.fixTitle = en.dataset.title; en.dataset.fixDot = en.dataset.dot; en.dataset.title = 'Prüfen'; en.dataset.dot = 'Prüfen'; }
         if (st) { st.dataset.dot = 'Name eintragen';
           st.insertAdjacentHTML('beforeend', '<button type="button" class="bld__fixchange" onclick="builderJump(0)">Anderes Textil oder andere Farbe wählen</button>'); }
         // Schritt „Textil & Farbe": Farb-Auswahl des Produkts + Auswahl der anderen Textilien (gleiches Design)
         let fs = document.querySelector('#builder .bld__step[data-step="farbe"]');
-        if (!fs && st) { st.insertAdjacentHTML('beforebegin', '<section class="bld__step" data-step="farbe" hidden></section>'); fs = st.previousElementSibling; }
-        if (fs) { fs.dataset.title = 'Textil & Farbe'; fs.dataset.dot = 'Textil & Farbe';
-          fs.insertAdjacentHTML('afterbegin', '<div class="fld"><span class="fld__label">Textil</span><div class="fixtex" id="fixtex"></div></div>'); loadFixTextiles(); }
+        if (!fs && st) { st.insertAdjacentHTML('beforebegin', '<section class="bld__step" data-step="farbe" data-fixmade="1" hidden></section>'); fs = st.previousElementSibling; }
+        if (fs) { fs.dataset.fixTitle = fs.dataset.title || ''; fs.dataset.fixDot = fs.dataset.dot || '';
+          fs.dataset.title = 'Textil & Farbe'; fs.dataset.dot = 'Textil & Farbe';
+          fs.insertAdjacentHTML('afterbegin', '<div class="fld" id="fixtex-fld"><span class="fld__label">Textil</span><div class="fixtex" id="fixtex"></div></div>'); loadFixTextiles(); }
       }
       openBuilder(); builderToText();
     }
-    // Design-Empfehlung abwählen: Seite ohne die Vorgaben neu laden (Textil und Farbe bleiben) und den Gestalter frei öffnen
+    // Design-Empfehlung abwählen: das Design bleibt stehen (Name, Motive, Schrift, Garn, Anordnung),
+    // es ist ab jetzt nur nicht mehr fest – der Kunde kann einzelne Motive wegnehmen und alles ändern.
     function dropFixedDesign() {
-      const q = new URLSearchParams(location.search);
-      ['motiv', 'schrift', 'garn', 'fix', 'rec'].forEach(k => q.delete(k));
-      if (cfg.capColor) q.set('farbe', cfg.capColor);
-      q.set('gestalten', '1');
-      location.href = '/product.html?' + q.toString();
+      if (!cfg.fixed) return;
+      const curKey = (builderSteps()[bIdx] || {}).dataset ? builderSteps()[bIdx].dataset.step : 'text';
+      cfg.fixed = null;
+      const B = document.getElementById('builder'); if (B) B.classList.remove('bld--fixed');
+      const st = document.querySelector('#builder .bld__step[data-step="text"]');
+      const en = document.querySelector('#builder .bld__step[data-step="fertig"]');
+      document.querySelectorAll('#builder .bld__fixchange, #fixtex-fld').forEach(x => x.remove());
+      const fs = document.querySelector('#builder .bld__step[data-step="farbe"]');
+      if (fs && fs.dataset.fixmade) fs.remove();
+      // Überschriften der Schritte wieder wie vor der festen Empfehlung
+      [st, en, fs].forEach(x => { if (!x || !x.isConnected) return; if (x.dataset.fixTitle) x.dataset.title = x.dataset.fixTitle; if (x.dataset.fixDot) x.dataset.dot = x.dataset.fixDot; });
+      const note = document.getElementById('bld-fixednote');
+      if (note) { note.removeAttribute('id'); note.innerHTML = '<b>Jetzt kannst du alles ändern.</b> Dein Design bleibt so stehen. Du kannst Motive wegnehmen oder tauschen und Schrift, Garn und Anordnung anpassen.'; setTimeout(() => note.remove(), 9000); }
+      // Adresse ohne die festen Vorgaben (damit „Noch eines gestalten“ und Neuladen nicht wieder sperren)
+      try { const q = new URLSearchParams(location.search); ['motiv', 'schrift', 'garn', 'fix', 'rec'].forEach(k => q.delete(k)); history.replaceState(null, '', location.pathname + '?' + q.toString()); } catch (_) {}
+      const steps = builderSteps(); let i = steps.findIndex(x => x.dataset.step === curKey); if (i < 0) i = steps.findIndex(x => x.dataset.step === 'text');
+      bIdx = Math.max(0, i);
+      syncMotifInput(); renderMotifs(); updatePrice(); builderShow();
+      try { renderDesign(); } catch (_) {}
     }
     // Design-Empfehlung: andere Textilien anbieten – der Link öffnet das andere Produkt mit demselben Design
     async function loadFixTextiles() {

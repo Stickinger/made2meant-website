@@ -588,10 +588,6 @@
   "'Text or motif missing – go back'"
  ],
  [
-  "<b>Design-Empfehlung${cfg.fixed.titel ? ' „' + escH(cfg.fixed.titel) + '“' : ''}.</b> Motiv, Schrift und Anordnung sind schon festgelegt. Du wählst Textil und Farbe und trägst den Namen ein. <button type=\"button\" class=\"bld__fixdrop\" onclick=\"dropFixedDesign()\">✕ Design abwählen – selbst gestalten</button>",
-  "<b>Recommended design${cfg.fixed.titel ? ' “' + escH(cfg.fixed.titel) + '”' : ''}.</b> Motif, font and arrangement are already set. You choose the textile and colour and enter the name. <button type=\"button\" class=\"bld__fixdrop\" onclick=\"dropFixedDesign()\">✕ Drop this design – create your own</button>"
- ],
- [
   "pend ? 'Weiter: ' + texName(pend) + ' gestalten' : any ? 'Weiter: Anordnen & prüfen' : 'Bitte mindestens ein Textil besticken'",
   "pend ? 'Next: design ' + texName(pend) : any ? 'Next: Arrange & check' : 'Please embroider at least one textile'"
  ],
@@ -754,10 +750,6 @@
  [
   "alt: 'Echt gestickt' + (r.",
   "alt: 'Real embroidery' + (r."
- ],
- [
-  ">Beliebt bei diesem Stück</div>",
-  ">Popular for this piece</div>"
  ],
  [
   "${active ? '✓ Ausgewählt' : 'Übernehmen →'}",
@@ -1074,5 +1066,33 @@
  [
   "onclick=\"closeMore()\">Weiter einkaufen</button>",
   "onclick=\"closeMore()\">Continue shopping</button>"
+ ],
+ [
+  "✎ Design selbst ändern</button>",
+  "✎ Change this design</button>"
+ ],
+ [
+  "'Unsere Empfehlungen für dieses Stück'",
+  "'Our suggestions for this piece'"
+ ],
+ [
+  "Ein Klick übernimmt das Motiv. Du kannst danach alles ändern.",
+  "One click adds the motif. You can change everything afterwards."
+ ],
+ [
+  "<b>Jetzt kannst du alles ändern.</b> Dein Design bleibt so stehen. Du kannst Motive wegnehmen oder tauschen und Schrift, Garn und Anordnung anpassen.",
+  "<b>You can now change everything.</b> Your design stays as it is. You can remove or swap motifs and adjust the font, thread and layout."
+ ],
+ [
+  "'Beliebt bei diesem Stück'",
+  "'Popular for this piece'"
+ ],
+ [
+  "<b>Design-Empfehlung${",
+  "<b>Recommended design${"
+ ],
+ [
+  "Motiv, Schrift und Anordnung sind schon festgelegt. Du wählst Textil und Farbe und trägst den Namen ein.",
+  "Motif, font and layout are already set. You choose the textile and colour and enter the name."
  ]
 ]
