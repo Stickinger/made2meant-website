@@ -3608,11 +3608,42 @@ function renderCustomers() {
           <td><strong>${fmt(Number(c.revenue) || 0)}</strong></td>
           <td style="color:var(--color-muted);font-size:0.8rem;">${c.created_at ? fmtDate(c.created_at) : '—'}</td>
           <td style="color:var(--color-muted);font-size:0.8rem;">${c.last_sign_in_at ? fmtDate(c.last_sign_in_at) : '—'}</td>
-          <td>${Number(c.orders_count) ? `<button class="btn-sm btn-sm--outline" onclick="showCustomerOrders(${customersAll.indexOf(c)})">Bestellungen</button>` : ''}</td>
+          <td style="white-space:nowrap;">${Number(c.orders_count) ? `<button class="btn-sm btn-sm--outline" onclick="showCustomerOrders(${customersAll.indexOf(c)})">Bestellungen</button> ` : ''}<button class="btn-sm btn-sm--danger" onclick="deleteCustomer(${customersAll.indexOf(c)})">Löschen</button></td>
         </tr>
         <tr id="custorders-${customersAll.indexOf(c)}" hidden><td colspan="8" style="background:#faf7f2;"></td></tr>`).join('')}
       </tbody>
     </table>` : '<div class="empty-state"><div class="empty-state__icon">👤</div><p>Keine Kunden gefunden.</p></div>';
+}
+// Kunde löschen.
+//  Konto: Das Kundenkonto wird entfernt (Datenbank-Funktion admin_delete_customer). Bestellungen bleiben für die Buchhaltung.
+//  Gast:  Ein Gast besteht nur aus seinen Bestellungen. Löschen heißt deshalb: alle seine Bestellungen löschen.
+async function deleteCustomer(i) {
+  const c = customersAll[i]; if (!c) return;
+  const wer = (c.name || '').trim() || c.email || 'ohne Namen', n = Number(c.orders_count) || 0;
+  if (c.kind === 'konto') {
+    let frage = 'Kundenkonto von ' + wer + ' (' + c.email + ') endgültig löschen?\n\nDie Person kann sich danach nicht mehr anmelden. Das kann nicht rückgängig gemacht werden.';
+    if (n) frage += '\n\nDie ' + n + ' Bestellung(en) bleiben erhalten. Die Person steht danach als „Gast“ in der Liste.';
+    if (!confirm(frage)) return;
+    const { error } = await db.rpc('admin_delete_customer', { p_user_id: c.user_id });
+    if (error) { alert('Konto konnte nicht gelöscht werden: ' + (/admin_delete_customer/.test(error.message) ? 'Die Lösch-Funktion ist in der Datenbank noch nicht eingerichtet (kunden-loeschen.sql).' : error.message)); return; }
+    if (typeof showToast === 'function') showToast('Kundenkonto gelöscht');
+    return loadCustomers();
+  }
+  // Gast: Bestellungen genau dieser E-Mail-Adresse holen (Groß-/Kleinschreibung egal)
+  const em = String(c.email || '').toLowerCase();
+  const { data, error } = await db.from('orders').select('id,email,status,total').ilike('email', em.replace(/[*%]/g, ''));
+  if (error) { alert('Bestellungen konnten nicht geladen werden: ' + error.message); return; }
+  const list = (data || []).filter(o => String(o.email || '').toLowerCase() === em);
+  if (!list.length) { alert('Zu diesem Gast wurden keine Bestellungen gefunden.'); return loadCustomers(); }
+  const bezahlt = list.filter(o => ['processing', 'shipped', 'delivered'].includes(o.status) && Number(o.total) > 0).length;
+  let frage = 'Gast ' + wer + ' (' + c.email + ') löschen?\n\nEin Gast besteht nur aus seinen Bestellungen. Es werden deshalb ' + list.length + ' Bestellung(en) endgültig gelöscht. Das kann nicht rückgängig gemacht werden.';
+  if (bezahlt) frage += '\n\nAchtung: ' + bezahlt + ' davon sind bezahlt. Echte Bestellungen brauchst du für die Buchhaltung. Lösche nur Test-Kunden.';
+  if (!confirm(frage)) return;
+  const del = await db.from('orders').delete().in('id', list.map(o => o.id)).select('id');
+  if (del.error || (del.data || []).length !== list.length) { alert('Nicht alles konnte gelöscht werden' + (del.error ? ': ' + del.error.message : '.')); return loadCustomers(); }
+  if (typeof ordersAll !== 'undefined') ordersAll = ordersAll.filter(o => !list.some(x => x.id === o.id));
+  if (typeof showToast === 'function') showToast('Gast und ' + list.length + ' Bestellung(en) gelöscht');
+  return loadCustomers();
 }
 async function showCustomerOrders(i) {
   const c = customersAll[i], row = document.getElementById('custorders-' + i); if (!c || !row) return;

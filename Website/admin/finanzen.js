@@ -311,6 +311,7 @@ function renderDraft() {
     </div>
     <p id="draft-err" class="err"></p>
     <div class="row">
+      <button class="btn btn--ghost" data-act="draft-preview">Vorschau</button>
       <button class="btn btn--ghost" data-act="draft-save">Entwurf speichern</button>
       <button class="btn" data-act="draft-issue">Rechnung ausstellen</button>
       <button class="btn btn--ghost" data-act="draft-legacy" title="Für Rechnungen, die schon außerhalb dieses Programms ausgestellt wurden">Als frühere Rechnung eintragen</button>
@@ -378,7 +379,7 @@ function renderIssued() {
       <p>${badge(c)} <span class="muted">ausgestellt am ${dmy(c.issue_date)}${isInv ? ' · zahlbar bis ' + dmy(c.due_date) : ''}</span></p></div>
       <div class="row">
         <button class="btn btn--ghost" data-act="tab" data-tab="invoices">Zurück</button>
-        ${c.legacy ? '' : '<button class="btn" data-act="inv-print">Drucken / PDF</button>'}
+        ${c.legacy ? '' : '<button class="btn btn--ghost" data-act="inv-preview">Vorschau</button><button class="btn" data-act="inv-print">Drucken / PDF</button>'}
       </div></div>
     ${c.legacy ? '<p class="note">Diese Rechnung wurde schon früher außerhalb dieses Programms ausgestellt und hier nur nachträglich eingetragen. Gültig ist das Original, deshalb gibt es hier keinen Ausdruck.</p>' : ''}
     <div class="card"><div class="grid">
@@ -452,6 +453,35 @@ function invoiceHtml(c) {
       <div>${[s.uid && 'UID: ' + s.uid, s.fn && 'Firmenbuchnummer: ' + s.fn, s.court && 'Firmenbuchgericht: ' + s.court, s.seat && 'Sitz: ' + s.seat].filter(Boolean).map(esc).join('<br>')}</div>
     </div>
   </div>`;
+}
+// ── Vorschau am Bildschirm: gleiche Ansicht wie der Ausdruck ──
+// Aus dem Entwurf (auch ungespeichert) die Zahlen so rechnen, wie sie beim Ausstellen entstehen.
+function draftAsInvoice() {
+  readDraft();
+  const c = current, k = customers.find(x => x.id === c.customer_id) || {};
+  const items = c.items.filter(it => String(it.description || '').trim()).map((it, i) => {
+    const l = calcLine({ ...it, price_is_gross: c.gross });
+    return { ...it, pos: i + 1, line_net: l.net, line_tax: l.tax, line_gross: l.gross };
+  });
+  const s = f => r2(items.reduce((a, it) => a + it[f], 0));
+  const ziel = k.terms_days ?? (cfg.terms_days !== undefined && cfg.terms_days !== null && cfg.terms_days !== '' ? Number(cfg.terms_days) : 14);
+  const faellig = new Date(today() + 'T12:00:00'); faellig.setDate(faellig.getDate() + (Number(ziel) || 0));
+  return { kind: 'invoice', number: 'ENTWURF', issue_date: today(), delivery_date: c.delivery_date || today(), due_date: c.due_date || iso(faellig),
+    customer_snapshot: k, seller_snapshot: cfg, items, tax_note: c.tax_note, notes: c.notes,
+    net_total: s('line_net'), tax_total: s('line_tax'), gross_total: s('line_gross') };
+}
+function previewInvoice(inv, isDraft) {
+  const d = $('#dlg');
+  $('#dlg-body').innerHTML = `
+    <div class="head" style="margin-bottom:10px"><h2>Vorschau</h2>
+      <div class="row">${isDraft || inv.legacy ? '' : '<button type="button" class="btn" data-act="preview-print">Drucken / PDF</button>'}
+        <button type="button" class="btn btn--ghost" data-act="dlg-close">Schließen</button></div></div>
+    ${isDraft ? `<p class="note">So sieht die Rechnung aus, wenn du sie heute ausstellst. Nummer und Rechnungsdatum werden erst beim Ausstellen vergeben${inv.customer_snapshot.id ? '' : '. Es ist noch kein Kunde gewählt'}${inv.items.length ? '' : '. Es gibt noch keine Position mit Beschreibung'}.</p>` : ''}
+    <div class="sheetwrap"><div class="sheet">${invoiceHtml(inv)}</div></div>`;
+  d.classList.add('dlg--wide');
+  d.addEventListener('close', () => d.classList.remove('dlg--wide'), { once: true });
+  d.showModal();
+  $('.sheetwrap', d).scrollTop = 0;
 }
 async function printInvoice() {
   $('#print-area').innerHTML = invoiceHtml(current);
@@ -633,9 +663,24 @@ VIEWS.customers = async () => {
       <tbody>${list.map(c => `<tr><td><strong>${esc(custName(c))}</strong><br><span class="muted">${esc(c.email || '')}</span></td>
         <td>${c.type === 'firma' ? 'Firma' : 'Privat'}</td><td>${esc([c.zip, c.city].filter(Boolean).join(' '))}</td><td>${esc(c.uid_number || '')}</td>
         <td class="num">${eur(total[c.id] || 0)}</td><td class="num">${eur(open[c.id] || 0)}</td>
-        <td class="num"><button class="btn btn--ghost btn--sm" data-act="cust-edit" data-id="${c.id}">Bearbeiten</button></td></tr>`).join('')}</tbody></table></div>`
+        <td class="num" style="white-space:nowrap"><button class="btn btn--ghost btn--sm" data-act="cust-edit" data-id="${c.id}">Bearbeiten</button>
+          <button class="btn btn--danger btn--sm" data-act="cust-del" data-id="${c.id}">Löschen</button></td></tr>`).join('')}</tbody></table></div>`
       : '<p class="muted">Noch keine Kunden angelegt.</p>'}</div>`;
 };
+
+// Kunde löschen: nur möglich, solange keine Rechnung an ihm hängt.
+// Ausgestellte Rechnungen müssen aufbewahrt werden, deshalb bleibt ihr Kunde bestehen.
+async function deleteCustomer(id) {
+  const c = customers.find(k => k.id === id); if (!c) return;
+  const inv = ok(await db.from('fin_invoices').select('id, status').eq('customer_id', id));
+  const fest = inv.filter(i => i.status !== 'draft').length, entw = inv.length - fest;
+  if (fest) return alert(custName(c) + ' kann nicht gelöscht werden.\n\nZu diesem Kunden gibt es ' + fest + ' ausgestellte Rechnung(en). Die müssen aufbewahrt werden und brauchen ihren Kunden.');
+  if (entw) return alert(custName(c) + ' hat noch ' + entw + ' Rechnungs-Entwurf/Entwürfe.\n\nBitte zuerst den Entwurf löschen (Rechnungen → Entwürfe), dann den Kunden.');
+  if (!confirm('Kunde „' + custName(c) + '“ endgültig löschen?\n\nDas kann nicht rückgängig gemacht werden.')) return;
+  const weg = ok(await db.from('fin_customers').delete().eq('id', id).select('id'));
+  if (!weg.length) throw new Error('Der Kunde konnte nicht gelöscht werden.');
+  toast('Kunde gelöscht.'); return showTab('customers');
+}
 
 // ══════════════════════════════════════════════════════════
 // KONTOABGLEICH — Kontoauszug aus George hochladen
@@ -884,6 +929,10 @@ const ACT = {
   },
   'cust-new': el => customerDialog(null, el.dataset.then),
   'cust-edit': el => customerDialog(customers.find(c => c.id === el.dataset.id)),
+  'cust-del': el => deleteCustomer(el.dataset.id),
+  'draft-preview': () => previewInvoice(draftAsInvoice(), true),
+  'inv-preview': () => previewInvoice(current, false),
+  'preview-print': async () => { $('#dlg').close(); await printInvoice(); },
   'bank-book': bookBank,
   'mfa-add': addFactor,
   'mfa-del': async el => {

@@ -99,6 +99,11 @@ input[type=checkbox] { width: auto; }
 .drop strong { display: block; margin-bottom: 4px; }
 .drop:hover, .drop--an { border-color: var(--terra); background: #fff; }
 
+/* ═══ Rechnungs-Vorschau am Bildschirm (A4-Blatt im Fenster) ═══ */
+.dlg--wide { width: min(900px, 96vw); padding: 18px; }
+.sheetwrap { overflow: auto; background: #e9e6e0; border-radius: 10px; padding: 12px; }
+.sheet { background: #fff; width: 210mm; padding: 15mm 17mm; margin: 0 auto; box-sizing: border-box; box-shadow: 0 2px 14px rgba(0,0,0,.14); }
+
 /* ═══ Rechnungs-Druck ═══ */
 #print-area { display: none; }
 @media print {
