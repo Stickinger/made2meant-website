@@ -1808,12 +1808,37 @@ function renderChart(id, labels, data, label, color) {
 
 let allProducts = [], allCategories = [];
 
+// Verkaufte Stück pro Produkt (nur bezahlte Bestellungen) — für die feste Reihenfolge
+async function loadSoldCounts() {
+  const sold = {};
+  try {
+    const { data } = await db.from('orders').select('status, total, order_items(product_id, quantity)')
+      .in('status', ['processing', 'shipped', 'delivered']);
+    (data || []).forEach(o => {
+      if (!(Number(o.total) > 0)) return;
+      (o.order_items || []).forEach(i => { if (i.product_id) sold[i.product_id] = (sold[i.product_id] || 0) + (i.quantity || 1); });
+    });
+  } catch (e) { /* ohne Verkaufszahlen bleibt die feste Ersatz-Reihenfolge */ }
+  return sold;
+}
+
+// Immer gleich: meistverkauft zuerst, bei Gleichstand neueste zuerst, dann Name.
+// (Der Name als letzte Stufe verhindert, dass Produkte nach dem Speichern springen.)
+function sortBySales(list, sold) {
+  return list.slice().sort((a, b) =>
+    (sold[b.id] || 0) - (sold[a.id] || 0)
+    || String(b.created_at || '').localeCompare(String(a.created_at || ''))
+    || String(a.name || '').localeCompare(String(b.name || ''), 'de')
+    || String(a.id).localeCompare(String(b.id)));
+}
+
 async function loadProductsTable() {
-  const [pRes, cRes] = await Promise.all([
+  const [pRes, cRes, sold] = await Promise.all([
     db.from('products').select('*, categories(name)').order('created_at', { ascending: false }),
     db.from('categories').select('*').order('name'),
+    loadSoldCounts(),
   ]);
-  allProducts   = pRes.data || [];
+  allProducts   = sortBySales(pRes.data || [], sold);
   allCategories = cRes.data || [];
   renderProductsTable(allProducts);
 }
@@ -1871,12 +1896,13 @@ function isSetProduct(p) {
 }
 
 async function loadSets() {
-  const [pRes, cRes] = await Promise.all([
+  const [pRes, cRes, sold] = await Promise.all([
     db.from('products').select('*').order('created_at', { ascending: false }),
     db.from('categories').select('*').order('sort_order'),
+    loadSoldCounts(),
   ]);
   setCategories = cRes.data || [];
-  const all = pRes.data || [];
+  const all = sortBySales(pRes.data || [], sold);
   allSets = all.filter(isSetProduct);
   setProducts = all.filter(p => !isSetProduct(p));
   renderSetsList();

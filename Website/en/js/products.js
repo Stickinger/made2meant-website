@@ -14,7 +14,8 @@ async function loadProducts() {
       .from('products')
       .select('*, categories(slug, name)')
       .eq('active', true)
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .order('name');   // feste Reihenfolge bei gleichem Datum
 
     const { data, error } = await Promise.race([query, timeout]);
     if (error || !data || data.length === 0) return [];
