@@ -2831,6 +2831,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         : (T && T.colors[String((part ? cfg.setColors[part.slug] : cfg.capColor) || '').toLowerCase()]);
       const st = document.getElementById('dz-stage'), hoop = document.getElementById('dz-hoop');
       if (st) st.style.padding = '';
+      if (hoop) hoop.style.transform = '';
       if (!c || !st || !hoop) return false;
       { const pad = (window.innerWidth < 900 && (c.padM || T.padM)) || c.pad || T.pad; if (pad) st.style.padding = pad; }   // mehr Platz unter dem Stickbereich → die Ecke des Tuchs bleibt sichtbar
       let R = { l: c.v[0] + T.rect.dx, t: c.v[1] + T.rect.dy, w: c.w || T.rect.w, h: c.h || T.rect.h };   // rundere Lätzchen: Stickbereich etwas niedriger, damit er auf dem Stoff bleibt
@@ -2842,6 +2843,9 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const ratio = (R.w * T.aspect) / R.h;   // Seitenverhältnis des Stickbereichs bleibt in beiden Ansichten gleich
       let photo = c.img, PA = T.aspect;
       if (full && W !== 'self') { photo = W.img; PA = W.a; R.w = W.w * kw; R.h = R.w * W.a / ratio; R.l = W.x - R.w / 2; R.t = W.y - R.h / 2; }
+      // Im Admin gedrehte Stickstelle: der Stickbereich (samt Design) liegt genauso schräg auf dem Foto
+      const rot = +((full && W !== 'self' ? W.r : (cu && cu.a.r)) || 0) || 0;
+      hoop.style.transform = rot ? `rotate(${rot}deg)` : '';
       st.classList.toggle('dz__stage--full', !!full);
       if (st.parentElement) st.parentElement.classList.toggle('dz--full', !!full);
       st.style.width = ''; st.style.boxSizing = '';
@@ -2872,7 +2876,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       st.style.backgroundRepeat = 'no-repeat';
       _texLayout = () => {
         fitFull();
-        const S = st.getBoundingClientRect(), H = hoop.getBoundingClientRect(); if (!H.width) return;
+        const S = st.getBoundingClientRect(), H = hoopFlat(hoop); if (!H.width) return;
         const bw = H.width / R.w, bh = bw / PA;
         st.style.backgroundSize = `${bw.toFixed(1)}px ${bh.toFixed(1)}px`;
         st.style.backgroundPosition = `${((H.left - S.left) - R.l * bw).toFixed(1)}px ${((H.top - S.top) - R.t * bh).toFixed(1)}px`;
@@ -2969,13 +2973,23 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (what === 's') st.s = Math.min(2, Math.max(0.5, +(st.s + v).toFixed(2)));
       dzApply(dzSel); dzChanged();
     }
+    // Maße des Stickbereichs ohne seine Drehung (die Mitte bleibt beim Drehen gleich); rot = Drehung in Bogenmaß
+    function hoopFlat(hoop) {
+      const B = hoop.getBoundingClientRect(), w = hoop.offsetWidth, h = hoop.offsetHeight;
+      const m = /rotate\((-?[\d.]+)deg\)/.exec(hoop.style.transform || '');
+      return { left: B.left + B.width / 2 - w / 2, top: B.top + B.height / 2 - h / 2, width: w, height: h, rot: m ? parseFloat(m[1]) * Math.PI / 180 : 0 };
+    }
     function dzCheckBounds() {
       const hoop = document.getElementById('dz-hoop'); if (!hoop) return;
+      // Ohne Drehung messen, sonst stimmen die Kanten bei einer schrägen Stickstelle nicht
+      const tf = hoop.style.transform; if (tf) hoop.style.transform = '';
       const H = hoop.getBoundingClientRect(); let any = false;
-      hoop.querySelectorAll('.dz__el').forEach(el => {
+      const outs = [...hoop.querySelectorAll('.dz__el')].map(el => {
         const R = el.firstElementChild.getBoundingClientRect(), t = 2;
-        const out = R.left < H.left - t || R.right > H.right + t || R.top < H.top - t || R.bottom > H.bottom + t;
-        el.classList.toggle('out', out); any = any || out;
+        return [el, R.left < H.left - t || R.right > H.right + t || R.top < H.top - t || R.bottom > H.bottom + t];
+      });
+      if (tf) hoop.style.transform = tf;
+      outs.forEach(([el, out]) => { el.classList.toggle('out', out); any = any || out;
       });
       const w = document.getElementById('dz-warn'); if (w) w.hidden = !any;
     }
@@ -2988,8 +3002,10 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         if (cfg.fixed) { if (el.dataset.k === 'name') dzTextTap(); return; }
         e.preventDefault();
         const k = el.dataset.k; dzSelect(k);
-        const st = dzState(k), H = hoop.getBoundingClientRect();
-        const cx = H.left + st.x / 100 * H.width, cy = H.top + st.y / 100 * H.height;
+        const st = dzState(k), H = hoopFlat(hoop);
+        // Mitte des Elements am Bildschirm (bei gedrehter Stickstelle um die Mitte des Stickbereichs mitgedreht)
+        const ox = (st.x / 100 - 0.5) * H.width, oy = (st.y / 100 - 0.5) * H.height, hc = Math.cos(H.rot), hs = Math.sin(H.rot);
+        const cx = H.left + H.width / 2 + ox * hc - oy * hs, cy = H.top + H.height / 2 + ox * hs + oy * hc;
         drag = { k, mode: (e.target.dataset.h === 's' && sizeFix()) ? 'm' : (e.target.dataset.h || 'm'), sx: e.clientX, sy: e.clientY, x0: st.x, y0: st.y, s0: st.s, r0: st.r, cx, cy,
                  d0: Math.hypot(e.clientX - cx, e.clientY - cy) || 1, a0: Math.atan2(e.clientY - cy, e.clientX - cx), H };
         hoop.setPointerCapture(e.pointerId);
@@ -3000,7 +3016,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         drag.moved = true;
         const st = dzState(drag.k), H = drag.H;
         if (drag.mode === 'm') {
-          let x = drag.x0 + (e.clientX - drag.sx) / H.width * 100, y = drag.y0 + (e.clientY - drag.sy) / H.height * 100;
+          const mx = e.clientX - drag.sx, my = e.clientY - drag.sy, hc = Math.cos(H.rot), hs = Math.sin(H.rot);   // Zug in die Richtung des (gedrehten) Stickbereichs umrechnen
+          let x = drag.x0 + (mx * hc + my * hs) / H.width * 100, y = drag.y0 + (-mx * hs + my * hc) / H.height * 100;
           x = Math.min(100, Math.max(0, x)); y = Math.min(100, Math.max(0, y));
           const snapX = Math.abs(x - 50) < 2, snapY = Math.abs(y - 50) < 2.5;
           if (snapX) x = 50; if (snapY) y = 50;
@@ -3447,6 +3464,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
           if (R.w > 0 && R.h > 0 && Math.abs(1 - kx) > 0.01 && Math.abs(1 - ky) > 0.01) {
             out.ar = +((R.w * T.aspect) / R.h).toFixed(4);
             out.photo = { img: c.img, s: +(kx * 100).toFixed(2), px: +((IN - R.l * kx) / (1 - kx) * 100).toFixed(2), py: +((IN - R.t * ky) / (1 - ky) * 100).toFixed(2) };
+            if (cu && +cu.a.r) out.rot = +cu.a.r;   // im Admin gedrehte Stickstelle: Design liegt auch im Warenkorb-Bild schräg
           }
         }
         return out;

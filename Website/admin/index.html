@@ -606,6 +606,10 @@
     .area-img img { max-width: 100%; max-height: 60vh; display: block; pointer-events: none; }
     .area-rect { position: absolute; border: 2px dashed #fff; border-radius: 6px; box-shadow: 0 0 0 1px rgba(0,0,0,.65), 0 0 0 9999px rgba(0,0,0,.30); cursor: move; }
     .area-rect span { position: absolute; left: 6px; top: 12px; font: 700 0.62rem var(--font-main, sans-serif); letter-spacing: .08em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.7); pointer-events: none; }
+    .area-rot { position: absolute; left: 50%; top: -38px; width: 24px; height: 24px; margin-left: -12px; background: #fff; border: 2px solid #b5654a; border-radius: 50%; cursor: grab; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; color: #b5654a; }
+    .area-rot::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 14px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.4); pointer-events: none; }
+    .area-turn { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.85rem; }
+    .area-turn input { width: 74px; padding: 5px 6px; border: 1px solid var(--color-border); border-radius: 6px; font: inherit; }
     .area-h { position: absolute; right: -11px; bottom: -11px; width: 22px; height: 22px; background: #fff; border: 2px solid #b5654a; border-radius: 50%; cursor: nwse-resize; }
 .herorow--over{outline:2px dashed var(--color-primary);outline-offset:2px;background:#fbf3ee!important}.herorow__grip:active{cursor:grabbing}
 </style>
@@ -1324,6 +1328,7 @@
             <input type="file" id="p-gallery-file" accept="image/png,image/jpeg,image/webp,application/pdf" hidden multiple onchange="handleGalleryFiles(this.files); this.value=''">
           </div>
           <span id="p-gallery-status" style="display:inline-block;margin-top:6px;font-size:0.85rem;color:var(--color-muted);"></span>
+          <small style="display:block;margin-top:6px;color:var(--color-muted)">Reihenfolge ändern: Bild anfassen und an den neuen Platz ziehen – oder mit den Pfeilen.</small>
           <div id="p-gallery" class="thumbgrid"></div>
         </div>
 
@@ -2291,7 +2296,7 @@ function spDrop(call, text) {
     <input type="file" accept="image/png,image/jpeg,image/webp,application/pdf" hidden onchange="${call}(this.files[0]); this.value=''">
   </div>`;
 }
-function spFrame(r) { return `<span style="position:absolute;left:${r.x * 100}%;top:${r.y * 100}%;width:${r.w * 100}%;height:${r.h * 100}%;border:2px dashed #fff;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.65)"></span>`; }
+function spFrame(r) { return `<span style="position:absolute;left:${r.x * 100}%;top:${r.y * 100}%;width:${r.w * 100}%;height:${r.h * 100}%;${r.r ? 'transform:rotate(' + (+r.r) + 'deg);' : ''}border:2px dashed #fff;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.65)"></span>`; }
 function renderStitchPhotos() {
   const bq = 'font-size:0.72rem;padding:3px 10px';
   document.querySelectorAll('[data-sp-photos]').forEach(box => {
@@ -2304,7 +2309,7 @@ function renderStitchPhotos() {
     else if (!named.length) body = '<p class="spfotos__note">Lege weiter unten unter „Farben &amp; Fotos“ zuerst die Farben an. Dann kannst du hier je Farbe die Fotos einstellen.</p>';
     else body = named.map(({ c, i }) => {
       const a = areaOf(c, lbl), w = wholeOf(c, lbl), ws = wholeSet(c, lbl);
-      const wr = ws ? { x: w.x - w.w / 2, y: w.y - (w.h || 0.1) / 2, w: w.w, h: w.h || 0.1 } : null;
+      const wr = ws ? { x: w.x - w.w / 2, y: w.y - (w.h || 0.1) / 2, w: w.w, h: w.h || 0.1, r: w.r || 0 } : null;
       return `<div class="spcol">
         <div class="spcol__name">${esc(c.name)}</div>
         <div class="spcol__slots">
@@ -2459,7 +2464,7 @@ function openSizeEditor(i) {
   const inner = `<div id="size-name" style="position:absolute;left:40%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;line-height:1.08;color:${col}"></div>
       <img id="size-motif" src="/assets/motive-frei/a1.webp?v=3" alt="" style="position:absolute;left:80%;top:50%;transform:translate(-50%,-50%);max-width:none;max-height:none">`;
   const stage = a
-    ? `<div class="area-img"><img src="${esc(cv.photos[lbl])}" alt=""><div class="area-rect" id="size-rect" style="left:${a.x * 100}%;top:${a.y * 100}%;width:${a.w * 100}%;height:${a.h * 100}%;cursor:default;container-type:inline-size;box-shadow:0 0 0 1px rgba(0,0,0,.65)">${inner}</div></div>`
+    ? `<div class="area-img"><img src="${esc(cv.photos[lbl])}" alt=""><div class="area-rect" id="size-rect" style="left:${a.x * 100}%;top:${a.y * 100}%;width:${a.w * 100}%;height:${a.h * 100}%;${a.r ? 'transform:rotate(' + (+a.r) + 'deg);' : ''}cursor:default;container-type:inline-size;box-shadow:0 0 0 1px rgba(0,0,0,.65)">${inner}</div></div>`
     : `<div style="position:relative;align-self:center;width:min(80vw,460px);aspect-ratio:4/3;background:#efe7da;border-radius:6px;line-height:0"><div id="size-rect" style="position:absolute;inset:8%;border:2px dashed rgba(60,45,35,.45);border-radius:10px;container-type:inline-size">${inner}</div></div>`;
   const o = document.createElement('div'); o.className = 'area-ov'; o.id = 'size-ov';
   o.innerHTML = `<div class="area-box">
@@ -2517,13 +2522,20 @@ function openAreaEditor(i, lbl, kind) {
   let a;
   if (whole) a = wholeSet(c, lbl) ? { x: W.x - W.w / 2, y: W.y - (W.h || 0.12) / 2, w: W.w, h: W.h || 0.12 } : { x: 0.35, y: 0.4, w: 0.3, h: ratio && W.a ? 0.3 * W.a / ratio : 0.14 };
   else a = near || { x: 0.3, y: 0.4, w: 0.4, h: 0.18 };
-  areaEdit = { i, lbl, url, kind: whole ? 'whole' : 'area', ratio, r: { x: a.x, y: a.y, w: a.w, h: a.h } };
+  const rot0 = +((whole ? (wholeSet(c, lbl) && W.r) : (near && near.r)) || 0) || 0;
+  areaEdit = { i, lbl, url, kind: whole ? 'whole' : 'area', ratio, r: { x: a.x, y: a.y, w: a.w, h: a.h }, rot: rot0 };
   closeAreaEditor(true);
   const o = document.createElement('div'); o.className = 'area-ov'; o.id = 'area-ov';
   o.innerHTML = `<div class="area-box">
     <div style="font-weight:700;font-size:1.05rem">${whole ? 'Stickstelle am ganzen Produkt einstellen' : 'Stickstelle einstellen'}</div>
-    <div style="font-size:0.85rem;color:var(--color-muted)">${whole ? 'Schieb den Rahmen dorthin, wo auf diesem Foto gestickt wird, und zieh ihn am runden Punkt so groß wie die Stickstelle in echt. Klickt der Kunde auf „Ganzes Produkt ansehen“, sieht er sein Design genau dort.' + (ratio ? '' : ' Tipp: Stell zuerst die Nahaufnahme ein, dann hat der Rahmen hier gleich die richtige Form.') : 'Schieb den Rahmen dorthin, wo gestickt wird. Am runden Punkt unten rechts ziehst du ihn größer oder kleiner. Im Shop sieht der Kunde seinen Namen genau in diesem Rahmen.'}</div>
-    <div class="area-img" id="area-img"><img src="${url}" alt=""><div class="area-rect" id="area-rect"><span>Stickbereich</span><div class="area-h" id="area-h"></div></div></div>
+    <div style="font-size:0.85rem;color:var(--color-muted)">${whole ? 'Schieb den Rahmen dorthin, wo auf diesem Foto gestickt wird, und zieh ihn am runden Punkt unten rechts so groß wie die Stickstelle in echt. Am Punkt oben drehst du ihn. Klickt der Kunde auf „Ganzes Produkt ansehen“, sieht er sein Design genau dort.' + (ratio ? '' : ' Tipp: Stell zuerst die Nahaufnahme ein, dann hat der Rahmen hier gleich die richtige Form.') : 'Schieb den Rahmen dorthin, wo gestickt wird. Am runden Punkt unten rechts ziehst du ihn größer oder kleiner, am Punkt oben drehst du ihn. Im Shop sieht der Kunde seinen Namen genau in diesem Rahmen.'}</div>
+    <div class="area-img" id="area-img"><img src="${url}" alt=""><div class="area-rect" id="area-rect"><span>Stickbereich</span><div class="area-rot" id="area-rot" title="Drehen">↻</div><div class="area-h" id="area-h"></div></div></div>
+    <div class="area-turn"><b>Drehen:</b>
+      <button type="button" class="btn-sm btn-sm--outline" onclick="areaTurn(-1)" title="1° nach links">↺ 1°</button>
+      <input type="number" id="area-deg" min="-180" max="180" step="0.5" value="${rot0}" oninput="areaTurn(0, this.value)" aria-label="Drehung in Grad"> °
+      <button type="button" class="btn-sm btn-sm--outline" onclick="areaTurn(1)" title="1° nach rechts">↻ 1°</button>
+      <button type="button" class="btn-sm btn-sm--outline" onclick="areaTurn(0, 0)">Gerade stellen</button>
+    </div>
     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
       ${(whole ? wholeSet(c, lbl) : areaOf(c, lbl)) ? '<button type="button" class="btn-sm btn-sm--outline" style="margin-right:auto" onclick="clearArea()">Einstellung löschen</button>' : ''}
       <button type="button" class="btn-sm btn-sm--outline" onclick="closeAreaEditor()">Abbrechen</button>
@@ -2532,28 +2544,56 @@ function openAreaEditor(i, lbl, kind) {
     </div></div>`;
   document.body.appendChild(o);
   const rect = o.querySelector('#area-rect'), box = o.querySelector('#area-img');
-  const draw = () => { const r = areaEdit.r; rect.style.left = r.x * 100 + '%'; rect.style.top = r.y * 100 + '%'; rect.style.width = r.w * 100 + '%'; rect.style.height = r.h * 100 + '%'; };
+  const draw = () => { const r = areaEdit.r; rect.style.left = r.x * 100 + '%'; rect.style.top = r.y * 100 + '%'; rect.style.width = r.w * 100 + '%'; rect.style.height = r.h * 100 + '%';
+    rect.style.transform = areaEdit.rot ? 'rotate(' + areaEdit.rot + 'deg)' : '';
+    const inp = document.getElementById('area-deg'); if (inp && document.activeElement !== inp) inp.value = areaEdit.rot; };
+  areaEdit.draw = draw;
   draw();
   let drag = null;
   rect.addEventListener('pointerdown', e => {
     e.preventDefault(); rect.setPointerCapture(e.pointerId);
-    drag = { resize: e.target.id === 'area-h', sx: e.clientX, sy: e.clientY, r0: { ...areaEdit.r } };
+    drag = { mode: e.target.id === 'area-h' ? 'size' : e.target.id === 'area-rot' ? 'rot' : 'move', sx: e.clientX, sy: e.clientY, r0: { ...areaEdit.r } };
   });
   rect.addEventListener('pointermove', e => {
     if (!drag) return;
     const B = box.getBoundingClientRect(); if (!B.width || !B.height) return;
-    const dx = (e.clientX - drag.sx) / B.width, dy = (e.clientY - drag.sy) / B.height, r = areaEdit.r, r0 = drag.r0;
-    const cl = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-    if (drag.resize && areaEdit.ratio) {   // feste Form: Höhe folgt der Breite
-      const k = (B.width / B.height) / areaEdit.ratio;   // Höhe (Anteil) je Breite (Anteil)
-      r.w = cl(r0.w + dx, 0.04, Math.min(1 - r0.x, (1 - r0.y) / k)); r.h = r.w * k;
+    const r = areaEdit.r, r0 = drag.r0, cl = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const t = areaEdit.rot * Math.PI / 180, cs = Math.cos(t), sn = Math.sin(t);
+    if (drag.mode === 'rot') {   // Punkt oben: Winkel von der Mitte des Rahmens zum Zeiger
+      const cx = B.left + (r.x + r.w / 2) * B.width, cy = B.top + (r.y + r.h / 2) * B.height;
+      let d = Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI + 90;
+      d = ((d % 360) + 540) % 360 - 180;
+      const near = Math.round(d / 90) * 90; if (Math.abs(d - near) < 2.5) d = near;   // rastet bei gerade / 90° ein
+      areaEdit.rot = Math.round(d * 2) / 2 || 0;
+    } else if (drag.mode === 'size') {
+      // In Pixeln rechnen; die Ecke oben links bleibt stehen, auch wenn der Rahmen gedreht ist
+      const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy, lx = dx * cs + dy * sn, ly = -dx * sn + dy * cs;
+      const w0 = r0.w * B.width, h0 = r0.h * B.height;
+      let w = Math.max(0.04 * B.width, Math.min(B.width, w0 + lx)), h;
+      if (areaEdit.ratio) h = w / areaEdit.ratio;   // feste Form: Höhe folgt der Breite
+      else h = Math.max(0.03 * B.height, Math.min(B.height, h0 + ly));
+      const c0x = (r0.x + r0.w / 2) * B.width, c0y = (r0.y + r0.h / 2) * B.height;
+      const px = c0x - (w0 / 2 * cs - h0 / 2 * sn), py = c0y - (w0 / 2 * sn + h0 / 2 * cs);   // Ecke oben links
+      const cx = px + (w / 2 * cs - h / 2 * sn), cy = py + (w / 2 * sn + h / 2 * cs);
+      r.w = w / B.width; r.h = h / B.height; r.x = cx / B.width - r.w / 2; r.y = cy / B.height - r.h / 2;
+    } else {   // verschieben: die Mitte bleibt im Foto
+      const dx = (e.clientX - drag.sx) / B.width, dy = (e.clientY - drag.sy) / B.height;
+      r.x = cl(r0.x + dx, -r0.w / 2, 1 - r0.w / 2); r.y = cl(r0.y + dy, -r0.h / 2, 1 - r0.h / 2);
+      if (!areaEdit.rot) { r.x = cl(r.x, 0, 1 - r0.w); r.y = cl(r.y, 0, 1 - r0.h); }
     }
-    else if (drag.resize) { r.w = cl(r0.w + dx, 0.06, 1 - r0.x); r.h = cl(r0.h + dy, 0.04, 1 - r0.y); }
-    else { r.x = cl(r0.x + dx, 0, 1 - r0.w); r.y = cl(r0.y + dy, 0, 1 - r0.h); }
     draw();
   });
   const end = () => { drag = null; };
   rect.addEventListener('pointerup', end); rect.addEventListener('pointercancel', end);
+}
+// Drehen über die Knöpfe / das Zahlenfeld: step = ±1°, oder ein fester Wert
+function areaTurn(step, value) {
+  if (!areaEdit) return;
+  let d = step ? areaEdit.rot + step : parseFloat(value);
+  if (!Number.isFinite(d)) return;
+  d = ((d % 360) + 540) % 360 - 180;
+  areaEdit.rot = Math.round(d * 2) / 2 || 0;
+  if (areaEdit.draw) areaEdit.draw();
 }
 function closeAreaEditor(keep) { const o = document.getElementById('area-ov'); if (o) o.remove(); if (!keep) areaEdit = null; }
 function clearArea() {
@@ -2587,7 +2627,7 @@ function showAreaFull(i, lbl) {
   const o = document.createElement('div'); o.id = 'area-full';
   o.style.cssText = 'position:fixed;inset:0;z-index:4000;background:rgba(20,15,12,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px';
   o.innerHTML = `<div style="color:#fff;font-size:0.9rem;font-weight:700">${esc(c.name || 'Farbe')} · ${esc(lbl)}${a ? '' : ' · Stickstelle noch nicht eingestellt'}</div>
-    <div style="position:relative;line-height:0"><img src="${esc(url)}" alt="" style="display:block;max-width:92vw;max-height:calc(100vh - 150px);border-radius:8px">${a ? `<span style="position:absolute;left:${a.x * 100}%;top:${a.y * 100}%;width:${a.w * 100}%;height:${a.h * 100}%;border:3px dashed #fff;border-radius:6px;box-shadow:0 0 0 1.5px rgba(0,0,0,.7)"></span>` : ''}</div>
+    <div style="position:relative;line-height:0"><img src="${esc(url)}" alt="" style="display:block;max-width:92vw;max-height:calc(100vh - 150px);border-radius:8px">${a ? `<span style="position:absolute;left:${a.x * 100}%;top:${a.y * 100}%;width:${a.w * 100}%;height:${a.h * 100}%;${a.r ? 'transform:rotate(' + (+a.r) + 'deg);' : ''}border:3px dashed #fff;border-radius:6px;box-shadow:0 0 0 1.5px rgba(0,0,0,.7)"></span>` : ''}</div>
     <div style="display:flex;gap:8px"><button type="button" class="btn-sm" id="area-full-edit">Stickstelle ${a ? 'ändern' : 'einstellen'}</button><button type="button" class="btn-sm btn-sm--outline" style="background:#fff" id="area-full-close">Schließen</button></div>`;
   const close = () => { o.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = e => { if (e.key === 'Escape') close(); };
@@ -2610,7 +2650,7 @@ async function copyAreaToAll(i, lbl, btn, quiet) {
   const have = targets.filter(t => areaOf(t.c, lbl)).length;
   if (have && !confirm(have + ' andere Farbe(n) haben schon eine eigene Stickstelle für „' + lbl + '“. Mit dieser überschreiben?')) return 0;
   if (btn) { btn.disabled = true; btn.textContent = '…'; }
-  const rd = v => Math.round(v * 10000) / 10000, r = { x: src.x, y: src.y, w: src.w, h: src.h };
+  const rd = v => Math.round(v * 10000) / 10000, r = { x: src.x, y: src.y, w: src.w, h: src.h, ...(src.r ? { r: src.r } : {}) };
   let n = 0, differ = 0;
   for (const t of targets) {
     const url = t.c.photos[lbl];
@@ -2634,7 +2674,7 @@ async function copyWholeToAll(i, lbl, btn) {
   const have = targets.filter(c => wholeSet(c, lbl)).length;
   if (have && !confirm(have + ' andere Farbe(n) haben hier schon eine eigene Einstellung. Mit dieser überschreiben?')) return 0;
   let differ = 0;
-  targets.forEach(c => { const w = c.whole[lbl]; if (w.a && src.a && Math.abs(w.a - src.a) / src.a > 0.03) differ++; c.whole[lbl] = { img: w.img, a: w.a || src.a, x: src.x, y: src.y, w: src.w, h: src.h }; });
+  targets.forEach(c => { const w = c.whole[lbl]; if (w.a && src.a && Math.abs(w.a - src.a) / src.a > 0.03) differ++; c.whole[lbl] = { img: w.img, a: w.a || src.a, x: src.x, y: src.y, w: src.w, h: src.h, ...(src.r ? { r: src.r } : {}) }; });
   renderStitchPhotos();
   showToast('Für ' + targets.length + ' weitere Farbe(n) übernommen – jetzt noch das Produkt speichern');
   if (differ || noPhoto) alert((differ ? differ + ' Foto(s) haben ein anderes Format als dieses. Dort bitte kurz prüfen, ob der Rahmen passt.\n' : '') + (noPhoto ? noPhoto + ' Farbe(n) haben noch kein Foto vom ganzen Produkt und wurden übersprungen.' : ''));
@@ -2646,10 +2686,11 @@ async function applyArea(btn, all) {
   if (!img || !img.naturalWidth) { alert('Das Foto ist noch nicht geladen. Bitte kurz warten.'); return; }
   if (btn) { btn.disabled = true; btn.textContent = '…'; }
   const { i, lbl, url, r } = areaEdit, rd = v => Math.round(v * 10000) / 10000;
+  const rot = areaEdit.rot ? { r: areaEdit.rot } : {};   // Drehung in Grad (im Uhrzeigersinn), nur wenn gedreht
   if (areaEdit.kind === 'whole') {
     const c = colorVariants[i]; if (!c) { closeAreaEditor(); return; }
     if (!c.whole) c.whole = {};
-    c.whole[lbl] = { img: url, a: rd(img.naturalWidth / img.naturalHeight), x: rd(r.x + r.w / 2), y: rd(r.y + r.h / 2), w: rd(r.w), h: rd(r.h) };
+    c.whole[lbl] = { img: url, a: rd(img.naturalWidth / img.naturalHeight), x: rd(r.x + r.w / 2), y: rd(r.y + r.h / 2), w: rd(r.w), h: rd(r.h), ...rot };
     closeAreaEditor(); renderStitchPhotos();
     if (all) { await copyWholeToAll(i, lbl); return; }
     showToast('Ganzes Produkt eingestellt – jetzt noch das Produkt speichern');
@@ -2658,7 +2699,7 @@ async function applyArea(btn, all) {
   const dark = await areaIsDark(url, r);
   const c = colorVariants[i]; if (!c) { closeAreaEditor(); return; }
   if (!c.areas) c.areas = {};
-  c.areas[lbl] = { x: rd(r.x), y: rd(r.y), w: rd(r.w), h: rd(r.h), a: rd(img.naturalWidth / img.naturalHeight), dark };
+  c.areas[lbl] = { x: rd(r.x), y: rd(r.y), w: rd(r.w), h: rd(r.h), a: rd(img.naturalWidth / img.naturalHeight), dark, ...rot };
   closeAreaEditor(); renderColorVariants();
   if (all) { await copyAreaToAll(i, lbl); return; }
   showToast('Stickstelle übernommen – jetzt noch das Produkt speichern');
@@ -2940,8 +2981,8 @@ function renderGallery() {
   const box = document.getElementById('p-gallery');
   if (!box) return;
   box.innerHTML = galleryImages.map((url, i) => `
-    <div class="thumbtile">
-      <img src="${url}" alt="">
+    <div class="thumbtile" data-gi="${i}">
+      <img src="${url}" alt="" draggable="false" title="Ziehen, um die Reihenfolge zu ändern" style="cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none">
       <div class="thumbtile__btns">
         <button type="button" class="btn-sm btn-sm--outline" title="nach vorne" ${i === 0 ? 'disabled' : ''} onclick="moveGalleryImage(${i},-1)">↑</button>
         <button type="button" class="btn-sm btn-sm--outline" title="nach hinten" ${i === galleryImages.length - 1 ? 'disabled' : ''} onclick="moveGalleryImage(${i},1)">↓</button>
@@ -2949,6 +2990,42 @@ function renderGallery() {
         <button type="button" class="btn-sm btn-sm--danger" title="entfernen" onclick="removeGalleryImage(${i})">✕</button>
       </div>
     </div>`).join('') || '<span style="grid-column:1/-1;font-size:0.8rem;color:var(--color-muted)">Noch keine weiteren Bilder.</span>';
+  bindGalleryDrag(box);
+}
+// Reihenfolge per Ziehen ändern: Bild anfassen und auf den neuen Platz schieben (Maus und Finger).
+// Die Kacheln rücken schon beim Ziehen an ihren Platz; beim Loslassen wird die Reihenfolge übernommen.
+function bindGalleryDrag(box) {
+  if (box._dragBound) return; box._dragBound = true;
+  let d = null;
+  box.addEventListener('pointerdown', e => {
+    if (e.button || !e.target.matches('.thumbtile > img')) return;
+    d = { tile: e.target.closest('.thumbtile'), sx: e.clientX, sy: e.clientY, on: false, id: e.pointerId };
+  });
+  box.addEventListener('pointermove', e => {
+    if (!d) return;
+    if (!d.on) {
+      if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 6) return;
+      d.on = true; try { box.setPointerCapture(d.id); } catch (_) {}
+      d.tile.style.opacity = '0.45'; d.tile.style.outline = '2px dashed #b5654a'; d.tile.style.outlineOffset = '2px';
+      document.body.style.cursor = 'grabbing';
+    }
+    e.preventDefault();
+    // Am Bildschirmrand mitscrollen
+    if (e.clientY < 70) window.scrollBy(0, -18); else if (e.clientY > window.innerHeight - 70) window.scrollBy(0, 18);
+    const over = [...box.querySelectorAll('.thumbtile')].find(t => { const r = t.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
+    if (!over || over === d.tile) return;
+    const tiles = [...box.children];
+    if (tiles.indexOf(d.tile) < tiles.indexOf(over)) over.after(d.tile); else over.before(d.tile);
+  });
+  const end = () => {
+    if (!d) return; const was = d; d = null;
+    document.body.style.cursor = '';
+    if (!was.on) return;
+    const order = [...box.querySelectorAll('.thumbtile')].map(t => galleryImages[+t.dataset.gi]).filter(Boolean);
+    if (order.length === galleryImages.length) galleryImages = order;
+    renderGallery();
+  };
+  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
 }
 
 // Kategorie-Bild hochladen (Datei-Auswahl ODER Drag & Drop)

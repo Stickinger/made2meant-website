@@ -268,7 +268,7 @@
       const bg = ph && ph.img
         ? `background-color:#fbfbfa;background-image:url('${esc(String(ph.img).replace(/'/g, '%27'))}');background-size:${num(ph.s, 100)}% auto;background-position:${num(ph.px, 50)}% ${num(ph.py, 50)}%`
         : `background-color:${esc(p.bg || '#efe7da')}`;
-      return `<div class="cdz" style="aspect-ratio:${ar}" role="img" aria-label="Your design for ${esc(item.name)}"><div class="cdz__in" style="aspect-ratio:${ar};${bg}"><div class="cdz__hoop">${els}</div></div></div>`;
+      return `<div class="cdz" style="aspect-ratio:${ar}" role="img" aria-label="Your design for ${esc(item.name)}"><div class="cdz__in" style="aspect-ratio:${ar};${bg}"><div class="cdz__hoop"${num(p.rot, 0) ? ` style="transform:rotate(${num(p.rot, 0)}deg)"` : ''}>${els}</div></div></div>`;
     }
 
     async function renderCart() {
