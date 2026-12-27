@@ -1308,6 +1308,10 @@
           <input type="url" id="p-image" placeholder="…oder Bild-URL einfügen" style="margin-top:8px">
           <img id="p-image-preview" alt="" style="display:none;margin-top:8px;max-width:120px;border-radius:6px;">
           <button type="button" id="p-image-rotate" class="btn-sm btn-sm--outline" style="display:none;margin-top:6px" onclick="rotateMainImage()">↻ Drehen</button>
+          <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:400;cursor:pointer">
+            <input type="checkbox" id="p-bsp-main" style="width:auto;margin:0">
+            <span>Hauptbild auch auf der Seite „Beispiele“ zeigen <small style="color:var(--color-muted)">(dann als erstes Foto dieses Produkts)</small></span>
+          </label>
         </div>
 
         <div class="field form-full">
@@ -3008,7 +3012,8 @@ async function handleGalleryFiles(files) {
 }
 // ── Seite „Beispiele“: welche Galerie-Fotos dort gezeigt werden ──
 // Ohne Eintrag wird jedes Foto gezeigt. Abgewählte Fotos stehen in settings.site_images.bsp_hidden = { slug: [url, …] }.
-let bspHiddenAll = {}, bspHidden = new Set();
+// Hauptbild als Beispiel: settings.site_images.bsp_main = { slug: true } (ohne Eintrag wird es dort nicht gezeigt)
+let bspHiddenAll = {}, bspHidden = new Set(), bspMainAll = {};
 function toggleBsp(i) { const u = galleryImages[i]; if (!u) return; bspHidden.has(u) ? bspHidden.delete(u) : bspHidden.add(u); renderGallery(); }
 function setBspAll(on) { bspHidden = on ? new Set() : new Set(galleryImages); renderGallery(); }
 function removeGalleryImage(i) { galleryImages.splice(i, 1); renderGallery(); }
@@ -3302,7 +3307,9 @@ async function loadRecsFor(slug) {
     motifRecsAll = (data && data.value && data.value.motif_recs) || {};
     examplePhotosAll = (data && data.value && data.value.example_photos) || {};
     bspHiddenAll = (data && data.value && data.value.bsp_hidden) || {};
-  } catch (_) { motifRecsAll = {}; examplePhotosAll = {}; bspHiddenAll = {}; }
+    bspMainAll = (data && data.value && data.value.bsp_main) || {};
+  } catch (_) { motifRecsAll = {}; examplePhotosAll = {}; bspHiddenAll = {}; bspMainAll = {}; }
+  { const cb = document.getElementById('p-bsp-main'); if (cb) cb.checked = !!bspMainAll[slug]; }
   bspHidden = new Set(bspHiddenAll[slug] || []); renderGallery();
   exampleItems = (examplePhotosAll[slug] || []).map(r => ({ img: r.img || '', alt: r.alt || '' }));
   renderExamples();
@@ -3348,10 +3355,13 @@ async function saveRecsFor(slug, oldSlug) {
   if (oldSlug && oldSlug !== slug) delete bspAll[oldSlug];
   const bspMine = galleryImages.filter(u => bspHidden.has(u));   // nur Fotos, die es noch gibt
   if (bspMine.length) bspAll[slug] = bspMine; else delete bspAll[slug];
-  const value = { ...((cur && cur.value) || {}), motif_recs: all, product_info: pinfo, example_photos: exAll, bsp_hidden: bspAll };
+  const bspMain = { ...bspMainAll };
+  if (oldSlug && oldSlug !== slug) delete bspMain[oldSlug];
+  if (document.getElementById('p-bsp-main')?.checked) bspMain[slug] = true; else delete bspMain[slug];
+  const value = { ...((cur && cur.value) || {}), motif_recs: all, product_info: pinfo, example_photos: exAll, bsp_hidden: bspAll, bsp_main: bspMain };
   const { error } = await db.from('settings').upsert({ key: 'site_images', value, updated_at: new Date().toISOString() }, { onConflict: 'key' });
   if (error) { alert('Empfehlungen konnten nicht gespeichert werden: ' + error.message); return false; }
-  motifRecsAll = all; productInfoAll = pinfo; examplePhotosAll = exAll; bspHiddenAll = bspAll;
+  motifRecsAll = all; productInfoAll = pinfo; examplePhotosAll = exAll; bspHiddenAll = bspAll; bspMainAll = bspMain;
   return true;
 }
 
@@ -3455,7 +3465,7 @@ async function openProductModal(product = null) {
   renderColorVariants();
   renderMotifs();
   recSlugAtOpen = product?.slug || '';
-  recItems = []; renderRecs(); exampleItems = []; renderExamples(); bspHidden = new Set(); loadRecsFor(recSlugAtOpen);
+  recItems = []; renderRecs(); exampleItems = []; renderExamples(); bspHidden = new Set(); { const cb = document.getElementById('p-bsp-main'); if (cb) cb.checked = false; } loadRecsFor(recSlugAtOpen);
 
   // Erweiterte Optionen befüllen (ohne die Farbe, die der Farben-Bereich verwaltet)
   document.getElementById('p-options').innerHTML = '';
