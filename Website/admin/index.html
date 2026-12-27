@@ -1843,15 +1843,55 @@ async function loadProductsTable() {
     db.from('categories').select('*').order('name'),
     loadSoldCounts(),
   ]);
+  prodSold      = sold;
   allProducts   = sortBySales(pRes.data || [], sold);
   allCategories = cRes.data || [];
-  renderProductsTable(allProducts);
+  showProducts();
+}
+
+// ── Sortieren per Klick auf die Spaltenköpfe ──
+// Ohne Auswahl gilt die feste Reihenfolge (meistverkauft zuerst). Die Auswahl bleibt in diesem Browser gemerkt.
+let prodSold = {}, prodQuery = '';
+let prodSort = (() => { try { return JSON.parse(localStorage.getItem('adminProdSort') || 'null'); } catch (e) { return null; } })();
+const PROD_SORTS = {
+  star:   { label: '⭐', title: 'Bestseller-Stern', val: p => p.bestseller ? 1 : 0, first: -1 },
+  name:   { label: 'Produkt', val: p => String(p.name || '').toLowerCase(), first: 1 },
+  cat:    { label: 'Kategorie', val: p => String(p.categories?.name || '').toLowerCase(), first: 1, emptyLast: true },
+  price:  { label: 'Preis', val: p => Number(p.price) || 0, first: 1 },
+  stock:  { label: 'Lager', val: p => Number(p.stock) || 0, first: 1 },
+  sold:   { label: 'Verkauft', title: 'Verkaufte Stück aus bezahlten Bestellungen im eigenen Shop', val: p => prodSold[p.id] || 0, first: -1 },
+  active: { label: 'Status', val: p => p.active ? 1 : 0, first: -1 },
+};
+// Klick: erst die sinnvolle Richtung, dann umgekehrt, beim dritten Klick wieder die feste Reihenfolge
+function sortProductsBy(key) {
+  const S = PROD_SORTS[key]; if (!S) return;
+  if (!prodSort || prodSort.key !== key) prodSort = { key, dir: S.first };
+  else if (prodSort.dir === S.first) prodSort = { key, dir: -S.first };
+  else prodSort = null;
+  try { prodSort ? localStorage.setItem('adminProdSort', JSON.stringify(prodSort)) : localStorage.removeItem('adminProdSort'); } catch (e) {}
+  showProducts();
+}
+function showProducts() {
+  const f = prodQuery;
+  let list = f ? allProducts.filter(p => String(p.name || '').toLowerCase().includes(f) || String(p.slug || '').includes(f)) : allProducts.slice();
+  const S = prodSort && PROD_SORTS[prodSort.key];
+  if (S) list.sort((a, b) => {   // Gleichstand: die feste Reihenfolge bleibt (Sortierung ist stabil)
+    const x = S.val(a), y = S.val(b);
+    if (S.emptyLast && (x === '') !== (y === '')) return x === '' ? 1 : -1;
+    return (typeof x === 'string' ? x.localeCompare(y, 'de') : x - y) * prodSort.dir;
+  });
+  renderProductsTable(list);
+}
+function prodTh(key) {
+  const S = PROD_SORTS[key], on = prodSort && prodSort.key === key;
+  return `<th ${on ? `aria-sort="${prodSort.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" onclick="sortProductsBy('${key}')" title="${S.title ? S.title + ' – ' : ''}Klicken zum Sortieren" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;${on ? 'color:var(--color-primary, #a85d4f);' : ''}">${S.label}<span aria-hidden="true" style="font-size:0.8em;opacity:${on ? 1 : 0.35}">${on ? (prodSort.dir > 0 ? '▲' : '▼') : '↕'}</span></button></th>`;
 }
 
 function renderProductsTable(products) {
   document.getElementById('products-table').innerHTML = products.length ? `
+    <div style="font-size:0.8rem;color:var(--color-muted);padding:8px 16px">${prodSort && PROD_SORTS[prodSort.key] ? `Sortiert nach: <b>${PROD_SORTS[prodSort.key].title || PROD_SORTS[prodSort.key].label}</b> ${prodSort.dir > 0 ? '(aufsteigend)' : '(absteigend)'} · <a href="#" onclick="prodSort=null;try{localStorage.removeItem('adminProdSort')}catch(e){};showProducts();return false">zurück zur festen Reihenfolge</a>` : 'Feste Reihenfolge: meistverkauft zuerst. Zum Sortieren auf eine Spalte klicken.'}</div>
     <table class="data-table">
-      <thead><tr><th title="Bestseller">⭐</th><th>Produkt</th><th>Kategorie</th><th>Preis</th><th>Lager</th><th>Status</th><th>Aktionen</th></tr></thead>
+      <thead><tr>${prodTh('star')}${prodTh('name')}${prodTh('cat')}${prodTh('price')}${prodTh('stock')}${prodTh('sold')}${prodTh('active')}<th>Aktionen</th></tr></thead>
       <tbody>${products.map(p => `
         <tr>
           <td>${bestsellerStar(p)}</td>
@@ -1873,6 +1913,7 @@ function renderProductsTable(products) {
           <td>
             <span class="${p.stock <= 5 ? 'badge badge--red' : p.stock <= 20 ? 'badge badge--yellow' : ''}">${p.stock}</span>
           </td>
+          <td>${prodSold[p.id] || 0}</td>
           <td>${p.active ? '<span class="badge badge--green">Aktiv</span>' : '<span class="badge badge--grey">Inaktiv</span>'}</td>
           <td>
             <div class="btn-actions">
@@ -2197,13 +2238,13 @@ async function toggleBestseller(id, on) {
   }
   if (!data || !data.length) { alert('Keine Berechtigung (RLS).'); return; }
   [allProducts, allSets].forEach(list => list.forEach(p => { if (p.id === id) p.bestseller = on; }));
-  renderProductsTable(allProducts);
+  showProducts();
   if (document.getElementById('sets-list')) renderSetsList();
 }
 
 function filterProducts(q) {
-  const f = q.toLowerCase();
-  renderProductsTable(allProducts.filter(p => p.name.toLowerCase().includes(f) || p.slug.includes(f)));
+  prodQuery = String(q || '').toLowerCase().trim();
+  showProducts();
 }
 
 // ── Optionen & Bilder im Produkt-Modal ──
