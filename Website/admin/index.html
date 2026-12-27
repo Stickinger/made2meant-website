@@ -1329,6 +1329,8 @@
           </div>
           <span id="p-gallery-status" style="display:inline-block;margin-top:6px;font-size:0.85rem;color:var(--color-muted);"></span>
           <small style="display:block;margin-top:6px;color:var(--color-muted)">Bild anklicken: groß ansehen. Reihenfolge ändern: Bild anfassen und an den neuen Platz ziehen – oder mit den Pfeilen.</small>
+          <small style="display:block;margin-top:4px;color:var(--color-muted)">Der grüne Knopf unter jedem Bild legt fest, ob es auf der Seite „Beispiele“ gezeigt wird. Die Reihenfolge dort ist dieselbe wie hier.
+            <a href="#" onclick="setBspAll(true);return false">Alle zeigen</a> · <a href="#" onclick="setBspAll(false);return false">Keines zeigen</a></small>
           <div id="p-gallery" class="thumbgrid"></div>
         </div>
 
@@ -3004,6 +3006,11 @@ async function handleGalleryFiles(files) {
   }
   if (status) status.textContent = done ? `${done} Bild(er) hinzugefügt ✓` : '';
 }
+// ── Seite „Beispiele“: welche Galerie-Fotos dort gezeigt werden ──
+// Ohne Eintrag wird jedes Foto gezeigt. Abgewählte Fotos stehen in settings.site_images.bsp_hidden = { slug: [url, …] }.
+let bspHiddenAll = {}, bspHidden = new Set();
+function toggleBsp(i) { const u = galleryImages[i]; if (!u) return; bspHidden.has(u) ? bspHidden.delete(u) : bspHidden.add(u); renderGallery(); }
+function setBspAll(on) { bspHidden = on ? new Set() : new Set(galleryImages); renderGallery(); }
 function removeGalleryImage(i) { galleryImages.splice(i, 1); renderGallery(); }
 function moveGalleryImage(i, dir) {
   const j = i + dir;
@@ -3015,7 +3022,7 @@ async function rotateGalleryImage(i, btn) {
   const url = galleryImages[i];
   if (!url) return;
   if (btn) { btn.disabled = true; btn.textContent = '…'; }
-  try { const neu = await rotateStoredImage(url); if (neu) { galleryImages[i] = neu; renderGallery(); } }
+  try { const neu = await rotateStoredImage(url); if (neu) { if (bspHidden.delete(url)) bspHidden.add(neu); galleryImages[i] = neu; renderGallery(); } }
   catch (e) { alert('Drehen fehlgeschlagen: ' + (e.message || e)); if (btn) { btn.disabled = false; btn.textContent = '↻'; } }
 }
 function renderGallery() {
@@ -3030,6 +3037,7 @@ function renderGallery() {
         <button type="button" class="btn-sm btn-sm--outline" title="drehen" onclick="rotateGalleryImage(${i}, this)">↻</button>
         <button type="button" class="btn-sm btn-sm--danger" title="entfernen" onclick="removeGalleryImage(${i})">✕</button>
       </div>
+      <button type="button" class="btn-sm ${bspHidden.has(url) ? 'btn-sm--outline' : ''}" aria-pressed="${!bspHidden.has(url)}" title="Legt fest, ob dieses Foto auf der Seite „Beispiele“ (und im Streifen auf der Startseite) gezeigt wird" style="width:100%;margin-top:4px;padding:5px 2px;font-size:0.72rem;line-height:1.1;${bspHidden.has(url) ? 'color:var(--color-muted)' : 'background:#2e7d4f;border-color:#2e7d4f;color:#fff'}" onclick="toggleBsp(${i})">${bspHidden.has(url) ? 'Nicht bei Beispielen' : '✓ Bei Beispielen'}</button>
     </div>`).join('') || '<span style="grid-column:1/-1;font-size:0.8rem;color:var(--color-muted)">Noch keine weiteren Bilder.</span>';
   bindGalleryDrag(box);
 }
@@ -3293,7 +3301,9 @@ async function loadRecsFor(slug) {
     const { data } = await db.from('settings').select('value').eq('key', 'site_images').maybeSingle();
     motifRecsAll = (data && data.value && data.value.motif_recs) || {};
     examplePhotosAll = (data && data.value && data.value.example_photos) || {};
-  } catch (_) { motifRecsAll = {}; examplePhotosAll = {}; }
+    bspHiddenAll = (data && data.value && data.value.bsp_hidden) || {};
+  } catch (_) { motifRecsAll = {}; examplePhotosAll = {}; bspHiddenAll = {}; }
+  bspHidden = new Set(bspHiddenAll[slug] || []); renderGallery();
   exampleItems = (examplePhotosAll[slug] || []).map(r => ({ img: r.img || '', alt: r.alt || '' }));
   renderExamples();
   recItems = (motifRecsAll[slug] || []).map(r => ({ title: r.title || '', codes: (r.codes || []).join(', '), img: r.img || '', font: parseInt(r.font) || 0, garn: r.garn || '' }));
@@ -3334,10 +3344,14 @@ async function saveRecsFor(slug, oldSlug) {
   if (oldSlug && oldSlug !== slug) delete exAll[oldSlug];
   const exMine = exampleItems.filter(r => r.img).slice(0, 4).map(r => ({ img: r.img, alt: (r.alt || '').trim() }));
   if (exMine.length) exAll[slug] = exMine; else delete exAll[slug];
-  const value = { ...((cur && cur.value) || {}), motif_recs: all, product_info: pinfo, example_photos: exAll };
+  const bspAll = { ...bspHiddenAll };
+  if (oldSlug && oldSlug !== slug) delete bspAll[oldSlug];
+  const bspMine = galleryImages.filter(u => bspHidden.has(u));   // nur Fotos, die es noch gibt
+  if (bspMine.length) bspAll[slug] = bspMine; else delete bspAll[slug];
+  const value = { ...((cur && cur.value) || {}), motif_recs: all, product_info: pinfo, example_photos: exAll, bsp_hidden: bspAll };
   const { error } = await db.from('settings').upsert({ key: 'site_images', value, updated_at: new Date().toISOString() }, { onConflict: 'key' });
   if (error) { alert('Empfehlungen konnten nicht gespeichert werden: ' + error.message); return false; }
-  motifRecsAll = all; productInfoAll = pinfo; examplePhotosAll = exAll;
+  motifRecsAll = all; productInfoAll = pinfo; examplePhotosAll = exAll; bspHiddenAll = bspAll;
   return true;
 }
 
@@ -3441,7 +3455,7 @@ async function openProductModal(product = null) {
   renderColorVariants();
   renderMotifs();
   recSlugAtOpen = product?.slug || '';
-  recItems = []; renderRecs(); exampleItems = []; renderExamples(); loadRecsFor(recSlugAtOpen);
+  recItems = []; renderRecs(); exampleItems = []; renderExamples(); bspHidden = new Set(); loadRecsFor(recSlugAtOpen);
 
   // Erweiterte Optionen befüllen (ohne die Farbe, die der Farben-Bereich verwaltet)
   document.getElementById('p-options').innerHTML = '';
