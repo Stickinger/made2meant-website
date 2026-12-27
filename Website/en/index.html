@@ -417,8 +417,9 @@
     .how-cta { justify-content: center; text-align: center; }
     @media (max-width: 900px) { .how { grid-template-columns: 1fr 1fr; gap: 12px; } }
     @media (max-width: 560px) { .how { grid-template-columns: 1fr; } .how li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; padding: 16px; } .how li::before { grid-row: 1 / span 2; margin: 0; } .how h3 { font-size: 1.05rem; } }
-    @media (max-width: 900px) { .recs { grid-template-columns: 1fr 1fr; gap: 12px; } }
-    @media (max-width: 560px) { .rec__name { font-size: 0.95rem; } .rec__meta { font-size: 0.8rem; } .rec__cta { width: 100%; text-align: center; padding: 10px 8px; } .rec__body { padding: 12px 6px 0; } }
+    /* minmax(0, …): die Spalten dürfen schmaler werden als der Knopf-Text, sonst ragt die zweite Karte am Handy aus dem Bild */
+    @media (max-width: 900px) { .recs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .rec { min-width: 0; } }
+    @media (max-width: 560px) { .rec__name { font-size: 0.95rem; } .rec__meta { font-size: 0.8rem; } .rec__cta { width: 100%; box-sizing: border-box; text-align: center; padding: 10px 6px; font-size: 0.8rem; white-space: normal; } .rec__body { padding: 12px 6px 0; } }
     .bsp-strip { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 10px; scrollbar-width: thin; }
     .bsp-tile { font: inherit; text-align: left; padding: 0; cursor: zoom-in; flex: 0 0 auto; width: min(260px, 62vw); scroll-snap-align: start; border-radius: var(--radius); overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text); }
     .bsp-tile img { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; display: block; }
