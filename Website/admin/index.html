@@ -4003,7 +4003,7 @@ function orderDoneBox(i) {
 }
 function orderItemHtml(i) {
   const ctx0 = { prod: ordListProds.find(p => p.id === i.product_id) || null, imgs: ordListImgs.filter(x => x.product_id === i.product_id) };
-  const P = ordParse(i, ctx0), ctx = { ...ctx0, color: P.color };
+  const P = ordParse(i, ctx0.prod), ctx = { ...ctx0, color: P.color };   // ordParse braucht das Produkt selbst (sonst wird der Sticktext nicht erkannt)
   const row = (k, v) => v ? `<tr><td>${k}</td><td>${v}</td></tr>` : '';
   const blocks = P.groups.map(g => {
     const prev = ordPreview(g, ctx, 120), idx = prev ? listDesigns.push({ g, ctx }) - 1 : -1;

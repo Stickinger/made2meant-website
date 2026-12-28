@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://made2meant.com/sitemap.xml
