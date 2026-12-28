@@ -538,6 +538,10 @@
     .fixtex a img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px; display: block; margin-bottom: 6px; background: #f0efe9; }
     .fixtex a.cur { border-color: var(--color-primary); box-shadow: 0 0 0 2px rgba(43,18,14,.10); }
     .fixtex a small { display: block; font-weight: 400; color: var(--color-muted); margin-top: 2px; }
+    .bld--fixed .bld__others { display: none !important; }   /* feste Empfehlung: das Textil wählt man oben (Design bleibt), nicht über die zweite Produktliste */
+    .fixpos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+    .fixpos button { border: 2px solid var(--color-border); border-radius: 99px; background: #fff; padding: 9px 16px; font: inherit; font-size: 0.86rem; font-weight: 700; color: var(--color-text); cursor: pointer; }
+    .fixpos button.cur { border-color: var(--color-primary); box-shadow: 0 0 0 2px rgba(43,18,14,.10); cursor: default; }
     .bld__fixchange { display: inline-block; margin-top: 12px; font-size: 0.82rem; color: var(--color-muted); text-decoration: underline; background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--font-main); }
     .bld--fixed .bld__step[data-step="text"] > .fld ~ .fld { display: none; }
     .bld--fixed .dz__tools, .bld--fixed .dz__h, .bld--fixed .dz__warn, .bld--fixed .bld__step[data-step="fertig"] > .bld__lead:first-child { display: none !important; }
@@ -981,9 +985,9 @@
         cm: (p.cm && +p.cm.w > 0 && +p.cm.h > 0) ? { w: +p.cm.w, h: +p.cm.h } : null,   // Stickrahmen in cm (Breite × Höhe), im Admin je Stickstelle
       }));
       // Design-Empfehlung (Link von der Startseite oder „Design bearbeiten" im Admin): das Design gilt für EINE Stickstelle.
-      // Hat das Produkt mehrere Stickstellen, wird hier nur die erste gestaltet – sonst öffnet sich der Gestalter nicht.
+      // Hat das Produkt mehrere Stickstellen, wird hier nur eine gestaltet (die erste oder die mit &stelle= gewählte).
       { const lq = new URLSearchParams(location.search);
-        if (!lq.get('edit') && (lq.get('recdesign') === '1' || lq.get('rec') || lq.get('fix') === '1') && POSITIONS.length > 1) POSITIONS = POSITIONS.slice(0, 1); }
+        if (!lq.get('edit') && (lq.get('recdesign') === '1' || lq.get('rec') || lq.get('fix') === '1') && POSITIONS.length > 1) { const si = parseInt(lq.get('stelle')); POSITIONS = [POSITIONS[si >= 0 && si < POSITIONS.length ? si : 0]]; } }   // &stelle=1: der Kunde hat im Gestalter eine andere Stickstelle gewählt
       cfg.previewPos = currentProduct.image_url ? 'main' : null;   // Start: Hauptbild des Produkts
       cfg.cur = POSITIONS[0] ? POSITIONS[0].id : null;
       await loadSetParts();
@@ -3369,15 +3373,30 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (cfg.fixed) {
         const en = document.querySelector('#builder .bld__step[data-step="fertig"]'); if (en) { en.dataset.fixTitle = en.dataset.title; en.dataset.fixDot = en.dataset.dot; en.dataset.title = 'Check'; en.dataset.dot = 'Check'; }
         if (st) { st.dataset.dot = 'Enter name';
-          st.insertAdjacentHTML('beforeend', '<button type="button" class="bld__fixchange" onclick="builderJump(0)">Choose a different textile or colour</button>'); }
+          st.insertAdjacentHTML('beforeend', '<button type="button" class="bld__fixchange" onclick="builderJump(0)">' + ((currentProduct.positions || []).length > 1 ? 'Change textile, colour or embroidery position' : 'Choose a different textile or colour') + '</button>'); }
         // Schritt „Textil & Farbe": Farb-Auswahl des Produkts + Auswahl der anderen Textilien (gleiches Design)
         let fs = document.querySelector('#builder .bld__step[data-step="farbe"]');
         if (!fs && st) { st.insertAdjacentHTML('beforebegin', '<section class="bld__step" data-step="farbe" data-fixmade="1" hidden></section>'); fs = st.previousElementSibling; }
         if (fs) { fs.dataset.fixTitle = fs.dataset.title || ''; fs.dataset.fixDot = fs.dataset.dot || '';
           fs.dataset.title = 'Textile & colour'; fs.dataset.dot = 'Textile & colour';
-          fs.insertAdjacentHTML('afterbegin', '<div class="fld" id="fixtex-fld"><span class="fld__label">Textile</span><div class="fixtex" id="fixtex"></div></div>'); loadFixTextiles(); }
+          fs.insertAdjacentHTML('afterbegin', '<div class="fld" id="fixtex-fld"><span class="fld__label">Textile</span><div class="fixtex" id="fixtex"></div></div>'); loadFixTextiles();
+          // Mehrere Stickstellen (z.B. Kapuze vorne / Rücken hinten): hier wählbar, das Design bleibt gleich
+          const allPos = currentProduct.positions || [], curI = parseInt(String(POSITIONS[0].id).slice(1)) || 0;
+          if (allPos.length > 1) document.getElementById('fixtex-fld').insertAdjacentHTML('afterend', '<div class="fld" id="fixpos-fld"><span class="fld__label">Embroidery position</span><div class="fixpos">' +
+            allPos.map((p, i) => `<button type="button" class="${i === curI ? 'cur' : ''}" ${i === curI ? 'aria-pressed="true"' : `onclick="fixSetPos(${i})"`}>${escH(p.label)}</button>`).join('') + '</div></div>'); }
       }
       openBuilder(); builderToText();
+      // Name von vor dem Wechsel (anderes Textil / andere Stickstelle) wieder eintragen
+      if (cfg.fixed) { let keep = ''; try { keep = sessionStorage.getItem('m2m_fixname') || ''; sessionStorage.removeItem('m2m_fixname'); } catch (_) {}
+        const id = POSITIONS[0].id, inp = document.getElementById('posinput-' + id);
+        if (keep && inp && id in cfg.positions) { inp.value = keep; setPositionLine(id, 1, keep); } }
+    }
+    // Feste Empfehlung: Name merken, bevor die Seite für ein anderes Textil oder eine andere Stickstelle neu lädt
+    function fixKeepName() { try { const c = cfg.positions[POSITIONS[0].id]; if (c && c.l1) sessionStorage.setItem('m2m_fixname', c.l1); } catch (_) {} }
+    function fixSetPos(i) {
+      fixKeepName();
+      const q = new URLSearchParams(location.search); q.set('stelle', i); if (cfg.capColor) q.set('farbe', cfg.capColor);
+      location.href = location.pathname + '?' + q.toString();
     }
     // Design-Empfehlung abwählen: das Design bleibt stehen (Name, Motive, Schrift, Garn, Anordnung),
     // es ist ab jetzt nur nicht mehr fest – der Kunde kann einzelne Motive wegnehmen und alles ändern.
@@ -3388,7 +3407,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const B = document.getElementById('builder'); if (B) B.classList.remove('bld--fixed');
       const st = document.querySelector('#builder .bld__step[data-step="text"]');
       const en = document.querySelector('#builder .bld__step[data-step="fertig"]');
-      document.querySelectorAll('#builder .bld__fixchange, #fixtex-fld').forEach(x => x.remove());
+      document.querySelectorAll('#builder .bld__fixchange, #fixtex-fld, #fixpos-fld').forEach(x => x.remove());
       const fs = document.querySelector('#builder .bld__step[data-step="farbe"]');
       if (fs && fs.dataset.fixmade) fs.remove();
       // Überschriften der Schritte wieder wie vor der festen Empfehlung
@@ -3396,7 +3415,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const note = document.getElementById('bld-fixednote');
       if (note) { note.removeAttribute('id'); note.innerHTML = '<b>You can now change everything.</b> Your design stays as it is. You can remove or swap motifs and adjust the font, thread and layout.'; setTimeout(() => note.remove(), 9000); }
       // Adresse ohne die festen Vorgaben (damit „Noch eines gestalten“ und Neuladen nicht wieder sperren)
-      try { const q = new URLSearchParams(location.search); ['motiv', 'schrift', 'garn', 'fix', 'rec'].forEach(k => q.delete(k)); history.replaceState(null, '', location.pathname + '?' + q.toString()); } catch (_) {}
+      try { const q = new URLSearchParams(location.search); ['motiv', 'schrift', 'garn', 'fix', 'rec', 'stelle'].forEach(k => q.delete(k)); history.replaceState(null, '', location.pathname + '?' + q.toString()); } catch (_) {}
       const steps = builderSteps(); let i = steps.findIndex(x => x.dataset.step === curKey); if (i < 0) i = steps.findIndex(x => x.dataset.step === 'text');
       bIdx = Math.max(0, i);
       syncMotifInput(); renderMotifs(); updatePrice(); builderShow();
@@ -3406,9 +3425,9 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
     async function loadFixTextiles() {
       const box = document.getElementById('fixtex'); if (!box) return;
       let list = [];
-      try { list = (await loadProducts()).filter(p => p.product_type !== 'set' && Array.isArray(p.positions) && p.positions.length === 1); } catch (_) {}
+      try { list = (await loadProducts()).filter(p => p.product_type !== 'set' && Array.isArray(p.positions) && p.positions.length >= 1); } catch (_) {}
       if (!list.some(p => p.slug === currentProduct.slug)) list.unshift(currentProduct);
-      const q = new URLSearchParams(location.search); q.delete('farbe');
+      const q = new URLSearchParams(location.search); q.delete('farbe'); q.delete('stelle');
       // Foto je Textil: das Farbfoto der ersten Farbe (ohne Stickerei) – hier ist man schon beim Gestalten.
       // Gibt es keines, bleibt das normale Produktfoto.
       const plain = {};
@@ -3425,7 +3444,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         });
       } catch (_) {}
       box.innerHTML = list.map(p => { q.set('slug', p.slug); const cur = p.slug === currentProduct.slug;
-        return `<a href="/en/product.html?${escH(q.toString())}" class="${cur ? 'cur' : ''}" ${cur ? 'aria-current="true" onclick="return false"' : ''}><img src="${escH(plain[p.slug] || p.image_url || '')}" alt="" loading="lazy">${escH(p.name)}<small>${euro(p.price)}</small></a>`; }).join('');
+        return `<a href="/en/product.html?${escH(q.toString())}" class="${cur ? 'cur' : ''}" ${cur ? 'aria-current="true" onclick="return false"' : 'onclick="fixKeepName()"'}><img src="${escH(plain[p.slug] || p.image_url || '')}" alt="" loading="lazy">${escH(p.name)}<small>${euro(p.price)}</small></a>`; }).join('');
     }
     // Admin: fertige Gestaltung an den Reiter „Empfehlungen“ zurückgeben (Fenster wurde von dort geöffnet)
     function sendRecDesign() {

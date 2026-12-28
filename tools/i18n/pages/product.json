@@ -1032,8 +1032,16 @@
   "st.dataset.dot = 'Enter name'"
  ],
  [
-  ">Anderes Textil oder andere Farbe wählen</button>",
-  ">Choose a different textile or colour</button>"
+  "'Textil, Farbe oder Stickstelle ändern'",
+  "'Change textile, colour or embroidery position'"
+ ],
+ [
+  "'Anderes Textil oder andere Farbe wählen'",
+  "'Choose a different textile or colour'"
+ ],
+ [
+  "<span class=\"fld__label\">Stickstelle</span>",
+  "<span class=\"fld__label\">Embroidery position</span>"
  ],
  [
   "fs.dataset.title = 'Textil & Farbe'; fs.dataset.dot = 'Textil & Farbe';",

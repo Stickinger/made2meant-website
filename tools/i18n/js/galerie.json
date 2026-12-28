@@ -14,5 +14,17 @@
  [
   "aria-label=\"Nächstes Foto\"",
   "aria-label=\"Next photo\""
+ ],
+ [
+  "hidden>Selbst gestalten →</a>",
+  "hidden>Design your own →</a>"
+ ],
+ [
+  "'/product.html?slug='",
+  "'/en/product.html?slug='"
+ ],
+ [
+  "'selbst gestalten'",
+  "'design your own'"
  ]
 ]
