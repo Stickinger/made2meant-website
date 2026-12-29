@@ -1,4 +1,5 @@
-// 3D-Ansicht für Caps in der Logo-Vorschau. Das Modell ist eine allgemeine Kappenform (kein Nachbau eines bestimmten Artikels).
+// 3D-Ansicht für Caps in der Logo-Vorschau. Das Modell ist ein 3D-Scan einer echten Kappe aus unserer Werkstatt
+// (assets/3d/kappe.bin + kappe.jpg, erzeugt mit Katalog-Werkzeug/3d-scan). Die Textur ist grau, die Stofffarbe kommt aus der Vorschau.
 // Wird erst geladen, wenn jemand die 3D-Ansicht öffnet. Braucht js/three.module.min.js (three.js r160, MIT-Lizenz).
 import * as THREE from './three.module.min.js';
 
@@ -7,53 +8,68 @@ export function start(leinwand) {
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const szene = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(30, 4 / 5, .1, 50);
-  kamera.position.set(0, 1.3, 7.3); kamera.lookAt(0, .3, .3);
-  szene.add(new THREE.HemisphereLight(0xffffff, 0x9a948c, 1.25));
-  const sonne = new THREE.DirectionalLight(0xffffff, 1.7); sonne.position.set(2.6, 4.2, 4); szene.add(sonne);
-  const gegen = new THREE.DirectionalLight(0xffffff, .5); gegen.position.set(-3, 1.5, -2.5); szene.add(gegen);
+  kamera.position.set(0, 1.7, 6.9); kamera.lookAt(0, .7, .35);
+  szene.add(new THREE.HemisphereLight(0xffffff, 0xb5afa6, 2.1));
+  const sonne = new THREE.DirectionalLight(0xffffff, 1.1); sonne.position.set(2.6, 4.2, 4); szene.add(sonne);
   const kappe = new THREE.Group(); szene.add(kappe);
+  const stoff = new THREE.MeshStandardMaterial({ color: 0xdddddd, roughness: 1, metalness: 0, side: THREE.DoubleSide });
 
-  // Stoff der Krone: Farbe, feine Körnung, Nähte und das Motiv werden auf eine Fläche gemalt und um die Krone gelegt
-  const TB = 2048, TH = 1024, stoff = document.createElement('canvas'); stoff.width = TB; stoff.height = TH;
-  const textur = new THREE.CanvasTexture(stoff); textur.colorSpace = THREE.SRGBColorSpace; textur.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const RX = 1, RY = .84, RZ = 1.14;
-  // Krone: unten fast senkrecht, oben flach (wie eine weiche Dad Cap), vorn etwas höher als hinten
-  const KN = 96, KM = 40, ko = [], kuv = [], ki = [], HOCH = .8, ECK = 2 / 2.7;
-  for (let j = 0; j <= KM; j++) for (let i = 0; i <= KN; i++) {
-    const t = j / KM, a = t * Math.PI / 2, phi = i / KN * Math.PI * 2, r = Math.pow(Math.cos(a), ECK), vorn = Math.sin(phi);
-    ko.push(-Math.cos(phi) * RX * r, HOCH * Math.pow(Math.sin(a), ECK) + .09 * vorn * Math.sin(2 * a), Math.sin(phi) * RZ * r + .05 * Math.sin(2 * a)); kuv.push(i / KN, t);
-  }
-  for (let j = 0; j < KM; j++) for (let i = 0; i < KN; i++) { const p = j * (KN + 1) + i, q = p + KN + 1; ki.push(p, p + 1, q, p + 1, q + 1, q); }
-  const kform = new THREE.BufferGeometry(); kform.setAttribute('position', new THREE.Float32BufferAttribute(ko, 3)); kform.setAttribute('uv', new THREE.Float32BufferAttribute(kuv, 2)); kform.setIndex(ki); kform.computeVertexNormals();
-  const krone = new THREE.Mesh(kform, new THREE.MeshStandardMaterial({ map: textur, roughness: .96, metalness: 0, side: THREE.DoubleSide, alphaTest: .5 })); kappe.add(krone);
-  // Verschlussriemen hinten mit kleiner Schnalle
-  const ro = [], ri = [], RW = .34, RS = 16;
-  for (let i = 0; i <= RS; i++) { const phi = Math.PI * 1.5 - RW + 2 * RW * i / RS, x = -Math.cos(phi) * RX * .995, z = Math.sin(phi) * RZ * .995; ro.push(x, .015, z, x, .12, z); }
-  for (let i = 0; i < RS; i++) { const p = i * 2; ri.push(p, p + 2, p + 1, p + 1, p + 2, p + 3); }
-  const rform = new THREE.BufferGeometry(); rform.setAttribute('position', new THREE.Float32BufferAttribute(ro, 3)); rform.setIndex(ri); rform.computeVertexNormals();
-  const stoffFarbe = new THREE.MeshStandardMaterial({ color: 0xcccccc, roughness: .96, metalness: 0, side: THREE.DoubleSide });
-  const knopf = new THREE.Mesh(new THREE.SphereGeometry(.075, 24, 12), stoffFarbe); knopf.scale.set(1, .45, 1); knopf.position.set(0, HOCH + .005, .0); kappe.add(knopf);
-  kappe.add(new THREE.Mesh(rform, stoffFarbe));
-  const schnalle = new THREE.Mesh(new THREE.BoxGeometry(.13, .14, .03), new THREE.MeshStandardMaterial({ color: 0xb9b3a6, roughness: .35, metalness: .9 })); schnalle.position.set(0, .068, -RZ - .005); kappe.add(schnalle);
+  // Fläche vorn auf der Krone, auf die Logo und Text gelegt werden (folgt der Form des Scans)
+  const FX = .8, FY0 = .42, FY1 = 1.42, GN = 56, GM = 40, MB = 1024, MH = Math.round(MB * (FY1 - FY0) / (2 * FX));
+  const mal = document.createElement('canvas'); mal.width = MB; mal.height = MH;
+  const motivBild = new THREE.CanvasTexture(mal); motivBild.colorSpace = THREE.SRGBColorSpace; motivBild.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
-  // Schirm: gebogene Fläche vorn, leicht nach unten geneigt, an den Seiten etwas heruntergezogen
-  const N = 48, M = 10, A = 1.0, ort = [], nr = [];
-  for (let i = 0; i <= N; i++) {
-    const a = -A + 2 * A * i / N, lang = .8 * Math.pow(Math.cos(a / A * Math.PI / 2), .7);
-    const bx = Math.sin(a) * RX * .995, bz = Math.cos(a) * RZ * .995, ax = Math.sin(a) * RX * 1.02, az = Math.cos(a) * RZ + lang;
-    for (let j = 0; j <= M; j++) { const t = j / M, px = bx + (ax - bx) * t, pz = bz + (az - bz) * t; ort.push(px, .012 - t * lang * .22 - px * px * .3 * t, pz); }
-  }
-  for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const p = i * (M + 1) + j, q = p + M + 1; nr.push(p, p + 1, q, p + 1, q + 1, q); }
-  const form = new THREE.BufferGeometry(); form.setAttribute('position', new THREE.Float32BufferAttribute(ort, 3)); form.setIndex(nr); form.computeVertexNormals();
-  kappe.add(new THREE.Mesh(form, stoffFarbe));
-  // Unterkante der Krone (Schweißband) als schmaler dunklerer Ring
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(1, .018, 8, 96), new THREE.MeshStandardMaterial({ color: 0x888888, roughness: 1 })); ring.rotation.x = Math.PI / 2; ring.scale.set(RX, RZ, 1); kappe.add(ring);
-
-  let drehY = -.6, drehX = .05, offen = false;
+  let drehY = -.6, drehX = .05, offen = false, wunsch = null, da = false;
   const male = () => { offen = false; kappe.rotation.set(drehX, drehY, 0); renderer.render(szene, kamera); };
   const bitte = () => { if (!offen) { offen = true; requestAnimationFrame(male); } };
   const passe = () => { const b = leinwand.clientWidth || 400, h = leinwand.clientHeight || 500; renderer.setSize(b, h, false); kamera.aspect = b / h; kamera.updateProjectionMatrix(); bitte(); };
   if (window.ResizeObserver) new ResizeObserver(passe).observe(leinwand); passe();
+
+  function baue(puffer, bild) {
+    const k = new DataView(puffer), n = k.getUint32(4, true), ni = k.getUint32(8, true), lo = [], hi = [];
+    for (let i = 0; i < 3; i++) { lo.push(k.getFloat32(12 + i * 4, true)); hi.push(k.getFloat32(24 + i * 4, true)); }
+    const qp = new Uint16Array(puffer.slice(36, 36 + n * 6)), quv = new Uint16Array(puffer.slice(36 + n * 6, 36 + n * 10)), ind = new Uint16Array(puffer.slice(36 + n * 10, 36 + n * 10 + ni * 2));
+    const ort = new Float32Array(n * 3), uv = new Float32Array(n * 2);
+    for (let i = 0; i < n * 3; i++) ort[i] = lo[i % 3] + qp[i] / 65535 * (hi[i % 3] - lo[i % 3]);
+    for (let i = 0; i < n * 2; i++) uv[i] = quv[i] / 65535;
+    const form = new THREE.BufferGeometry(); form.setAttribute('position', new THREE.BufferAttribute(ort, 3)); form.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); form.setIndex(new THREE.BufferAttribute(ind, 1)); form.computeVertexNormals();
+    bild.colorSpace = THREE.SRGBColorSpace; bild.anisotropy = motivBild.anisotropy; stoff.map = bild; stoff.needsUpdate = true;
+    kappe.add(new THREE.Mesh(form, stoff));
+
+    // Höhe der Oberfläche über einem Raster von vorn gesehen (vorderster Punkt je Rasterpunkt)
+    const tief = new Float32Array((GN + 1) * (GM + 1)).fill(-9), dx = 2 * FX / GN, dy = (FY1 - FY0) / GM;
+    for (let t = 0; t < ni; t += 3) {
+      const a = ind[t] * 3, b = ind[t + 1] * 3, c = ind[t + 2] * 3;
+      const ax = ort[a], ay = ort[a + 1], az = ort[a + 2], bx = ort[b], by = ort[b + 1], bz = ort[b + 2], cx = ort[c], cy = ort[c + 1], cz = ort[c + 2];
+      if (Math.max(az, bz, cz) < .1) continue;
+      const fl = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay); if (Math.abs(fl) < 1e-9) continue;
+      const i0 = Math.max(0, Math.ceil((Math.min(ax, bx, cx) + FX) / dx)), i1 = Math.min(GN, Math.floor((Math.max(ax, bx, cx) + FX) / dx));
+      const j0 = Math.max(0, Math.ceil((Math.min(ay, by, cy) - FY0) / dy)), j1 = Math.min(GM, Math.floor((Math.max(ay, by, cy) - FY0) / dy));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const px = -FX + i * dx, py = FY0 + j * dy;
+        const u = ((bx - px) * (cy - py) - (cx - px) * (by - py)) / fl, v = ((cx - px) * (ay - py) - (ax - px) * (cy - py)) / fl, w = 1 - u - v;
+        if (u < -1e-4 || v < -1e-4 || w < -1e-4) continue;
+        const z = u * az + v * bz + w * cz, q = j * (GN + 1) + i; if (z > tief[q]) tief[q] = z;
+      }
+    }
+    // leicht glätten, damit kleine Beulen des Scans das Motiv nicht verziehen
+    for (let lauf = 0; lauf < 2; lauf++) {
+      const alt = tief.slice();
+      for (let j = 1; j < GM; j++) for (let i = 1; i < GN; i++) { const q = j * (GN + 1) + i; if (alt[q] < -8) continue; let s = 0, m = 0; for (const o of [0, -1, 1, -GN - 1, GN + 1]) if (alt[q + o] > -8) { s += alt[q + o]; m++; } tief[q] = s / m; }
+    }
+    const fo = [], fuv = [], fi = [];
+    for (let j = 0; j <= GM; j++) for (let i = 0; i <= GN; i++) { fo.push(-FX + i * dx, FY0 + j * dy, tief[j * (GN + 1) + i] + .012); fuv.push(i / GN, j / GM); }
+    for (let j = 0; j < GM; j++) for (let i = 0; i < GN; i++) {
+      const p = j * (GN + 1) + i, e = [p, p + 1, p + GN + 1, p + GN + 2], z = e.map(q => tief[q]);
+      if (Math.min(...z) < -8 || Math.max(...z) - Math.min(...z) > .12) continue;
+      fi.push(e[0], e[1], e[2], e[1], e[3], e[2]);
+    }
+    const fform = new THREE.BufferGeometry(); fform.setAttribute('position', new THREE.Float32BufferAttribute(fo, 3)); fform.setAttribute('uv', new THREE.Float32BufferAttribute(fuv, 2)); fform.setIndex(fi); fform.computeVertexNormals();
+    kappe.add(new THREE.Mesh(fform, new THREE.MeshStandardMaterial({ map: motivBild, transparent: true, roughness: .9, metalness: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })));
+    da = true; if (wunsch) setze(...wunsch); bitte();
+  }
+  Promise.all([fetch('/assets/3d/kappe.bin').then(r => { if (!r.ok) throw new Error('Modell fehlt'); return r.arrayBuffer(); }), new THREE.TextureLoader().loadAsync('/assets/3d/kappe.jpg')])
+    .then(([p, b]) => baue(p, b)).catch(e => { console.error('3D-Kappe:', e); leinwand.dispatchEvent(new CustomEvent('kappe3dfehler')); });
 
   // Drehen mit Maus oder Finger, Pfeiltasten gehen auch
   let zieh = null;
@@ -64,28 +80,15 @@ export function start(leinwand) {
 
   // farbe: [r, g, b]; motive: [{ bild, x, y, b }] – x, y, b wie auf der Bühne (Anteile), bild ist ein fertig gezeichnetes Motiv
   function setze(farbe, motive) {
-    const x = stoff.getContext('2d'), [r, g, b] = farbe, dunkel = 'rgb(' + Math.round(r * .78) + ',' + Math.round(g * .78) + ',' + Math.round(b * .78) + ')';
-    x.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')'; x.fillRect(0, 0, TB, TH);
-    const bild = x.getImageData(0, 0, TB, TH), d = bild.data;                 // feine Stoffkörnung
-    for (let i = 0; i < d.length; i += 4) { const k = 1 + (((i * 2654435761) >>> 0) % 1000 / 1000 - .5) * .07 + ((i >> 2) % 3 === 0 ? -.012 : 0); d[i] = Math.min(255, d[i] * k); d[i + 1] = Math.min(255, d[i + 1] * k); d[i + 2] = Math.min(255, d[i + 2] * k); }
-    x.putImageData(bild, 0, 0);
-    for (let k = 0; k < 6; k++) {                                              // sechs Nähte, eine davon vorn in der Mitte
-      const u = ((.25 + k / 6) % 1) * TB;
-      x.strokeStyle = dunkel; x.lineWidth = 3; x.setLineDash([]); x.beginPath(); x.moveTo(u, 0); x.lineTo(u, TH); x.stroke();
-      x.lineWidth = 1.5; x.setLineDash([9, 6]); [-9, 9].forEach(v => { x.beginPath(); x.moveTo(u + v, TH * .04); x.lineTo(u + v, TH); x.stroke(); });
-    }
-    x.setLineDash([]); x.lineWidth = 2; x.strokeStyle = dunkel; x.beginPath(); x.moveTo(0, TH - 22); x.lineTo(TB, TH - 22); x.stroke();
+    wunsch = [farbe, motive]; if (!da) return;
+    const [r, g, b] = farbe; stoff.color.setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
+    const x = mal.getContext('2d'), px = MB / (2 * FX); x.clearRect(0, 0, MB, MH);
     (motive || []).forEach(m => {
       const bw = m.bild.width || m.bild.naturalWidth || 1, bh = m.bild.height || m.bild.naturalHeight || 1;
-      const welt = m.b * 3, pb = 394 * welt, ph = 758 * welt * bh / bw;       // Breite in Stoff-Pixeln, an die Wölbung angepasst
-      const u = .25 + (m.x - .5) * .34, v = Math.min(.82, Math.max(.16, .46 - (m.y - .5) * .9));
-      x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 4; x.shadowOffsetY = 2; x.drawImage(m.bild, u * TB - pb / 2, (1 - v) * TH - ph / 2, pb, ph); x.restore();
+      const pb = m.b * 2.6 * px, ph = pb * bh / bw, mx = MB / 2 + (m.x - .5) * 2 * px, my = MH * .5 + (m.y - .5) * 1.8 * px;
+      x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 4; x.shadowOffsetY = 2; x.drawImage(m.bild, mx - pb / 2, my - ph / 2, pb, ph); x.restore();
     });
-    const ox = .75 * TB, obr = .05 * TB, oho = .34 * TH;
-    x.setLineDash([9, 6]); x.lineWidth = 2; x.strokeStyle = dunkel; x.beginPath(); x.ellipse(ox, TH, obr + 14, oho + 14, 0, Math.PI, 0); x.stroke(); x.setLineDash([]);
-    x.save(); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.ellipse(ox, TH, obr, oho, 0, Math.PI, 0); x.fill(); x.restore();
-    textur.needsUpdate = true; stoffFarbe.color.setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace); ring.material.color.setRGB(r * .7 / 255, g * .7 / 255, b * .7 / 255, THREE.SRGBColorSpace);
-    bitte();
+    motivBild.needsUpdate = true; bitte();
   }
   return { setze, nachVorn() { drehY = -.6; drehX = .05; bitte(); }, passe };
 }

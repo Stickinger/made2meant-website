@@ -417,3 +417,25 @@ em.t{font-style:italic;color:var(--terra)}
 .blog__tab th,.blog__tab td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid rgba(43,18,14,.18)}
 .blog__tab thead th{font:700 .8rem/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase}
 @media(max-width:800px){.blog__art{grid-template-columns:minmax(0,1fr)}.blog__art figure{position:static;max-width:420px}.blog__art figure img{aspect-ratio:3/2}.blog__tab table{min-width:0;font-size:.88rem}.blog__tab th,.blog__tab td{padding-right:8px}}
+/* Preisrechner im Anfrage-Formular */
+.rechner{border:var(--linie) solid rgba(250,249,246,.35);border-radius:var(--rund);padding:clamp(18px,2.6vw,30px);margin:6px 0 26px;display:grid;gap:14px}
+.rechner .klein{color:var(--terra)}
+.rechner__vor{opacity:.85;margin-bottom:4px}
+.rechner .feld{margin-bottom:0}
+.rechner__stelle{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:0 clamp(14px,2vw,26px)}
+.rechner__stelle legend{padding:0;margin-bottom:8px;opacity:.8;display:flex;align-items:center;gap:10px}
+.rechner__stelle legend button{border:var(--linie) solid currentColor;background:none;color:inherit;width:26px;height:26px;border-radius:50%;font:500 1rem/1 var(--sans);cursor:pointer}
+.rechner__mehr{justify-self:start;background:none;border:0;padding:0;color:var(--hell);font:700 .95rem/1.3 var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.rechner__menge{max-width:220px}
+.rechner__aus{border-top:var(--linie) solid rgba(250,249,246,.35);padding-top:16px;margin-top:4px}
+.rechner__leer{opacity:.7}.rechner__fehler{color:#f3b9a2;font-weight:700}
+.rechner__gross{font:500 clamp(1.15rem,1.8vw,1.4rem)/1.3 var(--sans)}
+.rechner__gross b{font:600 clamp(1.7rem,3.4vw,2.6rem)/1.1 var(--sans);color:var(--terra);white-space:nowrap}
+.rechner dl{display:grid;gap:6px;margin-top:14px;max-width:520px}
+.rechner dl div{display:flex;justify-content:space-between;gap:18px}
+.rechner dd{white-space:nowrap;text-align:right}
+.rechner__summe{border-top:1px solid rgba(250,249,246,.35);padding-top:8px;margin-top:4px;font-weight:700}
+.rechner .knopf{justify-self:start}
+.rechner small{margin:0}
+@media(max-width:620px){.rechner__stelle{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.rechner__stelle .feld:first-of-type{grid-column:1/-1}}
+.rechner__stelle+.rechner__stelle{margin-top:12px}.rechner{scroll-margin-top:100px}.fragen details p a{text-underline-offset:3px}

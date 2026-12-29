@@ -639,6 +639,7 @@
       <a href="#" onclick="b2bTeil('katalog',this)"><span class="icon">👕</span> Katalog-Fotos</a>
       <a href="#" onclick="b2bTeil('logos',this)"><span class="icon">🤝</span> Kundenlogos</a>
       <a href="#" onclick="b2bTeil('projekte',this)"><span class="icon">📸</span> Projekte</a>
+      <a href="#" onclick="b2bTeil('rechner',this)"><span class="icon">🧮</span> Preisrechner</a>
 
       <!-- Gilt für beide Marken: dieselbe Firma, dieselben Rechnungsdaten -->
       <div class="admin-nav-section">Finanzen</div>
@@ -5510,8 +5511,10 @@ const B2B_BILDER = [['beispiel9', 'Beispielbild ganz vorne (Tasche)'], ['beispie
 const B2B_TEXTE = [["karte1_klein", "Karte Firmen: kleine Zeile", "Für Firmen. Ab 1 Stück."], ["karte1_titel", "Karte Firmen: Titel", "Dein Logo, gestickt"], ["karte2_klein", "Karte Tinkertraum: kleine Zeile", "Unsere Babymarke."], ["karte2_titel", "Karte Tinkertraum: Titel", "Tinkertraum"], ["satz_klein", "Einleitung: kleine Zeile", "Gestickt, nicht gedruckt"], ["satz_gross", "Einleitung: großer Satz", "Wir sticken dein Logo auf Arbeitskleidung, Handtücher und *Geschenke mit Namen.*"], ["satz_text", "Einleitung: Erklärtext", "Das Garn wird mit tausenden Stichen direkt in den Stoff gearbeitet. Deshalb löst sich nichts ab, bricht nichts und wäscht sich nichts aus. Gestickt wird in unserer eigenen Werkstatt in Möllersdorf, rund 20 Minuten südlich von Wien."], ["branchen_titel", "Branchen: Überschrift", "Für wen dürfen wir sticken? Wähl deine Branche – die Anfrage ist dann schon vorbereitet."], ["leistungen_titel", "Leistungen: Überschrift", "Vom Einzelstück bis zur vollen Montur: Wir sticken ab 1 Stück. Sag uns, was du brauchst – du bekommst ein eigenes Angebot."], ["katalog_titel", "Katalog: Überschrift", "Du hast noch kein Textil? Such dir eins aus – wir besticken es mit deinem Logo oder mit Namen."], ["werkstatt_titel", "Werkstatt: Überschrift", "Industrie-Maschinen. Und zwei Augen, die jedes Stück *ansehen.*"], ["projekte_titel", "Projekte: Überschrift", "Schau, für wen wir schon gestickt haben."], ["schluss_titel", "Anfrage: Überschrift", "Du hast eine Idee?"], ["schluss_text", "Anfrage: Text darunter", "Erzähl sie uns. Ein paar Zeilen reichen, wir melden uns per E-Mail mit einem Angebot."]];
 const B2B_KATALOG = [['by284','Fluffy Hoody'],['by289','Ladies Fluffy Hoody'],['by011','Heavy Hoody'],['bybb001','Basic Hoody'],['by286','Fluffy Sweatpants'],['by288','Fluffy Track Sweatpants'],['by291','Ladies Fluffy Sweatpants'],['by315','Kids Fluffy Hoody'],['by317','Kids Fluffy Sweatpants']];
 const B2B_TEXTE_EN = {karte1_klein:"For businesses. From 1 piece.",karte1_titel:"Your logo, embroidered",karte2_klein:"Our baby brand.",karte2_titel:"Tinkertraum",satz_klein:"Embroidered, not printed",satz_gross:"We embroider your logo on workwear, towels and *gifts with names.*",satz_text:"The thread is worked straight into the fabric with thousands of stitches. That is why nothing peels off, cracks or washes out. Everything is embroidered in our own workshop in Möllersdorf, about 20 minutes south of Vienna.",branchen_titel:"Who are we embroidering for? Pick your industry and the enquiry form is already set up for you.",leistungen_titel:"From a single piece to the full kit: we embroider from 1 piece. Tell us what you need and you get your own quote.",katalog_titel:"No textile yet? Pick one and we embroider it with your logo or with names.",werkstatt_titel:"Industrial machines. And two eyes that *check* every piece.",projekte_titel:"See who we have already embroidered for.",schluss_titel:"Got an idea?",schluss_text:"Tell us about it. A few lines are enough, and we reply by email with a quote."};
-const B2B_TEILE = { medien: 'Bilder & Videos', texte: 'Texte Deutsch', texte_en: 'Texte Englisch', katalog: 'Katalog-Fotos', logos: 'Kundenlogos', projekte: 'Projekte' };
-let b2b = { medien: {}, texte: {}, texte_en: {}, projekte: [], logos: [], katalog: {} };
+const B2B_TEILE = { medien: 'Bilder & Videos', texte: 'Texte Deutsch', texte_en: 'Texte Englisch', katalog: 'Katalog-Fotos', logos: 'Kundenlogos', projekte: 'Projekte', rechner: 'Preisrechner' };
+// Preisrechner im Anfrage-Formular: [Schlüssel, Beschriftung, Standardwert]. Alle Preise inkl. USt.
+const B2B_RECHNER = [['voll5', 'Ausgefülltes Logo, 5 × 5 cm (€ je Stickstelle)', 13], ['voll25', 'Ausgefülltes Logo, 25 × 25 cm (€ je Stickstelle)', 45], ['einfach5', 'Schriftzug oder Logo aus Linien, 5 × 5 cm (€)', 9], ['einfach25', 'Schriftzug oder Logo aus Linien, 25 × 25 cm (€)', 20], ['datei', 'Stickdatei, einmalig (€)', 30], ['spanne', 'Spanne nach oben und unten (%)', 12], ['ab1', 'Rabatt Stufe 1: ab Stück', 10], ['p1', 'Rabatt Stufe 1: Prozent', 3], ['ab2', 'Rabatt Stufe 2: ab Stück', 50], ['p2', 'Rabatt Stufe 2: Prozent', 5], ['ab3', 'Rabatt Stufe 3: ab Stück', 100], ['p3', 'Rabatt Stufe 3: Prozent', 10]];
+let b2b = { medien: {}, texte: {}, texte_en: {}, projekte: [], logos: [], katalog: {}, rechner: {} };
 let b2bAktiv = 'medien', b2bGeladen = false;
 
 // Umschalter oben in der Seitenleiste: Tinkertraum (Shop) oder made2meant
@@ -5545,6 +5548,7 @@ async function loadB2b() {
     logos: Array.isArray(v.logos) ? v.logos.map(l => ({ img: l.img || '', name: l.name || '' })) : [],
     projekte: Array.isArray(v.projekte) ? v.projekte.map(p => ({ img: p.img || '', titel: p.titel || '', text: p.text || '' })) : [],
     katalog: (v.katalog && typeof v.katalog === 'object') ? { ...v.katalog } : {},
+    rechner: (v.rechner && typeof v.rechner === 'object') ? { ...v.rechner } : {},
   };
   b2bGeladen = true;
   renderB2b();
@@ -5555,6 +5559,7 @@ function b2bSync() {
   document.querySelectorAll('#b2b-body [data-b2b-text]').forEach(el => { b2b.texte[el.dataset.b2bText] = el.value; });
   document.querySelectorAll('#b2b-body [data-b2b-text-en]').forEach(el => { b2b.texte_en[el.dataset.b2bTextEn] = el.value; });
   document.querySelectorAll('#b2b-body [data-b2b-logo]').forEach(el => { const l = b2b.logos[+el.dataset.b2bLogo]; if (l) l.name = el.value; });
+  document.querySelectorAll('#b2b-body [data-b2b-rechner]').forEach(el => { b2b.rechner[el.dataset.b2bRechner] = el.value; });
   document.querySelectorAll('#b2b-body [data-b2b-proj]').forEach(el => { const p = b2b.projekte[+el.dataset.b2bProj]; if (p) p[el.dataset.feld] = el.value; });
 }
 
@@ -5602,6 +5607,9 @@ function renderB2b() {
   h += '<button type="button" class="btn-sm btn-sm--outline" style="margin-top:10px" onclick="b2bProjAdd()">+ Projekt hinzufügen</button>';
   h += kopf('Katalog-Fotos', 'katalog') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 6px">Eigenes Produktfoto je Textil (Hochformat, heller Hintergrund). Gilt für Startseite und Katalog-Seite, nicht für das PDF.</p>';
   h += B2B_KATALOG.map(([k, l]) => b2bSlot('katalog', k, l + ' (' + k.toUpperCase() + ')', b2b.katalog[k], 'image/*')).join('');
+  h += kopf('Preisrechner', 'rechner') + '<p style="font-size:0.8rem;color:var(--color-muted);margin:0 0 10px">Der Rechner im Anfrage-Formular schätzt den Stickpreis aus der Fläche des Motivs: Du gibst den Preis für 5 × 5 cm und für 25 × 25 cm an, dazwischen und darüber wird gleichmäßig gerechnet. Alle Preise inkl. USt. Leer lassen = Standardwert (steht grau im Feld). Der Textilpreis kommt aus dem Katalog.</p>';
+  h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 18px;">' + B2B_RECHNER.map(([k, l, std]) => '<div><label style="display:block;font-size:0.8rem;font-weight:600;margin:10px 0 4px;">' + esc(l) + '</label>' +
+    '<input data-b2b-rechner="' + k + '" type="number" min="0" step="any" placeholder="' + std + '" value="' + esc(b2b.rechner[k] ?? '') + '" style="' + feld + '"></div>').join('') + '</div>';
   document.getElementById('b2b-body').innerHTML = h + '</div>';
   const titel = 'made2meant · ' + (B2B_TEILE[b2bAktiv] || '');
   document.getElementById('b2b-titel').textContent = titel; document.getElementById('topbar-title').textContent = titel;
@@ -5630,7 +5638,9 @@ async function saveB2b() {
   for (const p of projekte) if (!p.img) return say('Projekt „' + (p.titel || 'ohne Namen') + '“: Das Foto fehlt.');
   const logos = b2b.logos.map(l => ({ img: (l.img || '').trim(), name: (l.name || '').trim() })).filter(l => l.img || l.name);
   for (const l of logos) if (!l.img) return say('Kundenlogo „' + (l.name || 'ohne Namen') + '“: Die Bilddatei fehlt.');
-  const wert = { medien: sauber(b2b.medien), texte: sauber(b2b.texte), texte_en: sauber(b2b.texte_en), projekte, logos, katalog: sauber(b2b.katalog) };
+  const rechner = {};
+  for (const [k, l] of B2B_RECHNER) { const roh = String(b2b.rechner[k] ?? '').trim().replace(',', '.'); if (!roh) continue; const n = Number(roh); if (!isFinite(n) || n < 0) return say('Preisrechner „' + l + '“: Bitte eine Zahl ab 0 eintragen.'); rechner[k] = n; }
+  const wert = { medien: sauber(b2b.medien), texte: sauber(b2b.texte), texte_en: sauber(b2b.texte_en), projekte, logos, katalog: sauber(b2b.katalog), rechner };
   // Im selben Eintrag liegen auch die Website-Bilder und FAQ des Shops – alles andere unverändert lassen
   const { data: cur, error: readErr } = await db.from('settings').select('value').eq('key', 'site_images').maybeSingle();
   if (readErr) return say('Fehler: ' + readErr.message);

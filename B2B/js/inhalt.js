@@ -28,6 +28,7 @@
     });
     document.querySelectorAll('img[data-m]').forEach(img => { const u = medien[img.dataset.m]; if (erlaubt(u) && !istFilm(u)) img.src = u; });
     document.querySelectorAll('img[data-k]').forEach(img => { const u = katalog[img.dataset.k]; if (erlaubt(u)) img.src = u; });
+    if (b.rechner && window.M2MRechner) window.M2MRechner.setze(b.rechner);
     const kunden = document.querySelector('.kunden');
     const logos = (Array.isArray(b.logos) ? b.logos : []).filter(l => l && erlaubt(l.img) && !istFilm(l.img)).slice(0, 24);
     if (kunden && logos.length) {
