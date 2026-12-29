@@ -662,7 +662,7 @@
   <div class="announcebar">
     <div class="announcebar__inner">
       <span class="announcebar__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3s7 3 7 9-3.5 9-7 9-7-3-7-9 7-9 7-9z"/></svg>Embroidered with care in Austria</span>
-      <span class="announcebar__item shipbar" id="shipping-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span class="shipbar__label">Free delivery from €69</span><span class="shipbar__track"><span class="shipbar__fill"></span></span></span>
+      <span class="announcebar__item shipbar" id="shipping-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><span class="shipbar__label">Free delivery from €59</span><span class="shipbar__track"><span class="shipbar__fill"></span></span></span>
     </div>
   </div>
 
@@ -756,7 +756,7 @@
   }
  ],
  "stickerei": "Embroidered in our workshop in Austria with high-quality embroidery thread – thread ends are neatly sewn in. You choose the thread colour, font and motif yourself above.",
- "lieferung": "Each piece is made for you and will be with you in 5–7 working days. Free delivery on orders from €69."
+ "lieferung": "Each piece is made for you and will be with you in 5–7 working days. Free delivery on orders from €59."
 }
         </script>
       </section>
@@ -765,7 +765,7 @@
     <section class="ptrust">
       <div class="container ptrust__inner">
         <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><div><strong>Personalised with love</strong><span>With you in 5–7 working days</span></div></div>
-        <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><div><strong>Free delivery</strong><span>on orders from €69</span></div></div>
+        <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h13v8H3z"/><path d="M16 10h3l2 3v2h-5"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><div><strong>Free delivery</strong><span>on orders from €59</span></div></div>
         <div class="ptrust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg><div><strong>Mistake? We embroider it again</strong><span>free of charge if we get something wrong</span></div></div>
       </div>
     </section>
@@ -1684,7 +1684,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const items = [...(own ? own.items : [])];
       if (personalizable) { if (!own) items.push(['pen', 'Choice of font, thread & motif']); items.push(['needle', 'Embroidered in Austria']); }
       items.push(['truck', 'With you in 5–7 working days']);
-      if (items.length % 2) items.push(['box', 'Free delivery from €69']);
+      if (items.length % 2) items.push(['box', 'Free delivery from €59']);
       const seen = new Set(), list = items.filter(i => !seen.has(i[1]) && seen.add(i[1]));
       return `<div class="feat"><h2 class="feat__title">At a glance</h2><div class="feat__grid">${list.map(([ic, t]) =>
         `<div class="feat__item"><svg viewBox="0 0 24 24" aria-hidden="true">${FEAT_ICONS[ic]}</svg><span>${escH(t)}</span></div>`).join('')}</div></div>`;
@@ -2449,11 +2449,17 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       return (p && p.fix) || null;
     }
     // Langer Name: so weit verkleinern, dass er in den Stickbereich passt
+    const NAME_SQUEEZE_MIN = 0.8;   // schmäler als 80 % sieht die Schrift nicht mehr gut aus – ab da wird sie kleiner
     function dzFitName(fx) {
       const hoop = document.getElementById('dz-hoop'), el = hoop && hoop.querySelector('.dz__el[data-k="name"]'); if (!el || !designName()) return;
       const W = hoop.clientWidth, w = el.firstElementChild.offsetWidth; if (!W || !w) return;
-      const max = W * 0.94;
-      if (w > max) { cfg.layout.name.s = +(fx.name * max / w).toFixed(3); dzApply('name'); }
+      const max = W * 0.94, n = cfg.layout.name;
+      // Zu langer Name: erst schmäler stauchen (bis NAME_SQUEEZE_MIN), erst danach die Schrift kleiner machen.
+      const w0 = w / (n.s || 1) * fx.name;            // Breite in der festgelegten Größe, ungestaucht
+      const need = max / w0;
+      const c = need >= 1 ? 1 : Math.max(NAME_SQUEEZE_MIN, need), s = need >= NAME_SQUEEZE_MIN ? fx.name : fx.name * need / NAME_SQUEEZE_MIN;
+      const c2 = c < 1 ? +c.toFixed(3) : undefined, s2 = +s.toFixed(3);
+      if (n.c !== c2 || n.s !== s2) { if (c2) n.c = c2; else delete n.c; n.s = s2; dzApply('name'); }
     }
     function dzState(k) { return k === 'name' ? cfg.layout.name : cfg.layout.items[k]; }
     function dzStyle(st) { return `left:${st.x}%;top:${st.y}%;transform:translate(-50%,-50%) rotate(${st.r}deg)`; }
@@ -2463,8 +2469,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         const col = cfg.threadColor ? cfg.threadColor.hex : '#1A1A1A';
         // Schrift aus echten Stickproben (js/stitch-font.js); sonst normale Schrift mit Stick-Filter
         const sth = designName() && window.M2MStitch ? M2MStitch.html(designName(), cfg.font?.nr || 1, col) : null;
-        if (sth) return `<span style="font-size:${(14 * st.s).toFixed(2)}cqw;text-align:center">${sth}</span>`;
-        return `<span style="font-family:${fp.family};font-weight:${fp.weight};font-size:${(14 * st.s).toFixed(2)}cqw;color:${col};text-align:center;line-height:1.08;transform:skewX(${fp.skew}deg);${designName() ? 'padding:.14em .36em;margin:-.14em -.36em;filter:url(#m2m-stitch)' : 'text-shadow:0 1px 0 rgba(255,255,255,.25)'}">${designName() ? escH(designName()).replace(/\n/g, '<br>') : '<i style="opacity:.6;font-style:normal;font-size:.62em;font-family:var(--font-main);font-weight:700">Tap here &amp; type</i>'}</span>`;
+        if (sth) return `<span style="font-size:${(14 * st.s).toFixed(2)}cqw;text-align:center${st.c ? ';scale:' + st.c + ' 1' : ''}">${sth}</span>`;
+        return `<span style="font-family:${fp.family};font-weight:${fp.weight};font-size:${(14 * st.s).toFixed(2)}cqw;color:${col};text-align:center;line-height:1.08;transform:skewX(${fp.skew}deg);${st.c ? 'scale:' + st.c + ' 1;' : ''}${designName() ? 'padding:.14em .36em;margin:-.14em -.36em;filter:url(#m2m-stitch)' : 'text-shadow:0 1px 0 rgba(255,255,255,.25)'}">${designName() ? escH(designName()).replace(/\n/g, '<br>') : '<i style="opacity:.6;font-style:normal;font-size:.62em;font-family:var(--font-main);font-weight:700">Tap here &amp; type</i>'}</span>`;
       }
       const m = motifByKey(k); if (!m) return '';
       const w = (m.size === 'gross' ? 30 : 21) * st.s;
@@ -2490,7 +2496,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const chosen = chosenMotifList();
       ensureLayout(chosen);
       const fx = sizeFix();
-      if (fx) { cfg.layout.name.s = fx.name; Object.values(cfg.layout.items).forEach(it => { it.s = fx.motif; }); }
+      if (fx) { cfg.layout.name.s = fx.name; delete cfg.layout.name.c; Object.values(cfg.layout.items).forEach(it => { it.s = fx.motif; }); }
       // Feste Empfehlung mit eigener Anordnung: längere Namen als im Muster kleiner setzen, damit nichts in die Motive läuft
       if (cfg.fixed && cfg.layout.custom) {
         if (cfg.fixed.baseS == null) cfg.fixed.baseS = cfg.layout.name.s;
@@ -2965,7 +2971,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const st = dzState(k);
       el.style.cssText = dzStyle(st);
       const inner = el.firstElementChild;
-      if (k === 'name') inner.style.fontSize = (14 * st.s).toFixed(2) + 'cqw';
+      if (k === 'name') { inner.style.fontSize = (14 * st.s).toFixed(2) + 'cqw'; inner.style.scale = st.c ? st.c + ' 1' : ''; }
       else { const m = motifByKey(k); inner.style.width = ((m && m.size === 'gross' ? 30 : 21) * st.s).toFixed(2) + 'cqw'; inner.style.transform = st.f ? 'scaleX(-1)' : ''; }
     }
     // Text in der Vorschau angetippt → direkt ins Textfeld (am Handy öffnet sich die Tastatur)
@@ -3085,8 +3091,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return 'auf dem Namen';
         return Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 'rechts vom Namen' : 'links vom Namen') : (dy < 0 ? 'über dem Namen' : 'unter dem Namen'); };
       const noName = !e.hasT;
-      const parts = noName ? ['ohne Text'] : [`Name ${pct(n.s)}${n.r ? ', ' + n.r + '° gedreht' : ''}`];
-      const coords = noName ? [] : [`Name ${n.x}/${n.y} ${pct(n.s)} ${n.r}°`];
+      const parts = noName ? ['ohne Text'] : [`Name ${pct(n.s)}${n.c ? ', in der Breite gestaucht auf ' + pct(n.c) : ''}${n.r ? ', ' + n.r + '° gedreht' : ''}`];
+      const coords = noName ? [] : [`Name ${n.x}/${n.y} ${pct(n.s)} ${n.r}°${n.c ? ' gestaucht ' + pct(n.c) : ''}`];
       e.motifs.forEach(m => { const a = L.items[m.id]; if (!a) return;
         const lbl = m.code || m.label;
         parts.push(`${lbl} ${noName ? 'bei ' + Math.round(a.x) + '/' + Math.round(a.y) : rel(a)}, ${pct(a.s)}${a.r ? ', ' + a.r + '° gedreht' : ''}${a.f ? ', gespiegelt' : ''}`);
@@ -3295,8 +3301,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
           const L = { name: { x: 50, y: 50, s: 1, r: 0 }, items: {}, custom: /^Selbst angeordnet/.test(String(o[pre + 'Design-Anordnung'] || '')) };
           let ok = true; const seen = {};
           co.split(' | ').forEach(part => {
-            const m = part.match(/^(.*) (-?[\d.]+)\/(-?[\d.]+) (\d+) % (-?[\d.]+)°( gespiegelt)?$/); if (!m) { ok = false; return; }
-            const st = { x: +m[2], y: +m[3], s: +m[4] / 100, r: +m[5] };
+            const m = part.match(/^(.*) (-?[\d.]+)\/(-?[\d.]+) (\d+) % (-?[\d.]+)°( gespiegelt)?(?: gestaucht (\d+) %)?$/); if (!m) { ok = false; return; }
+            const st = { x: +m[2], y: +m[3], s: +m[4] / 100, r: +m[5] }; if (m[7]) st.c = +m[7] / 100;
             if (m[1] === 'Name') { L.name = st; return; }
             const mo = motifs.find(k => (k.code || k.label) === m[1]); if (!mo) { ok = false; return; }
             const nth = seen[mo.id] = (seen[mo.id] || 0) + 1;   // dasselbe Motiv mehrfach: 2. Kopie = „<id>#2"
@@ -3497,7 +3503,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         chosen.forEach(m => { const st = L.items[m.id]; if (!st) return;
           els.push({ k: 'm', src: motifCutout(m), blend: !m.code, w: +((m.size === 'gross' ? 30 : 21) * st.s).toFixed(2), f: !!st.f, x: st.x, y: st.y, r: st.r || 0 }); });
         if (name) { const fp = FONT_PREVIEW[cfg.font && cfg.font.nr] || FONT_PREVIEW[1], st = L.name;
-          els.push({ k: 't', text: name, fn: (cfg.font && cfg.font.nr) || 1, ff: fp.family, fw: fp.weight, sk: fp.skew, col: cfg.threadColor ? cfg.threadColor.hex : '#1A1A1A', fs: +(14 * st.s).toFixed(2), x: st.x, y: st.y, r: st.r || 0 }); }
+          els.push({ k: 't', text: name, fn: (cfg.font && cfg.font.nr) || 1, ff: fp.family, fw: fp.weight, sk: fp.skew, col: cfg.threadColor ? cfg.threadColor.hex : '#1A1A1A', fs: +(14 * st.s).toFixed(2), c: st.c || 1, x: st.x, y: st.y, r: st.r || 0 }); }
         if (!els.length) return null;
         const out = { ar: 4 / 3, bg: fabricTone(), els };
         // Foto der Stickstelle in der gewählten Farbe (wie im Gestalter), mit etwas Stoff rundherum
@@ -3518,6 +3524,12 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       } catch (_) { return null; }
     }
     function handleAddToCart() {
+      // Ohne gewählte Größe geht nichts in den Warenkorb (zusätzlich zum gesperrten Knopf)
+      if (sizeOption && !sizeOption.values.includes(cfg.size)) {
+        showToast('Please choose a size first');
+        const sp = document.querySelector('.sizepick'); if (sp) sp.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
       const options = {};
       // Geschenk-Set: Inhalt mitschicken, damit er in Bestellung & Bestell-Mail steht
       const setContent = Array.isArray(currentProduct.bundle_items) ? currentProduct.bundle_items.filter(i => i && i.name) : [];
@@ -3553,7 +3565,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         design: POSITIONS.length ? designSnapshot() : null, preview: cartPreview() };
       // Aus dem Warenkorb heraus bearbeitet → alte Position ersetzen
       if (cfg.editUid) { const old = getCart().find(it => it.uid === cfg.editUid); if (old) removeFromCart(old.key || old.id); }
-      for (let i = 0; i < qty; i++) addToCart(base, options);
+      for (let i = 0; i < qty; i++) if (addToCart(base, options) === false) return;
       if (cfg.editUid) { cfg.editUid = null; location.href = '/en/cart.html'; }
     }
 

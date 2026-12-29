@@ -1758,7 +1758,7 @@ async function loadDashboard() {
       <thead><tr><th>ID</th><th>Kunde</th><th>Gesamt</th><th>Status</th><th>Datum</th></tr></thead>
       <tbody>${recent.map(o=>`
         <tr>
-          <td><code style="font-size:0.75rem;">#${o.id.slice(0,8).toUpperCase()}</code></td>
+          <td><code style="font-size:0.75rem;">${esc(o.order_number || '#' + o.id.slice(0,8).toUpperCase())}</code></td>
           <td>${o.first_name ? esc(o.first_name+' '+o.last_name) : esc(o.email||'—')}</td>
           <td><strong>${fmt(o.total)}</strong></td>
           <td>${badge(o.status)}</td>
@@ -4005,7 +4005,7 @@ async function showCustomerOrders(i) {
   query = c.user_id ? query.or(`user_id.eq.${c.user_id},email.ilike.${String(c.email).replace(/[,()*%]/g, '')}`) : query.ilike('email', String(c.email).replace(/[*%]/g, ''));
   const { data, error } = await query;
   row.firstElementChild.innerHTML = error ? esc(error.message) : (data || []).map(o =>
-    `<div style="display:flex;gap:14px;align-items:center;padding:4px 0;font-size:0.82rem;"><code>#${o.id.slice(0,8).toUpperCase()}</code><span>${fmtDate(o.created_at)}</span><strong>${fmt(Number(o.total) || 0)}</strong><span>${esc((STATUS[o.status] || {}).label || o.status)}</span><button class="btn-sm btn-sm--outline" onclick="viewOrder('${o.id}')">Details</button></div>`).join('') || 'Keine Bestellungen.';
+    `<div style="display:flex;gap:14px;align-items:center;padding:4px 0;font-size:0.82rem;"><code>${esc(o.order_number || '#' + o.id.slice(0,8).toUpperCase())}</code><span>${fmtDate(o.created_at)}</span><strong>${fmt(Number(o.total) || 0)}</strong><span>${esc((STATUS[o.status] || {}).label || o.status)}</span><button class="btn-sm btn-sm--outline" onclick="viewOrder('${o.id}')">Details</button></div>`).join('') || 'Keine Bestellungen.';
 }
 
 // Reiter nach Arbeitsschritt. „Ausstehend“ (pending) = noch nicht bezahlt, gehört nicht zur Arbeit.
@@ -4073,7 +4073,7 @@ async function toggleItemDone(id, on) {
   document.querySelectorAll('#order-modal-body [data-oi="' + id + '"]').forEach(el => { el.classList.toggle('is-done', on); const c = el.querySelector('.odone input'); if (c) c.checked = on; });
 }
 function orderSearchText(o) {
-  return [o.id.slice(0, 8), o.first_name, o.last_name, o.email, o.city, o.tracking_number, ...(o.order_items || []).flatMap(i => [i.name, ...Object.values(i.options || {})])].join(' ').toLowerCase();
+  return [o.id.slice(0, 8), o.order_number, o.first_name, o.last_name, o.email, o.city, o.tracking_number, ...(o.order_items || []).flatMap(i => [i.name, ...Object.values(i.options || {})])].join(' ').toLowerCase();
 }
 function renderOrdersTable() {
   listDesigns = [];
@@ -4092,7 +4092,7 @@ function renderOrdersTable() {
       <thead><tr><th>Bestellung</th><th>Kunde</th><th>Was wird gestickt</th><th>Gesamt</th><th>Status</th><th></th></tr></thead>
       <tbody>${data.map(o => { const d = days(o.created_at), open = o.status === 'processing'; return `
         <tr>
-          <td><code style="font-size:0.75rem;">#${o.id.slice(0,8).toUpperCase()}</code>
+          <td><code style="font-size:0.75rem;">${esc(o.order_number || '#' + o.id.slice(0,8).toUpperCase())}</code>
             <span class="oage">${fmtDate(o.created_at)}</span>
             ${open ? `<span class="oage ${d >= 5 ? 'late' : ''}">${d === 0 ? 'heute' : d === 1 ? 'seit gestern' : 'seit ' + d + ' Tagen'}</span>` : ''}</td>
           <td>
@@ -4111,6 +4111,9 @@ function renderOrdersTable() {
             ${o.senddrop_shipment_id ? '<span class="oage" style="color:#2e7d4f">✓ Label erstellt</span>' : open ? '<span class="oage">noch kein Label</span>' : ''}
           </td>
           <td>
+            ${o.senddrop_shipment_id
+              ? `<button class="btn-sm btn-sm--primary" style="margin-bottom:6px" onclick="printLabel('${o.id}', this)">Label drucken</button>`
+              : open ? `<button class="btn-sm btn-sm--primary" style="margin-bottom:6px" onclick="quickLabel('${o.id}', this)">Label erstellen</button>` : ''}
             <button class="btn-sm btn-sm--outline" onclick="viewOrder('${o.id}')">Details</button>
             <button class="btn-sm btn-sm--danger" style="margin-top:6px" onclick="deleteOrder('${o.id}')">Löschen</button>
           </td>
@@ -4143,7 +4146,7 @@ async function resendConfirmation(orderId, btn) {
 // Bestellung endgültig löschen (z. B. Testbestellungen). Positionen und Reklamationen dazu werden mitgelöscht.
 async function deleteOrder(id) {
   const o = ordersAll.find(x => x.id === id); if (!o) return;
-  const nr = '#' + id.slice(0, 8).toUpperCase(), wer = [o.first_name, o.last_name].filter(Boolean).join(' ') || o.email || 'ohne Namen';
+  const nr = (o.order_number || '#' + o.id.slice(0,8).toUpperCase()), wer = [o.first_name, o.last_name].filter(Boolean).join(' ') || o.email || 'ohne Namen';
   const bezahlt = ['processing', 'shipped', 'delivered'].includes(o.status) && Number(o.total) > 0;
   let frage = 'Bestellung ' + nr + ' von ' + wer + ' (' + fmt(o.total) + ') endgültig löschen?\n\nDas kann nicht rückgängig gemacht werden.';
   if (bezahlt) frage += '\n\nAchtung: Diese Bestellung ist bezahlt. Echte Bestellungen brauchst du für die Buchhaltung. Lösche nur Testbestellungen. Für echte Bestellungen nimm lieber den Status „Storniert“.';
@@ -4198,8 +4201,8 @@ function ordParse(item, prod) {
 }
 function ordCoords(str) {
   return String(str || '').split(' (x/y')[0].split(' | ').map(t => {
-    const m = /^(.*) (-?[\d.]+)\/(-?[\d.]+) (\d+) % (-?\d+)°( gespiegelt)?$/.exec(t.trim());
-    return m ? { k: m[1], x: +m[2], y: +m[3], s: +m[4] / 100, r: +m[5], f: !!m[6] } : null;
+    const m = /^(.*) (-?[\d.]+)\/(-?[\d.]+) (\d+) % (-?\d+)°( gespiegelt)?(?: gestaucht (\d+) %)?$/.exec(t.trim());
+    return m ? { k: m[1], x: +m[2], y: +m[3], s: +m[4] / 100, r: +m[5], f: !!m[6], c: m[7] ? +m[7] / 100 : 1 } : null;
   }).filter(Boolean);
 }
 function ordTextLines(t) {
@@ -4225,7 +4228,7 @@ function ordPreview(g, ctx, W) {
   }
   const thread = ORD_THREADS[g.opts['Garnfarbe']] || (a && a.dark ? '#ECE1CC' : '#1A1A1A');
   const inner = els.map(e => {
-    const st = `position:absolute;left:${e.x}%;top:${e.y}%;transform:translate(-50%,-50%) rotate(${e.r}deg)`;
+    const st = `position:absolute;left:${e.x}%;top:${e.y}%;transform:translate(-50%,-50%) rotate(${e.r}deg)${e.k === 'Name' && e.c < 1 ? ' scaleX(' + e.c + ')' : ''}`;
     if (e.k === 'Name' && lines.length && window.M2MStitch) {
       const sth = M2MStitch.html(lines.join('\n'), fnr, thread);
       if (sth) return `<div style="${st};white-space:nowrap;text-align:center;font-size:${(14 * e.s).toFixed(2)}cqw">${sth}</div>`;
@@ -4301,7 +4304,7 @@ async function viewOrder(id) {
     } catch (_) {}
   }
   const ordCtx = i => ({ prod: ordProds.find(p => p.id === i.product_id) || null, imgs: ordImgs.filter(x => x.product_id === i.product_id) });
-  document.getElementById('order-modal-title').textContent = 'Bestellung #' + o.id.slice(0,8).toUpperCase();
+  document.getElementById('order-modal-title').textContent = 'Bestellung ' + (o.order_number || '#' + o.id.slice(0,8).toUpperCase());
   document.getElementById('order-modal-body').innerHTML = `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
       <div>
@@ -4351,7 +4354,8 @@ async function viewOrder(id) {
         <div>
           <label style="display:block;font-size:0.7rem;color:var(--color-muted);margin-bottom:4px;">Versanddienst</label>
           <select id="lbl-carrier" style="padding:8px 10px;border:1px solid var(--color-border);border-radius:6px;font-size:0.85rem;background:#fff;">
-            <option value="POST_AT">Österreichische Post (Filiale)</option>
+            <option value="POST_AT" ${labelCarrierFor(o) === 'POST_AT' ? 'selected' : ''}>Österreichische Post (Filiale)</option>
+            <option value="" ${labelCarrierFor(o) === '' ? 'selected' : ''}>GLS (Zustellung)</option>
             <option value="DHL_EXPRESS_AT">DHL Express (Telefon nötig)</option>
             <option value="GLS_PAKETSHOP">GLS Paketshop</option>
             <option value="DPD_PAKETSHOP">DPD Paketshop</option>
@@ -4366,6 +4370,7 @@ async function viewOrder(id) {
           <input id="lbl-phone" type="text" placeholder="z. B. für DHL Express" style="width:160px;padding:8px 10px;border:1px solid var(--color-border);border-radius:6px;font-size:0.85rem;">
         </div>` : ''}
         <button class="btn-sm btn-sm--primary" id="lbl-btn" onclick="createLabel('${o.id}')">${o.senddrop_shipment_id ? 'Neues Label erstellen' : 'Versandlabel erstellen'}</button>
+        ${o.senddrop_shipment_id ? `<button class="btn-sm btn-sm--outline" onclick="printLabel('${o.id}', this)">Label drucken</button>` : ''}
       </div>
       <div style="font-size:0.78rem;color:var(--color-muted);margin-top:8px;">${o.shipping_notify_consent
         ? '✓ Kunde hat eingewilligt: E-Mail (und ggf. Telefon) werden an den Paketdienst übermittelt.'
@@ -4375,6 +4380,48 @@ async function viewOrder(id) {
   openModal('order-modal');
 }
 
+// Versanddienst nach Land: Österreich → Post, alles andere → GLS ('' = die Funktion nimmt den freigeschalteten GLS-Dienst)
+function labelCarrierFor(o) {
+  const c = String((o && o.country) || '').trim().toLowerCase();
+  return (!c || c === 'at' || c === 'österreich' || c === 'oesterreich' || c === 'austria') ? 'POST_AT' : '';
+}
+function openLabelPdf(b64) {
+  const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+  if (!window.open(url, '_blank')) { const a = document.createElement('a'); a.href = url; a.download = 'versandlabel.pdf'; document.body.appendChild(a); a.click(); a.remove(); }
+}
+async function labelCall(body) {
+  const { data, error } = await db.functions.invoke('senddrop-label', { body });
+  if (error) {
+    let detail = '';
+    try { const r = error.context && await error.context.json(); detail = r?.error ? (r.error + (r.detail ? ' — ' + r.detail : '')) : ''; } catch (_) {}
+    throw new Error(detail || error.message || 'unbekannt');
+  }
+  if (data && data.error) throw new Error(data.error + (data.detail ? ' — ' + data.detail : ''));
+  return data;
+}
+// Label direkt aus der Bestellliste: Versanddienst nach Land, Gewicht 500 g
+async function quickLabel(orderId, btn) {
+  const o = ordersAll.find(x => x.id === orderId) || {};
+  const carrier = labelCarrierFor(o);
+  if (!confirm('Versandlabel für ' + [o.first_name, o.last_name].filter(Boolean).join(' ') + ' erstellen?\n\nVersand: ' + (carrier ? 'Österreichische Post' : 'GLS') + ' · Gewicht 500 g\n\nDas legt eine echte, kostenpflichtige Sendung bei Senddrop an. Anderes Gewicht oder anderer Versanddienst: über „Details“.')) return;
+  btn.disabled = true; btn.textContent = 'Wird erstellt…';
+  try {
+    const data = await labelCall({ order_id: orderId, carrierType: carrier, weightGrams: 500 });
+    showToast('✓ Label erstellt' + (data.tracking ? ' · Tracking ' + data.tracking : ''));
+    if (data.pdfBase64) openLabelPdf(data.pdfBase64);
+  } catch (e) {
+    alert('Label konnte nicht erstellt werden:\n' + e.message);
+  }
+  loadOrdersTable();
+}
+// Vorhandenes Label nochmal als PDF öffnen (kostet nichts)
+async function printLabel(orderId, btn) {
+  const old = btn.textContent; btn.disabled = true; btn.textContent = 'Lädt…';
+  try { const data = await labelCall({ order_id: orderId, mode: 'pdf' }); openLabelPdf(data.pdfBase64); }
+  catch (e) { alert('Label konnte nicht geladen werden:\n' + e.message); }
+  btn.disabled = false; btn.textContent = old;
+}
 async function createLabel(orderId) {
   const msg = document.getElementById('lbl-msg');
   const btn = document.getElementById('lbl-btn');
@@ -4385,26 +4432,10 @@ async function createLabel(orderId) {
   msg.textContent = 'Label wird erstellt…';
   if (btn) btn.disabled = true;
   try {
-    const { data, error } = await db.functions.invoke('senddrop-label', { body: { order_id: orderId, carrierType, weightGrams, phone } });
-    if (error) {
-      let detail = '';
-      try { const r = error.context && await error.context.json(); detail = r?.error ? (r.error + (r.detail ? ' — ' + r.detail : '')) : ''; } catch (_) {}
-      msg.style.color = 'var(--color-danger)';
-      msg.textContent = 'Fehler: ' + (detail || error.message || 'unbekannt');
-      return;
-    }
-    if (data && data.error) {
-      msg.style.color = 'var(--color-danger)';
-      msg.textContent = 'Fehler: ' + data.error + (data.detail ? ' — ' + data.detail : '');
-      return;
-    }
+    const data = await labelCall({ order_id: orderId, carrierType, weightGrams, phone });
     msg.style.color = 'var(--color-success)';
     msg.innerHTML = '✓ Label erstellt' + (data.tracking ? ' · Tracking: <strong>' + esc(data.tracking) + '</strong>' : '') + (data.pdfBase64 ? '' : ' (PDF konnte nicht geladen werden – über Senddrop öffnen)') + (data.notice ? '<br><span style="color:var(--color-muted)">' + esc(data.notice) + '</span>' : '');
-    if (data.pdfBase64) {
-      const bytes = Uint8Array.from(atob(data.pdfBase64), c => c.charCodeAt(0));
-      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-      window.open(url, '_blank');
-    }
+    if (data.pdfBase64) openLabelPdf(data.pdfBase64);
     loadOrdersTable();
   } catch (e) {
     msg.style.color = 'var(--color-danger)';

@@ -115,7 +115,7 @@ Deno.serve(async (req) => {
       .from('orders').select('*, order_items(*, products(image_url))').eq('id', order_id).single()
     if (error || !order) return json({ error: 'Bestellung nicht gefunden' }, 404)
 
-    const shortId = '#' + String(order.id).slice(0, 8).toUpperCase()
+    const shortId = order.order_number || '#' + String(order.id).slice(0, 8).toUpperCase()
     const isTransfer = (order.notes || '').includes('Überweisung')
     // Bestellung von den englischen Seiten → Kundenmail auf Englisch (die Mail an den Shop bleibt deutsch)
     const en = /Sprache: Englisch/.test(order.notes || '')

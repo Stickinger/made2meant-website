@@ -108,16 +108,16 @@
   "\"Embroidered in our workshop in Austria with high-quality embroidery thread – thread ends are neatly sewn in. You choose the thread colour, font and motif yourself above.\""
  ],
  [
-  "\"Jedes Stück wird für dich angefertigt und ist in 5–7 Werktagen bei dir. Versandkostenfrei ab 69 € Bestellwert.\"",
-  "\"Each piece is made for you and will be with you in 5–7 working days. Free delivery on orders from €69.\""
+  "\"Jedes Stück wird für dich angefertigt und ist in 5–7 Werktagen bei dir. Versandkostenfrei ab 59 € Bestellwert.\"",
+  "\"Each piece is made for you and will be with you in 5–7 working days. Free delivery on orders from €59.\""
  ],
  [
   "<strong>Mit Liebe personalisiert</strong><span>In 5–7 Werktagen bei dir</span>",
   "<strong>Personalised with love</strong><span>With you in 5–7 working days</span>"
  ],
  [
-  "<strong>Kostenloser Versand</strong><span>ab 69 € Bestellwert</span>",
-  "<strong>Free delivery</strong><span>on orders from €69</span>"
+  "<strong>Kostenloser Versand</strong><span>ab 59 € Bestellwert</span>",
+  "<strong>Free delivery</strong><span>on orders from €59</span>"
  ],
  [
   "<strong>Fehler? Wir sticken neu</strong><span>kostenlos, wenn uns etwas misslingt</span>",
@@ -548,8 +548,8 @@
   ", 'With you in 5–7 working days']"
  ],
  [
-  ", 'Versandfrei ab 69 €']",
-  ", 'Free delivery from €69']"
+  ", 'Versandfrei ab 59 €']",
+  ", 'Free delivery from €59']"
  ],
  [
   ">Auf einen Blick</h2>",
@@ -1110,5 +1110,9 @@
  [
   "label = 'Bitte Größe wählen';",
   "label = 'Please choose a size';"
+ ],
+ [
+  "showToast('Bitte zuerst eine Größe wählen')",
+  "showToast('Please choose a size first')"
  ]
 ]

@@ -98,6 +98,22 @@ Deno.serve(async (req) => {
             body: JSON.stringify({ order_id: orderId }),
           })
         } catch (_) { /* Benachrichtigung darf die Zahlung nie blockieren */ }
+
+        // Versandlabel automatisch anlegen (Österreich → Post, sonst GLS; Gewicht 500 g).
+        // Scheitert das, bleibt die Bestellung ohne Label – im Admin gibt es dann den Knopf „Label erstellen“.
+        try {
+          const lr = await fetch(Deno.env.get('SUPABASE_URL')! + '/functions/v1/senddrop-label', {
+            method: 'POST',
+            headers: {
+              'Authorization': 'Bearer ' + Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ order_id: orderId, auto: true }),
+          })
+          if (!lr.ok) console.error('Automatisches Label fehlgeschlagen:', (await lr.text()).slice(0, 500))
+        } catch (e) {
+          console.error('Automatisches Label fehlgeschlagen:', String((e as Error)?.message || e))
+        }
       }
     }
   }

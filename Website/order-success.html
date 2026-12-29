@@ -81,7 +81,7 @@
     const BANK_FALLBACK = { empfaenger: 'Made2Meant GmbH', iban: '', bic: '', bank: '' };
 
     function euro(n) { return '€ ' + Number(n || 0).toFixed(2).replace('.', ','); }
-    function shortId(id) { return '#' + id.slice(0, 8).toUpperCase(); }
+    function shortId(o) { return (o && o.order_number) || '#' + String((o && o.id) || '').slice(0, 8).toUpperCase(); }   // neue Nummer (TT2026…), alte Bestellungen: Kurzform der ID
     function esc(s) { return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
     async function init() {
@@ -159,7 +159,7 @@
       if (paid) {
         payHtml = `<div class="paidbox">✓ Zahlung erhalten — wir legen mit deiner Bestellung los.</div>`;
       } else if (isTransfer) {
-        const ref = shortId(o.id);
+        const ref = shortId(o);
         const BANK = { ...BANK_FALLBACK, ...(o.bank || {}) };
         if (!BANK.empfaenger) BANK.empfaenger = BANK_FALLBACK.empfaenger;
         const rows = BANK.iban
@@ -178,7 +178,7 @@
         <div class="success-hero">
           <div class="icon"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
           <h1>Danke für deine Bestellung!</h1>
-          <p style="color:var(--color-muted); margin-top:8px;">Bestellnummer <strong>${shortId(o.id)}</strong> · eine Bestätigung geht an ${esc(o.email || 'deine E-Mail')}.</p>
+          <p style="color:var(--color-muted); margin-top:8px;">Bestellnummer <strong>${shortId(o)}</strong> · eine Bestätigung geht an ${esc(o.email || 'deine E-Mail')}.</p>
         </div>
 
         ${payHtml}

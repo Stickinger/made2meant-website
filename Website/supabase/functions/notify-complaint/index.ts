@@ -68,7 +68,7 @@ Deno.serve(async (req) => {
     const saved = !insErr
     if (insErr) console.error('notify-complaint: nicht gespeichert:', insErr.message)
 
-    const ref = '#' + order_id.slice(0, 8).toUpperCase()
+    const ref = order.order_number || '#' + order_id.slice(0, 8).toUpperCase()
     const name = [order.first_name, order.last_name].filter(Boolean).join(' ') || '—'
     const custEmail = String(order.email || user.email || '')
     const when = new Date().toLocaleString('de-AT', { timeZone: 'Europe/Vienna', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })

@@ -725,7 +725,7 @@ async function draftFromOrder(orderId) {
   if (Number(o.discount_amount) > 0) items.push({ description: 'Rabatt' + (o.discount_code ? ' (' + o.discount_code + ')' : ''), quantity: 1, unit: '', unit_price: -Number(o.discount_amount), tax_rate: 20 });
   await loadCustomers();
   current = { id: null, status: 'draft', kind: 'invoice', brand: 'tinkertraum', customer_id: cust.id, order_id: o.id, delivery_date: String(o.created_at).slice(0, 10),
-    due_date: '', tax_note: '', notes: 'Shop-Bestellung #' + String(o.id).slice(0, 8).toUpperCase(), items, gross: true };
+    due_date: '', tax_note: '', notes: 'Shop-Bestellung ' + (o.order_number || '#' + String(o.id).slice(0, 8).toUpperCase()), items, gross: true };
   $('#dlg').close();
   $$('.side__nav a').forEach(a => a.classList.toggle('active', a.dataset.tab === 'invoices'));
   renderDraft();

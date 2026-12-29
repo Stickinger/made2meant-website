@@ -132,8 +132,8 @@
   ">View details →</span>"
  ],
  [
-  "'Bestellung ' + shortId(o.id)",
-  "'Order ' + shortId(o.id)"
+  "'Bestellung ' + shortId(o)",
+  "'Order ' + shortId(o)"
  ],
  [
   "↻ Nochmal bestellen",
@@ -268,12 +268,12 @@
   "'Thank you! We have received your message and will get back to you.'"
  ],
  [
-  "<title>Beleg ${shortId(o.id)}</title>",
-  "<title>Receipt ${shortId(o.id)}</title>"
+  "<title>Beleg ${shortId(o)}</title>",
+  "<title>Receipt ${shortId(o)}</title>"
  ],
  [
-  ">Beleg ${shortId(o.id)}</h2>",
-  ">Receipt ${shortId(o.id)}</h2>"
+  ">Beleg ${shortId(o)}</h2>",
+  ">Receipt ${shortId(o)}</h2>"
  ],
  [
   ">Datum: ${fmtDate(o.created_at)} · Status: ",

@@ -172,8 +172,8 @@
   "<p>Every piece in our shop can be embroidered with a name and motif: baby blankets, the hooded towel, bibs, the cuddly toy, washcloths and the animal backpack. You choose the colour, font and thread and see straight away in the preview what your piece will look like. We stitch every item individually in our workshop – embroidered, not printed.</p>"
  ],
  [
-  "<p>Nach deiner Bestellung ist das Paket in 5–7 Werktagen bei dir. Der Versand kostet 3,90 € und ist ab 69 € kostenlos. Antworten auf die häufigsten Fragen findest du in den <a href=\"/faq.html\">FAQ</a>.</p>",
-  "<p>After you order, your parcel will be with you in 5–7 working days. Delivery costs €3.90 and is free from €69. You will find answers to the most common questions in the <a href=\"/faq.html\">FAQ</a>.</p>"
+  "<p>Nach deiner Bestellung ist das Paket in 5–7 Werktagen bei dir. Der Versand kostet 3,90 € und ist ab 59 € kostenlos. Antworten auf die häufigsten Fragen findest du in den <a href=\"/faq.html\">FAQ</a>.</p>",
+  "<p>After you order, your parcel will be with you in 5–7 working days. Delivery costs €3.90 and is free from €59. You will find answers to the most common questions in the <a href=\"/faq.html\">FAQ</a>.</p>"
  ],
  [
   "function euro(n) { return '€ ' + Number(n || 0).toFixed(2).replace('.', ','); }",

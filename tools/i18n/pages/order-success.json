@@ -72,8 +72,8 @@
   "Your payment is still being processed. You can complete it in your account at any time."
  ],
  [
-  "Bestellnummer <strong>${shortId(o.id)}</strong> · eine Bestätigung geht an ${esc(o.email || 'deine E-Mail')}.",
-  "Order number <strong>${shortId(o.id)}</strong> · a confirmation is on its way to ${esc(o.email || 'your email address')}."
+  "Bestellnummer <strong>${shortId(o)}</strong> · eine Bestätigung geht an ${esc(o.email || 'deine E-Mail')}.",
+  "Order number <strong>${shortId(o)}</strong> · a confirmation is on its way to ${esc(o.email || 'your email address')}."
  ],
  [
   "<h3>Bestellübersicht</h3>",

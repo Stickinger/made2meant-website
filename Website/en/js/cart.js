@@ -40,6 +40,15 @@ function m2mPixel(event, params, opts) {
 
 // Produkt hinzufügen (options z.B. {Schriftfarbe:'Grün', Polsterfarbe:'Braun'})
 function addToCart(product, options = {}) {
+  // Größen-Pflicht: Gibt es das Produkt in mehreren Größen, kommt es NIE ohne gewählte Größe in den Warenkorb –
+  // egal von welcher Seite aus. Ohne Größe geht es zur Produktseite, dort wird sie gewählt.
+  const sizeOpt = (Array.isArray(product && product.options) ? product.options : [])
+    .find(o => o && /^(gr(ö|oe)(ß|ss)en?|size)$/i.test(String(o.name || '').trim()) && (o.values || []).length > 1);
+  if (sizeOpt && !sizeOpt.values.includes((options || {})[sizeOpt.name])) {
+    showToast('Please choose a size first');
+    if (product.slug && !new RegExp('[?&]slug=' + product.slug + '(&|$)').test(location.search)) location.href = '/en/product.html?slug=' + encodeURIComponent(product.slug);
+    return false;
+  }
   const cart = getCart();
   // Jede eigene Gestaltung ist eine eigene Zeile (auch bei gleichem Namen und gleicher Farbe),
   // damit mehrere Designs desselben Produkts nebeneinander im Warenkorb liegen können.
@@ -140,8 +149,8 @@ function updateCartBadge() {
 
 // ── KOSTENLOSER VERSAND: Fortschritt in der Ankündigungsleiste ──
 // Die Grenze steht hier und in der Server-Rechnung (create-checkout-session) – beide müssen gleich sein.
-// cart.html und checkout.html lesen sie von hier. Die festen Texte „ab 69 €" auf den Seiten beim Ändern mit anpassen.
-const FREE_SHIPPING_THRESHOLD = 69;
+// cart.html und checkout.html lesen sie von hier. Die festen Texte „ab 59 €" auf den Seiten beim Ändern mit anpassen.
+const FREE_SHIPPING_THRESHOLD = 59;
 
 function updateShippingBar() {
   const bar = document.getElementById('shipping-bar');
