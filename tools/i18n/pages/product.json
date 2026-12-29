@@ -1102,5 +1102,13 @@
  [
   "`${n}. Design gestalten`",
   "`Create design ${n}`"
+ ],
+ [
+  "const SIZE_WORD = 'Größe';",
+  "const SIZE_WORD = 'Size';"
+ ],
+ [
+  "label = 'Bitte Größe wählen';",
+  "label = 'Please choose a size';"
  ]
 ]

@@ -429,12 +429,6 @@
     @media (max-width: 560px) { .how { grid-template-columns: 1fr; } .how li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; padding: 16px; } .how li::before { grid-row: 1 / span 2; margin: 0; } .how h3 { font-size: 1.05rem; } }
     /* minmax(0, …): die Spalten dürfen schmaler werden als der Knopf-Text, sonst ragt die zweite Karte am Handy aus dem Bild */
     @media (max-width: 560px) { .rec__name { font-size: 0.95rem; } .rec__meta { font-size: 0.8rem; } .rec__cta { width: 100%; box-sizing: border-box; text-align: center; padding: 10px 6px; font-size: 0.8rem; white-space: normal; } .rec__body { padding: 12px 6px 0; } }
-    .bsp-strip { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 10px; scrollbar-width: thin; }
-    .bsp-tile { display: flex; flex-direction: column; justify-content: flex-start; font: inherit; text-align: left; padding: 0; cursor: zoom-in; flex: 0 0 auto; width: min(260px, 62vw); scroll-snap-align: start; border-radius: var(--radius); overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text); }
-    .bsp-tile img { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; display: block; }
-    .bsp-tile span { display: block; padding: 10px 12px 11px; font-size: 0.8rem; font-weight: 700; }
-    .bsp-tile:hover span { color: var(--color-primary); }
-    .bsp-tile:hover { text-decoration: none; }
   </style>
 
   <link rel="stylesheet" href="/css/reviews.css">
@@ -533,18 +527,6 @@
       </div>
     </section>
 
-    <!-- ===== BEISPIELE (echte Fotos, alle auf /beispiele.html) ===== -->
-    <section class="section reveal" style="padding-top:0" id="beispiele">
-      <div class="container">
-        <div class="sec-head">
-          <h2>So sieht es fertig aus</h2>
-          <p class="recs-sub">Echte Stücke aus unserer Werkstatt. Tippe auf ein Foto, um es groß anzusehen.</p>
-        </div>
-        <div class="bsp-strip" id="bsp-strip" data-gal></div>
-        <p style="text-align:center;margin:22px 0 0"><a href="/beispiele.html" class="btn btn--outline" style="width:auto;display:inline-block">Alle Beispiele ansehen →</a></p>
-      </div>
-    </section>
-
     <!-- ===== QUALITÄT ===== -->
     <section class="section reveal">
       <div class="container">
@@ -579,8 +561,9 @@
       </div>
     </section>
 
-    <!-- ===== DREI THEMEN (die drei größten Suchthemen aus dem Keyword-Plan) ===== -->
-    <section class="section reveal" style="padding-top:0" aria-labelledby="topics-title">
+    <!-- ===== DREI THEMEN (die drei größten Suchthemen aus dem Keyword-Plan) =====
+         Vorerst ausgeblendet (Wunsch vom 29.12.2026). Zum Wiederanzeigen das Wort "hidden" in der nächsten Zeile löschen. -->
+    <section class="section reveal" style="padding-top:0" aria-labelledby="topics-title" hidden>
       <div class="container">
         <div class="sec-head">
           <h2 id="topics-title">Wofür suchst du ein Geschenk?</h2>
@@ -729,8 +712,6 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
   <script src="/js/catalog.js"></script>
   <script src="/js/motif-catalog.js?v=3"></script>
   <script src="/js/products.js"></script>
-  <script src="/js/beispiele.js" defer></script>
-  <script src="/js/galerie.js" defer></script>
   <script src="/js/track.js"></script>
   <script src="/js/reveal.js"></script>
   <script src="/js/newsletter-popup.js"></script>

@@ -30,29 +30,6 @@
   let seite = 'vorne', wahl = 'logo', hintenBesucht = false, artikel = [], akt = null, rohBild = null, rohName = '', quellBild = null;
   const foto = { vorne: null, hinten: null }, letzteB = { logo: 0, text: 0 }; let warte = 0, schemaArt = '';
 
-  // 3D-Ansicht (nur Caps): allgemeines Kappenmodell, wird erst beim Öffnen geladen
-  const KAPPEN = ['cb653', 'cb655', 'mb022'], kn3 = $('vs-3dknopf'), c3 = $('vs-3d'), tipp3 = $('vs-3dtipp');
-  let drei = null, in3d = false, warte3 = 0;
-  const istKappe = () => !!akt && KAPPEN.includes(akt.id);
-  function stoffFarbe(b) {
-    const c = leinwand(b, 160), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let z = 0, r = 0, g = 0, bl = 0;
-    for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 200 || Math.min(d[i], d[i + 1], d[i + 2]) > 236) continue; z++; r += d[i]; g += d[i + 1]; bl += d[i + 2]; }
-    return z ? [Math.round(r / z), Math.round(g / z), Math.round(bl / z)] : [205, 205, 205];
-  }
-  function male3d() {
-    if (!in3d || !drei || !foto.vorne) return;
-    const motive = ['logo', 'text'].map(el => { const q = quelle('vorne', el); if (!q) return null; const p = S.vorne[el]; return { bild: stick.checked ? sticke(q, Math.min(1000, 1200 * p.b * 1.2)) : (q.getContext ? q : leinwand(q, 1000)), x: p.x, y: p.y + (el === 'text' && quelle('vorne', 'logo') ? .02 : 0), b: p.b }; }).filter(Boolean);
-    if (motive.length) { const bx = motive[0].x, by = motive[0].y; motive.forEach(m => { m.x = .5 + (m.x - bx); m.y = .5 + (m.y - by); }); }   // auf der Kappe vorn mittig, Abstand Logo/Text bleibt
-    drei.setze(stoffFarbe(foto.vorne), motive);
-  }
-  async function zeig3d(an) {
-    in3d = an && istKappe(); buehne.classList.toggle('in3d', in3d); c3.hidden = !in3d; tipp3.hidden = !in3d; kn3.setAttribute('aria-pressed', String(in3d));
-    if (!in3d) return setz();
-    if (seite !== 'vorne') zeigSeite('vorne');
-    try { if (!drei) drei = (await import('/js/kappe3d.js')).start(c3); drei.passe(); drei.nachVorn(); male3d(); setz(); }
-    catch (e) { in3d = false; buehne.classList.remove('in3d'); c3.hidden = true; tipp3.hidden = true; kn3.setAttribute('aria-pressed', 'false'); sag(EN ? 'The 3D view could not be started on this device.' : 'Die 3D-Ansicht konnte auf diesem Gerät nicht gestartet werden.', true); setz(); }
-  }
-  kn3.addEventListener('click', () => zeig3d(!in3d));
 
   const sag = (t, fehler) => { meldung.textContent = t || ''; meldung.classList.toggle('fehler', !!fehler); };
   const name = a => EN ? a.name_en : a.name;
@@ -212,11 +189,10 @@
       k.setAttribute('aria-pressed', String(k.dataset.platz === S[seite][wahl].platz));
       if (k.dataset.platz === 'brust') k.textContent = flach() ? (EN ? 'Corner' : 'Ecke') : (EN ? ['Left chest', 'Neck'] : ['Brust links', 'Nacken'])[seite === 'hinten' ? 1 : 0];
     });
-    document.querySelectorAll('[data-seite]').forEach(k => { k.setAttribute('aria-pressed', String(k.dataset.seite === seite && !in3d)); if (k.dataset.seite === 'vorne') k.textContent = flach() ? (EN ? 'Photo' : 'Foto') : SEITENNAME.vorne; if (k.dataset.seite === 'hinten') k.hidden = flach(); });
-    if (in3d) { clearTimeout(warte3); warte3 = setTimeout(male3d, 120); }
+    document.querySelectorAll('[data-seite]').forEach(k => { k.setAttribute('aria-pressed', String(k.dataset.seite === seite)); if (k.dataset.seite === 'vorne') k.textContent = flach() ? (EN ? 'Photo' : 'Foto') : SEITENNAME.vorne; if (k.dataset.seite === 'hinten') k.hidden = flach(); });
     document.querySelectorAll('[data-wahl]').forEach(k => { k.setAttribute('aria-pressed', String(k.dataset.wahl === wahl)); k.disabled = !quelle(seite, k.dataset.wahl); });
     logoAn.checked = S[seite].logo.an; logoAn.disabled = !quellBild;
-    hinweis.hidden = belegt(seite) || in3d; if (!hinweis.hidden) hinweis.textContent = quellBild ? (EN ? 'Nothing on this side yet' : 'Auf dieser Seite ist noch nichts') : (EN ? 'Drop your logo here' : 'Logo hierher ziehen');
+    hinweis.hidden = belegt(seite); if (!hinweis.hidden) hinweis.textContent = quellBild ? (EN ? 'Nothing on this side yet' : 'Auf dieser Seite ist noch nichts') : (EN ? 'Drop your logo here' : 'Logo hierher ziehen');
     buehne.classList.toggle('leer', !rohBild);
     speichern.disabled = !irgendwas;
     schema.hidden = !(seite === 'hinten' && schemaArt);
@@ -250,7 +226,7 @@
     zeile.textContent = a.marke + ' · ' + a.nr + ' · ' + name(a);
     alle.value = a.id;
     auswahl.querySelectorAll('button').forEach(k => k.setAttribute('aria-pressed', String(k.dataset.id === a.id)));
-    seitenBox.hidden = flach() && !istKappe(); kn3.hidden = !istKappe(); if (in3d && !istKappe()) zeig3d(false);
+    seitenBox.hidden = flach();
     ['vorne', 'hinten'].forEach(s => ['logo', 'text'].forEach(el => {
       const z = S[s][el];
       if (s === 'vorne' && z.platz !== 'frei') z.platz = flach() ? 'mitte' : (z.platz === 'mitte' && z.auto ? 'brust' : z.platz);
@@ -347,7 +323,7 @@
   groesse.addEventListener('input', () => { S[seite][wahl].b = grenze(groesse.value / 100, .05, .7); setz(); });
   document.querySelectorAll('[data-platz]').forEach(k => k.addEventListener('click', () => { nimmPlatz(k.dataset.platz); setz(); zeigNah(); }));
   document.querySelectorAll('[data-wahl]').forEach(k => k.addEventListener('click', () => { wahl = k.dataset.wahl; setz(); zeigNah(); }));
-  document.querySelectorAll('[data-seite]').forEach(k => k.addEventListener('click', () => { if (in3d) zeig3d(false); zeigSeite(k.dataset.seite); }));
+  document.querySelectorAll('[data-seite]').forEach(k => k.addEventListener('click', () => zeigSeite(k.dataset.seite)));
 
   // Nahansicht: das gewählte Motiv groß auf der Stofffarbe, die an dieser Stelle im Foto liegt
   function zeigNah() {

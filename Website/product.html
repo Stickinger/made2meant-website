@@ -868,6 +868,8 @@
     let productImages = [];
     let galleryImages = [];   // einfache Zusatzbilder (Galerie) in Reihenfolge
     let capOption = null;
+    let sizeOption = null;   // Option „Größe“ (z.B. 6–12 Monate) – im Admin beim Produkt unter „Größen“
+    const SIZE_WORD = 'Größe';
     let qty = 1;
 
     function escH(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
@@ -877,6 +879,7 @@
     const cfg = {
       mode: 'mit',   // 'mit' = mit Bestickung · 'ohne' = ohne Bestickung (Grundpreis)
       capColor: null,
+      size: null,                         // gewählte Größe (nur Produkte mit Größen)
       threadColor: THREAD_COLORS.find(t => t.name === 'Terracotta') || THREAD_COLORS[0],
       showAllThreads: false,
       font: FONTS[0],
@@ -964,6 +967,8 @@
 
       const opts = currentProduct.options || [];
       capOption = opts.find(o => /kappe|farbe/i.test(o.name)) || null;
+      sizeOption = opts.find(o => /^(gr(ö|oe)(ß|ss)en?|size)$/i.test(String(o.name || '').trim()) && (o.values || []).length) || null;
+      cfg.size = sizeOption && sizeOption.values.length === 1 ? sizeOption.values[0] : null;   // mehrere Größen: der Kunde muss wählen
       if (capOption && capOption.values?.length) cfg.capColor = capOption.values.find(v => !colorSoldOut(v)) || capOption.values[0];
       // Farbe aus dem Shop-Link übernehmen (?farbe=Taupe)
       const wantedColor = new URLSearchParams(location.search).get('farbe');
@@ -980,7 +985,7 @@
         x: Number.isFinite(+p.x) ? +p.x : 0.5,
         y: Number.isFinite(+p.y) ? +p.y : 0.45,
         size: Number.isFinite(+p.size) ? +p.size : 0.11,
-        fix: (p.fix && +p.fix.name > 0 && +p.fix.motif > 0) ? { name: +p.fix.name, motif: +p.fix.motif } : null,   // feste Größen aus dem Admin
+        fix: (p.fix && +p.fix.name > 0 && +p.fix.motif > 0) ? { name: +p.fix.name, motif: +p.fix.motif, pos: (p.fix.pos && Array.isArray(p.fix.pos.n) && Array.isArray(p.fix.pos.m)) ? { n: p.fix.pos.n.map(Number), m: p.fix.pos.m.map(Number) } : null } : null,   // feste Größen (und Start-Position) aus dem Admin
         cm: (p.cm && +p.cm.w > 0 && +p.cm.h > 0) ? { w: +p.cm.w, h: +p.cm.h } : null,   // Stickrahmen in cm (Breite × Höhe), im Admin je Stickstelle
       }));
       // Design-Empfehlung (Link von der Startseite oder „Design bearbeiten" im Admin): das Design gilt für EINE Stickstelle.
@@ -1213,7 +1218,19 @@
     function colorSoldOut(v) { return colorStock(v) === 0; }
     function colorPrice(v) { const n = capOption && capOption.price ? Number(capOption.price[v]) : 0; return n > 0 ? n : null; }
     function basePrice() { return (cfg.capColor && colorPrice(cfg.capColor)) || Number(currentProduct.price) || 0; }
-    function capReady() { return !capOption || (!!cfg.capColor && !colorSoldOut(cfg.capColor)); }
+    function capReady() { return (!capOption || (!!cfg.capColor && !colorSoldOut(cfg.capColor))) && (!sizeOption || !!cfg.size); }
+    function sizeBlockHtml() {
+      if (!sizeOption) return '';
+      return `<div class="fld"><span class="fld__label js-sizelabel">${escH(SIZE_WORD + (cfg.size ? ': ' + cfg.size : ''))}</span><div class="fixpos sizepick">${sizeOption.values.map(v =>
+        `<button type="button" data-size="${escH(v)}" class="${v === cfg.size ? 'cur' : ''}" aria-pressed="${v === cfg.size}" onclick="selectSize(this.dataset.size)">${escH(v)}</button>`).join('')}</div></div>`;
+    }
+    function selectSize(v) {
+      if (!sizeOption || !sizeOption.values.includes(v)) return;
+      cfg.size = v;
+      document.querySelectorAll('.sizepick button').forEach(b => { const on = b.dataset.size === v; b.classList.toggle('cur', on); b.setAttribute('aria-pressed', on); });
+      document.querySelectorAll('.js-sizelabel').forEach(l => { l.textContent = SIZE_WORD + ': ' + v; });
+      updatePrice(); checkReady();
+    }
     function maxQty() { const n = cfg.capColor ? colorStock(cfg.capColor) : null; return n !== null ? Math.max(1, n) : (currentProduct?.stock || 99); }
     function capLabelText() {
       if (!cfg.capColor) return 'Farbe';
@@ -1257,7 +1274,7 @@
       const hasMotifs = personalizable && MOTIFS.length > 0;
       const wished = localStorage.getItem('wish-' + p.slug) === '1';
 
-      const capBlock = (capOption && capOption.values?.length) ? `
+      let capBlock = (capOption && capOption.values?.length) ? `
         <div class="fld">
           <span class="fld__label js-caplabel" id="cap-label">${escH(capLabelText())}</span>
           <div class="cswatches" id="cap-swatches">
@@ -1265,13 +1282,15 @@
           </div>
         </div>` : '';
 
-      const capBlockBuilder = (capOption && capOption.values?.length) ? `
+      let capBlockBuilder = (capOption && capOption.values?.length) ? `
         <div class="fld">
           <span class="fld__label js-caplabel">${escH(capLabelText())}</span>
           <div class="cswatches cswatches--big">
             ${capOption.values.map(capSwatchBtn).join('')}
           </div>
         </div>` : '';
+
+      capBlock += sizeBlockHtml(); capBlockBuilder += sizeBlockHtml();   // Größen-Auswahl direkt unter der Farbe
 
       const setDeal = isGiftSet() ? `
           <div class="fld__hint" style="color:#5C775C;font-weight:700">Set-Aktion: 2 Bestickungen ${euro(17.80)} statt ${euro(19.80)} · 3 Bestickungen nur ${euro(23.70)}.</div>` : '';
@@ -1322,6 +1341,7 @@ ${hasMotifs || POSITIONS.length > 1 ? `<div class="fld__hint">${POSITIONS.length
       const sizeBlock = '';
 
       const motifBlock = !hasMotifs ? '' : `
+        <div id="motif-recs" class="mrec-top"></div>
         <div class="fld" id="motif-field">
           <span class="fld__label">Motiv <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--color-muted)">— optional</span></span>
           <div class="fld__hint">Motiv antippen zum Hinzufügen. Noch einmal antippen = noch einmal dazu, mit − wieder weg. ${(() => { const t = tierOf(POSITIONS.find(p => p.id === cfg.cur)); return t ? 'Jedes Motiv + ' + euro(MOTIF_TIER_PRICES[t]) + '.' : 'Klein + ' + euro(MOTIF_PRICES.klein) + ', groß + ' + euro(MOTIF_PRICES.gross) + '.'; })()}</div>
@@ -1329,7 +1349,6 @@ ${hasMotifs || POSITIONS.length > 1 ? `<div class="fld__hint">${POSITIONS.length
           <div class="motiftabs" id="motif-tabs"></div>
           <div class="motifgrid" id="motif-grid"></div>
           <div class="motif-chosen" id="motif-chosen"></div>
-          <div id="motif-recs"></div>
         </div>`;
 
       const stepBar = '' && `
@@ -1406,7 +1425,7 @@ ${hasMotifs || POSITIONS.length > 1 ? `<div class="fld__hint">${POSITIONS.length
 ${capBlockBuilder}<div class="fld bld__others" hidden><span class="fld__label">Oder ein anderes Produkt</span><div class="bld__othergrid"></div></div></section>` : ''}
                   ${!capBlockBuilder && SETP.some(x => x.values.length) ? `<section class="bld__step" data-step="farbe" data-title="Farben im Set" data-dot="Farben wählen">
 ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__label">Oder ein anderes Produkt</span><div class="bld__othergrid"></div></div></section>` : ''}
-                  <section class="bld__step" data-step="text" data-title="Dein Text" data-dot="Text schreiben">${posBlock}${hasMotifs ? '<div id="motif-recs-top" class="mrec-top"></div>' : ''}${fontBlock}${threadBlock}</section>
+                  <section class="bld__step" data-step="text" data-title="Dein Text" data-dot="Text schreiben">${posBlock}${fontBlock}${threadBlock}</section>
                   ${hasMotifs ? `<section class="bld__step" data-step="motiv" data-title="Dein Motiv" data-dot="Motiv aussuchen">${motifBlock}</section>` : ''}
                   <section class="bld__step" data-step="fertig" data-title="Anordnen &amp; prüfen" data-dot="Anordnen &amp; prüfen">
                     <p class="bld__lead">Zum Verschieben einfach antippen und ziehen.</p>
@@ -1805,6 +1824,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const pr = document.getElementById('bld-price'); if (pr) pr.textContent = euro(currentPrice());
       let ok = true, label = last ? (cfg.editUid ? 'Speichern · ' : 'In den Warenkorb · ') + euro(currentPrice() * qty) : 'Weiter: ' + steps[bIdx + 1].dataset.title;
       if (key === 'farbe') ok = capReady();
+      if (key === 'farbe' && sizeOption && !cfg.size) label = 'Bitte Größe wählen';
       const hasMotifStepEl = steps.some(st => st.dataset.step === 'motiv');
       if (key === 'text') {
         ok = builderTextReady() && (hasText() || hasMotifStepEl);   // ohne Text weiter geht nur, wenn danach noch ein Motiv gewählt werden kann
@@ -2071,6 +2091,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const ul = document.getElementById('bld-summary'); if (!ul) return;
       const rows = [], L = designList(), many = isMulti();
       if (capOption && cfg.capColor) rows.push(['Farbe', cfg.capColor]);
+      if (sizeOption && cfg.size) rows.push([SIZE_WORD, cfg.size]);
       (many ? POSITIONS : L.map(e => e.pos)).forEach(p => {
         const e = L.find(x => x.pos.id === p.id);
         if (many) rows.push({ head: texName(p), id: p.id });
@@ -2198,8 +2219,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (OWN_REC_PHOTOS.length) { try { renderDesign(); } catch (_) {} }
     }
     function renderMotifRecs() {
-      // Zweimal gezeigt: gleich im Schritt „Dein Text“ (damit die Vorschläge sofort da sind) und im Schritt „Dein Motiv“
-      const boxes = ['motif-recs-top', 'motif-recs'].map(id => document.getElementById(id)).filter(Boolean);
+      // Die Vorschläge stehen nur im Schritt „Dein Motiv“, dort ganz oben (nicht schon beim Text)
+      const boxes = ['motif-recs'].map(id => document.getElementById(id)).filter(Boolean);
       if (!boxes.length) return;
       if (!MOTIF_RECS.length) { boxes.forEach(b => { b.innerHTML = ''; }); return; }
       const chosen = MOTIFS.filter(m => m.code && cfg.selectedMotifs[m.id]).map(m => m.code).sort().join(',');
@@ -2217,7 +2238,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
           </span>
         </button>`;
       }).join('')}</div>`;
-      boxes.forEach(b => { b.innerHTML = html(b.id === 'motif-recs-top'); });
+      boxes.forEach(b => { b.innerHTML = html(true); });
     }
     function applyMotifRec(i) {
       const r = MOTIF_RECS[i];
@@ -2371,6 +2392,11 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         const pl = order[i % 4], xy = PLACE_XY[pl], k = Math.floor(i / 4);
         L.items[m.id] = { x: xy[0] + k * 6, y: xy[1] + k * 6, s: 1, r: 0 };
       });
+      // Im Admin festgelegte Position (Fenster „Größe & Position“): Name und erstes Motiv stehen genau dort.
+      // Ohne Motiv bleibt der Name waagrecht in der Mitte, nur die Höhe kommt aus dem Admin.
+      const fp = (sizeFix() || {}).pos;
+      if (fp && chosen.length) { L.name.x = fp.n[0]; L.name.y = fp.n[1]; const f = L.items[chosen[0].id]; f.x = fp.m[0]; f.y = fp.m[1]; }
+      else if (fp) L.name.y = fp.n[1];
       return L;
     }
     function ensureLayout(chosen) {
@@ -3237,7 +3263,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const ser = d => ({ fontNr: d.font ? d.font.nr : 1, thread: d.threadColor ? d.threadColor.name : null, threadTouched: !!d.threadTouched,
         motifs: motifIdList(d.selectedMotifs), layout: d.layout ? JSON.parse(JSON.stringify(d.layout)) : null });
       const per = {}; designList().forEach(e => { per[e.pos.id] = ser(e.d); });
-      return { mode: cfg.mode, capColor: cfg.capColor || null, positions: JSON.parse(JSON.stringify(cfg.positions)), ...ser(liveDesign()), per, setColors: { ...cfg.setColors } };
+      return { mode: cfg.mode, capColor: cfg.capColor || null, size: cfg.size || null, positions: JSON.parse(JSON.stringify(cfg.positions)), ...ser(liveDesign()), per, setColors: { ...cfg.setColors } };
     }
     function restoreDesignFromCart() {
       const uid = new URLSearchParams(location.search).get('edit'); if (!uid) return;
@@ -3252,6 +3278,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (!o || !POSITIONS.length || o['Bestickung'] === 'Ohne Bestickung') return null;
       const many = isMulti(), d = { mode: 'mit', positions: {}, per: {}, setColors: {}, capColor: null };
       if (capOption && o[capOption.name]) d.capColor = o[capOption.name];
+      if (sizeOption && o[sizeOption.name]) d.size = o[sizeOption.name];
       SETP.forEach(x => { const v = o[x.name + ' – ' + x.opt]; if (v) d.setColors[x.slug] = v; });
       POSITIONS.forEach(pos => {
         if (!(pos.label in o)) return;
@@ -3297,6 +3324,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       cfg.editUid = uid || null; qty = Math.max(1, parseInt(quantity) || 1);
       const qd = document.getElementById('qty-display'); if (qd) qd.textContent = qty;
       if (capOption && d.capColor && (capOption.values || []).includes(d.capColor)) selectCap(d.capColor);
+      if (d.size) selectSize(d.size);
       Object.keys(d.setColors || {}).forEach(slug => selectSetColor(slug, d.setColors[slug], true));
       Object.keys(d.positions || {}).forEach(id => {
         if (!POSITIONS.some(p => p.id === id)) return;
@@ -3494,6 +3522,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const setContent = Array.isArray(currentProduct.bundle_items) ? currentProduct.bundle_items.filter(i => i && i.name) : [];
       if (setContent.length) options['Set-Inhalt'] = setContent.map(i => (i.qty > 1 ? i.qty + '× ' : '') + i.name).join(', ');
       if (capOption) options[capOption.name] = cfg.capColor;
+      if (sizeOption && cfg.size) options[sizeOption.name] = cfg.size;
       if (cfg.fixed && cfg.fixed.titel && cfg.mode !== 'ohne') options['Design-Empfehlung'] = cfg.fixed.titel;   // feste Empfehlung von der Startseite
       // Set: gewählte Farbe je Teil (auch ohne Bestickung)
       SETP.forEach(x => { if (cfg.setColors[x.slug]) options[x.name + ' – ' + x.opt] = cfg.setColors[x.slug]; });
