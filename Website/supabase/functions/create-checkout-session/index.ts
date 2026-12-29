@@ -119,6 +119,13 @@ Deno.serve(async (req) => {
       if (/musselintuch|l(ä|ae|a)tzchen/.test(k)) return 'klein'
       return null
     }
+    // Seit Ende 2026 wählt der Kunde je Motiv klein oder groß – die Größe steht hinten im Namen: „A8 Otter (groß)".
+    // Ohne Größenangabe (ältere Warenkörbe) gilt die frühere Regel (Textil bzw. Katalog).
+    function labelSize(label: string): string | null {
+      if (/\((gro(ß|ss)|large)\)\s*$/i.test(label)) return 'gross'
+      if (/\((klein|small)\)\s*$/i.test(label)) return 'klein'
+      return null
+    }
     function catalogMotifPrice(code: string, tier: string | null): number {
       if (!(code in MOTIF_CATALOG_SIZES)) return 0
       return tier ? MOTIF_TIER_PRICES[tier] : MOTIF_PRICES[MOTIF_CATALOG_SIZES[code]]
@@ -155,7 +162,7 @@ Deno.serve(async (req) => {
           if (label in byLabel) { motifPrices.push(byLabel[label]); continue }
           // Motiv-Katalog (js/motif-catalog.js): Label beginnt mit dem Code, z.B. "M7 Feuerdrache"
           const code = label.split(' ')[0]
-          motifPrices.push(catalogMotifPrice(code, multi ? null : motifTier(p.slug)))
+          motifPrices.push(catalogMotifPrice(code, labelSize(label) || (multi ? null : motifTier(p.slug))))
         }
         motifAdd = motifPrices.reduce((s, x) => s + x, 0)
       }
@@ -175,7 +182,7 @@ Deno.serve(async (req) => {
         for (const label of String(list).split(',').map((s) => s.trim()).filter(Boolean)) {
           if (label in ownByLabel) { pr.push(ownByLabel[label]); continue }
           const code = label.split(' ')[0]
-          pr.push(catalogMotifPrice(code, motifTier(multi ? texName(pos.label) : p.slug)))
+          pr.push(catalogMotifPrice(code, labelSize(label) || motifTier(multi ? texName(pos.label) : p.slug)))
         }
         let add = pr.reduce((s, x) => s + x, 0)
         if (pr.length && String(opts[pos.label]) === 'Nur Motiv – ohne Text') add -= Math.max(...pr)

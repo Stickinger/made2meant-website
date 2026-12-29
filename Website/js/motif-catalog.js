@@ -8,6 +8,14 @@
 // supabase/functions/create-checkout-session/index.ts (MOTIF_CATALOG_SIZES).
 const MOTIF_PRICES = { klein: 5.90, gross: 9.90 };
 
+// Jedes Motiv gibt es in KLEIN und GROSS – der Kunde wählt die Größe im Gestalter (klein + 5,90 €, groß + 9,90 €).
+// Echte Stickmaße je Motiv in cm: Code → { klein: [Breite, Höhe], gross: [Breite, Höhe] }.
+// Mit Maß wird das Motiv im Gestalter maßstabsgetreu im Stickbereich gezeigt, und „groß" wird nur dort
+// angeboten, wo es in den Stickbereich passt. Ohne Maß gilt die bisherige ungefähre Darstellung.
+// Beispiel:  A8: { klein: [4, 3.5], gross: [7, 6] },
+const MOTIF_CM = {
+};
+
 const MOTIF_GROUPS = [
   { key: 'A', name: 'Motive' },
 ];

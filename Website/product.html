@@ -1002,7 +1002,11 @@
       }));
       const catalog = (typeof MOTIF_CATALOG !== 'undefined' ? MOTIF_CATALOG : [])
         .filter(m => !ownMotifs.some(o => o.label === m.label))
-        .map(m => ({ id: 'k' + m.code, code: m.code, label: m.label, name: m.name, url: m.url, price: m.price, size: m.size, group: m.group }));
+        // Jedes Katalog-Motiv gibt es in klein („k…") und groß („g…") – der Kunde wählt die Größe
+        .flatMap(m => [
+          { id: 'k' + m.code, code: m.code, plain: m.label, label: m.label + ' (klein)', name: m.name, url: m.url, price: MOTIF_PRICES.klein, size: 'klein', group: m.group },
+          { id: 'g' + m.code, code: m.code, plain: m.label, label: m.label + ' (groß)', name: m.name, url: m.url, price: MOTIF_PRICES.gross, size: 'gross', group: m.group },
+        ]);
       MOTIFS = [...ownMotifs, ...catalog];
       cfg.motifGroup = MOTIFS[0]?.group || null;
 
@@ -1163,12 +1167,34 @@
       return null;
     }
     // Sets: das Textil der Stickstelle zählt; Einzelprodukte: das Produkt
-    function tierOf(pos) { return motifTier(isMulti() && pos ? texName(pos) : (currentProduct && currentProduct.slug)); }
+    // Seit es jedes Motiv in klein und groß gibt, bestimmt nicht mehr das Textil die Größe, sondern der Kunde.
+    // legacyTier = die frühere Regel; nur noch für alte Empfehlungen, Links und Bestellungen ohne Größenangabe.
+    function legacyTier(pos) { return motifTier(isMulti() && pos ? texName(pos) : (currentProduct && currentProduct.slug)); }
+    function tierOf() { return null; }
+    function curPos() { return POSITIONS.find(p => p.id === cfg.cur) || POSITIONS[0] || null; }
+    // Stickmaß des Motivs in cm ([Breite, Höhe]) – null, solange keines hinterlegt ist (js/motif-catalog.js → MOTIF_CM)
+    function motifCm(m) { const c = m && m.code && typeof MOTIF_CM !== 'undefined' && MOTIF_CM[m.code]; const v = c && c[m.size]; return Array.isArray(v) && v[0] > 0 && v[1] > 0 ? v : null; }
+    function frameCm(pos) { const c = pos && pos.cm; return c && c.w > 0 && c.h > 0 ? c : null; }
+    // Passt das Motiv in dieser Größe in den Stickbereich? Ohne Maße: ja.
+    function motifFits(m, pos) { const c = motifCm(m), f = frameCm(pos || curPos()); return !c || !f || (c[0] <= f.w + 0.01 && c[1] <= f.h + 0.01); }
+    // Breite des Motivs in % der Stickbereich-Breite: maßstabsgetreu, wenn Maße da sind – sonst ungefähr wie bisher
+    function motifCqw(m, pos) { const c = motifCm(m), f = frameCm(pos || curPos()); return c && f ? c[0] / f.w * 100 : (m && m.size === 'gross' ? 30 : 21); }
+    // Motiv zu einer Nummer (A8). Ohne Größenangabe (alte Empfehlungen/Links): groß, wo früher das Textil „groß" vorgab.
+    function motifForCode(code, size) {
+      const sz = size || (legacyTier(curPos()) === 'gross' ? 'gross' : 'klein');
+      const hit = MOTIFS.find(k => k.code === code && k.size === sz);
+      return (hit && motifFits(hit)) ? hit : MOTIFS.find(k => k.code === code) || null;
+    }
+    function coordKey(m) { return m.code ? m.code + (m.size === 'gross' ? ' groß' : '') : m.label; }   // Kennung in „Design-Koordinaten" (der Admin liest sie)
+    // Katalog-Motive gibt es nur in klein und groß – der Kunde kann sie nicht frei größer/kleiner ziehen.
+    function noScale(k) { if (k === 'name') return false; const m = motifByKey(k); return !!(m && m.code); }
+    // Mit hinterlegtem Maß wird das Motiv immer in echter Größe gezeigt (Größe 100 %).
+    function trueScale(k) { const m = k !== 'name' && motifByKey(k); return !!(m && motifCm(m) && frameCm(curPos())); }
+    function setMotifSize(s) { cfg.motifSize = s === 'gross' ? 'gross' : 'klein'; renderMotifs(); }
     // Motiv mit dem Preis für dieses Textil (ohne pos: das gerade geöffnete)
     function pm(m, pos) {
       if (!m || !m.code) return m;
-      const t = tierOf(pos || POSITIONS.find(p => p.id === cfg.cur));
-      return t ? Object.assign({}, m, { size: t, price: MOTIF_TIER_PRICES[t] }) : m;
+      return m;   // Größe und Preis stecken jetzt im gewählten Motiv selbst (klein/groß)
     }
 
     // Dasselbe Motiv kann mehrfach gewählt werden: selectedMotifs[id] = Anzahl (true = 1).
@@ -1251,7 +1277,7 @@
         if (e.text.includes('\n')) rows.push({ kind: 'line2', label: 'Zweite Textzeile' + sfx, amount: LINE2_PRICE });
         // Nur Motiv (ohne Text): die Stickerei (9,90 €) enthält das erste Motiv – wir rechnen das teuerste gewählte Motiv an
         const incl = e.only ? e.motifs.reduce((a, m) => (!a || m.price > a.price ? m : a), null) : null;
-        e.motifs.forEach(m => rows.push(m === incl ? { kind: 'motif0', label: 'Motiv ' + m.label + sfx, amount: 0, note: 'in der Stickerei enthalten' } : { kind: 'motif', label: 'Motiv ' + m.label + (m.size === 'gross' && !tierOf(e.pos) ? ' (groß)' : '') + sfx, amount: m.price }));
+        e.motifs.forEach(m => rows.push(m === incl ? { kind: 'motif0', label: 'Motiv ' + m.label + sfx, amount: 0, note: 'in der Stickerei enthalten' } : { kind: 'motif', label: 'Motiv ' + m.label + sfx, amount: m.price }));
       });
       return rows;
     }
@@ -1346,6 +1372,7 @@ ${hasMotifs || POSITIONS.length > 1 ? `<div class="fld__hint">${POSITIONS.length
           <span class="fld__label">Motiv <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--color-muted)">— optional</span></span>
           <div class="fld__hint">Motiv antippen zum Hinzufügen. Noch einmal antippen = noch einmal dazu, mit − wieder weg. ${(() => { const t = tierOf(POSITIONS.find(p => p.id === cfg.cur)); return t ? 'Jedes Motiv + ' + euro(MOTIF_TIER_PRICES[t]) + '.' : 'Klein + ' + euro(MOTIF_PRICES.klein) + ', groß + ' + euro(MOTIF_PRICES.gross) + '.'; })()}</div>
           <input type="text" id="motif-codes" class="motif-codes" style="display:none" aria-hidden="true" tabindex="-1" oninput="setMotifCodes(this.value)">
+          <div class="fixpos" id="motif-size" style="margin:0 0 14px"></div>
           <div class="motiftabs" id="motif-tabs"></div>
           <div class="motifgrid" id="motif-grid"></div>
           <div class="motif-chosen" id="motif-chosen"></div>
@@ -1917,7 +1944,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
     function texUnready() { const e = designList().find(x => !x.ready); return e ? e.pos : null; }
     function saveDesign() { if (!isMulti() || !cfg.cur) return; if (cfg.cur in cfg.positions) ensureLayout(chosenMotifList()); cfg.designs[cfg.cur] = liveDesign(); }
     function buildRecs(base) {
-      const byCode = {}; MOTIFS.forEach(m => { if (m.code) byCode[m.code] = m; });
+      const byCode = {}; MOTIFS.forEach(m => { if (m.code && !byCode[m.code]) byCode[m.code] = motifForCode(m.code); });
       return (base || []).map(r => {
         const codes = (Array.isArray(r.codes) ? r.codes : String(r.codes || '').split(/[^A-Za-z0-9]+/))
           .map(c => String(c).toUpperCase().trim()).filter(c => byCode[c]);
@@ -2260,6 +2287,14 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       if (!tabs || !grid) return;
       renderMotifChips();
       renderMotifRecs();
+      // Größenwahl: klein oder groß – „groß" nur, wenn mindestens ein Motiv so in den Stickbereich passt
+      const anyBig = MOTIFS.some(m => m.code && m.size === 'gross' && motifFits(m));
+      if (!anyBig) cfg.motifSize = 'klein';
+      const msz = cfg.motifSize === 'gross' ? 'gross' : 'klein';
+      const vis = m => !m.code || (m.size === msz && motifFits(m));
+      const szBox = document.getElementById('motif-size');
+      if (szBox) szBox.innerHTML = !MOTIFS.some(m => m.code) ? '' : [['klein', 'Klein'], ['gross', 'Groß']].filter(x => x[0] === 'klein' || anyBig).map(([k, t]) =>
+        `<button type="button" class="${k === msz ? 'cur' : ''}" aria-pressed="${k === msz}" onclick="setMotifSize('${k}')">${t} · + ${euro(MOTIF_PRICES[k])}</button>`).join('');
       const recCodes = new Set(MOTIF_RECS.flatMap(r => r.codes));
       const groups = motifGroups();
       // „Alle Motive" = die ganze Palette auf einen Blick
@@ -2278,7 +2313,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         </button>`;
       // Je Gruppe das Foto unserer echten Stick-Palette – jedes Motiv darauf ist anklickbar
       const palette = (g, withTitle) => {
-        const P = PAL[g.key], ms = MOTIFS.filter(m => m.group === g.key);
+        const P = PAL[g.key], ms = MOTIFS.filter(m => m.group === g.key && vis(m));
         const hot = P ? ms.filter(m => P.boxes[m.code]) : [], rest = ms.filter(m => !hot.includes(m));
         return (withTitle ? `<h4 class="mpal__title">${escH(g.name)}</h4>` : '')
           + (hot.length ? `<div class="mpal" style="aspect-ratio:${P.ratio}"><img src="${P.img}" alt="Unsere gestickte Motiv-Palette: ${escH(g.name)}" loading="lazy">
@@ -2297,7 +2332,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
     // Eingegebene Motiv-Nummern („T2, g1 d7") → Auswahl; unbekannte Nummern merken
     function setMotifCodes(value) {
       const tokens = String(value || '').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
-      const byCode = {}; MOTIFS.forEach(m => { if (m.code) byCode[m.code] = m; });
+      const byCode = {}; MOTIFS.forEach(m => { if (m.code && !byCode[m.code]) byCode[m.code] = motifForCode(m.code); });
       MOTIFS.forEach(m => { if (m.code) delete cfg.selectedMotifs[m.id]; });
       cfg.unknownMotifCodes = [];
       tokens.forEach(t => { if (byCode[t]) cfg.selectedMotifs[byCode[t].id] = Math.min(MOTIF_MAX, motifCount(cfg.selectedMotifs, byCode[t].id) + 1); else cfg.unknownMotifCodes.push(t); });
@@ -2363,7 +2398,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
     const FONT_PREVIEW = {
       1: { family: "'Caveat', cursive", weight: 700, skew: 0 },                                             // Schreibschrift
       2: { family: "'M2M Kinderschrift', 'Comic Sans MS', 'Chalkboard SE', 'Nunito', sans-serif", weight: 400, skew: 0 },   // Kinderschrift
-      3: { family: "Georgia, 'Times New Roman', Times, serif", weight: 700, skew: 0 },                      // Klassisch
+      3: { family: "Georgia, 'Times New Roman', Times, serif", weight: 400, skew: 0 },                      // Klassisch
     };
     // Freigestellte Motiv-Bilder (ohne Stoffhintergrund) – Ordner kann später durch bessere Dateien ersetzt werden
     function motifCutout(m) { return m.code ? `/assets/motive-frei/${m.code.toLowerCase()}.webp?v=3` : m.url; }
@@ -2447,18 +2482,47 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const p = POSITIONS.find(x => x.id === cfg.cur) || POSITIONS[0];
       return (p && p.fix) || null;
     }
-    // Langer Name: so weit verkleinern, dass er in den Stickbereich passt
+    // Langer Name oder Motiv daneben: Der Name weicht dem Motiv aus, wird dann schmäler gestaucht
+    // (bis NAME_SQUEEZE_MIN) und erst danach kleiner. Name und Motiv können sich so nicht überschneiden.
     const NAME_SQUEEZE_MIN = 0.8;   // schmäler als 80 % sieht die Schrift nicht mehr gut aus – ab da wird sie kleiner
-    function dzFitName(fx) {
-      const hoop = document.getElementById('dz-hoop'), el = hoop && hoop.querySelector('.dz__el[data-k="name"]'); if (!el || !designName()) return;
-      const W = hoop.clientWidth, w = el.firstElementChild.offsetWidth; if (!W || !w) return;
-      const max = W * 0.94, n = cfg.layout.name;
-      // Zu langer Name: erst schmäler stauchen (bis NAME_SQUEEZE_MIN), erst danach die Schrift kleiner machen.
-      const w0 = w / (n.s || 1) * fx.name;            // Breite in der festgelegten Größe, ungestaucht
-      const need = max / w0;
-      const c = need >= 1 ? 1 : Math.max(NAME_SQUEEZE_MIN, need), s = need >= NAME_SQUEEZE_MIN ? fx.name : fx.name * need / NAME_SQUEEZE_MIN;
-      const c2 = c < 1 ? +c.toFixed(3) : undefined, s2 = +s.toFixed(3);
-      if (n.c !== c2 || n.s !== s2) { if (c2) n.c = c2; else delete n.c; n.s = s2; dzApply('name'); }
+    const NAME_SHRINK_MIN = 0.5;    // kleiner als die halbe Größe wird die Schrift nicht – dann lässt sich das Motiv nicht näher schieben
+    function dzFit() {
+      const clashEl = document.getElementById('dz-clash'), done = bad => { if (clashEl) clashEl.hidden = !bad; return !bad; };
+      const hoop = document.getElementById('dz-hoop'), el = hoop && hoop.querySelector('.dz__el[data-k="name"]');
+      if (!el || !designName() || cfg.fixed || !cfg.layout) return done(false);
+      const inner = el.firstElementChild, W = hoop.offsetWidth, Hh = hoop.offsetHeight; if (!W || !inner.offsetWidth) return done(false);
+      const fx = sizeFix(), n = cfg.layout.name;
+      if (!fx && !(n.b > 0)) n.b = n.s || 1;                 // gewünschte Größe des Kunden merken
+      const base = fx ? fx.name : n.b, cs = getComputedStyle(inner);
+      const padX = parseFloat(cs.paddingLeft) || 0, padY = parseFloat(cs.paddingTop) || 0;
+      const w0 = (inner.offsetWidth - 2 * padX) / (n.s || 1) * base, h0 = (inner.offsetHeight - 2 * padY) / (n.s || 1) * base;   // Größe ungestaucht
+      // Motive ohne Drehung des Stickbereichs messen
+      const tf = hoop.style.transform; if (tf) hoop.style.transform = '';
+      const HB = hoop.getBoundingClientRect(), q = W / (HB.width || W);
+      const ms = [...hoop.querySelectorAll('.dz__el')].filter(e => e.dataset.k !== 'name' && e.firstElementChild).map(e => {
+        const R = e.firstElementChild.getBoundingClientRect(), ix = R.width * 0.06, iy = R.height * 0.06;   // durchsichtiger Rand der Motivbilder
+        return { l: (R.left - HB.left + ix) * q, r: (R.right - HB.left - ix) * q, t: (R.top - HB.top + iy) * q, b: (R.bottom - HB.top - iy) * q };
+      }).filter(m => m.r > m.l && m.b > m.t);
+      if (tf) hoop.style.transform = tf;
+      const cx0 = n.x / 100 * W, cy = n.y / 100 * Hh, gap = W * 0.015, rad = (n.r || 0) * Math.PI / 180, co = Math.abs(Math.cos(rad)), si = Math.abs(Math.sin(rad));
+      const box = (c, k) => { const w = w0 * c * k, h = h0 * k; return [(w * co + h * si) / 2, (w * si + h * co) / 2]; };
+      const [hwB, hhB] = box(1, 1);
+      // Motiv neben dem Namen → begrenzt die Breite. Motiv über/unter dem Namen → kann nur verschoben werden.
+      const side = ms.filter(m => { const ov = Math.min(cy + hhB, m.b) - Math.max(cy - hhB, m.t); if (ov <= Math.min(hhB * 2, m.b - m.t) * 0.12) return false;
+        const mx = (m.l + m.r) / 2, my = (m.t + m.b) / 2; return !((my < cy - hhB || my > cy + hhB) && mx > cx0 - hwB && mx < cx0 + hwB); });
+      let lo = fx ? W * 0.03 : -1e9, hi = fx ? W * 0.97 : 1e9;
+      side.forEach(m => { if ((m.l + m.r) / 2 >= cx0) hi = Math.min(hi, m.l - gap); else lo = Math.max(lo, m.r + gap); });
+      const span = hi - lo; let c = 1, k = 1;
+      if (2 * box(1, 1)[0] > span) { while (c > NAME_SQUEEZE_MIN + 1e-6 && 2 * box(c, 1)[0] > span) c -= 0.01; c = Math.max(NAME_SQUEEZE_MIN, c);
+        while (k > NAME_SHRINK_MIN + 1e-6 && 2 * box(c, k)[0] > span) k -= 0.01; k = Math.max(NAME_SHRINK_MIN, k); }
+      const [hw, hh] = box(c, k), fits = 2 * hw <= span + 0.5;
+      const cx = fits ? Math.min(hi - hw, Math.max(lo + hw, cx0)) : (lo > -1e8 && hi < 1e8 ? (lo + hi) / 2 : cx0);
+      const c2 = c < 0.995 ? +c.toFixed(3) : undefined, s2 = +(base * k).toFixed(3), x2 = +(cx / W * 100).toFixed(1);
+      if (n.c !== c2 || n.s !== s2 || Math.abs(n.x - x2) > 0.05) { if (c2) n.c = c2; else delete n.c; n.s = s2; n.x = x2; dzApply('name'); }
+      // Bleibt trotzdem eine Überschneidung (z. B. Motiv genau über dem Namen)?
+      const tol = Math.max(2, hh * 0.24);
+      const clash = !fits || ms.some(m => Math.min(cx + hw, m.r) - Math.max(cx - hw, m.l) > 1 && Math.min(cy + hh, m.b) - Math.max(cy - hh, m.t) > tol);
+      return done(clash);
     }
     function dzState(k) { return k === 'name' ? cfg.layout.name : cfg.layout.items[k]; }
     function dzStyle(st) { return `left:${st.x}%;top:${st.y}%;transform:translate(-50%,-50%) rotate(${st.r}deg)`; }
@@ -2472,7 +2536,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         return `<span style="font-family:${fp.family};font-weight:${fp.weight};font-size:${(14 * st.s).toFixed(2)}cqw;color:${col};text-align:center;line-height:1.08;transform:skewX(${fp.skew}deg);${st.c ? 'scale:' + st.c + ' 1;' : ''}${designName() ? 'padding:.14em .36em;margin:-.14em -.36em;filter:url(#m2m-stitch)' : 'text-shadow:0 1px 0 rgba(255,255,255,.25)'}">${designName() ? escH(designName()).replace(/\n/g, '<br>') : '<i style="opacity:.6;font-style:normal;font-size:.62em;font-family:var(--font-main);font-weight:700">Hier tippen &amp; schreiben</i>'}</span>`;
       }
       const m = motifByKey(k); if (!m) return '';
-      const w = (m.size === 'gross' ? 30 : 21) * st.s;
+      const w = motifCqw(m) * st.s;
       return `<img src="${escH(motifCutout(m))}" ${m.code ? '' : 'class="blend"'} style="width:${w.toFixed(2)}cqw${st.f ? ';transform:scaleX(-1)' : ''}" alt="${escH(m.label)}" draggable="false">`;
     }
 
@@ -2496,6 +2560,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       ensureLayout(chosen);
       const fx = sizeFix();
       if (fx) { cfg.layout.name.s = fx.name; delete cfg.layout.name.c; Object.values(cfg.layout.items).forEach(it => { it.s = fx.motif; }); }
+      Object.keys(cfg.layout.items).forEach(k => { if (trueScale(k)) cfg.layout.items[k].s = 1; });
       // Feste Empfehlung mit eigener Anordnung: längere Namen als im Muster kleiner setzen, damit nichts in die Motive läuft
       if (cfg.fixed && cfg.layout.custom) {
         if (cfg.fixed.baseS == null) cfg.fixed.baseS = cfg.layout.name.s;
@@ -2518,7 +2583,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
           <div class="dz__hoop" id="dz-hoop">
             <span class="dz__hooplbl">Stickbereich</span>${hoopDims()}
             <i class="dz__guide dz__guide--v" id="dz-gv"></i><i class="dz__guide dz__guide--h" id="dz-gh"></i>
-            ${keys.map(k => { const st = dzState(k); return `<div class="dz__el ${k === dzSel ? 'sel' : ''}" data-k="${escH(k)}" tabindex="0" role="button" aria-label="${k === 'name' ? 'Name' : 'Motiv'} verschieben" style="${dzStyle(st)}">${dzInner(k, st)}${fx ? '' : '<i class="dz__h dz__h--s" data-h="s"></i>'}<i class="dz__h dz__h--r" data-h="r"></i></div>`; }).join('')}
+            ${keys.map(k => { const st = dzState(k); return `<div class="dz__el ${k === dzSel ? 'sel' : ''}" data-k="${escH(k)}" tabindex="0" role="button" aria-label="${k === 'name' ? 'Name' : 'Motiv'} verschieben" style="${dzStyle(st)}">${dzInner(k, st)}${fx || noScale(k) ? '' : '<i class="dz__h dz__h--s" data-h="s"></i>'}<i class="dz__h dz__h--r" data-h="r"></i></div>`; }).join('')}
           </div>
         </div>
         <div class="dz__tools">
@@ -2534,13 +2599,15 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         ${(() => { const ex = exampleList(); return ex.length ? `<div class="dz__examples">
           <div class="dz__exthumbs">${ex.map((e, i) => `<button type="button" onclick="openExampleAt(${i})" aria-label="Beispielfoto vergrößern"><img src="${escH(e.img)}" alt="${escH(e.alt)}" loading="lazy"></button>`).join('')}</div>
           <p><b>Beispielfotos</b> – so sieht es gestickt aus.</p></div>` : ''; })()}
+        <div class="dz__warn" id="dz-clash" hidden>Motiv und Schrift überschneiden sich – bitte etwas auseinander schieben.</div>
         <div class="dz__warn" id="dz-warn" hidden>Ein Teil ragt über den Stickbereich – bitte etwas nach innen schieben${fx ? '' : ' oder verkleinern'}.</div>
         ${rec && rec.img ? `<div class="mplace__ex"><img class="mplace__photo" src="${escH(rec.img)}" alt="Beispiel von unseren Musterstücken" loading="lazy"><span>So sticken wir es bei unseren Musterstücken – <b>${escH((MOTIF_PLACES.find(p => p.key === rec.place) || {}).label || '')}</b>. Unsere Empfehlung ist schon voreingestellt.</span></div>` : ''}
         <div class="dz__note">Vorschau: Schrift und Größen sind angenähert. Wir sticken mit deiner gewählten Maschinenschrift und halten uns an deine Anordnung; wenn etwas technisch nicht passt, melden wir uns vorher.</div>`;
       dzBind(); applyTextile();
       if (builderOpen) renderTexTabs();
       dzPlaceExamples(); if (_texLayout) _texLayout();
-      if (fx) { dzFitName(fx); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { const f2 = sizeFix(); if (f2 && cfg.layout && cfg.layout.name.s >= f2.name) dzFitName(f2); }); }
+      dzFit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(dzFit);
+      document.querySelectorAll('#dz-hoop .dz__el img').forEach(i => { if (!i.complete) i.addEventListener('load', dzFit, { once: true }); });
       dzUpdateWhich(); requestAnimationFrame(dzCheckBounds);
     }
 
@@ -2971,7 +3038,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       el.style.cssText = dzStyle(st);
       const inner = el.firstElementChild;
       if (k === 'name') { inner.style.fontSize = (14 * st.s).toFixed(2) + 'cqw'; inner.style.scale = st.c ? st.c + ' 1' : ''; }
-      else { const m = motifByKey(k); inner.style.width = ((m && m.size === 'gross' ? 30 : 21) * st.s).toFixed(2) + 'cqw'; inner.style.transform = st.f ? 'scaleX(-1)' : ''; }
+      else { const m = motifByKey(k); inner.style.width = (motifCqw(m) * st.s).toFixed(2) + 'cqw'; inner.style.transform = st.f ? 'scaleX(-1)' : ''; }
     }
     // Text in der Vorschau angetippt → direkt ins Textfeld (am Handy öffnet sich die Tastatur)
     function dzTextTap() {
@@ -2994,6 +3061,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
     }
     function dzNudge(what, v) {
       const st = dzState(dzSel); if (!st || cfg.fixed) return;
+      if (what === 's' && noScale(dzSel)) { if (typeof showToast === 'function') showToast('Motive gibt es in Klein und Groß – die Größe wählst du bei der Motiv-Auswahl.'); return; }
       if (what === 'd') {            // Mülleimer: Motiv abwählen bzw. Text leeren
         if (dzSel === 'name') {
           POSITIONS.forEach(p => { const c = cfg.positions[p.id]; if (!c || !curIds().includes(p.id)) return;
@@ -3005,8 +3073,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       }
       if (what === 'f') { if (dzSel === 'name') return; st.f = !st.f; dzApply(dzSel); dzChanged(); return; }
       if (what === 's' && sizeFix()) return;
-      if (what === 's') st.s = Math.min(2, Math.max(0.5, +(st.s + v).toFixed(2)));
-      dzApply(dzSel); dzChanged();
+      if (what === 's') { const b0 = dzSel === 'name' && cfg.layout.name.b > 0 ? cfg.layout.name.b : st.s; st.s = Math.min(2, Math.max(0.5, +(b0 + v).toFixed(2))); if (dzSel === 'name') cfg.layout.name.b = st.s; }
+      dzApply(dzSel); dzFit(); dzChanged();
     }
     // Maße des Stickbereichs ohne seine Drehung (die Mitte bleibt beim Drehen gleich); rot = Drehung in Bogenmaß
     function hoopFlat(hoop) {
@@ -3041,15 +3109,16 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         // Mitte des Elements am Bildschirm (bei gedrehter Stickstelle um die Mitte des Stickbereichs mitgedreht)
         const ox = (st.x / 100 - 0.5) * H.width, oy = (st.y / 100 - 0.5) * H.height, hc = Math.cos(H.rot), hs = Math.sin(H.rot);
         const cx = H.left + H.width / 2 + ox * hc - oy * hs, cy = H.top + H.height / 2 + ox * hs + oy * hc;
-        drag = { k, mode: (e.target.dataset.h === 's' && sizeFix()) ? 'm' : (e.target.dataset.h || 'm'), sx: e.clientX, sy: e.clientY, x0: st.x, y0: st.y, s0: st.s, r0: st.r, cx, cy,
-                 d0: Math.hypot(e.clientX - cx, e.clientY - cy) || 1, a0: Math.atan2(e.clientY - cy, e.clientX - cx), H };
+        drag = { k, mode: (e.target.dataset.h === 's' && (sizeFix() || noScale(k))) ? 'm' : (e.target.dataset.h || 'm'), sx: e.clientX, sy: e.clientY, x0: st.x, y0: st.y, s0: st.s, r0: st.r, cx, cy,
+                 d0: Math.hypot(e.clientX - cx, e.clientY - cy) || 1, a0: Math.atan2(e.clientY - cy, e.clientX - cx), H,
+                 clash0: !dzFit() };   // lag schon vorher übereinander → frei bewegen lassen, damit man es auseinander ziehen kann
         hoop.setPointerCapture(e.pointerId);
       });
       hoop.addEventListener('pointermove', e => {
         if (!drag) return;
         if (!drag.moved && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 6) return;   // noch ein Tippen, kein Ziehen
         drag.moved = true;
-        const st = dzState(drag.k), H = drag.H;
+        const st = dzState(drag.k), H = drag.H, px = st.x, py = st.y, ps = st.s, pr = st.r;
         if (drag.mode === 'm') {
           const mx = e.clientX - drag.sx, my = e.clientY - drag.sy, hc = Math.cos(H.rot), hs = Math.sin(H.rot);   // Zug in die Richtung des (gedrehten) Stickbereichs umrechnen
           let x = drag.x0 + (mx * hc + my * hs) / H.width * 100, y = drag.y0 + (-mx * hs + my * hc) / H.height * 100;
@@ -3067,7 +3136,10 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
           const near = Math.round(r / 15) * 15; if (Math.abs(r - near) < 4) r = near;
           st.r = Math.round(r);
         }
-        dzApply(drag.k); dzCheckBounds();
+        if (drag.mode === 's' && drag.k === 'name') cfg.layout.name.b = st.s;
+        dzApply(drag.k);
+        if (!dzFit() && !drag.clash0) { st.x = px; st.y = py; st.s = ps; st.r = pr; if (drag.k === 'name') cfg.layout.name.b = ps; dzApply(drag.k); dzFit(); }   // würde sich überschneiden → Schritt nicht annehmen
+        dzCheckBounds();
       });
       const end = () => { if (!drag) return; const moved = drag.moved, k = drag.k, mode = drag.mode; drag = null; gv.classList.remove('on'); gh.classList.remove('on');
         if (moved) dzChanged(); else if (k === 'name' && mode === 'm') dzTextTap(); };
@@ -3077,8 +3149,11 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         const st = dzState(el.dataset.k); dzSelect(el.dataset.k);
         const step = e.shiftKey ? 5 : 1, map = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
         if (!map) return; e.preventDefault();
+        const was = !dzFit(), px = st.x, py = st.y;
         st.x = Math.min(100, Math.max(0, st.x + map[0])); st.y = Math.min(100, Math.max(0, st.y + map[1]));
-        dzApply(el.dataset.k); dzChanged();
+        dzApply(el.dataset.k);
+        if (!dzFit() && !was) { st.x = px; st.y = py; dzApply(el.dataset.k); dzFit(); }
+        dzChanged();
       });
     }
 
@@ -3093,7 +3168,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const parts = noName ? ['ohne Text'] : [`Name ${pct(n.s)}${n.c ? ', in der Breite gestaucht auf ' + pct(n.c) : ''}${n.r ? ', ' + n.r + '° gedreht' : ''}`];
       const coords = noName ? [] : [`Name ${n.x}/${n.y} ${pct(n.s)} ${n.r}°${n.c ? ' gestaucht ' + pct(n.c) : ''}`];
       e.motifs.forEach(m => { const a = L.items[m.id]; if (!a) return;
-        const lbl = m.code || m.label;
+        const lbl = coordKey(m);
         parts.push(`${lbl} ${noName ? 'bei ' + Math.round(a.x) + '/' + Math.round(a.y) : rel(a)}, ${pct(a.s)}${a.r ? ', ' + a.r + '° gedreht' : ''}${a.f ? ', gespiegelt' : ''}`);
         coords.push(`${lbl} ${a.x}/${a.y} ${pct(a.s)} ${a.r}°${a.f ? ' gespiegelt' : ''}`); });
       const cm = dzCm[e.pos.id], sizes = cm ? [...(noName || !cm.name ? [] : ['Name ' + cm.name]), ...e.motifs.filter(m => cm[m.id]).map(m => (m.code || m.label) + ' ' + cm[m.id])] : [];
@@ -3292,7 +3367,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         const raw = String(o[pos.label] || ''), lines = raw === NO_TEXT_LABEL ? [] : raw.split(' | ').map(x => x.replace(/^Zeile \d+: /, ''));
         d.positions[pos.id] = { l1: lines[0] || '', l2: lines[1] || '', place: o[pos.label + ' – Stelle'] || '' };
         const labels = String(o[pre + 'Motive'] || '').split(', ').map(x => x.trim()).filter(Boolean);
-        const motifs = labels.map(l => MOTIFS.find(m => m.label === l) || MOTIFS.find(m => l.startsWith(m.label))).filter(Boolean);
+        const motifs = labels.map(l => MOTIFS.find(m => m.label === l) || MOTIFS.find(m => l.startsWith(m.label)) || (x => x && motifForCode(x.code))(MOTIFS.find(m => m.plain && m.plain === l))).filter(Boolean);   // letzter Fall: alte Bestellung ohne Größenangabe
         // Anordnung: „Name 50/40 100 % 0° | T13 30/60 80 % 0° gespiegelt (x/y in % …)"
         let layout = null;
         const co = String(o[pre + 'Design-Koordinaten'] || '').replace(/\s*\(x\/y.*$/, '');
@@ -3303,7 +3378,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
             const m = part.match(/^(.*) (-?[\d.]+)\/(-?[\d.]+) (\d+) % (-?[\d.]+)°( gespiegelt)?(?: gestaucht (\d+) %)?$/); if (!m) { ok = false; return; }
             const st = { x: +m[2], y: +m[3], s: +m[4] / 100, r: +m[5] }; if (m[7]) st.c = +m[7] / 100;
             if (m[1] === 'Name') { L.name = st; return; }
-            const mo = motifs.find(k => (k.code || k.label) === m[1]); if (!mo) { ok = false; return; }
+            const mo = motifs.find(k => coordKey(k) === m[1]) || motifs.find(k => (k.code || k.label) === m[1]); if (!mo) { ok = false; return; }
             const nth = seen[mo.id] = (seen[mo.id] || 0) + 1;   // dasselbe Motiv mehrfach: 2. Kopie = „<id>#2"
             L.items[nth === 1 ? mo.id : mo.id + '#' + nth] = Object.assign(st, { f: !!m[6] });
           });
@@ -3383,12 +3458,12 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       const fi = FONTS.findIndex(f => f.nr === fontNr); if (fi >= 0) selectFont(fi);
       if (garn && THREAD_COLORS.some(t => t.name === garn)) selectThread(garn);
       cfg.selectedMotifs = {};
-      codes.forEach(c => { const m = MOTIFS.find(k => k.code === c); if (m) cfg.selectedMotifs[m.id] = Math.min(MOTIF_MAX, motifCount(cfg.selectedMotifs, m.id) + 1); });
+      codes.forEach(c => { const m = motifForCode(c); if (m) cfg.selectedMotifs[m.id] = Math.min(MOTIF_MAX, motifCount(cfg.selectedMotifs, m.id) + 1); });
       syncMotifInput(); renderMotifs(); updatePrice();
       // Gespeicherte Anordnung (Motive nach Code) übernehmen
       if (rec && rec.layout && rec.layout.name) {
         const items = {};
-        Object.keys(rec.layout.items || {}).forEach(c => { const cp = String(c).split('#'), nth = parseInt(cp[1]) || 1; const m = MOTIFS.find(k => k.code === (typeof motifCode === 'function' ? motifCode(cp[0]) : cp[0])); if (m && motifCount(cfg.selectedMotifs, m.id) >= nth) items[nth === 1 ? m.id : m.id + '#' + nth] = { ...rec.layout.items[c] }; });
+        Object.keys(rec.layout.items || {}).forEach(c => { const cp = String(c).split('#'), nth = parseInt(cp[1]) || 1; const m = motifForCode(typeof motifCode === 'function' ? motifCode(cp[0]) : cp[0]); if (m && motifCount(cfg.selectedMotifs, m.id) >= nth) items[nth === 1 ? m.id : m.id + '#' + nth] = { ...rec.layout.items[c] }; });
         cfg.layout = { name: { ...rec.layout.name }, items, custom: true };
       }
       if (design) {
@@ -3500,7 +3575,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         if (!cfg.layout) ensureLayout(chosen);
         const L = cfg.layout, els = [];
         chosen.forEach(m => { const st = L.items[m.id]; if (!st) return;
-          els.push({ k: 'm', src: motifCutout(m), blend: !m.code, w: +((m.size === 'gross' ? 30 : 21) * st.s).toFixed(2), f: !!st.f, x: st.x, y: st.y, r: st.r || 0 }); });
+          els.push({ k: 'm', src: motifCutout(m), blend: !m.code, w: +(motifCqw(m) * st.s).toFixed(2), f: !!st.f, x: st.x, y: st.y, r: st.r || 0 }); });
         if (name) { const fp = FONT_PREVIEW[cfg.font && cfg.font.nr] || FONT_PREVIEW[1], st = L.name;
           els.push({ k: 't', text: name, fn: (cfg.font && cfg.font.nr) || 1, ff: fp.family, fw: fp.weight, sk: fp.skew, col: cfg.threadColor ? cfg.threadColor.hex : '#1A1A1A', fs: +(14 * st.s).toFixed(2), c: st.c || 1, x: st.x, y: st.y, r: st.r || 0 }); }
         if (!els.length) return null;
@@ -3529,6 +3604,9 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         const sp = document.querySelector('.sizepick'); if (sp) sp.scrollIntoView({ block: 'center', behavior: 'smooth' });
         return;
       }
+      // Motiv und Schrift dürfen sich nicht überschneiden
+      const clashEl = document.getElementById('dz-clash');
+      if (clashEl && !clashEl.hidden && !cfg.fixed) { showToast('Motiv und Schrift überschneiden sich – bitte etwas auseinander schieben.'); return; }
       const options = {};
       // Geschenk-Set: Inhalt mitschicken, damit er in Bestellung & Bestell-Mail steht
       const setContent = Array.isArray(currentProduct.bundle_items) ? currentProduct.bundle_items.filter(i => i && i.name) : [];

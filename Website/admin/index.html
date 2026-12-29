@@ -4172,7 +4172,7 @@ async function updateOrderStatus(id, status) {
 // die Vorschau wird daraus neu gezeichnet – wie im Gestalter des Shops (angenähert).
 const ORD_THREADS = { 'Schwarz': '#1A1A1A', 'Creme': '#ECE1CC', 'Caramel': '#B06A2C', 'Braun': '#4A2C1A', 'Orange': '#E8742A', 'Bronze': '#C2922F', 'Rosé': '#DD8EA0',
   'Dunkelgrün': '#2F5234', 'Dunkelblau': '#1C2B4A', 'Babyblau': '#86B9DD', 'Bordeauxrot': '#7B1C2E', 'Hellrosa': '#F1C2CF', 'Grau': '#A7A8AC', 'Pastelllila': '#B9A7D6', 'Waldgrün': '#456E3A' };
-const ORD_FONTS = { 1: ["'Caveat', cursive", 700], 2: ["'M2M Kinderschrift', 'Comic Sans MS', sans-serif", 400], 3: ["Georgia, 'Times New Roman', serif", 700] };
+const ORD_FONTS = { 1: ["'Caveat', cursive", 700], 2: ["'M2M Kinderschrift', 'Comic Sans MS', sans-serif", 400], 3: ["Georgia, 'Times New Roman', serif", 400] };
 const ORD_SUFFIX = ['Garnfarbe', 'Schriftart', 'Motive', 'Design-Anordnung', 'Design-Koordinaten'];
 let ordDesigns = [];   // für die große Ansicht
 function ordNorm(t) { return String(t || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]/g, ''); }
@@ -4235,7 +4235,7 @@ function ordPreview(g, ctx, W) {
     }
     if (e.k === 'Name') return lines.length ? `<div style="${st};white-space:nowrap;text-align:center;line-height:1.08;font-family:${font[0]};font-weight:${font[1]};font-size:${(14 * e.s).toFixed(2)}cqw;color:${thread}">${lines.map(esc).join('<br>')}</div>` : '';
     const code = (/^[A-Za-z]\d+/.exec(e.k) || [''])[0].toLowerCase();
-    return code ? `<img src="/assets/motive-frei/${code}.webp?v=3" alt="${esc(e.k)}" style="${st}${e.f ? ' scaleX(-1)' : ''};width:${(21 * e.s).toFixed(2)}cqw;max-width:none">`
+    return code ? `<img src="/assets/motive-frei/${code}.webp?v=3" alt="${esc(e.k)}" style="${st}${e.f ? ' scaleX(-1)' : ''};width:${((/ groß$/.test(e.k) ? 30 : 21) * e.s).toFixed(2)}cqw;max-width:none">`
       : `<div style="${st};font:700 3.4cqw var(--font-main);border:1px dashed #999;padding:1cqw 2cqw;border-radius:1cqw;background:rgba(255,255,255,.7)">${esc(e.k)}</div>`;
   }).join('');
   if (a) {   // echtes Foto der Stickstelle, auf den Stickbereich herangezoomt

@@ -1114,5 +1114,29 @@
  [
   "showToast('Bitte zuerst eine Größe wählen')",
   "showToast('Please choose a size first')"
+ ],
+ [
+  "label: m.label + ' (klein)'",
+  "label: m.label + ' (small)'"
+ ],
+ [
+  "label: m.label + ' (groß)', name",
+  "label: m.label + ' (large)', name"
+ ],
+ [
+  "[['klein', 'Klein'], ['gross', 'Groß']]",
+  "[['klein', 'Small'], ['gross', 'Large']]"
+ ],
+ [
+  "showToast('Motive gibt es in Klein und Groß – die Größe wählst du bei der Motiv-Auswahl.')",
+  "showToast('Motifs come in small and large – choose the size in the motif selection.')"
+ ],
+ [
+  ">Motiv und Schrift überschneiden sich – bitte etwas auseinander schieben.</div>",
+  ">The motif and the text overlap – please move them apart a little.</div>"
+ ],
+ [
+  "showToast('Motiv und Schrift überschneiden sich – bitte etwas auseinander schieben.')",
+  "showToast('The motif and the text overlap – please move them apart a little.')"
  ]
 ]
