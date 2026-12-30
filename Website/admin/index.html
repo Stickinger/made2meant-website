@@ -1653,7 +1653,7 @@
 <script src="/js/supabase.js"></script>
 <script src="/js/auth.js"></script>
 <script src="/js/catalog.js"></script>
-<script src="/js/motif-catalog.js?v=3"></script>
+<script src="/js/motif-catalog.js?v=4"></script>
 <script src="/js/stitch-font.js?v=1"></script>
 <script src="/js/faq.js"></script>
 <script src="/js/track.js"></script><!-- nur für die Knopf-Namen, zählt im Admin nicht -->
@@ -2531,7 +2531,7 @@ function openSizeEditor(i) {
     <div style="font-size:0.85rem;color:var(--color-muted)">Stell mit den zwei Reglern ein, wie groß Schrift und Motiv gestickt werden. <b>Zieh den Namen und das Motiv im Bild an die Stelle, an der sie im Shop stehen sollen.</b> Der Kunde kann beides dann nur noch verschieben und drehen – nicht mehr größer oder kleiner machen.${a ? '' : ' Für diese Stickstelle gibt es noch kein leeres Foto mit Rahmen – du siehst deshalb nur den Stickbereich.'}</div>
     ${stage}
     <label style="display:flex;align-items:center;gap:10px;font-size:0.88rem;margin:0"><span style="width:110px">Schriftgröße</span><input type="range" min="30" max="200" step="1" id="size-n" style="flex:1" oninput="sizeEdit.name = this.value / 100; drawSizeEditor()"><b id="size-n-v" style="width:52px;text-align:right"></b></label>
-    <label style="display:flex;align-items:center;gap:10px;font-size:0.88rem;margin:0"><span style="width:110px">Motivgröße</span><input type="range" min="30" max="200" step="1" id="size-m" style="flex:1" oninput="sizeEdit.motif = this.value / 100; drawSizeEditor()"><b id="size-m-v" style="width:52px;text-align:right"></b></label>
+    <label style="display:none"><span style="width:110px">Motivgröße</span><input type="range" min="30" max="200" step="1" id="size-m" style="flex:1" oninput="sizeEdit.motif = this.value / 100; drawSizeEditor()"><b id="size-m-v" style="width:52px;text-align:right"></b></label>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:0.82rem;color:var(--color-muted)">
       <span>Zum Ausprobieren:</span>
       <input type="text" value="Emma" maxlength="20" style="width:130px;font-size:0.82rem" oninput="sizeEdit.text = this.value; drawSizeEditor()" aria-label="Beispielname">
@@ -2539,7 +2539,7 @@ function openSizeEditor(i) {
       <label style="display:flex;align-items:center;gap:5px;margin:0;font-weight:400"><input type="checkbox" style="width:auto" onchange="sizeEdit.big = this.checked; drawSizeEditor()"> großes Motiv zeigen</label>
       <button type="button" class="btn-sm btn-sm--outline" style="font-size:0.76rem;padding:3px 10px" onclick="sizeEdit.n = [40, 50]; sizeEdit.m = [80, 50]; drawSizeEditor()">Position zurücksetzen</button>
     </div>
-    <div style="font-size:0.78rem;color:var(--color-muted)">Sehr lange Namen werden im Shop von selbst kleiner, damit sie in den Stickbereich passen. Große Motive bleiben im gleichen Verhältnis größer als kleine.</div>
+    <div style="font-size:0.78rem;color:var(--color-muted)">Motive haben feste Maße aus dem Stickprogramm (klein und groß) und werden maßstabsgetreu gezeigt. Zu lange Namen werden im Shop erst schmäler und dann kleiner.</div>
     <div class="area-actions">
       ${fixOf(s) ? '<button type="button" class="btn-sm btn-sm--outline" style="margin-right:auto" onclick="applySize(true)">Größe wieder freigeben</button>' : ''}
       <button type="button" class="btn-sm btn-sm--outline" onclick="closeSizeEditor()">Abbrechen</button>
@@ -2559,7 +2559,10 @@ function drawSizeEditor() {
   n.style.fontFamily = SIZE_FONTS[sizeEdit.font] || SIZE_FONTS[2];
   n.style.fontWeight = sizeEdit.font === 2 ? 400 : 700;
   n.style.fontSize = (14 * sizeEdit.name).toFixed(2) + 'cqw';
-  m.style.width = ((sizeEdit.big ? 30 : 21) * sizeEdit.motif).toFixed(2) + 'cqw';
+  // Motive haben feste Stickmaße (js/motif-catalog.js → MOTIF_CM): maßstabsgetreu zum Stickbereich zeigen, Beispiel A1
+  const _sp = stitchPositions[sizeEdit.i], _cm = _sp && _sp.cm && +_sp.cm.w > 0 ? +_sp.cm.w : 0, _mc = (typeof MOTIF_CM !== 'undefined' && MOTIF_CM.A1) || {};
+  const _mw = (sizeEdit.big ? _mc.gross : _mc.klein) || null;
+  m.style.width = (_cm && _mw ? _mw[0] / _cm * 100 : (sizeEdit.big ? 30 : 21) * sizeEdit.motif).toFixed(2) + 'cqw';
   document.getElementById('size-n-v').textContent = Math.round(sizeEdit.name * 100) + ' %';
   document.getElementById('size-m-v').textContent = Math.round(sizeEdit.motif * 100) + ' %';
 }

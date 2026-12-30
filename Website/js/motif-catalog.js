@@ -13,7 +13,32 @@ const MOTIF_PRICES = { klein: 5.90, gross: 9.90 };
 // Mit Maß wird das Motiv im Gestalter maßstabsgetreu im Stickbereich gezeigt, und „groß" wird nur dort
 // angeboten, wo es in den Stickbereich passt. Ohne Maß gilt die bisherige ungefähre Darstellung.
 // Beispiel:  A8: { klein: [4, 3.5], gross: [7, 6] },
+// Maße vom Stickprogramm: [Breite, Höhe] in cm.
 const MOTIF_CM = {
+  A1: { klein: [3.5, 4.3], gross: [5.2, 6.5] },
+  A2: { klein: [2.8, 3.3], gross: [4.7, 5.7] },
+  A3: { klein: [2.9, 3.1], gross: [4.9, 5.4] },
+  A4: { klein: [3.2, 2.5], gross: [5.1, 3.9] },
+  A5: { klein: [2.95, 3.4], gross: [3.9, 4.5] },
+  A6: { klein: [3.75, 4.2], gross: [6.1, 6.8] },
+  A7: { klein: [3.8, 3.2], gross: [5.6, 4.5] },
+  A8: { klein: [4.2, 3.3], gross: [5.1, 4] },
+  A9: { klein: [3.3, 2.45], gross: [4.65, 3.5] },
+  A10: { klein: [3.4, 3.5], gross: [4.16, 4.27] },
+  A11: { klein: [3.6, 2.875], gross: [5.7, 4.5] },
+  A12: { klein: [3.94, 2.85], gross: [5.1, 3.7] },
+  A13: { klein: [4.85, 2.6], gross: [6.9, 3.7] },
+  A14: { klein: [4.1, 3.5], gross: [5.3, 4.5] },
+  A15: { klein: [3.9, 3.54], gross: [5.26, 4.98] },
+  A16: { klein: [3.55, 3.7], gross: [4, 4.2] },
+  A17: { klein: [2.3, 3.6], gross: [2.58, 4.06] },
+  A18: { klein: [5.85, 3.75], gross: [7.4, 4.7] },
+  A19: { klein: [2.76, 3.2], gross: [4.3, 5] },
+  A20: { klein: [4.25, 3.4], gross: [7.775, 5.87] },
+  A21: { klein: [3.5, 2.7], gross: [6.1, 4.66] },
+  A22: { klein: [3.3, 2.7], gross: [6.1, 4.66] },
+  A23: { klein: [2.5, 2.7], gross: [4.4, 4.66] },
+  A24: { klein: [3, 2.76], gross: [5.2, 4.66] }
 };
 
 const MOTIF_GROUPS = [

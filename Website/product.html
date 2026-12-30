@@ -257,6 +257,9 @@
     .dz__el:active { cursor: grabbing; }
     .dz__el.sel { outline-color: var(--color-primary); }
     .dz__el.out { outline: 1.5px solid #c0392b; }
+    .dz__el[data-k="name"] > span { position: relative; }
+    .dz__caret { position: absolute; width: 2px; margin-left: -1px; background: #CB6843; border-radius: 1px; pointer-events: none; animation: dzcaret 1.06s steps(1) infinite; }
+    @keyframes dzcaret { 50% { opacity: 0; } }
     .dz__el img { display: block; pointer-events: none; height: auto; max-width: none; }
     .dz__el img.blend { mix-blend-mode: multiply; }
     .dz__el span { display: block; pointer-events: none; }
@@ -524,6 +527,30 @@
     .bld .dz__warn { text-align: center; }
     .bld__panel { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px 16px 18px; }
     .bld__step[hidden] { display: none; }
+    /* Handy, Schritt „Motiv“: Vorschau und Texte kleiner, damit möglichst viele Motive zu sehen sind */
+    @media (max-width: 899px) {
+      .bld[data-cur="motiv"] .bld__preview { padding: 6px 14px 0; }
+      .bld[data-cur="motiv"] .bld__preview .dz { max-width: min(100%, calc(22vh * 1.22)); }
+      .bld[data-cur="motiv"] .dz__fullbtn, .bld[data-cur="motiv"] .dz__examples { display: none !important; }
+      .bld[data-cur="motiv"] .dz__tools { margin-top: 4px; }
+      .bld[data-cur="motiv"] .bld__panel { padding-top: 6px; }
+      .bld[data-cur="motiv"] #motif-field > .fld__label { display: none; }
+      .bld[data-cur="motiv"] #motif-field > .fld__hint { font-size: 0.76rem; line-height: 1.35; margin: 0 0 8px; }
+      .bld[data-cur="motiv"] #motif-size { margin: 0 0 8px !important; gap: 6px; }
+      .bld[data-cur="motiv"] #motif-size button { padding: 6px 14px; font-size: 0.82rem; }
+      .bld[data-cur="motiv"] .motiftabs { margin: 0 0 8px; }
+      /* Empfehlungen: eine schmale Reihe zum Wischen statt großer Karten */
+      .bld[data-cur="motiv"] .mrec-top { margin-top: 0; }
+      .bld[data-cur="motiv"] .mrec-top .mrec__title { margin: 2px 0 5px; font-size: 0.68rem; }
+      .bld[data-cur="motiv"] .mrec-top .mrec__hint, .bld[data-cur="motiv"] .mrec-top .mrec__extra { display: none; }
+      .bld[data-cur="motiv"] .mrec-top .mrecs { display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px 8px; padding: 0 16px 2px; scrollbar-width: none; }
+      .bld[data-cur="motiv"] .mrec-top .mrecs::-webkit-scrollbar { display: none; }
+      .bld[data-cur="motiv"] .mrec-top .mrec { flex: 0 0 auto; max-width: 200px; padding: 5px 10px 5px 5px; gap: 8px; }
+      .bld[data-cur="motiv"] .mrec-top .mrec__img { flex-basis: 36px; height: 36px; }
+      .bld[data-cur="motiv"] .mrec-top .mrec__body { gap: 0; }
+      .bld[data-cur="motiv"] .mrec-top .mrec__name { font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .bld[data-cur="motiv"] .mrec-top .mrec__cta { font-size: 0.7rem; }
+    }
     /* Feste Empfehlung: nur der Name ist offen */
     .bld--fixed .bld__step[data-step="motiv"] { display: none !important; }
     .mrec-top:empty { display: none; }
@@ -806,7 +833,7 @@
   <script src="/js/cart.js"></script>
   <script src="/js/newsletter-popup.js"></script>
   <script src="/js/products.js"></script>
-  <script src="/js/motif-catalog.js?v=3"></script>
+  <script src="/js/motif-catalog.js?v=4"></script>
   <script src="/js/stitch-font.js?v=1"></script>
 
   <script>
@@ -1370,7 +1397,7 @@ ${hasMotifs || POSITIONS.length > 1 ? `<div class="fld__hint">${POSITIONS.length
         <div id="motif-recs" class="mrec-top"></div>
         <div class="fld" id="motif-field">
           <span class="fld__label">Motiv <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--color-muted)">— optional</span></span>
-          <div class="fld__hint">Motiv antippen zum Hinzufügen. Noch einmal antippen = noch einmal dazu, mit − wieder weg. ${(() => { const t = tierOf(POSITIONS.find(p => p.id === cfg.cur)); return t ? 'Jedes Motiv + ' + euro(MOTIF_TIER_PRICES[t]) + '.' : 'Klein + ' + euro(MOTIF_PRICES.klein) + ', groß + ' + euro(MOTIF_PRICES.gross) + '.'; })()}</div>
+          <div class="fld__hint">Motiv antippen zum Hinzufügen. Noch einmal antippen = noch einmal dazu, mit − wieder weg. ${(() => { const t = tierOf(POSITIONS.find(p => p.id === cfg.cur)); return t ? 'Jedes Motiv + ' + euro(MOTIF_TIER_PRICES[t]) + '.' : ''; })()}</div>
           <input type="text" id="motif-codes" class="motif-codes" style="display:none" aria-hidden="true" tabindex="-1" oninput="setMotifCodes(this.value)">
           <div class="fixpos" id="motif-size" style="margin:0 0 14px"></div>
           <div class="motiftabs" id="motif-tabs"></div>
@@ -2415,7 +2442,10 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
 
     function presetLayout(chosen) {
       const rec = motifPlaceRec(chosen);
-      const order = PLACE_ORDER[rec ? rec.place : 'rechts'];
+      let order = PLACE_ORDER[rec ? rec.place : 'rechts'];
+      // Breites Motiv (mehr als die halbe Breite des Stickbereichs): über den Namen statt daneben, wenn die Höhe reicht
+      { const fr0 = frameCm(curPos()), c0 = chosen.length === 1 && motifCm(chosen[0]);
+        if (fr0 && c0 && c0[0] / fr0.w > 0.5 && c0[1] / fr0.h < 0.65 && (order[0] === 'rechts' || order[0] === 'links')) order = PLACE_ORDER.ueber; }
       const L = { name: { x: 50, y: 50, s: 1, r: 0 }, items: {} };
       const first = chosen.length === 1 ? order[0] : null;
       if (first === 'rechts') L.name.x = 42; else if (first === 'links') L.name.x = 58;
@@ -2430,8 +2460,14 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       // Im Admin festgelegte Position (Fenster „Größe & Position“): Name und erstes Motiv stehen genau dort.
       // Ohne Motiv bleibt der Name waagrecht in der Mitte, nur die Höhe kommt aus dem Admin.
       const fp = (sizeFix() || {}).pos;
-      if (fp && chosen.length) { L.name.x = fp.n[0]; L.name.y = fp.n[1]; const f = L.items[chosen[0].id]; f.x = fp.m[0]; f.y = fp.m[1]; }
+      if (fp && chosen.length && order !== PLACE_ORDER.ueber) { L.name.x = fp.n[0]; L.name.y = fp.n[1]; const f = L.items[chosen[0].id]; f.x = fp.m[0]; f.y = fp.m[1]; }
       else if (fp) L.name.y = fp.n[1];
+      // Motive mit festen Stickmaßen so weit nach innen rücken, dass sie ganz im Stickbereich liegen
+      const fr = frameCm(curPos());
+      if (fr) chosen.forEach(m => { const c = motifCm(m), it = L.items[m.id]; if (!c || !it) return;
+        const hx = Math.min(50, c[0] / fr.w * 50 + 2), hy = Math.min(50, c[1] / fr.h * 50 + 2);
+        it.x = +Math.min(100 - hx, Math.max(hx, it.x)).toFixed(1); it.y = +Math.min(100 - hy, Math.max(hy, it.y)).toFixed(1);
+        if (order === PLACE_ORDER.ueber && chosen.length === 1) L.name.y = +Math.min(90, Math.max(L.name.y, it.y + c[1] / fr.h * 50 + 12)).toFixed(1); });
       return L;
     }
     function ensureLayout(chosen) {
@@ -2510,7 +2546,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       // Motiv neben dem Namen → begrenzt die Breite. Motiv über/unter dem Namen → kann nur verschoben werden.
       const side = ms.filter(m => { const ov = Math.min(cy + hhB, m.b) - Math.max(cy - hhB, m.t); if (ov <= Math.min(hhB * 2, m.b - m.t) * 0.12) return false;
         const mx = (m.l + m.r) / 2, my = (m.t + m.b) / 2; return !((my < cy - hhB || my > cy + hhB) && mx > cx0 - hwB && mx < cx0 + hwB); });
-      let lo = fx ? W * 0.03 : -1e9, hi = fx ? W * 0.97 : 1e9;
+      const lim = fx || side.length;   // neben einem Motiv bleibt der Name im Stickbereich und wird dafür gestaucht
+      let lo = lim ? W * 0.03 : -1e9, hi = lim ? W * 0.97 : 1e9;
       side.forEach(m => { if ((m.l + m.r) / 2 >= cx0) hi = Math.min(hi, m.l - gap); else lo = Math.max(lo, m.r + gap); });
       const span = hi - lo; let c = 1, k = 1;
       if (2 * box(1, 1)[0] > span) { while (c > NAME_SQUEEZE_MIN + 1e-6 && 2 * box(c, 1)[0] > span) c -= 0.01; c = Math.max(NAME_SQUEEZE_MIN, c);
@@ -2608,7 +2645,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       dzPlaceExamples(); if (_texLayout) _texLayout();
       dzFit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(dzFit);
       document.querySelectorAll('#dz-hoop .dz__el img').forEach(i => { if (!i.complete) i.addEventListener('load', dzFit, { once: true }); });
-      dzUpdateWhich(); requestAnimationFrame(dzCheckBounds);
+      dzUpdateWhich(); requestAnimationFrame(dzCheckBounds); dzCaret();
     }
 
     // Stofffarbe für den Hintergrund: aus dem Farbfoto der gewählten Produktfarbe gemessen (ohne weißen Fotohintergrund)
@@ -3041,13 +3078,60 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       else { const m = motifByKey(k); inner.style.width = (motifCqw(m) * st.s).toFixed(2) + 'cqw'; inner.style.transform = st.f ? 'scaleX(-1)' : ''; }
     }
     // Text in der Vorschau angetippt → direkt ins Textfeld (am Handy öffnet sich die Tastatur)
-    function dzTextTap() {
+    function dzTextTap(e) {
       const st = builderSteps()[bIdx], onText = st && st.dataset.step === 'text';
       if (!onText && designName()) return;          // in den anderen Schritten wählt Tippen nur aus
       if (!onText) { builderToText(); return; }
-      const inp = document.getElementById('posinput-' + (cfg.cur || (POSITIONS[0] && POSITIONS[0].id)));
-      if (inp) inp.focus();
+      const id = cfg.cur || (POSITIONS[0] && POSITIONS[0].id);
+      // Wie in einem Textprogramm: die Schreibmarke kommt genau dorthin, wo in den Namen getippt wurde
+      const hit = e && designName() ? dzCharAt(e.clientX, e.clientY) : null, ins = dzLineInputs(id);
+      const inp = (hit && ins[hit.line]) || document.getElementById('posinput-' + id);
+      if (!inp) return;
+      inp.focus();
+      if (hit && ins[hit.line]) { const lead = inp.value.length - inp.value.trimStart().length, at = Math.min(inp.value.length, lead + hit.i);
+        try { inp.setSelectionRange(at, at); } catch (_) {} }
+      dzCaret();
     }
+    // Textfelder der aktuellen Stickstelle in der Reihenfolge der angezeigten Zeilen (leere Zeilen werden nicht gestickt)
+    function dzLineInputs(id) {
+      return ['posinput-', 'posinput2-'].map(pre => document.getElementById(pre + id)).filter(el => el && !el.hidden && el.value.trim());
+    }
+    // Buchstaben des Namens in der Vorschau, je Zeile: Kästchen am Bildschirm (r) und im Namen selbst (l = links, t = oben, w, h; null bei normaler Schrift)
+    function dzChars() {
+      const inner = document.querySelector('#dz-hoop .dz__el[data-k="name"] > span'); if (!inner || !designName()) return null;
+      const lines = [[]], stt = inner.querySelector('.stt');
+      if (stt) [...stt.children].forEach(c => { if (c.tagName === 'BR') { lines.push([]); return; }
+        lines[lines.length - 1].push({ r: c.getBoundingClientRect(), l: c.offsetLeft, t: c.offsetTop, w: c.offsetWidth, h: c.offsetHeight }); });
+      else [...inner.childNodes].forEach(nd => { if (nd.nodeName === 'BR') { lines.push([]); return; } if (nd.nodeType !== 3) return;
+        for (let i = 0; i < nd.length; i++) { const rg = document.createRange(); rg.setStart(nd, i); rg.setEnd(nd, i + 1); lines[lines.length - 1].push({ r: rg.getBoundingClientRect(), l: null }); } });
+      return { inner, lines };
+    }
+    function dzCharAt(x, y) {
+      const C = dzChars(); if (!C) return null;
+      let line = 0, best = 1e9;
+      C.lines.forEach((ln, i) => { if (!ln.length) return; const t = Math.min(...ln.map(c => c.r.top)), b = Math.max(...ln.map(c => c.r.bottom)), d = Math.abs(y - (t + b) / 2); if (d < best) { best = d; line = i; } });
+      return { line, i: C.lines[line].filter(c => c.r.left + c.r.width / 2 < x).length };
+    }
+    // Blinkende Schreibmarke im Namen der Vorschau, solange im Textfeld geschrieben wird
+    function dzCaret() {
+      document.querySelectorAll('.dz__caret').forEach(c => c.remove());
+      const a = document.activeElement, id = cfg.cur || (POSITIONS[0] && POSITIONS[0].id);
+      if (!a || !id || (a.id !== 'posinput-' + id && a.id !== 'posinput2-' + id) || a.selectionStart !== a.selectionEnd) return;
+      const C = dzChars(), li = dzLineInputs(id).indexOf(a); if (!C || li < 0 || !C.lines[li] || !C.lines[li].length) return;
+      const ln = C.lines[li], i = Math.max(0, Math.min(ln.length, a.selectionStart - (a.value.length - a.value.trimStart().length)));
+      const c = ln[Math.min(i, ln.length - 1)], end = i >= ln.length, car = document.createElement('span'); car.className = 'dz__caret';
+      if (c.l != null) {             // gestickte Buchstaben: Lage im Namen selbst → stimmt auch gedreht und gestaucht
+        const t = Math.min(...ln.map(x => x.t)), b = Math.max(...ln.map(x => x.t + x.h));
+        car.style.cssText = `left:${c.l + (end ? c.w : 0)}px;top:${t}px;height:${b - t}px`;
+      } else {
+        if ((cfg.layout.name.r || 0) !== 0) return;   // normale Schrift gedreht: keine Marke
+        const R = C.inner.getBoundingClientRect(), q = C.inner.offsetWidth / (R.width || 1);
+        car.style.cssText = `left:${((end ? c.r.right : c.r.left) - R.left) * q}px;top:${(c.r.top - R.top) * q}px;height:${c.r.height * q}px`;
+      }
+      C.inner.appendChild(car);
+    }
+    document.addEventListener('selectionchange', () => { if (builderOpen) dzCaret(); });
+    document.addEventListener('focusout', () => setTimeout(() => { if (builderOpen) dzCaret(); }, 0));
     function dzSelect(k) {
       dzSel = k;
       document.querySelectorAll('.dz__el').forEach(e => e.classList.toggle('sel', e.dataset.k === k));
@@ -3102,7 +3186,7 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
       let drag = null;
       hoop.addEventListener('pointerdown', e => {
         const el = e.target.closest('.dz__el'); if (!el) return;
-        if (cfg.fixed) { if (el.dataset.k === 'name') dzTextTap(); return; }
+        if (cfg.fixed) { if (el.dataset.k === 'name') dzTextTap(e); return; }
         e.preventDefault();
         const k = el.dataset.k; dzSelect(k);
         const st = dzState(k), H = hoopFlat(hoop);
@@ -3141,8 +3225,8 @@ ${setColorBlockHtml(true)}<div class="fld bld__others" hidden><span class="fld__
         if (!dzFit() && !drag.clash0) { st.x = px; st.y = py; st.s = ps; st.r = pr; if (drag.k === 'name') cfg.layout.name.b = ps; dzApply(drag.k); dzFit(); }   // würde sich überschneiden → Schritt nicht annehmen
         dzCheckBounds();
       });
-      const end = () => { if (!drag) return; const moved = drag.moved, k = drag.k, mode = drag.mode; drag = null; gv.classList.remove('on'); gh.classList.remove('on');
-        if (moved) dzChanged(); else if (k === 'name' && mode === 'm') dzTextTap(); };
+      const end = e => { if (!drag) return; const moved = drag.moved, k = drag.k, mode = drag.mode; drag = null; gv.classList.remove('on'); gh.classList.remove('on');
+        if (moved) dzChanged(); else if (k === 'name' && mode === 'm') dzTextTap(e); };
       hoop.addEventListener('pointerup', end); hoop.addEventListener('pointercancel', end);
       hoop.addEventListener('keydown', e => {
         const el = e.target.closest('.dz__el'); if (!el || cfg.fixed) return;
