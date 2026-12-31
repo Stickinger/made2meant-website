@@ -192,7 +192,7 @@
     document.querySelectorAll('[data-seite]').forEach(k => { k.setAttribute('aria-pressed', String(k.dataset.seite === seite)); if (k.dataset.seite === 'vorne') k.textContent = flach() ? (EN ? 'Photo' : 'Foto') : SEITENNAME.vorne; if (k.dataset.seite === 'hinten') k.hidden = flach(); });
     document.querySelectorAll('[data-wahl]').forEach(k => { k.setAttribute('aria-pressed', String(k.dataset.wahl === wahl)); k.disabled = !quelle(seite, k.dataset.wahl); });
     logoAn.checked = S[seite].logo.an; logoAn.disabled = !quellBild;
-    hinweis.hidden = belegt(seite); if (!hinweis.hidden) hinweis.textContent = quellBild ? (EN ? 'Nothing on this side yet' : 'Auf dieser Seite ist noch nichts') : (EN ? 'Drop your logo here' : 'Logo hierher ziehen');
+    hinweis.hidden = belegt(seite); if (!hinweis.hidden) hinweis.textContent = quellBild ? (EN ? 'Nothing on this side yet' : 'Auf dieser Seite ist noch nichts') : (matchMedia('(hover:none) and (pointer:coarse)').matches ? (EN ? 'Tap to choose your logo' : 'Tippen und Logo auswählen') : (EN ? 'Drop your logo here' : 'Logo hierher ziehen'));
     buehne.classList.toggle('leer', !rohBild);
     speichern.disabled = !irgendwas;
     schema.hidden = !(seite === 'hinten' && schemaArt);

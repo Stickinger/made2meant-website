@@ -23,7 +23,9 @@
 /admin-fix.sql  /  301!
 /admin-setup.sql  /  301!
 /bestellmail-setup.sql  /  301!
+/bestellnummer-setup.sql  /  301!
 /bestellung-setup.sql  /  301!
+/finanzen-marke.sql  /  301!
 /bundles-kategorie-setup.sql  /  301!
 /datenschutz-setup.sql  /  301!
 /discounts-setup.sql  /  301!

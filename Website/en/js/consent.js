@@ -153,7 +153,18 @@
   .ck-btn--line { background: transparent; color: #2B120E; }
   .ck-link { background: none; border: 0; padding: 8px 0 0; font: inherit; font-size: .8rem; color: #7A6D64; text-decoration: underline; cursor: pointer; }
   .ck-foot { text-align: center; font-size: .78rem; padding: 18px 16px 24px; color: #7A6D64; }
-  .ck-foot a { color: inherit; }`;
+  .ck-foot a { color: inherit; }
+  /* Handy: kompakt, damit der Hinweis nicht den halben Bildschirm verdeckt */
+  @media (max-width: 600px) {
+    .ck-box { left: 8px; right: 8px; bottom: 8px; padding: 14px 16px 10px; border-radius: 18px; font-size: .76rem; line-height: 1.4;
+      max-height: 80vh; overflow-y: auto; }
+    .ck-box h2 { font-size: .84rem; margin-bottom: 4px; }
+    .ck-box p { margin-bottom: 10px; }
+    .ck-btns { flex-wrap: nowrap; gap: 6px; }
+    .ck-box.ck-detail .ck-btns { flex-wrap: wrap; }
+    .ck-btn { flex: 1 1 0; padding: 11px 6px; font-size: .68rem; letter-spacing: .03em; }
+    .ck-link { padding-top: 6px; font-size: .74rem; }
+  }`;
 
   let box = null, styled = false;
   function ensureStyle() {

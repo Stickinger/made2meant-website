@@ -144,6 +144,15 @@
     }
     .hero-nav svg { width: 22px; height: 22px; }
     .hero-nav:hover { background: #fff; color: var(--color-primary); transform: translateY(-50%) scale(1.06); }
+    /* Maus: ein Pfeil läuft mit dem Zeiger mit; Klick links der Bildmitte = zurück, rechts = weiter */
+    .hero-cur { position: absolute; left: 0; top: 0; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: #fff; color: var(--color-text); box-shadow: 0 6px 22px rgba(30,14,10,.28); display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: 0; transition: opacity .15s ease; z-index: 6; will-change: transform; }
+    .hero-cur.back svg { transform: scaleX(-1); }
+    @media (hover: hover) and (pointer: fine) {
+      .herofull.curnav { cursor: none; }
+      .herofull.curnav .hero-cur { opacity: 1; }
+      .herofull.canstep .hero-nav { opacity: 0; pointer-events: none; }
+      .herofull.canstep .hero-nav:focus-visible { opacity: 1; pointer-events: auto; }
+    }
     .hero-nav--prev { left: 18px; }
     .hero-nav--next { right: 18px; }
     .hero-dots { position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%); z-index: 4; display: flex; gap: 2px; margin: -8px 0; }
@@ -486,6 +495,7 @@
       <button class="hero-nav hero-nav--prev" aria-label="Previous image" onclick="heroStep(-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="hero-nav hero-nav--next" aria-label="Next image" onclick="heroStep(1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Image selection"></div>
+      <span class="hero-cur" id="hero-cur" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
       <div class="container herofull__content">
         <h1 class="herofull__kicker">Personalised gifts for babies – embroidered with a name</h1>
         <p class="herofull__title">Made personal.<br>Meant for <span class="hero-name" id="hero-name">Leni</span>.</p>
@@ -983,6 +993,28 @@ Vielen Dank für die großartige Unterstützung. Ich freue mich schon darauf, da
     // Klick auf Pfeil (dir = -1/+1) oder Punkt → wechseln und Timer neu starten
     function heroStep(dir) { heroGo(heroIndex + dir); heroAutoplay(); }
     function heroTo(n) { heroGo(n); heroAutoplay(); }
+
+    // Foto anklicken: links der Bildmitte = vorheriges, rechts = nächstes Foto. Mit der Maus läuft ein Pfeil mit.
+    (function () {
+      if (!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
+      const sec = document.querySelector('.herofull'), cur = document.getElementById('hero-cur');
+      if (!sec || !cur) return;
+      // Bildbereich: am großen Bildschirm die rechte Fotofläche (--pw), sonst die ganze Fläche
+      const zone = () => { const r = sec.getBoundingClientRect(), pw = parseFloat(getComputedStyle(sec).getPropertyValue('--pw'));
+        const w = pw > 0 ? r.width * pw / 100 : r.width; return { left: r.right - w, right: r.right, top: r.top, mid: r.right - w / 2 }; };
+      const inZone = e => { if (heroSlides.length < 2 || e.target.closest('a, button, input, .herofull__content')) return null;
+        const z = zone(); return e.clientX >= z.left ? z : null; };
+      sec.addEventListener('mousemove', e => {
+        sec.classList.toggle('canstep', heroSlides.length > 1);
+        const z = inZone(e); if (!z) { sec.classList.remove('curnav'); return; }
+        const r = sec.getBoundingClientRect();
+        cur.style.transform = 'translate(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px)';
+        cur.classList.toggle('back', e.clientX < z.mid);
+        sec.classList.add('curnav');
+      });
+      sec.addEventListener('mouseleave', () => sec.classList.remove('curnav'));
+      sec.addEventListener('click', e => { const z = inZone(e); if (z) heroStep(e.clientX < z.mid ? -1 : 1); });
+    })();
 
     function startHeroShow() {
       const box = document.getElementById('hero-slides');

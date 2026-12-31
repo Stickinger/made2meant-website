@@ -439,3 +439,15 @@ em.t{font-style:italic;color:var(--terra)}
 .rechner small{margin:0}
 @media(max-width:620px){.rechner__stelle{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.rechner__stelle .feld:first-of-type{grid-column:1/-1}}
 .rechner__stelle+.rechner__stelle{margin-top:12px}.rechner{scroll-margin-top:100px}.fragen details p a{text-underline-offset:3px}
+/* Aufräumen: Versteckte Knöpfe wirklich verstecken, Platz für den Pfeil in Auswahlfeldern, Handy-Bedienung */
+.knopf[hidden],.rechner__mehr[hidden]{display:none}
+.feld select{padding-right:26px;text-overflow:ellipsis}
+.nur-tippen{display:none}
+@media(hover:none) and (pointer:coarse){.nur-tippen{display:inline}.nur-maus{display:none}}
+@media(max-width:700px){
+  .wahl__zeile select,.vs__seite select{font-size:16px}.wahl__zeile select{padding-inline:12px 4px;text-overflow:ellipsis}
+  .vs__farben{gap:8px}.vs__farben button{width:34px;height:34px}
+  .rechner__mehr{padding:8px 0}.rechner__stelle legend button{width:34px;height:34px}
+  .tupfer .mehr button{min-height:34px}.ware__test{padding-block:8px}
+}
+@media(max-width:359px){.kopf{gap:12px;padding-left:14px}.kopf .knopf{padding:5px 16px}.kopf .knopf i{display:none}}

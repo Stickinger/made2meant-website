@@ -100,12 +100,22 @@
     z.push(T('Schätzung: ca. ', 'Estimate: approx. ') + `${geld(stand.von)} – ${geld(stand.bis)} ` + T('pro Stück, gesamt ca. ', 'per piece, total approx. ') + `${geld(stand.gVon)} – ${geld(stand.gBis)}`);
     return z.join('\n');
   }
+  // Setzt den aktuellen Stand in eine Nachricht ein. Ein früher eingefügter Stand wird ersetzt, eigener Text davor und danach bleibt.
+  let letzter = '', letzteMenge = '';
+  function fuegeEin(nachricht) {
+    const neu = text();
+    if (!neu || nachricht.includes(neu)) { if (neu) letzter = neu; return nachricht; }
+    let aus;
+    if (letzter && nachricht.includes(letzter)) aus = nachricht.split(letzter).join(neu);
+    else { const davor = nachricht.trimEnd().slice(0, 4000 - neu.length - 2); aus = davor ? davor + '\n\n' + neu : neu; }
+    letzter = neu;
+    return aus.slice(0, 4000);
+  }
   function uebernimm() {
     const t = document.getElementById('f-text'), m = document.getElementById('f-menge'), neu = text();
     if (!t || !neu) return;
-    const kopf = T('Aus dem Preisrechner:', 'From the price calculator:'), i = t.value.indexOf(kopf);
-    t.value = ((i >= 0 ? t.value.slice(0, i) : t.value).trimEnd() + (t.value.trim() && i !== 0 ? '\n\n' : '') + neu).slice(0, 4000);
-    if (m) m.value = stand.menge;
+    t.value = fuegeEin(t.value);
+    if (m) { m.value = stand.menge; letzteMenge = String(stand.menge); }
     t.dispatchEvent(new Event('input', { bubbles: true }));
     $('#r-nimm').firstChild.textContent = T('Übernommen ', 'Added ');
   }
@@ -115,6 +125,9 @@
     if (f && e.target.dataset.k) stellen[+f.dataset.i][e.target.dataset.k] = e.target.value.trim();
     $('#r-nimm').firstChild.textContent = T('In die Anfrage übernehmen ', 'Add to my enquiry ');
     rechne();
+    // Schon übernommene Stückzahl mitziehen, solange sie im Formular nicht von Hand geändert wurde
+    const m = document.getElementById('f-menge');
+    if (stand && m && letzteMenge && m.value === letzteMenge) m.value = letzteMenge = String(stand.menge);
   });
   box.addEventListener('click', e => {
     const weg = e.target.closest('[data-weg]');
@@ -144,8 +157,13 @@
     if (treffer) { wahl.value = treffer.id; rechne(); }
   }).catch(() => {});
 
+  // Nach dem Absenden wird das Formular geleert: Rechner ebenfalls zurücksetzen
+  const formular = box.closest('form');
+  if (formular) formular.addEventListener('reset', () => setTimeout(() => { stellen.splice(0, stellen.length, { art: 'voll', b: '', h: '' }); letzter = letzteMenge = ''; zeichneStellen(); rechne(); }));
+
   window.M2MRechner = {
     text,
+    fuegeEin,
     // Werte aus dem Admin übernehmen: nur Zahlen, die Sinn ergeben
     setze(w) {
       if (!w || typeof w !== 'object') return;

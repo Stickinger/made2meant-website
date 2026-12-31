@@ -189,9 +189,9 @@
     if (!form.checkValidity()) { form.reportValidity(); return; }
     const d = Object.fromEntries(new FormData(form).entries());
     Object.keys(d).forEach(k => d[k] = String(d[k]).trim());
-    // Angaben aus dem Preisrechner mitschicken, falls sie noch nicht in der Nachricht stehen
-    { const r = window.M2MRechner && window.M2MRechner.text(); if (r && !d.message.includes(r.split('\n')[0])) d.message = (d.message + '\n\n' + r).slice(0, 4000); }
-    d.topic = 'Firmenkunde' + (EN ? ' [Englisch]' : '') + (d.branche ? ' (' + d.branche + ')' : '') + ': ' + d.topic; delete d.branche; d.elapsed = Date.now() - offen;
+    // Aktuellen Stand des Preisrechners mitschicken (ersetzt einen älteren, schon übernommenen Stand)
+    if (window.M2MRechner) d.message = window.M2MRechner.fuegeEin(d.message);
+    d.topic = 'Firma' + (EN ? ' [EN]' : '') + (d.branche ? ' (' + d.branche + ')' : '') + ': ' + d.topic; delete d.branche; d.elapsed = Date.now() - offen;
     let dabei = [];
     try { dabei = await anhaenge(); } catch (_) { meldung.textContent = EN ? 'The image could not be read. Please choose another file or remove it.' : 'Das Bild konnte nicht gelesen werden. Bitte wähl eine andere Datei oder entferne sie.'; return; }
     if (dabei.length) d.attachments = dabei;

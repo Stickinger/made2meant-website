@@ -15,7 +15,8 @@
   <link rel="dns-prefetch" href="https://xqeedhnajvftvcsjzfly.supabase.co">
   <style>
     .co-layout { display: grid; grid-template-columns: 1fr 380px; gap: 48px; padding: 36px 0 70px; align-items: start; }
-    @media (max-width: 860px) { .co-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .co-layout { grid-template-columns: minmax(0, 1fr); } }
+    .co-layout > * { min-width: 0; }
     .co-section { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 26px; margin-bottom: 20px; }
     .co-section h3 { font-family: var(--font-main); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 18px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
